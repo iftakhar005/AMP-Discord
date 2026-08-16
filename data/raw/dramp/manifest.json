@@ -1,0 +1,56 @@
+{
+  "files": {
+    "clinical_amps.xlsx": {
+      "bytes": 34846,
+      "dataset": "clinical_amps",
+      "downloaded_at": "2026-08-16T07:22:53+00:00",
+      "kind": "xlsx",
+      "record_count": 96,
+      "role": "secondary",
+      "sha256": "d2b2d14c8ca9d4049071bc71bc76c4379698d24e8d51478fe5af4f86c7d76fce",
+      "source_version": "5.0 (homepage); files served under legacy DRAMP3.0_new/ path",
+      "url": "http://dramp.cpu-bioinfor.org/downloads/download_data/DRAMP3.0_new/clinical_amps.xlsx"
+    },
+    "general_amps.fasta": {
+      "bytes": 445659,
+      "dataset": "general_amps",
+      "downloaded_at": "2026-08-16T07:22:37+00:00",
+      "kind": "fasta",
+      "record_count": 11687,
+      "role": "sequence_check",
+      "sha256": "5915e91b3501c41a914a05403dfd2a435af59116ffb738a8423d34995a2b9c26",
+      "source_version": "5.0 (homepage); files served under legacy DRAMP3.0_new/ path",
+      "url": "http://dramp.cpu-bioinfor.org/downloads/download_data/DRAMP3.0_new/general_amps.fasta"
+    },
+    "general_amps.xlsx": {
+      "bytes": 2773355,
+      "dataset": "general_amps",
+      "downloaded_at": "2026-08-16T07:22:36+00:00",
+      "kind": "xlsx",
+      "record_count": 11687,
+      "role": "primary",
+      "sha256": "205b13ba026f54e69d598fa53a54c21a279613d516c70e9cd7598307c8c18925",
+      "source_version": "5.0 (homepage); files served under legacy DRAMP3.0_new/ path",
+      "url": "http://dramp.cpu-bioinfor.org/downloads/download_data/DRAMP3.0_new/general_amps.xlsx"
+    },
+    "patent_amps.xlsx": {
+      "bytes": 1971253,
+      "dataset": "patent_amps",
+      "downloaded_at": "2026-08-16T07:22:52+00:00",
+      "kind": "xlsx",
+      "record_count": 18715,
+      "role": "secondary",
+      "sha256": "77008cfa6c324653c3385b300fb56e09370b413c15afa89e4d61d528d3ca6070",
+      "source_version": "5.0 (homepage); files served under legacy DRAMP3.0_new/ path",
+      "url": "http://dramp.cpu-bioinfor.org/downloads/download_data/DRAMP3.0_new/patent_amps.xlsx"
+    }
+  },
+  "meta": {
+    "base_url": "http://dramp.cpu-bioinfor.org/downloads/download_data/DRAMP3.0_new",
+    "homepage": "http://dramp.cpu-bioinfor.org/",
+    "licence": "CC BY 4.0",
+    "source": "DRAMP",
+    "version_declared": "5.0 (homepage); files served under legacy DRAMP3.0_new/ path",
+    "written_at": "2026-08-16T07:22:53+00:00"
+  }
+}

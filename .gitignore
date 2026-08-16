@@ -1,0 +1,36 @@
+# Downloaded data is never committed. It is large, and redistribution rights are
+# unresolved (spec §3 DECISION — licensing). Manifests ARE committed: they are
+# the reproducibility record, and they carry hashes so anyone can verify a
+# regenerated cache matches ours byte for byte.
+data/raw/**
+# Re-include directories so git descends into them and sees the negation below.
+!data/raw/**/
+!data/raw/**/manifest.json
+!data/raw/.gitkeep
+
+data/interim/**
+!data/interim/.gitkeep
+
+# Processed outputs are release artefacts, versioned deliberately via Zenodo,
+# not incidentally via git.
+data/processed/**
+!data/processed/.gitkeep
+
+*.part
+*.tmp
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# Notebooks are exploration only, never the pipeline (spec §4)
+.ipynb_checkpoints/
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store

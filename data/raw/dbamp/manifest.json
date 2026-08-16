@@ -1,0 +1,144 @@
+{
+  "files": {
+    "activity/dbAMP_AntiGram_n.fasta": {
+      "bytes": 446263,
+      "downloaded_at": "2026-08-16T07:25:45+00:00",
+      "kind": "fasta",
+      "record_count": 12191,
+      "role": "activity_label",
+      "sha256": "2a1fd8d1510dfc1cce7d9f3634f6d49ae0d3923363dc2a7848c80d3375f13cf9",
+      "source_activity_term": "AntiGram_n",
+      "source_version": "3.0 (release 06/2024)",
+      "url": "https://ycclab.cuhk.edu.cn/dbAMP/download/3.0/activity/dbAMP_AntiGram_n.fasta"
+    },
+    "activity/dbAMP_AntiGram_p.fasta": {
+      "bytes": 431982,
+      "downloaded_at": "2026-08-16T07:25:42+00:00",
+      "kind": "fasta",
+      "record_count": 11779,
+      "role": "activity_label",
+      "sha256": "3d46049d4fa2c5c89aad9b8b8d803309959da58fa8bb82e98d3cf2e4d213dd64",
+      "source_activity_term": "AntiGram_p",
+      "source_version": "3.0 (release 06/2024)",
+      "url": "https://ycclab.cuhk.edu.cn/dbAMP/download/3.0/activity/dbAMP_AntiGram_p.fasta"
+    },
+    "activity/dbAMP_Antibacterial.fasta": {
+      "bytes": 377515,
+      "downloaded_at": "2026-08-16T07:25:38+00:00",
+      "kind": "fasta",
+      "record_count": 7625,
+      "role": "activity_label",
+      "sha256": "e67a7709f4ed36dc4a6ba8202326ec76a38ad32ff60cb68068f0694775edc7a5",
+      "source_activity_term": "Antibacterial",
+      "source_version": "3.0 (release 06/2024)",
+      "url": "https://ycclab.cuhk.edu.cn/dbAMP/download/3.0/activity/dbAMP_Antibacterial.fasta"
+    },
+    "activity/dbAMP_Antibiofilm.fasta": {
+      "bytes": 2081,
+      "downloaded_at": "2026-08-16T07:25:49+00:00",
+      "kind": "fasta",
+      "record_count": 40,
+      "role": "activity_label",
+      "sha256": "090e40dc38d069992415e1368459d731d9eb92cdfd7cd18e00416996bb11b573",
+      "source_activity_term": "Antibiofilm",
+      "source_version": "3.0 (release 06/2024)",
+      "url": "https://ycclab.cuhk.edu.cn/dbAMP/download/3.0/activity/dbAMP_Antibiofilm.fasta"
+    },
+    "activity/dbAMP_Antifungal.fasta": {
+      "bytes": 236816,
+      "downloaded_at": "2026-08-16T07:25:46+00:00",
+      "kind": "fasta",
+      "record_count": 5708,
+      "role": "activity_label",
+      "sha256": "f9c145b8d69cf10b58146be69a5c1631ccff0d3d95b50139e57d499556d35954",
+      "source_activity_term": "Antifungal",
+      "source_version": "3.0 (release 06/2024)",
+      "url": "https://ycclab.cuhk.edu.cn/dbAMP/download/3.0/activity/dbAMP_Antifungal.fasta"
+    },
+    "activity/dbAMP_Antiparasitic.fasta": {
+      "bytes": 18237,
+      "downloaded_at": "2026-08-16T07:25:48+00:00",
+      "kind": "fasta",
+      "record_count": 417,
+      "role": "activity_label",
+      "sha256": "337548377c6fd068e105d9e5dff2be99d65ca94a514910547756335800038a39",
+      "source_activity_term": "Antiparasitic",
+      "source_version": "3.0 (release 06/2024)",
+      "url": "https://ycclab.cuhk.edu.cn/dbAMP/download/3.0/activity/dbAMP_Antiparasitic.fasta"
+    },
+    "activity/dbAMP_Antiviral.fasta": {
+      "bytes": 89927,
+      "downloaded_at": "2026-08-16T07:25:47+00:00",
+      "kind": "fasta",
+      "record_count": 2018,
+      "role": "activity_label",
+      "sha256": "f9320647fb67b09e65745b60235e146a6a5216b5878434f45f798d6e517f0aa3",
+      "source_activity_term": "Antiviral",
+      "source_version": "3.0 (release 06/2024)",
+      "url": "https://ycclab.cuhk.edu.cn/dbAMP/download/3.0/activity/dbAMP_Antiviral.fasta"
+    },
+    "activity/dbAMP_Cytolytic.fasta": {
+      "bytes": 568,
+      "downloaded_at": "2026-08-16T07:25:52+00:00",
+      "kind": "fasta",
+      "record_count": 14,
+      "role": "activity_label",
+      "sha256": "512a84cff89aa43838fe350f7a5778e0576d572ef6af487544f300d6c5e47ebd",
+      "source_activity_term": "Cytolytic",
+      "source_version": "3.0 (release 06/2024)",
+      "url": "https://ycclab.cuhk.edu.cn/dbAMP/download/3.0/activity/dbAMP_Cytolytic.fasta"
+    },
+    "activity/dbAMP_Cytotoxin.fasta": {
+      "bytes": 4953,
+      "downloaded_at": "2026-08-16T07:25:51+00:00",
+      "kind": "fasta",
+      "record_count": 115,
+      "role": "activity_label",
+      "sha256": "3738b1841f6ae7b8e70592989b0f656c377cae8387e89fcd5e3a489a9371a80c",
+      "source_activity_term": "Cytotoxin",
+      "source_version": "3.0 (release 06/2024)",
+      "url": "https://ycclab.cuhk.edu.cn/dbAMP/download/3.0/activity/dbAMP_Cytotoxin.fasta"
+    },
+    "activity/dbAMP_Hemolytic.fasta": {
+      "bytes": 3586,
+      "downloaded_at": "2026-08-16T07:25:50+00:00",
+      "kind": "fasta",
+      "record_count": 98,
+      "role": "activity_label",
+      "sha256": "5282a42ccd94d12bba6899cff7cddb1291dce0eea8d40db708c8a98f4445a490",
+      "source_activity_term": "Hemolytic",
+      "source_version": "3.0 (release 06/2024)",
+      "url": "https://ycclab.cuhk.edu.cn/dbAMP/download/3.0/activity/dbAMP_Hemolytic.fasta"
+    },
+    "dbAMP2024.zip": {
+      "bytes": 3872120,
+      "downloaded_at": "2026-08-16T07:25:27+00:00",
+      "kind": "zip",
+      "record_count": null,
+      "role": "primary",
+      "sha256": "93a5e03012145ef6fb2a770fc695135b0eece144baa3e618acb01ef444f8134a",
+      "source_version": "3.0 (release 06/2024)",
+      "url": "https://ycclab.cuhk.edu.cn/dbAMP/download/3.0/dbAMP2024.zip",
+      "zip_member_count": 8,
+      "zip_members": [
+        "dbAMP2024/",
+        "__MACOSX/._dbAMP2024",
+        "dbAMP2024/.DS_Store",
+        "__MACOSX/dbAMP2024/._.DS_Store",
+        "dbAMP2024/dbAMP3.fasta",
+        "__MACOSX/dbAMP2024/._dbAMP3.fasta",
+        "dbAMP2024/dbAMP3_pepinfo.xlsx",
+        "__MACOSX/dbAMP2024/._dbAMP3_pepinfo.xlsx"
+      ],
+      "zip_uncompressed_bytes": 5284408
+    }
+  },
+  "meta": {
+    "base_url": "https://ycclab.cuhk.edu.cn/dbAMP",
+    "homepage": "https://ycclab.cuhk.edu.cn/dbAMP/",
+    "licence": "see site LICENSE \u2014 to be confirmed before redistribution",
+    "source": "dbAMP",
+    "version_declared": "3.0 (release 06/2024)",
+    "written_at": "2026-08-16T07:25:52+00:00"
+  }
+}

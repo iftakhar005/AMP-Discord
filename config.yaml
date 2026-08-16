@@ -1,0 +1,171 @@
+# AMP-Discord configuration
+# ---------------------------------------------------------------------------
+# All thresholds, paths, URLs and vocabulary mappings live here.
+# No magic numbers in code. If you find one, move it here.
+#
+# Source URLs were verified live on 2026-08-16. See `verified_on` per source.
+# ---------------------------------------------------------------------------
+
+paths:
+  raw: data/raw
+  interim: data/interim
+  processed: data/processed
+  logs: logs
+  rejects: logs/rejects
+  figures: outputs/figures
+  tables: outputs/tables
+
+http:
+  # Be polite. These are other people's academic servers.
+  user_agent: "AMP-Discord/0.1 (academic research; +https://github.com/iftakhar005/AMP-Discord)"
+  timeout_seconds: 60
+  max_retries: 4
+  backoff_factor: 1.5          # seconds; exponential: backoff * 2**attempt
+  retry_on_status: [429, 500, 502, 503, 504]
+
+sources:
+
+  dramp:
+    enabled: true
+    name: DRAMP
+    # Homepage advertises V5.0 (32,296 entries, last updated 2026-06-23) but the
+    # download files are still served from the legacy DRAMP3.0_new/ path. The
+    # path is a stale label, not a stale file. Actual version + count are
+    # resolved at download time and written to the manifest — never assumed.
+    version_declared: "5.0 (homepage); files served under legacy DRAMP3.0_new/ path"
+    homepage: "http://dramp.cpu-bioinfor.org/"
+    licence: "CC BY 4.0"
+    verified_on: "2026-08-16"
+    rate_limit_seconds: 1.0
+    base_url: "http://dramp.cpu-bioinfor.org/downloads/download_data/DRAMP3.0_new"
+    files:
+      # `general` is the analysis set. Patent and clinical are cached for the
+      # inventory table (Table 1) and provenance, not pooled into the main
+      # analysis without an explicit decision.
+      - {name: general_amps,  path: general_amps.xlsx,  kind: xlsx,  role: primary}
+      - {name: general_amps,  path: general_amps.fasta, kind: fasta, role: sequence_check}
+      - {name: patent_amps,   path: patent_amps.xlsx,   kind: xlsx,  role: secondary}
+      - {name: clinical_amps, path: clinical_amps.xlsx, kind: xlsx,  role: secondary}
+
+  dbamp:
+    enabled: true
+    name: dbAMP
+    version_declared: "3.0 (release 06/2024)"
+    # Spec listed awi.cuhk.edu.cn; that host now redirects here.
+    homepage: "https://ycclab.cuhk.edu.cn/dbAMP/"
+    licence: "see site LICENSE — to be confirmed before redistribution"
+    verified_on: "2026-08-16"
+    rate_limit_seconds: 1.0
+    # This host offers only AES128-GCM-SHA256, which OpenSSL 3.0 rejects at its
+    # default SECLEVEL=2 (handshake failure that looks like the host is down).
+    # Lowering the cipher security level only; cert + hostname verification stay on.
+    tls_security_level: 1
+    base_url: "https://ycclab.cuhk.edu.cn/dbAMP"
+    bulk:
+      - {name: dbAMP2024, path: download/3.0/dbAMP2024.zip, kind: zip, role: primary}
+    # Per-activity FASTA files. Membership in a file == that activity asserted.
+    # Absence from a file is NOT a negative assertion — see label_states below.
+    # Only activities that map to the target ontology are pulled; the full list
+    # of 49 is recorded in the manifest for the inventory table.
+    activity_dir: download/3.0/activity
+    activity_files:
+      - dbAMP_Antibacterial.fasta
+      - dbAMP_AntiGram_p.fasta
+      - dbAMP_AntiGram_n.fasta
+      - dbAMP_Antifungal.fasta
+      - dbAMP_Antiviral.fasta
+      - dbAMP_Antiparasitic.fasta
+      - dbAMP_Antibiofilm.fasta
+      - dbAMP_Hemolytic.fasta
+      - dbAMP_Cytotoxin.fasta
+      - dbAMP_Cytolytic.fasta
+
+  dbaasp:
+    enabled: true
+    name: DBAASP
+    version_declared: "4.1.2 (site asset version)"
+    homepage: "https://dbaasp.org/"
+    licence: "unclear — see DECISION.licensing; assume no redistribution of raw records"
+    verified_on: "2026-08-16"
+    # The /api/v1 base in the spec returns HTTP 200 with an empty body for every
+    # path — that API is retired. These are the endpoints the live v4 site calls.
+    api:
+      list_url: "https://dbaasp.org/peptides"
+      detail_url: "https://dbaasp.org/peptides/{id}"
+      page_size: 200            # site uses 30; 200 verified working, fewer round trips
+      expected_total: 25069     # observed 2026-08-16; sanity-check, not a hard gate
+    rate_limit_seconds: 0.35    # ~3 req/s against an academic host
+    checkpoint_every: 250       # flush progress to disk this often (resumability)
+
+  # --- Not currently acquirable -------------------------------------------
+  campr4:
+    enabled: false
+    name: CAMPR4
+    homepage: "https://camp.bicnirrh.res.in/"
+    verified_on: "2026-08-16"
+    status: "DOWN — HTTP 503 on every host tested and in a real browser. \
+             Spec §3 forbids silent substitution. Awaiting human decision."
+
+  apd:
+    enabled: false
+    name: APD3
+    homepage: "https://aps.unmc.edu/"
+    verified_on: "2026-08-16"
+    status: "Reachable but no clean bulk download. Spec §3 says skip unless time permits."
+
+  lamp2:
+    enabled: false
+    name: LAMP2
+    homepage: "http://biotechlab.fudan.edu.cn/database/lamp/"
+    verified_on: "2026-08-16"
+    status: "Host unreachable (connection refused). Optional extra — not pursued."
+
+# ---------------------------------------------------------------------------
+# Phase 2 scaffolding. Populated during normalisation; listed here so the
+# vocabulary is version-controlled and reviewable, never inferred in code.
+# ---------------------------------------------------------------------------
+
+label_states: [positive, negative, unlabelled, absent]
+
+target_ontology:
+  - antibacterial
+  - antibacterial_gram_positive
+  - antibacterial_gram_negative
+  - antifungal
+  - antiviral
+  - antiparasitic
+  - hemolytic
+  - cytotoxic
+  - antibiofilm
+
+sequence:
+  standard_residues: "ACDEFGHIKLMNPQRSTVWY"
+  # Residues that route a record to the flagged track rather than the canonical one.
+  nonstandard_residues: "BJOUXZ"
+  # DBAASP encodes D-amino acids as LOWERCASE letters (e.g. KVvvKWVvKvVK).
+  # Naive uppercasing silently merges D- and L-forms. Do not uppercase before
+  # recording stereochemistry. See DECISION.stereochemistry.
+  lowercase_means_d_form:
+    dbaasp: true
+    dramp: false
+    dbamp: false
+
+decisions:
+  # 🛑 Gates from the spec. Each must be answered by a human and the answer
+  # recorded here before the dependent phase runs.
+  stereochemistry:
+    status: OPEN
+    question: "Treat a D-form peptide as identical to its L-form for matching?"
+    blocks_phase: 2
+  licensing:
+    status: OPEN
+    question: "May raw records be redistributed, or ship regeneration code only?"
+    blocks_phase: 5
+  low_conflict_rate:
+    status: OPEN
+    question: "If strict conflict rate <1%, pivot to resource-and-tooling framing?"
+    blocks_phase: 3
+  fourth_database:
+    status: OPEN
+    question: "CAMPR4 is down. Wait, substitute, or proceed with three databases?"
+    blocks_phase: 1

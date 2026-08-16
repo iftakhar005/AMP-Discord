@@ -1,0 +1,25 @@
+{
+  "files": {
+    "peptides_list.jsonl": {
+      "bytes": 6706131,
+      "downloaded_at": "2026-08-16T07:28:06+00:00",
+      "kind": "jsonl",
+      "record_count": 25069,
+      "role": "primary",
+      "sha256": "2cab8afbb6ca2c3d7746609d06cea6e59739063f59ab746d734cf42b2e75c4f2",
+      "source_version": "4.1.2 (site asset version)",
+      "stage": "list",
+      "url": "https://dbaasp.org/peptides?offset=&limit="
+    }
+  },
+  "meta": {
+    "api_note": "spec's /api/v1 base is retired (200 with empty body); these are the endpoints the live v4 site calls",
+    "detail_url": "https://dbaasp.org/peptides/{id}",
+    "homepage": "https://dbaasp.org/",
+    "licence": "unclear \u2014 see DECISION.licensing; assume no redistribution of raw records",
+    "list_url": "https://dbaasp.org/peptides",
+    "source": "DBAASP",
+    "version_declared": "4.1.2 (site asset version)",
+    "written_at": "2026-08-16T07:28:06+00:00"
+  }
+}
