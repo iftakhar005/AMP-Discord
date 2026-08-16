@@ -96,8 +96,13 @@ def fetch_list(session: PoliteSession, api: dict, raw_dir: Path,
                 log.info("DBAASP reports totalCount=%d", total)
             batch = payload.get("data", [])
             if not batch:
-                log.warning("empty page at offset=%d; stopping short of total=%s",
-                            offset, total)
+                # On a resumed run the first request exists only to learn `total`;
+                # an empty page at exactly `total` means we were already complete.
+                if offset >= total:
+                    log.info("list already complete at %d records", offset)
+                else:
+                    log.warning("empty page at offset=%d; stopping short of total=%d",
+                                offset, total)
                 break
             new = 0
             for rec in batch:

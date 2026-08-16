@@ -1,0 +1,533 @@
+{
+  "q1_mechanisms": {
+    "dramp": {
+      "can_assert_negative": true,
+      "sequences": 11123,
+      "negatives_by_activity": {
+        "hemolytic": 194,
+        "cytotoxic": 219,
+        "antibacterial": 6
+      },
+      "mechanism": "explicit Non-* terms in Activity; negation phrases in free-text Hemolytic_activity / Cytotoxicity"
+    },
+    "dramp_strata": {
+      "general": {
+        "sequences": 11082,
+        "stereochemistry": {
+          "L": 7049,
+          "Not included yet": 4169,
+          "Mix": 259,
+          "D": 115,
+          "Not found": 7,
+          "L (to be determined)": 4,
+          "Mixed(D-Leu9)": 4,
+          "Mixed(D-Ala)": 3
+        },
+        "shape": {
+          "Linear": 6154,
+          "Not included yet": 4165,
+          "Cyclic": 1198,
+          "Not found": 8,
+          "Branched": 6,
+          "linear": 3,
+          "Dimer": 3,
+          "Tetramer": 3
+        }
+      },
+      "clinical": {
+        "sequences": 54,
+        "stereochemistry": {},
+        "shape": {}
+      },
+      "patent": {
+        "sequences": 16615,
+        "stereochemistry": {},
+        "shape": {}
+      }
+    },
+    "dbamp": {
+      "can_assert_negative": false,
+      "sequences": 35591,
+      "bulk_rows": 35600,
+      "targets_with_embedded_mic": 11699,
+      "mechanism": "none \u2014 per-activity FASTA membership is positive-only"
+    },
+    "dbaasp": {
+      "can_assert_negative": true,
+      "detail_records_parsed": 7990,
+      "sequences": 7134,
+      "total_activity_rows": 64258,
+      "greater_than_activity_rows": 9827,
+      "mechanism": "concentration recorded as '>X' (tested to X, no inhibition)",
+      "records_with_lowercase_dform": 717,
+      "records_with_unusual_aa": 843,
+      "records_with_intrachain_bonds": 1724
+    }
+  },
+  "q2_conflicts": {
+    "case_sensitive": {
+      "sequences_total": 38449,
+      "sequences_in_2plus_dbs": 12640,
+      "pairwise_sequence_overlap": {
+        "dbamp|dramp": 8857,
+        "dbaasp|dbamp": 6462,
+        "dbaasp|dramp": 2839
+      },
+      "conflicts_by_activity": {
+        "antiviral": 90,
+        "antifungal": 442,
+        "hemolytic": 273,
+        "antibacterial": 492,
+        "antiparasitic": 20
+      },
+      "conflicts_total": 1317,
+      "conflicts_by_db_pair": {
+        "dbamp(+) vs dbaasp(-)": 1042,
+        "dramp(+) vs dbaasp(-)": 440,
+        "dbaasp(+) vs dramp(-)": 5,
+        "dbamp(+) vs dramp(-)": 4
+      },
+      "complementary_by_activity": {
+        "cytotoxic": 88,
+        "hemolytic": 230,
+        "antibacterial": 121
+      },
+      "concordant_by_activity": {
+        "antibacterial": 7669,
+        "antifungal": 2901,
+        "hemolytic": 685,
+        "antiviral": 1230,
+        "antiparasitic": 140,
+        "antibiofilm": 1,
+        "cytotoxic": 9
+      },
+      "examples": {
+        "antiviral": [
+          [
+            "GAWKNFWSSLRKGFYDGEAGRAIRR",
+            {
+              "dbamp": "positive",
+              "dbaasp": "negative"
+            }
+          ],
+          [
+            "TRSSRAGLQFPVGRVHRLLRK",
+            {
+              "dbamp": "positive",
+              "dbaasp": "negative"
+            }
+          ],
+          [
+            "GLLSGVLGVGKKVLCGLSGLC",
+            {
+              "dbamp": "positive",
+              "dbaasp": "negative"
+            }
+          ],
+          [
+            "GLLSGILGAGKHIVCGLSGLR",
+            {
+              "dbamp": "positive",
+              "dbaasp": "negative"
+            }
+          ],
+          [
+            "GLADFLNKAVGKVVDFVKS",
+            {
+              "dbamp": "positive",
+              "dbaasp": "negative"
+            }
+          ]
+        ],
+        "antifungal": [
+          [
+            "KVFLGLK",
+            {
+              "dbamp": "positive",
+              "dbaasp": "negative"
+            }
+          ],
+          [
+            "RESPSSRMECYEQAERYGYGGYGGGRYGGGYGSGRGQPVGQGVERSHDDNRNQPR",
+            {
+              "dbamp": "positive",
+              "dbaasp": "negative"
+            }
+          ],
+          [
+            "GFKEVLKADLGSLVKGIAAHVAN",
+            {
+              "dramp": "positive",
+              "dbamp": "positive",
+              "dbaasp": "negative"
+            }
+          ],
+          [
+            "GFKEVLKAGLGSLVKGIPAHVAN",
+            {
+              "dramp": "positive",
+              "dbamp": "positive",
+              "dbaasp": "negative"
+            }
+          ],
+          [
+            "FLPILINLIHKGLL",
+            {
+              "dbamp": "positive",
+              "dbaasp": "negative"
+            }
+          ]
+        ],
+        "hemolytic": [
+          [
+            "GLKDIFKAGLGSLVKGIAAHVAN",
+            {
+              "dramp": "positive",
+              "dbaasp": "negative"
+            }
+          ],
+          [
+            "GVVDILKGAAKDIAGHLASKVMNKL",
+            {
+              "dramp": "positive",
+              "dbaasp": "negative"
+            }
+          ],
+          [
+            "FFPLALLCKVFKKC",
+            {
+              "dramp": "positive",
+              "dbaasp": "negative"
+            }
+          ],
+          [
+            "SAVGRHGRRFGLRKHRKH",
+            {
+              "dramp": "positive",
+              "dbaasp": "negative"
+            }
+          ],
+          [
+            "FLSLIPHAINAVSAIAKHN",
+            {
+              "dramp": "positive",
+              "dbaasp": "negative"
+            }
+          ]
+        ],
+        "antibacterial": [
+          [
+            "FLPIVGKLLSGLSGLL",
+            {
+              "dramp": "positive",
+              "dbamp": "positive",
+              "dbaasp": "negative"
+            }
+          ],
+          [
+            "HKTDSFVGLM",
+            {
+              "dramp": "positive",
+              "dbamp": "positive",
+              "dbaasp": "negative"
+            }
+          ],
+          [
+            "GLLSGILGAGKHIICGLSGLC",
+            {
+              "dramp": "positive",
+              "dbamp": "positive",
+              "dbaasp": "negative"
+            }
+          ],
+          [
+            "RRYYRF",
+            {
+              "dramp": "positive",
+              "dbamp": "positive",
+              "dbaasp": "negative"
+            }
+          ],
+          [
+            "CLAGRLDKQCTCRRSQPSRRSGHEVGRPSPHCGPSRQCGCHMD",
+            {
+              "dramp": "positive",
+              "dbamp": "positive",
+              "dbaasp": "negative"
+            }
+          ]
+        ],
+        "antiparasitic": [
+          [
+            "KWKLFKKIEKVGQNIRDGIIKAGPAVAVVGQATQIAK",
+            {
+              "dbamp": "positive",
+              "dbaasp": "negative"
+            }
+          ],
+          [
+            "LNLKGLIKKVASLLN",
+            {
+              "dbamp": "positive",
+              "dbaasp": "negative"
+            }
+          ],
+          [
+            "KLKLLLLLKLK",
+            {
+              "dbamp": "positive",
+              "dbaasp": "negative"
+            }
+          ],
+          [
+            "FFFLSRIF",
+            {
+              "dbamp": "positive",
+              "dbaasp": "negative"
+            }
+          ],
+          [
+            "TLLKKVLKAAAK",
+            {
+              "dbamp": "positive",
+              "dbaasp": "negative"
+            }
+          ]
+        ]
+      }
+    },
+    "case_folded_counterfactual": {
+      "sequences_total": 37644,
+      "sequences_in_2plus_dbs": 12874,
+      "pairwise_sequence_overlap": {
+        "dbamp|dramp": 8929,
+        "dbaasp|dbamp": 6744,
+        "dbaasp|dramp": 2805
+      },
+      "conflicts_by_activity": {
+        "antiviral": 88,
+        "antifungal": 451,
+        "hemolytic": 246,
+        "antibacterial": 502,
+        "antiparasitic": 21
+      },
+      "conflicts_total": 1308,
+      "conflicts_by_db_pair": {
+        "dbamp(+) vs dbaasp(-)": 1063,
+        "dramp(+) vs dbaasp(-)": 411,
+        "dbaasp(+) vs dramp(-)": 5,
+        "dbamp(+) vs dramp(-)": 4
+      },
+      "complementary_by_activity": {
+        "hemolytic": 223,
+        "cytotoxic": 88,
+        "antibacterial": 108
+      },
+      "concordant_by_activity": {
+        "antibacterial": 7873,
+        "antifungal": 2947,
+        "hemolytic": 665,
+        "antiviral": 1222,
+        "antiparasitic": 153,
+        "cytotoxic": 9
+      },
+      "examples": {
+        "antiviral": [
+          [
+            "GAWKNFWSSLRKGFYDGEAGRAIRR",
+            {
+              "dbamp": "positive",
+              "dbaasp": "negative"
+            }
+          ],
+          [
+            "TRSSRAGLQFPVGRVHRLLRK",
+            {
+              "dbamp": "positive",
+              "dbaasp": "negative"
+            }
+          ],
+          [
+            "GLLSGVLGVGKKVLCGLSGLC",
+            {
+              "dbamp": "positive",
+              "dbaasp": "negative"
+            }
+          ],
+          [
+            "GLLSGILGAGKHIVCGLSGLR",
+            {
+              "dbamp": "positive",
+              "dbaasp": "negative"
+            }
+          ],
+          [
+            "GLADFLNKAVGKVVDFVKS",
+            {
+              "dbamp": "positive",
+              "dbaasp": "negative"
+            }
+          ]
+        ],
+        "antifungal": [
+          [
+            "KVFLGLK",
+            {
+              "dbamp": "positive",
+              "dbaasp": "negative"
+            }
+          ],
+          [
+            "RESPSSRMECYEQAERYGYGGYGGGRYGGGYGSGRGQPVGQGVERSHDDNRNQPR",
+            {
+              "dbamp": "positive",
+              "dbaasp": "negative"
+            }
+          ],
+          [
+            "GFKEVLKADLGSLVKGIAAHVAN",
+            {
+              "dramp": "positive",
+              "dbamp": "positive",
+              "dbaasp": "negative"
+            }
+          ],
+          [
+            "GFKEVLKAGLGSLVKGIPAHVAN",
+            {
+              "dramp": "positive",
+              "dbamp": "positive",
+              "dbaasp": "negative"
+            }
+          ],
+          [
+            "FLPILINLIHKGLL",
+            {
+              "dbamp": "positive",
+              "dbaasp": "negative"
+            }
+          ]
+        ],
+        "hemolytic": [
+          [
+            "GLKDIFKAGLGSLVKGIAAHVAN",
+            {
+              "dramp": "positive",
+              "dbaasp": "negative"
+            }
+          ],
+          [
+            "GVVDILKGAAKDIAGHLASKVMNKL",
+            {
+              "dramp": "positive",
+              "dbaasp": "negative"
+            }
+          ],
+          [
+            "FFPLALLCKVFKKC",
+            {
+              "dramp": "positive",
+              "dbaasp": "negative"
+            }
+          ],
+          [
+            "SAVGRHGRRFGLRKHRKH",
+            {
+              "dramp": "positive",
+              "dbaasp": "negative"
+            }
+          ],
+          [
+            "FLSLIPHAINAVSAIAKHN",
+            {
+              "dramp": "positive",
+              "dbaasp": "negative"
+            }
+          ]
+        ],
+        "antibacterial": [
+          [
+            "FLPIVGKLLSGLSGLL",
+            {
+              "dramp": "positive",
+              "dbamp": "positive",
+              "dbaasp": "negative"
+            }
+          ],
+          [
+            "HKTDSFVGLM",
+            {
+              "dramp": "positive",
+              "dbamp": "positive",
+              "dbaasp": "negative"
+            }
+          ],
+          [
+            "GLLSGILGAGKHIICGLSGLC",
+            {
+              "dramp": "positive",
+              "dbamp": "positive",
+              "dbaasp": "negative"
+            }
+          ],
+          [
+            "RRYYRF",
+            {
+              "dramp": "positive",
+              "dbamp": "positive",
+              "dbaasp": "negative"
+            }
+          ],
+          [
+            "CLAGRLDKQCTCRRSQPSRRSGHEVGRPSPHCGPSRQCGCHMD",
+            {
+              "dramp": "positive",
+              "dbamp": "positive",
+              "dbaasp": "negative"
+            }
+          ]
+        ],
+        "antiparasitic": [
+          [
+            "KWKLFKKIEKVGQNIRDGIIKAGPAVAVVGQATQIAK",
+            {
+              "dbamp": "positive",
+              "dbaasp": "negative"
+            }
+          ],
+          [
+            "LNLKGLIKKVASLLN",
+            {
+              "dbamp": "positive",
+              "dbaasp": "negative"
+            }
+          ],
+          [
+            "KLKLLLLLKLK",
+            {
+              "dbamp": "positive",
+              "dbaasp": "negative"
+            }
+          ],
+          [
+            "FFFLSRIF",
+            {
+              "dbamp": "positive",
+              "dbaasp": "negative"
+            }
+          ],
+          [
+            "TLLKKVLKAAAK",
+            {
+              "dbamp": "positive",
+              "dbaasp": "negative"
+            }
+          ]
+        ]
+      }
+    },
+    "strict_conflict_rate_pct": 10.419303797468354,
+    "uppercasing_would_add_shared": 234,
+    "uppercasing_would_add_conflicts": -9
+  }
+}
