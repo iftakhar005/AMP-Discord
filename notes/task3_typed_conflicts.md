@@ -115,3 +115,49 @@ The observed distribution shows this trims outliers rather than reshaping the re
 3. **Organism matching is species-level.** Strain differences (*S. aureus* ATCC 12600 vs USA 300) are treated as the same organism. Genuine strain-specific resistance would be misfiled as Type A. Retaining the full strain string means this can be revisited without re-parsing.
 4. **`Gram-positive`-style group terms** resolve to rank `group` and therefore land in Type U rather than being guessed into A or B.
 5. **The 4µM/4µg/ml floor is a judgment call.** A sensitivity sweep over the floor is not yet implemented.
+
+---
+
+# ADDENDUM — complete DBAASP data (2026-08-27)
+
+The pull finished: **25,069 / 25,069**, 0 malformed lines, 0 missing against the listing, no failed fetches.
+
+## The pooled rate moved a lot. The typed rates did not.
+
+| Measure | 34% of DBAASP | 100% of DBAASP | Change |
+|---|---|---|---|
+| Sequences shared by ≥2 sources (Probe A) | 12,640 | 18,213 | +44% |
+| **Probe A pooled strict conflicts** | 1,317 | 2,688 | **+104%** |
+| **Probe A pooled rate** | 10.42% | **14.76%** | **+4.3 pts** |
+| Type A contradictions | 843 | 846 | +0.4% |
+| **Type A rate** | 4.568% | **4.572%** | **+0.004 pts** |
+| **Type B rate** | 3.609% | **3.592%** | −0.017 pts |
+| **Type U rate** | 11.887% | **12.042%** | +0.155 pts |
+
+This is the most useful result of the whole exercise.
+
+The partial pull was ordered by ascending id, so the missing two-thirds were 88% synthetic against 24.6% ribosomal in the fetched portion. Those synthetic records roughly doubled DBAASP∩dbAMP overlap (6,462 → 13,587) and tripled the `>X` negative rows (9,827 → 33,659).
+
+The naive pooled rate absorbed all of it and rose by 42%. Almost the entire increase is one cell: `dbAMP(+) vs DBAASP(−)` went 1,042 → 2,044. Those are precisely the mirrored-measurement artefacts — dbAMP re-publishing DBAASP's own `>X` values and then being counted as disagreeing with them.
+
+**The typed analysis was unmoved by a sampling shift that doubled the pooled number.** Shared-datum suppression and claim–evidence deduplication removed exactly the thing that was growing. That is a robustness check the typed figures passed and the pooled figure failed — and it is the strongest available argument for never reporting the pooled rate.
+
+## Final figures (complete data)
+
+Against 16,010 sequences shared by ≥2 sources:
+
+| Type | Contradictions | Distinct sequences | Rate |
+|---|---|---|---|
+| **A** — same organism, opposite results | 846 | 732 | **4.57%** |
+| **B** — different organisms (selectivity) | 595 | 575 | **3.59%** |
+| **U** — organism unresolvable | 2,116 | 1,928 | 12.04% |
+
+**Type A by source pair:** DRAMP(+) vs DBAASP(−) 645 · dbAMP(+) vs DBAASP(−) 132 · DRAMP(+) vs dbAMP(−) 46 · DBAASP(+) vs dbAMP(−) 23.
+
+DBAASP is the negative side of 777 of 846 Type A contradictions (**91.8%**) — identical to the partial-data share, confirming that the asymmetry is structural rather than an artefact of which records had been downloaded.
+
+**Counterfactual (B2), complete data:** naive uppercasing would merge 548 additional sequences and add 7 conflicts.
+
+## What did not change
+
+Probe A's Q1 output still prints the superseded claim that dbAMP can never assert a negative. That module reads only FASTA membership by design and was left unchanged so the before/after comparison above is like-for-like. The corrected finding is in the main body of this note; `src/probe/negative_labels.py` should carry a pointer to it rather than being silently edited.

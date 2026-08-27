@@ -1,0 +1,18 @@
+INFO resuming list pull with 25069 records already cached
+INFO DBAASP reports totalCount=25069
+INFO list already complete at 25069 records
+INFO resuming detail pull with 22030 records already cached
+INFO detail: 3039 to fetch, 22030 already cached
+INFO detail: 250/3039 fetched
+INFO detail: 500/3039 fetched
+INFO detail: 750/3039 fetched
+INFO detail: 1000/3039 fetched
+INFO detail: 1250/3039 fetched
+INFO detail: 1500/3039 fetched
+INFO detail: 1750/3039 fetched
+INFO detail: 2000/3039 fetched
+INFO detail: 2250/3039 fetched
+INFO detail: 2500/3039 fetched
+INFO detail: 2750/3039 fetched
+INFO detail: 3000/3039 fetched
+INFO DBAASP -> data\raw\dbaasp\manifest.json

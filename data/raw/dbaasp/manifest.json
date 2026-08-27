@@ -1,8 +1,19 @@
 {
   "files": {
+    "peptides_detail.jsonl": {
+      "bytes": 215770352,
+      "downloaded_at": "2026-08-27T11:59:48+00:00",
+      "kind": "jsonl",
+      "record_count": 25069,
+      "role": "primary",
+      "sha256": "2d18656df3793fcc180ad055dfa539969de9ba14915ee2258a9cb3b2ca2bda46",
+      "source_version": "4.1.2 (site asset version)",
+      "stage": "detail",
+      "url": "https://dbaasp.org/peptides/{id}"
+    },
     "peptides_list.jsonl": {
       "bytes": 6706131,
-      "downloaded_at": "2026-08-16T07:28:06+00:00",
+      "downloaded_at": "2026-08-27T11:40:54+00:00",
       "kind": "jsonl",
       "record_count": 25069,
       "role": "primary",
@@ -20,6 +31,6 @@
     "list_url": "https://dbaasp.org/peptides",
     "source": "DBAASP",
     "version_declared": "4.1.2 (site asset version)",
-    "written_at": "2026-08-16T07:28:06+00:00"
+    "written_at": "2026-08-27T11:59:49+00:00"
   }
 }
