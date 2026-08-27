@@ -11,6 +11,18 @@ cheaply, on the cached raw data, before we commit weeks to Phase 2:
 Deliberately rough. Exact string match on sequence, no near-matching, no
 normalisation refinement. An order of magnitude is the goal.
 
+SUPERSEDED IN PART — see notes/task3_typed_conflicts.md.
+This module reads dbAMP labels from activity-FASTA membership only, so its Q1
+output reports that dbAMP can never assert a negative. That is true of the FASTA
+files but false of dbAMP overall: its bulk `Targets` column carries inline
+measurements, 20.3% of which are ">X" assertions of no inhibition. The module is
+deliberately left unchanged so the partial-data and complete-data runs stay
+comparable. Use src/conflict/typed_conflicts.py for current figures.
+
+Its pooled Q2 rate should also not be quoted: on complete data it rose to 14.8%
+almost entirely through dbAMP re-publishing DBAASP measurements and then being
+counted as disagreeing with them. Report Type A / B / U instead.
+
 Two rules it does honour, because getting them wrong would bias the answer:
   * Sequence keys are CASE-SENSITIVE (decision B2). Lowercase encodes D-form in
     DBAASP; folding case would merge distinct molecules and manufacture
