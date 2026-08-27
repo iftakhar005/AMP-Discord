@@ -1,0 +1,74 @@
+INFO resuming list pull with 25069 records already cached
+INFO DBAASP reports totalCount=25069
+INFO list already complete at 25069 records
+INFO resuming detail pull with 8570 records already cached
+INFO detail: 16499 to fetch, 8570 already cached
+INFO detail: 250/16499 fetched
+INFO detail: 500/16499 fetched
+INFO detail: 750/16499 fetched
+INFO detail: 1000/16499 fetched
+INFO detail: 1250/16499 fetched
+INFO detail: 1500/16499 fetched
+INFO detail: 1750/16499 fetched
+INFO detail: 2000/16499 fetched
+INFO detail: 2250/16499 fetched
+INFO detail: 2500/16499 fetched
+INFO detail: 2750/16499 fetched
+INFO detail: 3000/16499 fetched
+INFO detail: 3250/16499 fetched
+WARNING attempt 1/5 failed for https://dbaasp.org/peptides/12259: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+INFO detail: 3500/16499 fetched
+INFO detail: 3750/16499 fetched
+INFO detail: 4000/16499 fetched
+INFO detail: 4250/16499 fetched
+INFO detail: 4500/16499 fetched
+INFO detail: 4750/16499 fetched
+INFO detail: 5000/16499 fetched
+INFO detail: 5250/16499 fetched
+INFO detail: 5500/16499 fetched
+INFO detail: 5750/16499 fetched
+INFO detail: 6000/16499 fetched
+WARNING attempt 1/5 failed for https://dbaasp.org/peptides/14880: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+WARNING attempt 2/5 failed for https://dbaasp.org/peptides/14880: HTTPSConnectionPool(host='dbaasp.org', port=443): Max retries exceeded with url: /peptides/14880 (Caused by ConnectTimeoutError(<HTTPSConnection(host='dbaasp.org', port=443) at 0x17dadd07470>, 'Connection to dbaasp.org timed out. (connect timeout=60)'))
+WARNING attempt 3/5 failed for https://dbaasp.org/peptides/14880: HTTPSConnectionPool(host='dbaasp.org', port=443): Max retries exceeded with url: /peptides/14880 (Caused by ConnectTimeoutError(<HTTPSConnection(host='dbaasp.org', port=443) at 0x17dadd07680>, 'Connection to dbaasp.org timed out. (connect timeout=60)'))
+WARNING attempt 4/5 failed for https://dbaasp.org/peptides/14880: HTTPSConnectionPool(host='dbaasp.org', port=443): Max retries exceeded with url: /peptides/14880 (Caused by ConnectTimeoutError(<HTTPSConnection(host='dbaasp.org', port=443) at 0x17dadd07890>, 'Connection to dbaasp.org timed out. (connect timeout=60)'))
+WARNING attempt 5/5 failed for https://dbaasp.org/peptides/14880: HTTPSConnectionPool(host='dbaasp.org', port=443): Max retries exceeded with url: /peptides/14880 (Caused by ConnectTimeoutError(<HTTPSConnection(host='dbaasp.org', port=443) at 0x17dadd07bf0>, 'Connection to dbaasp.org timed out. (connect timeout=60)'))
+ERROR detail fetch failed for id=14880: giving up on https://dbaasp.org/peptides/14880 after 5 attempts
+WARNING attempt 1/5 failed for https://dbaasp.org/peptides/14881: HTTPSConnectionPool(host='dbaasp.org', port=443): Max retries exceeded with url: /peptides/14881 (Caused by ConnectTimeoutError(<HTTPSConnection(host='dbaasp.org', port=443) at 0x17dadd07e60>, 'Connection to dbaasp.org timed out. (connect timeout=60)'))
+WARNING attempt 2/5 failed for https://dbaasp.org/peptides/14881: HTTPSConnectionPool(host='dbaasp.org', port=443): Max retries exceeded with url: /peptides/14881 (Caused by ConnectTimeoutError(<HTTPSConnection(host='dbaasp.org', port=443) at 0x17dadd28350>, 'Connection to dbaasp.org timed out. (connect timeout=60)'))
+WARNING attempt 3/5 failed for https://dbaasp.org/peptides/14881: HTTPSConnectionPool(host='dbaasp.org', port=443): Max retries exceeded with url: /peptides/14881 (Caused by ConnectTimeoutError(<HTTPSConnection(host='dbaasp.org', port=443) at 0x17dadd28740>, 'Connection to dbaasp.org timed out. (connect timeout=60)'))
+WARNING attempt 4/5 failed for https://dbaasp.org/peptides/14881: HTTPSConnectionPool(host='dbaasp.org', port=443): Max retries exceeded with url: /peptides/14881 (Caused by ConnectTimeoutError(<HTTPSConnection(host='dbaasp.org', port=443) at 0x17dadd28aa0>, 'Connection to dbaasp.org timed out. (connect timeout=60)'))
+WARNING attempt 5/5 failed for https://dbaasp.org/peptides/14881: HTTPSConnectionPool(host='dbaasp.org', port=443): Max retries exceeded with url: /peptides/14881 (Caused by ConnectTimeoutError(<HTTPSConnection(host='dbaasp.org', port=443) at 0x17dadd28e00>, 'Connection to dbaasp.org timed out. (connect timeout=60)'))
+ERROR detail fetch failed for id=14881: giving up on https://dbaasp.org/peptides/14881 after 5 attempts
+WARNING attempt 1/5 failed for https://dbaasp.org/peptides/14882: HTTPSConnectionPool(host='dbaasp.org', port=443): Max retries exceeded with url: /peptides/14882 (Caused by ConnectTimeoutError(<HTTPSConnection(host='dbaasp.org', port=443) at 0x17dadd29070>, 'Connection to dbaasp.org timed out. (connect timeout=60)'))
+WARNING attempt 2/5 failed for https://dbaasp.org/peptides/14882: HTTPSConnectionPool(host='dbaasp.org', port=443): Max retries exceeded with url: /peptides/14882 (Caused by ConnectTimeoutError(<HTTPSConnection(host='dbaasp.org', port=443) at 0x17dadd29520>, 'Connection to dbaasp.org timed out. (connect timeout=60)'))
+WARNING attempt 3/5 failed for https://dbaasp.org/peptides/14882: HTTPSConnectionPool(host='dbaasp.org', port=443): Max retries exceeded with url: /peptides/14882 (Caused by ConnectTimeoutError(<HTTPSConnection(host='dbaasp.org', port=443) at 0x17dadd07d40>, 'Connection to dbaasp.org timed out. (connect timeout=60)'))
+INFO detail: 6250/16499 fetched
+INFO detail: 6500/16499 fetched
+INFO detail: 6750/16499 fetched
+INFO detail: 7000/16499 fetched
+INFO detail: 7250/16499 fetched
+INFO detail: 7500/16499 fetched
+INFO detail: 7750/16499 fetched
+INFO detail: 8000/16499 fetched
+INFO detail: 8250/16499 fetched
+INFO detail: 8500/16499 fetched
+INFO detail: 8750/16499 fetched
+INFO detail: 9000/16499 fetched
+INFO detail: 9250/16499 fetched
+INFO detail: 9500/16499 fetched
+INFO detail: 9750/16499 fetched
+INFO detail: 10000/16499 fetched
+INFO detail: 10250/16499 fetched
+INFO detail: 10500/16499 fetched
+INFO detail: 10750/16499 fetched
+INFO detail: 11000/16499 fetched
+INFO detail: 11250/16499 fetched
+INFO detail: 11500/16499 fetched
+INFO detail: 11750/16499 fetched
+INFO detail: 12000/16499 fetched
+INFO detail: 12250/16499 fetched
+INFO detail: 12500/16499 fetched
+INFO detail: 12750/16499 fetched
+INFO detail: 13000/16499 fetched
+INFO detail: 13250/16499 fetched

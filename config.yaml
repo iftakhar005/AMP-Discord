@@ -97,28 +97,42 @@ sources:
     rate_limit_seconds: 0.35    # ~3 req/s against an academic host
     checkpoint_every: 250       # flush progress to disk this often (resumability)
 
-  # --- Not currently acquirable -------------------------------------------
+  # --- Not acquirable. Decision: proceed with three databases. --------------
+  # See decisions.fourth_database. Both remaining candidates are offline, but
+  # the reason we stop searching is structural, not merely pragmatic: a
+  # positive-only catalogue cannot generate a strict conflict, so a fourth
+  # curated database would enlarge the overlap denominator while contributing
+  # essentially nothing to the numerator. The limiting resource is negative
+  # evidence, not sequence count.
   campr4:
     enabled: false
     name: CAMPR4
     homepage: "https://camp.bicnirrh.res.in/"
     verified_on: "2026-08-16"
-    status: "DOWN — HTTP 503 on every host tested and in a real browser. \
-             Spec §3 forbids silent substitution. Awaiting human decision."
+    status: "OFFLINE since at least 2026-08-16. HTTP 503 from every hostname \
+             tested (www.camp.bicnirrh.res.in, camp.bicnirrh.res.in, \
+             camp3.bicnirrh.res.in, over http and https) and in a real browser. \
+             Weekly retry discontinued 2026-08-27 — not on the critical path. \
+             If it returns, adding it costs one acquisition module."
+
+  lamp2:
+    enabled: false
+    name: LAMP2
+    homepage: "http://biotechlab.fudan.edu.cn/database/lamp/"
+    verified_on: "2026-08-27"
+    status: "OFFLINE as of 2026-08-27. DNS resolves (202.120.224.114) but TCP \
+             connect times out on both port 80 and 443, from Python and from a \
+             real browser. Was the pre-approved fallback fourth source; not \
+             acquirable."
 
   apd:
     enabled: false
     name: APD3
     homepage: "https://aps.unmc.edu/"
     verified_on: "2026-08-16"
-    status: "Reachable but no clean bulk download. Spec §3 says skip unless time permits."
-
-  lamp2:
-    enabled: false
-    name: LAMP2
-    homepage: "http://biotechlab.fudan.edu.cn/database/lamp/"
-    verified_on: "2026-08-16"
-    status: "Host unreachable (connection refused). Optional extra — not pursued."
+    status: "Reachable but no clean bulk download; would require scraping. \
+             Spec section 3 says skip unless time permits. Also positive-only, \
+             so it could not generate strict conflicts — see the note above."
 
 # ---------------------------------------------------------------------------
 # Phase 2 scaffolding. Populated during normalisation; listed here so the
@@ -142,30 +156,156 @@ sequence:
   standard_residues: "ACDEFGHIKLMNPQRSTVWY"
   # Residues that route a record to the flagged track rather than the canonical one.
   nonstandard_residues: "BJOUXZ"
-  # DBAASP encodes D-amino acids as LOWERCASE letters (e.g. KVvvKWVvKvVK).
-  # Naive uppercasing silently merges D- and L-forms. Do not uppercase before
-  # recording stereochemistry. See DECISION.stereochemistry.
+
+  # DECISION B2 — the canonical sequence key is CASE-SENSITIVE. Non-negotiable.
+  #
+  # DBAASP encodes D-amino acids as lowercase (e.g. KVvvKWVvKvVK). Uppercasing
+  # collapses that peptide into its all-L counterpart. These are different
+  # molecules with potentially different activity, so merging them would record
+  # a conflict where none exists — inflating the headline number with false
+  # positives, in the direction that makes the finding look stronger. The
+  # original spec instruction (section 6.1) to uppercase is WITHDRAWN 2026-08-27.
+  #
+  # Measured, not assumed: at 34% of the DBAASP pull, case-folding would merge
+  # 234 extra sequences and change the conflict count by -9. The sign is worth
+  # noting — folding can also MASK real conflicts, because when records merge
+  # `positive` overrides `negative`. Either way the resulting number describes a
+  # set of molecules that does not exist.
+  case_sensitive_key: true
   lowercase_means_d_form:
     dbaasp: true
-    dramp: false
+    dramp: false      # DRAMP records stereochemistry in its own column instead
     dbamp: false
 
+  # Terminal modifications live in their own columns and are never folded into
+  # the sequence string (AMD = amidation, ACT = acetylation, C16 = palmitoyl).
+  modifications_separate_columns: true
+
+# ---------------------------------------------------------------------------
+# Per-source strata. DECISION B3 — DRAMP entry types are stratified, not pooled.
+# Patent entries (18,715) outnumber general ones (11,687) and are often
+# speculative claims rather than experimentally validated actives. Pooling them
+# would let unvalidated patent claims drive the headline conflict rate.
+# ---------------------------------------------------------------------------
+strata:
+  dramp:
+    primary: [general, clinical]
+    separate: [patent]
+
+# ---------------------------------------------------------------------------
+# Thresholds. Every number a classification decision depends on lives here.
+# ---------------------------------------------------------------------------
+thresholds:
+  # Percent erythrocyte lysis at or above which a peptide is called hemolytic.
+  # DBAASP records the outcome in `activityMeasureForLysisValue` ("0% Hemolysis",
+  # "50% Hemolysis" = an HC50). The `concentration` field on those rows is the
+  # dose TESTED, not a verdict — reading it as one was a real bug in probe A.
+  # 50% matches the HC50 convention used across the source literature.
+  hemolysis_positive_pct: 50.0
+
+  # A sub-threshold but nonzero lysis reading is deliberately left as
+  # `unlabelled` rather than forced into positive or negative.
+  hemolysis_zero_is_negative: true
+
+  # A ">X" concentration is only a negative assertion when X is high enough for
+  # "no inhibition up to X" to mean anything. "MIC > 0.32 uM" almost certainly
+  # means the assay never bracketed the MIC, not that the peptide is inactive.
+  # Below these floors the row is treated as uninformative (None), never as a
+  # negative. Observed distribution of ">X" values across DBAASP: median 80 uM
+  # and 128 ug/ml, with only ~3.5% below 10 uM — so this trims outliers rather
+  # than reshaping the result. Type A sensitivity to this floor is reported.
+  negative_assertion_min_concentration:
+    "µM": 4.0
+    "µg/ml": 4.0
+    _default: 0.0
+
+# ---------------------------------------------------------------------------
+# Conflict typing (TASK 3). The pooled rate mixes two different phenomena and
+# must never be reported as a single number.
+#
+#   Type A — same peptide, SAME organism, opposite results. A factual
+#            contradiction: one record is wrong, or assay conditions differed
+#            materially. Strongest claim, hardest to dispute.
+#   Type B — same peptide, DIFFERENT organisms. Both statements may be
+#            scientifically true: many AMPs are selective. Not a biological
+#            contradiction — but the moment these are flattened into the
+#            standard binary "is this an AMP?" question, the sequence enters
+#            training as a positive from one source and a negative from
+#            another. Type B is therefore evidence that the binary AMP label is
+#            an ill-posed abstraction: activity is a property of the
+#            peptide-organism pair, not of the peptide alone.
+#   Type U — undetermined. One side names no organism, so matching is
+#            impossible. Never force these into A or B.
+# ---------------------------------------------------------------------------
+conflict_typing:
+  types: [A_same_organism, B_different_organism, U_undetermined]
+  report_pooled_rate: false          # enforced in code; see src/conflict/
+  # Strain designations collapse to species level for MATCHING only; the full
+  # original string is always retained in its own column.
+  organism_match_level: species
+  strain_token_patterns:
+    - "ATCC\\s*[\\w.-]+"
+    - "NCTC\\s*[\\w.-]+"
+    - "NCIMB\\s*[\\w.-]+"
+    - "DSM\\s*[\\w.-]+"
+    - "KCTC\\s*[\\w.-]+"
+    - "CCUG\\s*[\\w.-]+"
+    - "CECT\\s*[\\w.-]+"
+    - "IFO\\s*[\\w.-]+"
+    - "IFFI\\s*[\\w.-]+"
+    - "NRRL\\s*[\\w.-]+"
+    - "MTCC\\s*[\\w.-]+"
+    - "CMCC\\s*[\\w.-]+"
+    - "BAA-[\\w.-]+"
+    - "subsp\\.\\s+\\w+"
+    - "serovar\\s+\\w+"
+    - "\\bvar\\.\\s+\\w+"
+    - "\\b(PAO1|DH5alpha|UB1005|K-?12|O157:H7|MRSA|MDR|MYA-[\\w-]+)\\b"
+
 decisions:
-  # 🛑 Gates from the spec. Each must be answered by a human and the answer
-  # recorded here before the dependent phase runs.
+  # Gates from the spec. Each carries the human ruling and the date it was made.
   stereochemistry:
-    status: OPEN
+    status: RESOLVED
+    resolved_on: "2026-08-27"
     question: "Treat a D-form peptide as identical to its L-form for matching?"
+    ruling: "NO. Case-sensitive canonical key; D- and L-forms are distinct
+             sequences and are never merged. Spec uppercasing instruction
+             withdrawn. See sequence.case_sensitive_key for the measured
+             rationale."
     blocks_phase: 2
+    still_open: "Cyclic peptides are a separate question from sequence case.
+                 Once normalisation runs, report how many records carry
+                 cyclisation or D-residues so we can judge whether cyclic
+                 peptides need their own treatment."
+
+  fourth_database:
+    status: RESOLVED
+    resolved_on: "2026-08-27"
+    question: "CAMPR4 is down. Wait, substitute, or proceed with three databases?"
+    ruling: "Proceed with three (DRAMP, dbAMP, DBAASP). Stop searching for a
+             fourth. CAMPR4 and LAMP2 are both offline, but the decisive reason
+             is structural: a positive-only database cannot generate strict
+             conflicts, so a fourth curated catalogue would grow the overlap
+             denominator without growing the numerator. Weekly CAMPR4 retry
+             discontinued. This reasoning belongs in the paper methods, not
+             only here."
+    blocks_phase: 1
+
+  low_conflict_rate:
+    status: RESOLVED
+    resolved_on: "2026-08-27"
+    question: "If strict conflict rate is under 1%, pivot to resource framing?"
+    ruling: "Not triggered. Probe A measured 10.4% (1,317 conflicts among 12,640
+             shared sequences) on 34% of the DBAASP data — an order of magnitude
+             above the 1% threshold. Original cross-database framing survives.
+             To be re-confirmed on the complete pull."
+    blocks_phase: 3
+
   licensing:
     status: OPEN
     question: "May raw records be redistributed, or ship regeneration code only?"
+    ruling: null
     blocks_phase: 5
-  low_conflict_rate:
-    status: OPEN
-    question: "If strict conflict rate <1%, pivot to resource-and-tooling framing?"
-    blocks_phase: 3
-  fourth_database:
-    status: OPEN
-    question: "CAMPR4 is down. Wait, substitute, or proceed with three databases?"
-    blocks_phase: 1
+    note: "Must be resolved BEFORE Phase 5 begins, not at release time — it
+           changes what Phase 5 builds. DRAMP is CC BY 4.0. dbAMP and DBAASP
+           unconfirmed; treated as non-redistributable until checked."
