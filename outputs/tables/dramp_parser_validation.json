@@ -1,0 +1,247 @@
+{
+  "sample_size": 101,
+  "seed": 20260827,
+  "population_strata_sizes": {
+    "antibacterial_positive": 10343,
+    "hemolytic_negative": 194,
+    "hemolytic_positive": 2129,
+    "antibacterial_unlabelled": 774,
+    "antibacterial_negative": 6
+  },
+  "antibacterial": {
+    "per_class": {
+      "positive": {
+        "tp": 69,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.9583333333333334,
+        "f1": 0.9787234042553191,
+        "support": 72
+      },
+      "negative": {
+        "tp": 5,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.8333333333333334,
+        "recall": 1.0,
+        "f1": 0.9090909090909091,
+        "support": 5
+      },
+      "unlabelled": {
+        "tp": 24,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.9230769230769231,
+        "recall": 1.0,
+        "f1": 0.9600000000000001,
+        "support": 24
+      }
+    },
+    "accuracy": 0.9702970297029703,
+    "n": 101,
+    "confusion": {
+      "positive->positive": 69,
+      "positive->negative": 1,
+      "positive->unlabelled": 2,
+      "negative->negative": 5,
+      "unlabelled->unlabelled": 24
+    }
+  },
+  "hemolytic": {
+    "per_class": {
+      "positive": {
+        "tp": 17,
+        "fp": 15,
+        "fn": 0,
+        "precision": 0.53125,
+        "recall": 1.0,
+        "f1": 0.6938775510204082,
+        "support": 17
+      },
+      "negative": {
+        "tp": 20,
+        "fp": 1,
+        "fn": 14,
+        "precision": 0.9523809523809523,
+        "recall": 0.5882352941176471,
+        "f1": 0.7272727272727274,
+        "support": 34
+      },
+      "unlabelled": {
+        "tp": 48,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.96,
+        "f1": 0.9795918367346939,
+        "support": 50
+      }
+    },
+    "accuracy": 0.8415841584158416,
+    "n": 101,
+    "confusion": {
+      "positive->positive": 17,
+      "negative->positive": 14,
+      "negative->negative": 20,
+      "unlabelled->positive": 1,
+      "unlabelled->negative": 1,
+      "unlabelled->unlabelled": 48
+    }
+  },
+  "n_disagreements": 19,
+  "disagreements": [
+    {
+      "idx": 10,
+      "dramp_id": "DRAMP00926",
+      "axis": "hemolytic",
+      "gold": "negative",
+      "parser": "positive",
+      "text": "[Ref:16488428]10% hemolytic activity at 1.0μM and 35% hemolytic activity at 1.5μM against human type A red blood cells"
+    },
+    {
+      "idx": 17,
+      "dramp_id": "DRAMP01731",
+      "axis": "hemolytic",
+      "gold": "negative",
+      "parser": "positive",
+      "text": "[Ref:19843479]12% hemolytic activity at 100 μg/mL against rabbit red blood cells"
+    },
+    {
+      "idx": 48,
+      "dramp_id": "DRAMP20840",
+      "axis": "hemolytic",
+      "gold": "unlabelled",
+      "parser": "negative",
+      "text": "[Ref.29307492] No hemolytic activity information found."
+    },
+    {
+      "idx": 49,
+      "dramp_id": "DRAMP20847",
+      "axis": "hemolytic",
+      "gold": "negative",
+      "parser": "positive",
+      "text": "[Ref.27060618] HC50>500μM against human red blood cells"
+    },
+    {
+      "idx": 50,
+      "dramp_id": "DRAMP20849",
+      "axis": "hemolytic",
+      "gold": "negative",
+      "parser": "positive",
+      "text": "[Ref.27060618] HC50>500μM against human red blood cells"
+    },
+    {
+      "idx": 51,
+      "dramp_id": "DRAMP20887",
+      "axis": "hemolytic",
+      "gold": "negative",
+      "parser": "positive",
+      "text": "[Ref.29364903] 2% haemolysis at 12.5 μg/ml, 8% haemolysis at 100.0 μg/ml against sheep red blood cells"
+    },
+    {
+      "idx": 53,
+      "dramp_id": "DRAMP21035",
+      "axis": "antibacterial",
+      "gold": "positive",
+      "parser": "negative",
+      "text": "Antimicrobial, Antibacterial, Anti-Gram+, Anti-Gram-"
+    },
+    {
+      "idx": 53,
+      "dramp_id": "DRAMP21035",
+      "axis": "hemolytic",
+      "gold": "negative",
+      "parser": "positive",
+      "text": "[Ref.26235946] <1% hemolysis at 12.5 μM , <1% hemolysis at 25 μM against human red blood cells"
+    },
+    {
+      "idx": 56,
+      "dramp_id": "DRAMP21210",
+      "axis": "hemolytic",
+      "gold": "negative",
+      "parser": "positive",
+      "text": "[Ref.27478151] 14% hemolysis at 50 μM against human red blood cells"
+    },
+    {
+      "idx": 58,
+      "dramp_id": "DRAMP21612",
+      "axis": "hemolytic",
+      "gold": "negative",
+      "parser": "positive",
+      "text": "0.86%, 0.78%, 0.75%, 0.82%, 0.94%, 0.87%, 1.03% and 1.10% hemolysis against human red blood cells at 0.8, 1.6, 3.1, 6.3, 12.5, 25.0, 50.0 and 100.0 μM."
+    },
+    {
+      "idx": 59,
+      "dramp_id": "DRAMP21614",
+      "axis": "hemolytic",
+      "gold": "negative",
+      "parser": "positive",
+      "text": "0.60%, 0.67%, 0.73%, 0.70%, 0.72%, 1.01%, 0.91% and 1.23% hemolysis against human red blood cells at 0.8, 1.6, 3.1, 6.3, 12.5, 25.0, 50.0 and 100.0 μM."
+    },
+    {
+      "idx": 65,
+      "dramp_id": "DRAMP29076",
+      "axis": "hemolytic",
+      "gold": "negative",
+      "parser": "positive",
+      "text": "[Ref.32698035] HC10 = 180 μM. Note: HC10 is the peptide concentration that caused 10% hemolysis of sheep red blood cells (sRBCs)."
+    },
+    {
+      "idx": 67,
+      "dramp_id": "DRAMP29100",
+      "axis": "hemolytic",
+      "gold": "negative",
+      "parser": "positive",
+      "text": "[Ref.19947578]25% hemolysis against human erythrocytes at 100 µM."
+    },
+    {
+      "idx": 75,
+      "dramp_id": "DRAMP31764",
+      "axis": "hemolytic",
+      "gold": "negative",
+      "parser": "positive",
+      "text": "Rat erythrocytes: IC50>200 μM"
+    },
+    {
+      "idx": 76,
+      "dramp_id": "DRAMP31883",
+      "axis": "hemolytic",
+      "gold": "negative",
+      "parser": "positive",
+      "text": "Human erythrocytes:<=10% Hemolysis=100µg/ml"
+    },
+    {
+      "idx": 77,
+      "dramp_id": "DRAMP31918",
+      "axis": "hemolytic",
+      "gold": "negative",
+      "parser": "positive",
+      "text": "Human erythrocytes: 50% Hemolysis>64µM"
+    },
+    {
+      "idx": 95,
+      "dramp_id": "DRAMP37473",
+      "axis": "antibacterial",
+      "gold": "positive",
+      "parser": "unlabelled",
+      "text": "Antimrobial; Antiviral"
+    },
+    {
+      "idx": 95,
+      "dramp_id": "DRAMP37473",
+      "axis": "hemolytic",
+      "gold": "unlabelled",
+      "parser": "positive",
+      "text": "No hemolysis information or data found in the reference(s) presented in this entry"
+    },
+    {
+      "idx": 98,
+      "dramp_id": "DRAMP37623",
+      "axis": "antibacterial",
+      "gold": "positive",
+      "parser": "unlabelled",
+      "text": "Antimrobial; Antiviral"
+    }
+  ]
+}

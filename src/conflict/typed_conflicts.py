@@ -79,6 +79,10 @@ class Assertion:
     # measurements they share, so without this the same measurement is counted
     # as a cross-database contradiction with itself.
     measurement: tuple | None = None
+    # PubMed IDs backing this assertion. Lets us ask whether two sources are
+    # reporting the SAME experiment (transcription divergence) or different
+    # ones (possibly genuine assay-condition differences).
+    pmids: frozenset = frozenset()
 
 
 @dataclass
@@ -90,6 +94,9 @@ class TypedConflict:
     negative_db: str
     matched_organism: str = ""
     negative_measurement: tuple | None = None
+    positive_pmids: list = field(default_factory=list)
+    negative_pmids: list = field(default_factory=list)
+    shared_pmid: bool = False
     positive_organisms: list[str] = field(default_factory=list)
     negative_organisms: list[str] = field(default_factory=list)
     evidence: list[str] = field(default_factory=list)
@@ -117,7 +124,7 @@ def parse_dbamp_measurement(part: str):
 
 def measurement_key(measure: str, value: str):
     """Comparable identity for one measurement, so the same datum in two
-    databases can be recognised and not counted as a contradiction."""
+databases can be recognised and not counted as a contradiction."""
     n = _LEADING_NUM.search(str(value))
     if not n:
         return None
@@ -162,6 +169,23 @@ def assertions_dbaasp() -> dict[str, list[Assertion]]:
                 continue
 
             acc = rec.get("dbaaspId") or rec.get("id")
+            # `reference` on an activity row is a 1-based index into articles[].
+            articles = rec.get("articles") or []
+            art_pmids = []
+            for art in articles:
+                pm = (art.get("pubmed") or {}).get("pubmedId")
+                art_pmids.append(str(pm).strip() if pm else None)
+
+            def pmids_for(ref):
+                try:
+                    idx = int(str(ref).strip()) - 1
+                except (TypeError, ValueError):
+                    return frozenset()
+                if 0 <= idx < len(art_pmids) and art_pmids[idx]:
+                    return frozenset({art_pmids[idx]})
+                return frozenset()
+
+            all_pmids = frozenset(p for p in art_pmids if p)
             rows: list[Assertion] = []
 
             for a in rec.get("targetActivities") or []:
@@ -182,6 +206,7 @@ def assertions_dbaasp() -> dict[str, list[Assertion]]:
                     f"{unit or ''} vs {species}",
                     grade="measurement",
                     measurement=measurement_key(measure or "?", a.get("concentration")),
+                    pmids=pmids_for(a.get("reference")) or all_pmids,
                 ))
 
             for h in rec.get("hemoliticCytotoxicActivities") or []:
@@ -330,7 +355,7 @@ def assertions_dramp() -> dict[str, list[Assertion]]:
 
         i_seq, i_act = col("Sequence"), col("Activity")
         i_org, i_hem = col("Target_Organism"), col("Hemolytic_activity")
-        i_id = col("DRAMP_ID")
+        i_id, i_pmid = col("DRAMP_ID"), col("Pubmed_ID")
 
         for row in it:
             seq = row[i_seq] if i_seq is not None else None
@@ -340,6 +365,7 @@ def assertions_dramp() -> dict[str, list[Assertion]]:
             if not seq:
                 continue
             acc = row[i_id] if i_id is not None else "?"
+            pmids = frozenset(re.findall(r"\d{6,9}", str(row[i_pmid])))                 if i_pmid is not None and row[i_pmid] else frozenset()
             orgs = extract_all(row[i_org]) if i_org is not None else []
             if not orgs:
                 orgs = [UNKNOWN_ORG]
@@ -353,6 +379,7 @@ def assertions_dramp() -> dict[str, list[Assertion]]:
                         "dramp", activity, state, org,
                         f"{acc}: Activity = {text[:60]}",
                         grade="listing",
+                        pmids=pmids,
                     ))
 
             if any(t.startswith("non-anti") or t.startswith("non anti") for t in terms):
@@ -446,6 +473,8 @@ def type_conflicts(sources: dict[str, dict[str, list[Assertion]]]) -> list[Typed
                     matched = ""
                     matched_pair: list[str] = []
                     neg_measurement = None
+                    pos_pmids: frozenset = frozenset()
+                    neg_pmids: frozenset = frozenset()
                     for p in pos:
                         for nrow in neg:
                             if same_organism(p.organism, nrow.organism):
@@ -456,6 +485,7 @@ def type_conflicts(sources: dict[str, dict[str, list[Assertion]]]) -> list[Typed
                                 matched_pair = [f"POS {p.evidence}",
                                                 f"NEG {nrow.evidence}"]
                                 neg_measurement = nrow.measurement
+                                pos_pmids, neg_pmids = p.pmids, nrow.pmids
                                 break
                         if matched:
                             break
@@ -477,6 +507,9 @@ def type_conflicts(sources: dict[str, dict[str, list[Assertion]]]) -> list[Typed
                         positive_db=pos_db, negative_db=neg_db,
                         matched_organism=matched,
                         negative_measurement=neg_measurement,
+                        positive_pmids=sorted(pos_pmids),
+                        negative_pmids=sorted(neg_pmids),
+                        shared_pmid=bool(pos_pmids & neg_pmids),
                         positive_organisms=pos_orgs[:8],
                         negative_organisms=neg_orgs[:8],
                         evidence=matched_pair or ([f"POS {p.evidence}" for p in pos[:2]]
@@ -556,6 +589,59 @@ def main() -> None:
             print(f"        {pair:<28} {c:,}")
         print()
 
+    # ---- CHECK 2: provenance split on Type A -------------------------------
+    # Same source paper on both sides means the two databases transcribed one
+    # experiment differently — a curation error, and unarguable. Different
+    # papers leaves room for genuine assay-condition differences.
+    type_a = [c for c in conflicts if c.kind == "A_same_organism"]
+    both_cited = [c for c in type_a if c.positive_pmids and c.negative_pmids]
+    same_paper = [c for c in both_cited if c.shared_pmid]
+    diff_paper = [c for c in both_cited if not c.shared_pmid]
+    uncited = [c for c in type_a if not (c.positive_pmids and c.negative_pmids)]
+
+    print("-" * 78)
+    print("  CHECK 2 — provenance of Type A contradictions")
+    print()
+    print(f"    Type A total                        : {len(type_a):,}")
+    print(f"    both sides cite a PubMed ID         : {len(both_cited):,}")
+    print(f"      SAME paper  (transcription error) : {len(same_paper):,}"
+          f"   {len(same_paper)/max(len(both_cited),1)*100:5.1f}% of cited")
+    print(f"      DIFFERENT papers (conditions?)    : {len(diff_paper):,}"
+          f"   {len(diff_paper)/max(len(both_cited),1)*100:5.1f}% of cited")
+    print(f"    at least one side uncited           : {len(uncited):,}")
+    print()
+    if same_paper:
+        print("    examples where both sides cite the same paper:")
+        for c in same_paper[:5]:
+            print(f"      PMID {','.join(c.positive_pmids & set(c.negative_pmids)) if False else ','.join(sorted(set(c.positive_pmids) & set(c.negative_pmids)))}"
+                  f"  [{c.activity}] {c.matched_organism}")
+            for e in c.evidence[:2]:
+                print(f"        {e[:96]}")
+    print()
+
+    report_provenance = {
+        "type_a_total": len(type_a),
+        "both_sides_cited": len(both_cited),
+        "same_paper": len(same_paper),
+        "different_papers": len(diff_paper),
+        "at_least_one_uncited": len(uncited),
+        "same_paper_pct_of_cited": len(same_paper) / max(len(both_cited), 1) * 100,
+        "examples_same_paper": [
+            {"sequence": c.sequence, "activity": c.activity,
+             "organism": c.matched_organism,
+             "shared_pmids": sorted(set(c.positive_pmids) & set(c.negative_pmids)),
+             "evidence": c.evidence}
+            for c in same_paper[:25]
+        ],
+        "examples_different_papers": [
+            {"sequence": c.sequence, "activity": c.activity,
+             "organism": c.matched_organism,
+             "positive_pmids": c.positive_pmids, "negative_pmids": c.negative_pmids,
+             "evidence": c.evidence}
+            for c in diff_paper[:25]
+        ],
+    }
+
     print("  NOTE: no pooled rate is reported. Type A and Type B are different")
     print("        phenomena and combining them would be misleading (config:")
     print("        conflict_typing.report_pooled_rate = false).")
@@ -572,6 +658,7 @@ def main() -> None:
         },
         "by_kind_activity": {k: dict(v) for k, v in by_kind_activity.items()},
         "by_kind_db_pair": {k: dict(v) for k, v in by_kind_pair.items()},
+        "provenance_type_a": report_provenance,
         "examples": {
             k: [
                 {
