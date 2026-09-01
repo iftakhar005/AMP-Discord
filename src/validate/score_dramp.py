@@ -7,14 +7,18 @@ measures self-consistency, not correctness.
 
 Two things are reported, and they answer different questions:
 
-  1. PARSER vs HUMAN — precision, recall, F1 per class, plus every disagreement
-     in full. This is the number that qualifies DRAMP-derived results.
+  1. PARSER vs HUMAN — precision, recall, F1 per class on each axis, plus every
+     disagreement in full. This is the number that qualifies DRAMP-derived
+     results.
 
   2. THREE-WAY AGREEMENT (human / agent / parser) — reported separately. Where
      human and agent disagree, the labelling rule itself is ambiguous, and a
-     parser "error" on those records means something different from an error on
-     records where both independent labellers agreed. Splitting the two keeps a
-     rule-ambiguity problem from being reported as a parser-accuracy problem.
+     parser "error" there means something different from an error on records
+     both independent labellers agreed on. Keeping them apart stops a
+     rule-ambiguity problem being reported as a parser-accuracy problem.
+
+Everything is keyed by DRAMP_ID rather than row index, because the sample can be
+extended (it was, to add the cytotoxic strata) and that shifts every index.
 
 Run:  .venv\\Scripts\\python.exe -m src.validate.score_dramp
 """
@@ -36,10 +40,11 @@ LOGS = resolve_path("logs")
 OUT = resolve_path("tables")
 
 CLASSES = ["positive", "negative", "unlabelled"]
+AXES = ["antibacterial", "hemolytic", "cytotoxic"]
 SHEET = "dramp_label_sheet.csv"
 
 
-def read_human_labels() -> dict[int, tuple[str, str]]:
+def read_human_labels() -> dict[str, dict[str, str]]:
     """Read the human-filled sheet. Refuses to guess at missing or bad values."""
     path = LOGS / SHEET
     if not path.exists():
@@ -50,28 +55,27 @@ def read_human_labels() -> dict[int, tuple[str, str]]:
         body = "".join(line for line in fh if not line.startswith("#"))
     rows = list(csv.DictReader(io.StringIO(body)))
 
-    labels: dict[int, tuple[str, str]] = {}
+    labels: dict[str, dict[str, str]] = {}
     blank, bad = [], []
     for row in rows:
-        idx = int(row["idx"])
-        ab = (row.get("label_antibacterial") or "").strip().lower()
-        hem = (row.get("label_hemolytic") or "").strip().lower()
-        if not ab or not hem:
-            blank.append(idx)
+        rid = (row.get("dramp_id") or "").strip()
+        vals = {ax: (row.get(f"label_{ax}") or "").strip().lower() for ax in AXES}
+        if any(not v for v in vals.values()):
+            blank.append(rid)
             continue
-        if ab not in CLASSES or hem not in CLASSES:
-            bad.append((idx, ab, hem))
+        if any(v not in CLASSES for v in vals.values()):
+            bad.append((rid, vals))
             continue
-        labels[idx] = (ab, hem)
+        labels[rid] = vals
 
     if bad:
         print("ERROR — values outside {positive, negative, unlabelled}:")
-        for idx, ab, hem in bad[:15]:
-            print(f"  row {idx}: antibacterial={ab!r} hemolytic={hem!r}")
+        for rid, vals in bad[:15]:
+            print(f"  {rid}: {vals}")
         sys.exit(1)
     if blank:
-        print(f"ERROR — {len(blank)} of {len(rows)} rows are unlabelled: "
-              f"{blank[:20]}{' ...' if len(blank) > 20 else ''}")
+        print(f"ERROR — {len(blank)} of {len(rows)} rows are incomplete: "
+              f"{blank[:15]}{' ...' if len(blank) > 15 else ''}")
         sys.exit("fill every row before scoring; partial sheets bias the result")
     return labels
 
@@ -132,10 +136,12 @@ def score_axis(axis: str, pairs: list[tuple[str, str, str]]) -> dict:
     correct = sum(confusion[(c, c)] for c in CLASSES)
     total = sum(confusion.values())
 
-    print(f"\n{'=' * 78}")
+    print()
+    print("=" * 78)
     print(f"PARSER vs HUMAN — axis: {axis}   (n={total})")
     print("=" * 78)
-    print(f"  accuracy: {correct}/{total} = {correct / total * 100:.1f}%\n")
+    print(f"  accuracy: {correct}/{total} = {correct / total * 100:.1f}%")
+    print()
     print(f"  {'class':<12}{'prec':>8}{'recall':>9}{'F1':>8}{'support':>9}"
           f"{'TP':>5}{'FP':>5}{'FN':>5}")
     for cls in CLASSES:
@@ -143,7 +149,8 @@ def score_axis(axis: str, pairs: list[tuple[str, str, str]]) -> dict:
         print(f"  {cls:<12}{m['precision']:>8.3f}{m['recall']:>9.3f}"
               f"{m['f1']:>8.3f}{m['support']:>9}{m['tp']:>5}{m['fp']:>5}{m['fn']:>5}")
 
-    print("\n  confusion (rows = human, cols = parser):")
+    print()
+    print("  confusion (rows = human, cols = parser):")
     print(f"    {'':<12}" + "".join(f"{c:>12}" for c in CLASSES))
     for g in CLASSES:
         print(f"    {g:<12}" + "".join(f"{confusion[(g, p)]:>12}" for p in CLASSES))
@@ -154,30 +161,31 @@ def score_axis(axis: str, pairs: list[tuple[str, str, str]]) -> dict:
                           for g in CLASSES for p in CLASSES if confusion[(g, p)]}}
 
 
-def three_way(axis: str, rows: list[tuple[int, str, str, str, str]]) -> dict:
-    """rows = [(idx, dramp_id, human, agent, parser)] — reported, never scored."""
-    all_agree = [r for r in rows if r[2] == r[3] == r[4]]
-    hum_agent = [r for r in rows if r[2] == r[3] and r[3] != r[4]]
-    hum_parser = [r for r in rows if r[2] == r[4] and r[2] != r[3]]
-    agent_parser = [r for r in rows if r[3] == r[4] and r[2] != r[3]]
+def three_way(axis: str, rows: list[tuple[str, str, str, str]]) -> dict:
+    """rows = [(dramp_id, human, agent, parser)] — reported, never scored."""
+    all_agree = [r for r in rows if r[1] == r[2] == r[3]]
+    hum_agent = [r for r in rows if r[1] == r[2] and r[2] != r[3]]
+    hum_parser = [r for r in rows if r[1] == r[3] and r[1] != r[2]]
+    agent_parser = [r for r in rows if r[2] == r[3] and r[1] != r[2]]
     none_agree = [r for r in rows
-                  if r[2] != r[3] and r[3] != r[4] and r[2] != r[4]]
+                  if r[1] != r[2] and r[2] != r[3] and r[1] != r[3]]
 
     n = len(rows)
-    print(f"\n  {axis}  (n={n})")
-    print(f"    all three agree                     : {len(all_agree):>4}"
-          f"  {len(all_agree)/n*100:5.1f}%")
-    print(f"    human = agent, parser differs       : {len(hum_agent):>4}"
-          f"  {len(hum_agent)/n*100:5.1f}%   <- parser error")
-    print(f"    human = parser, agent differs       : {len(hum_parser):>4}"
-          f"  {len(hum_parser)/n*100:5.1f}%   <- agent error")
-    print(f"    agent = parser, human differs       : {len(agent_parser):>4}"
-          f"  {len(agent_parser)/n*100:5.1f}%   <- shared blind spot")
-    print(f"    all three differ                    : {len(none_agree):>4}"
-          f"  {len(none_agree)/n*100:5.1f}%")
+    print()
+    print(f"  {axis}  (n={n})")
+    print(f"    all three agree                      : {len(all_agree):>4}"
+          f"  {len(all_agree) / n * 100:5.1f}%")
+    print(f"    human = agent, parser differs        : {len(hum_agent):>4}"
+          f"  {len(hum_agent) / n * 100:5.1f}%   <- parser error")
+    print(f"    human = parser, agent differs        : {len(hum_parser):>4}"
+          f"  {len(hum_parser) / n * 100:5.1f}%   <- agent error")
+    print(f"    agent = parser, human differs        : {len(agent_parser):>4}"
+          f"  {len(agent_parser) / n * 100:5.1f}%   <- shared blind spot")
+    print(f"    all three differ                     : {len(none_agree):>4}"
+          f"  {len(none_agree) / n * 100:5.1f}%")
 
-    human_agent_agreement = sum(1 for r in rows if r[2] == r[3]) / n
-    print(f"    human/agent agreement (rule clarity) : {human_agent_agreement*100:5.1f}%")
+    agreement = sum(1 for r in rows if r[1] == r[2]) / n
+    print(f"    human/agent agreement (rule clarity) : {agreement * 100:5.1f}%")
 
     return {
         "n": n,
@@ -186,10 +194,10 @@ def three_way(axis: str, rows: list[tuple[int, str, str, str, str]]) -> dict:
         "agent_error": len(hum_parser),
         "shared_blind_spot_agent_and_parser": len(agent_parser),
         "all_differ": len(none_agree),
-        "human_agent_agreement": human_agent_agreement,
+        "human_agent_agreement": agreement,
         "examples_shared_blind_spot": [
-            {"idx": r[0], "dramp_id": r[1], "human": r[2],
-             "agent": r[3], "parser": r[4]} for r in agent_parser[:15]
+            {"dramp_id": r[0], "human": r[1], "agent": r[2], "parser": r[3]}
+            for r in agent_parser[:15]
         ],
     }
 
@@ -202,95 +210,101 @@ def main() -> None:
     preds = parser_verdicts()
 
     try:
-        from .agent_labels import LABELS as AGENT
+        from .agent_labels import LABELS_BY_ID as AGENT
     except Exception:
         AGENT = {}
 
-    ab_pairs, hem_pairs = [], []
-    ab_three, hem_three = [], []
+    pairs: dict[str, list] = {ax: [] for ax in AXES}
+    three: dict[str, list] = {ax: [] for ax in AXES}
     disagreements = []
 
-    for i, rec in enumerate(records, start=1):
-        if i not in human:
-            continue
-        gold_ab, gold_hem = human[i]
+    for rec in records:
         rid = rec["dramp_id"]
+        if rid not in human:
+            continue
         pred = preds.get(rid, {})
-        pred_ab = pred.get("antibacterial", "unlabelled")
-        pred_hem = pred.get("hemolytic", "unlabelled")
+        raw_for = {"antibacterial": rec["activity_raw"],
+                   "hemolytic": rec["hemolytic_raw"],
+                   "cytotoxic": rec["cytotoxicity_raw"]}
+        # Agent labels cover two axes and predate the cytotoxic one.
+        agent_vals = AGENT.get(rid)
 
-        ab_pairs.append((rid, gold_ab, pred_ab))
-        hem_pairs.append((rid, gold_hem, pred_hem))
-
-        if AGENT.get(i):
-            a_ab, a_hem = AGENT[i]
-            ab_three.append((i, rid, gold_ab, a_ab, pred_ab))
-            hem_three.append((i, rid, gold_hem, a_hem, pred_hem))
-
-        if gold_ab != pred_ab:
-            disagreements.append({"idx": i, "dramp_id": rid, "axis": "antibacterial",
-                                  "human": gold_ab, "parser": pred_ab,
-                                  "agent": (AGENT.get(i) or ("", ""))[0],
-                                  "text": rec["activity_raw"][:150]})
-        if gold_hem != pred_hem:
-            disagreements.append({"idx": i, "dramp_id": rid, "axis": "hemolytic",
-                                  "human": gold_hem, "parser": pred_hem,
-                                  "agent": (AGENT.get(i) or ("", ""))[1],
-                                  "text": rec["hemolytic_raw"][:170]})
+        for i, ax in enumerate(AXES):
+            gold = human[rid][ax]
+            p_val = pred.get(ax, "unlabelled")
+            a_val = agent_vals[i] if agent_vals and i < len(agent_vals) else None
+            pairs[ax].append((rid, gold, p_val))
+            if a_val is not None:
+                three[ax].append((rid, gold, a_val, p_val))
+            if gold != p_val:
+                disagreements.append({
+                    "dramp_id": rid, "axis": ax, "human": gold, "parser": p_val,
+                    "agent": a_val or "", "text": (raw_for[ax] or "")[:170],
+                })
 
     print("=" * 78)
     print("CHECK 1 — DRAMP regex parser validated against HUMAN labels")
     print("=" * 78)
-    print(f"  sample : {len(ab_pairs)} records, stratified, seed {blank['seed']}")
+    print(f"  sample : {len(human)} labelled records, stratified, seed {blank['seed']}")
     print(f"  truth  : logs/{SHEET} (human)")
     print("  agent labels are excluded from scoring; reported separately below")
 
-    ab = score_axis("antibacterial", ab_pairs)
-    hem = score_axis("hemolytic", hem_pairs)
+    scores = {ax: score_axis(ax, pairs[ax]) for ax in AXES}
 
-    print(f"\n{'=' * 78}")
+    print()
+    print("=" * 78)
     print(f"PARSER DISAGREEMENTS WITH HUMAN ({len(disagreements)})")
     print("=" * 78)
     for d in disagreements:
-        print(f"\n  [{d['idx']:>3}] {d['dramp_id']}  {d['axis']}: "
-              f"human={d['human']}  parser={d['parser']}  agent={d['agent']}")
-        print(f"        {d['text']}")
+        print()
+        print(f"  {d['dramp_id']}  {d['axis']}: human={d['human']}  "
+              f"parser={d['parser']}  agent={d['agent'] or '-'}")
+        print(f"      {d['text']}")
 
-    three = {}
-    if ab_three:
-        print(f"\n{'=' * 78}")
-        print("THREE-WAY AGREEMENT (human / agent / parser) — reported, not scored")
-        print("=" * 78)
-        three["antibacterial"] = three_way("antibacterial", ab_three)
-        three["hemolytic"] = three_way("hemolytic", hem_three)
-        print("\n  'shared blind spot' is the row that matters most: agent and")
-        print("  parser agreeing against the human means the agent reproduced the")
-        print("  parser's assumption rather than reading the record independently.")
+    three_out: dict[str, dict] = {}
+    for ax in AXES:
+        if not three[ax]:
+            continue
+        if not three_out:
+            print()
+            print("=" * 78)
+            print("THREE-WAY AGREEMENT (human / agent / parser) — reported, not scored")
+            print("=" * 78)
+        three_out[ax] = three_way(ax, three[ax])
+    if three_out:
+        print()
+        print("  'shared blind spot' is the row that matters most: agent and")
+        print("  parser agreeing against the human means the agent reproduced")
+        print("  the parser's assumption instead of reading the record.")
+        print("  The cytotoxic axis has no agent labels — they predate it.")
 
-    print(f"\n{'=' * 78}")
+    print()
+    print("=" * 78)
     print("POPULATION-WEIGHTED NOTE")
     print("=" * 78)
     print("  Strata sizes in the full DRAMP primary set:")
     for k, v in sorted(pop.items()):
         print(f"    {k:<28} {v:,}")
-    print("\n  The sample is stratified, so these are not population rates. The")
+    print()
+    print("  The sample is stratified, so these are not population rates. The")
     print("  antibacterial negative class holds 6 records in 11,123 (0.05%): its")
     print("  scores are exact for those 6 and cannot be extrapolated.")
 
     report = {
-        "sample_size": len(ab_pairs),
+        "sample_size": len(human),
         "seed": blank["seed"],
         "ground_truth": f"logs/{SHEET} (human)",
         "population_strata_sizes": pop,
-        "parser_vs_human": {"antibacterial": ab, "hemolytic": hem},
-        "three_way_agreement": three,
+        "parser_vs_human": scores,
+        "three_way_agreement": three_out,
         "n_disagreements": len(disagreements),
         "disagreements": disagreements,
     }
     path = OUT / "dramp_parser_validation.json"
     with open(path, "w", encoding="utf-8") as fh:
         json.dump(report, fh, indent=2, ensure_ascii=False)
-    print(f"\n  full report -> {path.relative_to(REPO_ROOT)}")
+    print()
+    print(f"  full report -> {path.relative_to(REPO_ROOT)}")
 
 
 if __name__ == "__main__":

@@ -26,6 +26,7 @@ COLUMNS = [
     "dramp_id",
     "label_antibacterial",     # positive | negative | unlabelled
     "label_hemolytic",         # positive | negative | unlabelled
+    "label_cytotoxic",         # positive | negative | unlabelled
     "note",
     "activity_raw",
     "hemolytic_raw",
@@ -36,7 +37,7 @@ COLUMNS = [
 
 GUIDANCE = [
     "# DRAMP parser validation — label sheet",
-    "# Fill label_antibacterial and label_hemolytic for all 101 rows.",
+    "# Fill label_antibacterial, label_hemolytic and label_cytotoxic for every row.",
     "# Allowed values: positive | negative | unlabelled",
     "#",
     "#   positive   = DRAMP asserts the activity",
@@ -48,8 +49,12 @@ GUIDANCE = [
     "# detected' means somebody looked and found none -> negative.",
     "#",
     "# Where a percentage or potency value is given, use your own judgement about",
-    "# what counts as hemolytic and record it in `note` if the call was close.",
+    "# what counts as active and record it in `note` if the call was close.",
     "# Leave `note` blank otherwise.",
+    "#",
+    "# Cytotoxicity is usually a viability or death-rate percentage against a",
+    "# named cell line. Judge from the number: 'cell viability 93.7%' is not",
+    "# cytotoxic even though the field is populated.",
 ]
 
 
@@ -69,6 +74,7 @@ def main() -> None:
                 "dramp_id": rec["dramp_id"],
                 "label_antibacterial": "",
                 "label_hemolytic": "",
+                "label_cytotoxic": "",
                 "note": "",
                 "activity_raw": rec["activity_raw"],
                 "hemolytic_raw": rec["hemolytic_raw"],

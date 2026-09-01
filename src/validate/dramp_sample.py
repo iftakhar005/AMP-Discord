@@ -43,6 +43,11 @@ TARGET_PER_STRATUM = {
     "antibacterial_unlabelled": 25,
     "hemolytic_negative": 20,
     "hemolytic_positive": 20,
+    # Cytotoxic strata appended AFTER the others so the first 101 draws are
+    # unchanged: the shared RNG is consumed in stratum order, so adding strata
+    # at the end cannot disturb selections already made.
+    "cytotoxic_negative": 20,
+    "cytotoxic_positive": 15,
 }
 
 
@@ -105,6 +110,9 @@ def main() -> None:
         hem = states.get("hemolytic")
         if hem in {"positive", "negative"}:
             buckets[f"hemolytic_{hem}"].append(rid)
+        cyt = states.get("cytotoxic")
+        if cyt in {"positive", "negative"}:
+            buckets[f"cytotoxic_{cyt}"].append(rid)
 
     rng = random.Random(SEED)
     chosen: dict[str, str] = {}
@@ -122,6 +130,7 @@ def main() -> None:
         # The label fields the human fills in. No parser verdict is present.
         row["gold_antibacterial"] = None    # positive | negative | unlabelled
         row["gold_hemolytic"] = None        # positive | negative | unlabelled
+        row["gold_cytotoxic"] = None        # positive | negative | unlabelled
         row["note"] = ""
         sample.append(row)
 
@@ -131,11 +140,14 @@ def main() -> None:
         "target_per_stratum": TARGET_PER_STRATUM,
         "n_records": len(sample),
         "instructions": (
-            "Fill gold_antibacterial and gold_hemolytic from the raw text ONLY. "
-            "Use 'positive' if DRAMP asserts the activity, 'negative' if it "
-            "asserts absence of it, 'unlabelled' if the field merely says no "
-            "information was found or is silent. 'No hemolysis information "
-            "found in the reference' is UNLABELLED, not negative."
+            "Fill gold_antibacterial, gold_hemolytic and gold_cytotoxic from "
+            "the raw text ONLY. Use 'positive' if DRAMP asserts the activity, "
+            "'negative' if it asserts absence of it, 'unlabelled' if the field "
+            "merely says no information was found or is silent. 'No hemolysis "
+            "information found in the reference' is UNLABELLED, not negative. "
+            "Cytotoxicity is often reported as a viability or death-rate "
+            "percentage: judge from the number, not from the presence of the "
+            "word 'cytotoxicity'."
         ),
         "records": sample,
     }

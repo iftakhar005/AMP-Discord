@@ -3,7 +3,9 @@
   "population_strata_sizes": {
     "antibacterial_positive": 10343,
     "hemolytic_negative": 194,
+    "cytotoxic_positive": 1313,
     "hemolytic_positive": 2129,
+    "cytotoxic_negative": 219,
     "antibacterial_unlabelled": 774,
     "antibacterial_negative": 6
   },
@@ -12,9 +14,11 @@
     "antibacterial_negative": 6,
     "antibacterial_unlabelled": 25,
     "hemolytic_negative": 20,
-    "hemolytic_positive": 20
+    "hemolytic_positive": 20,
+    "cytotoxic_negative": 20,
+    "cytotoxic_positive": 15
   },
-  "n_records": 101,
+  "n_records": 136,
   "instructions": "Fill gold_antibacterial and gold_hemolytic from the raw text ONLY. Use 'positive' if DRAMP asserts the activity, 'negative' if it asserts absence of it, 'unlabelled' if the field merely says no information was found or is silent. 'No hemolysis information found in the reference' is UNLABELLED, not negative.",
   "records": [
     {
@@ -28,6 +32,7 @@
       "sample_stratum": "hemolytic_negative",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -41,6 +46,7 @@
       "sample_stratum": "hemolytic_negative",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -54,6 +60,7 @@
       "sample_stratum": "antibacterial_unlabelled",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -67,6 +74,7 @@
       "sample_stratum": "antibacterial_unlabelled",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -80,6 +88,7 @@
       "sample_stratum": "antibacterial_unlabelled",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -93,6 +102,7 @@
       "sample_stratum": "antibacterial_unlabelled",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -106,6 +116,7 @@
       "sample_stratum": "antibacterial_unlabelled",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -119,6 +130,7 @@
       "sample_stratum": "hemolytic_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -132,6 +144,7 @@
       "sample_stratum": "antibacterial_unlabelled",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -145,6 +158,7 @@
       "sample_stratum": "hemolytic_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -158,6 +172,7 @@
       "sample_stratum": "antibacterial_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -171,6 +186,7 @@
       "sample_stratum": "antibacterial_unlabelled",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -184,6 +200,7 @@
       "sample_stratum": "antibacterial_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -197,6 +214,7 @@
       "sample_stratum": "hemolytic_negative",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -210,6 +228,7 @@
       "sample_stratum": "antibacterial_unlabelled",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -223,6 +242,7 @@
       "sample_stratum": "hemolytic_negative",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -236,6 +256,7 @@
       "sample_stratum": "antibacterial_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -249,6 +270,7 @@
       "sample_stratum": "antibacterial_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -262,6 +284,7 @@
       "sample_stratum": "hemolytic_negative",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -275,6 +298,7 @@
       "sample_stratum": "hemolytic_negative",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -288,6 +312,7 @@
       "sample_stratum": "hemolytic_negative",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -301,6 +326,7 @@
       "sample_stratum": "antibacterial_unlabelled",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -314,6 +340,7 @@
       "sample_stratum": "hemolytic_negative",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -327,6 +354,7 @@
       "sample_stratum": "hemolytic_negative",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -340,6 +368,7 @@
       "sample_stratum": "antibacterial_unlabelled",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -353,6 +382,7 @@
       "sample_stratum": "antibacterial_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -366,6 +396,7 @@
       "sample_stratum": "antibacterial_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -379,6 +410,7 @@
       "sample_stratum": "antibacterial_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -392,6 +424,7 @@
       "sample_stratum": "antibacterial_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -405,6 +438,7 @@
       "sample_stratum": "hemolytic_negative",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -418,6 +452,7 @@
       "sample_stratum": "hemolytic_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -431,6 +466,7 @@
       "sample_stratum": "hemolytic_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -444,6 +480,7 @@
       "sample_stratum": "hemolytic_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -457,6 +494,7 @@
       "sample_stratum": "antibacterial_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -470,6 +508,7 @@
       "sample_stratum": "antibacterial_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -483,6 +522,7 @@
       "sample_stratum": "antibacterial_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -496,6 +536,7 @@
       "sample_stratum": "hemolytic_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -509,6 +550,7 @@
       "sample_stratum": "antibacterial_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -522,6 +564,7 @@
       "sample_stratum": "antibacterial_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -535,6 +578,7 @@
       "sample_stratum": "hemolytic_negative",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -548,6 +592,7 @@
       "sample_stratum": "antibacterial_unlabelled",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -561,6 +606,7 @@
       "sample_stratum": "antibacterial_unlabelled",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -574,6 +620,7 @@
       "sample_stratum": "antibacterial_unlabelled",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -587,6 +634,7 @@
       "sample_stratum": "antibacterial_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -600,6 +648,7 @@
       "sample_stratum": "hemolytic_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -613,6 +662,7 @@
       "sample_stratum": "hemolytic_negative",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -626,6 +676,7 @@
       "sample_stratum": "antibacterial_unlabelled",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -639,6 +690,7 @@
       "sample_stratum": "antibacterial_negative",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -652,6 +704,7 @@
       "sample_stratum": "antibacterial_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -665,6 +718,21 @@
       "sample_stratum": "hemolytic_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP20883",
+      "stratum": "general",
+      "sequence": "KRFKKFFRKLKKSVKKRKKEFKKKPRVIKVSIPF",
+      "activity_raw": "Antimicrobial, Antibacterial, Anti-Gram+, Anti-Gram-",
+      "hemolytic_raw": "[Ref.29392557] 0% haemolysis at 1.0 μg/ml, 0% haemolysis at 2.0 μg/ml, 0% haemolysis at 4.0 μg/ml, 0% haemolysis at 8.0 μg/ml, 0% haemolysis at 16.0 μg/ml, 0% haemolysis at 31.2 μg/ml, 2% haemolysis at 62.5 μg/ml, 4% haemolysis at 125.0 μg/ml, 15% haemolysis at 250.0 μg/ml, 23% haemolysis at 500.0 μg/ml, 53% haemolysis  at 1000.0 μg/ml against human red blood cells",
+      "cytotoxicity_raw": "[Ref.29392557] The cell viability of HUVEC is 132%, 99% and 79%  at peptide concentrations of 35.5, 71 and 113 μg/ml .## The cell viability of H9c2is 129%, 97%, and 80% at peptide concentrations of 35.5, 71, and 113 μg/ml .",
+      "target_organism_raw": "[Ref.29392557] Gram-positive bacteria: MRSA PS-2 (MIC=64 μg/ml);##Gram-negative bacteria, MRSA PS-7 (MIC=64 μg/ml), MRSA PS-18 (MIC=32 μg/ml), MRSA PS-45 (MIC=32 μg/ml), MRSA PS-46 (MIC=32 μg/ml), MRSA PS-50 (MIC=32 μg/ml), MRSA PS-59 (MIC=64 μg/ml), MRSA PS-70 (MIC=32 μg/ml), MRSA PS-84 (MIC=128 μg/ml), MRSA PS-106 (MIC=32 μg/ml), MRSA PS-131 (MIC=128 μg/ml), MRSA PS-139 (MIC=32 μg/ml), MRSA PS-162 (MIC=128 μg/ml), MRSA PS-165 (MIC=32 μg/ml), Staphylococcus aureus ATCC 25923 (MIC=32 μg/ml), Staphylococcus aureus ATCC 33591 (MIC=128 μg/ml);##Gram-negative bacteria: Escherichia coli ATCC 25922 (MIC=8 μg/ml), Escherichia coli ATCC 51446 (MIC=16 μg/ml), Klebsiella pneumoniae ATCC 700603 (MIC=64 μg/ml), Klebsiella pneumoniae ATCC 13883 (MIC=16 μg/ml)",
+      "sample_stratum": "cytotoxic_positive",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -678,6 +746,7 @@
       "sample_stratum": "hemolytic_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -691,6 +760,7 @@
       "sample_stratum": "hemolytic_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -704,6 +774,49 @@
       "sample_stratum": "antibacterial_negative",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP21050",
+      "stratum": "general",
+      "sequence": "AWCFRVCYRGICYRRCR",
+      "activity_raw": "Antimicrobial, Antibacterial, Anti-Gram+, Anti-Gram-, Antifungal",
+      "hemolytic_raw": "[Ref.28960954] MHC10=2.1 μg/ml against human red blood cells",
+      "cytotoxicity_raw": "[Ref.28960954] The peptide did not show cytotoxicity against HEK293 cells at the highest tested concentration, 100 μg/ml.",
+      "target_organism_raw": "[Ref.28960954] Gram-positive bacteria : Bacillus subtilis ATCC 6051(MIC=0.03 μg/ml), Staphylococcus aureus ATCC 43300 (MRSA)(MIC=0.5 μg/ml);##Gram-negative bacteria : Escherichia coli ATCC 25922(MIC=0.03 μg/ml), Klebsiella pneumoniae ATCC 13883(MIC=0.06 μg/ml), Klebsiella pneumoniae ATCC 700603 (MDR)(MIC=0.125 μg/ml), Klebsiella pneumoniae BAA 2146 (NDM-1 pos)(MIC=0.125 μg/ml), Klebsiella pneumoniae clinical isolate 100650661 : 1 (XDR;PmxR)(MIC=2 μg/ml), Acinetobacter baumannii ATCC 19606(MIC=0.125 μg/ml), Acinetobacter baumannii clinical isolate 100734512 : 2 (XDR;PmxR)(MIC=0.125 μg/ml), Pseudomonas aeruginosa ATCC 27853(MIC=0.25 μg/ml), Pseudomonas aeruginosa FADDIFA070 (PmxR)(MIC=0.5 μg/ml);##Fungi : Candida albicans ATCC 90028(MIC=8 μg/ml), Cryptococcus neoformans ATCC 208821(MIC=0.25 μg/ml)",
+      "sample_stratum": "cytotoxic_negative",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP21063",
+      "stratum": "general",
+      "sequence": "KWCFRVCYRGICYARCR",
+      "activity_raw": "Antimicrobial, Antibacterial, Anti-Gram+, Anti-Gram-, Antifungal",
+      "hemolytic_raw": "[Ref.28960954] MHC10=0.5 [Ref.28960954] MHC10=0.5 μg/ml against human red blood cells",
+      "cytotoxicity_raw": "[Ref.28960954] The peptide did not show cytotoxicity against HEK293 cells at the highest tested concentration, 100 μg/ml.",
+      "target_organism_raw": "[Ref.28960954] Gram-positive bacteria : Bacillus subtilis ATCC 6051(MIC=0.125 μg/ml), Staphylococcus aureus ATCC 43300 (MRSA)(MIC=0.5 μg/ml);##Gram-negative bacteria : Escherichia coli ATCC 25922(MIC=0.125 μg/ml), Klebsiella pneumoniae ATCC 13883(MIC=0.06 μg/ml), Klebsiella pneumoniae ATCC 700603 (MDR)(MIC=0.5 μg/ml), Klebsiella pneumoniae BAA 2146 (NDM-1 pos)(MIC=0.25 μg/ml), Klebsiella pneumoniae clinical isolate 100650661 : 1 (XDR;PmxR)(MIC=1 μg/ml), Acinetobacter baumannii ATCC 19606(MIC=0.125 μg/ml), Acinetobacter baumannii clinical isolate 100734512 : 2 (XDR;PmxR)(MIC=0.125 μg/ml), Pseudomonas aeruginosa ATCC 27853(MIC=0.125 μg/ml), Pseudomonas aeruginosa FADDIFA070 (PmxR)(MIC=0.25 μg/ml);##Fungi : Candida albicans ATCC 90028(MIC=8 μg/ml), Cryptococcus neoformans ATCC 208821(MIC=0.25 μg/ml)",
+      "sample_stratum": "cytotoxic_negative",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP21089",
+      "stratum": "general",
+      "sequence": "RFRRLRCKTRCRLKKI",
+      "activity_raw": "Antimicrobial, Antibacterial, Anti-Gram+, Anti-Gram-",
+      "hemolytic_raw": "[Ref.25735802] MHC5>256 μM against human red blood cells",
+      "cytotoxicity_raw": "[Ref.25735802] The peptide exhibited no cytoxicity against HaCaT cells in the range of 0/25-256 μM.",
+      "target_organism_raw": "[Ref.25735802] Gram-positive bacteria : Staphylococcus aureus 29213(MIC>128 μM), Staphylococcus epidermidis 12228(MIC>128 μM), Enterococcus faecalis 29212(MIC>128 μM);##Gram-negative bacteria : Escherichia coli 25922(MIC=2 μM), Escherichia coli 1005(MIC>128 μM), Salmonella typhimurium 7731(MIC128 μM)",
+      "sample_stratum": "cytotoxic_positive",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -717,6 +830,7 @@
       "sample_stratum": "hemolytic_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -730,6 +844,21 @@
       "sample_stratum": "hemolytic_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP21182",
+      "stratum": "general",
+      "sequence": "WGRAFSAGVHRLARGGRG",
+      "activity_raw": "Antimicrobial, Antibacterial, Anti-Gram+, Anti-Gram-, Antifungal",
+      "hemolytic_raw": "[Ref.28002968] MHC10>67.01 μM against human red blood cells",
+      "cytotoxicity_raw": "[Ref.28002968] The cell viability of RAW264.7 cells induced by WR3 is 100%, 98.87%, 92.11%, 90.42%, 90.42%, 88.45%, 87.61%, 87.89% and 87.22% at peptide concentrations of 0.25, 0.5, 1, 2, 4, 8, 16, 32 and 64 μM.",
+      "target_organism_raw": "[Ref.28002968] Gram-positive bacteria : Staphylococcus aureus 29213(MIC>67.01 μM), Staphylococcus aureus 1.160(MIC>67.01 μM), Listeria monocytogenes 21662(MIC=33.50 μM), Listeria monocytogenes 21633(MIC=67.01 μM), Bacillus cereus 63301(MIC>67.01 μM), Micrococcus luteus 28001(MIC>67.01 μM), Bacillus pumilus 63202(MIC>67.01 μM), Pseudomonas fluorescens 21620(MIC>67.01 μM), MRSA 43300(MIC>67.01 μM);##Gram-negative bacteria : Escherichia coli O157 : H7 21530(MIC=16.75 μM), Escherichia coli 25922(MIC>67.01 μM), Escherichia coli 35150(MIC>67.01 μM), Salmonella paratyphi-A 20501(MIC=33.50 μM), Salmonella paratyphi paratyphi-B 21495(MIC>67.01 μM), Salmonella paratyphi paratyphi-C 21512(MIC>67.01 μM), Shigella flexneri 51571(MIC>67.01 μM), Salmonella choleraesuis 13312(MIC=33.50 μM), Salmonella typhimurium 51005(MIC>67.01 μM), Salmonella enteritidis 21527(MIC>67.01 μM), Vibrio parahemolyticus 21617(MIC>67.01 μM);##Fungi : Candida albicans 10231(MIC>67.01 μM)",
+      "sample_stratum": "cytotoxic_positive",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -743,6 +872,7 @@
       "sample_stratum": "hemolytic_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -756,6 +886,7 @@
       "sample_stratum": "hemolytic_negative",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -769,6 +900,7 @@
       "sample_stratum": "antibacterial_negative",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -782,6 +914,7 @@
       "sample_stratum": "antibacterial_negative",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -795,6 +928,7 @@
       "sample_stratum": "hemolytic_negative",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -808,6 +942,7 @@
       "sample_stratum": "hemolytic_negative",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -821,6 +956,7 @@
       "sample_stratum": "antibacterial_negative",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -834,6 +970,7 @@
       "sample_stratum": "antibacterial_unlabelled",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -847,6 +984,7 @@
       "sample_stratum": "hemolytic_negative",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -860,6 +998,7 @@
       "sample_stratum": "hemolytic_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -873,6 +1012,7 @@
       "sample_stratum": "antibacterial_negative",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -886,6 +1026,7 @@
       "sample_stratum": "hemolytic_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -899,6 +1040,21 @@
       "sample_stratum": "hemolytic_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP29106",
+      "stratum": "general",
+      "sequence": "RKKRRQRRRLNLKALLAVAKKIL",
+      "activity_raw": "Antimicrobial, Antibacterial,Anti-Gram+, Anti-Gram-, Anti-cancer,Antifungal",
+      "hemolytic_raw": "[Ref.29904274]50% hemolysis against horse erythrocytes at 77.94 µM.    ",
+      "cytotoxicity_raw": "[Ref.29904274]Cytotoxicity:Human microvascular endothelial cells HMEC-1(IC50=9.18 µM).  ",
+      "target_organism_raw": "[Ref.29904274]Gram-positive bacteria:Staphylococcus aureus NCTC 10788(MIC=4 µM); Staphylococcus aureus NCTC 10788(MBC=4 µM); Staphylococcus aureus ATCC 12493(MRSA,MIC=4 µM); Staphylococcus aureus ATCC 12493(MRSA,MBC=8 µM); Enterococcus faecalis NCTC 12697(MIC=8 µM); Enterococcus faecalis NCTC 12697(MBC=16 µM);##Gram-negative bacteria:Escherichia coli NCTC 10418(MIC=2 µM); Escherichia coli NCTC 10418(MBC=2 µM); Pseudomonas aeruginosa ATCC 27853(MIC=4 µM); Pseudomonas aeruginosa ATCC 27853(MBC=4 µM);##Fungi:Candida albicans NCTC 1467(MIC=2 µM); Candida albicans NCTC 1467(MBC=2 µM);##Cancer:Human squamous lung carcinoma NCI-H157(IC50=2.79 µM);Human breast adenocarcinoma MDA-MB-435S(IC50=3.86 µM);Human prostate adenocarcinoma PC-3(IC50=3.86 µM);Human glioblastoma U251-MG(IC50=3.36 µM); Human breast adenocarcinoma MCF-7(IC50=3.70 µM).     ",
+      "sample_stratum": "cytotoxic_positive",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -912,6 +1068,49 @@
       "sample_stratum": "hemolytic_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP29227",
+      "stratum": "general",
+      "sequence": "SLTQINASVVNIQKEIDRLNEVAKNLNESLIDLQEL",
+      "activity_raw": "Antimicrobial, Antiviral(SARS-CoV-2)",
+      "hemolytic_raw": "No hemolysis information or data found in the reference(s) presented in this entry",
+      "cytotoxicity_raw": "[Ref.34344868]No significant cytotoxicity in both 293T/ACE2 and Huh-7 cells at a concentration of 10 μM.",
+      "target_organism_raw": "[Ref.34344868]Virus:##SARS-CoV-2:inhibition of SARS-CoV-2 S protein-mediated cell-cell fusion(IC50=2.1±0.5 nM);inhibition of SARS-CoV-2 pseudovirus infection in 293T/ACE2 cells(IC50=21 nM);inhibition of SARS-CoV-2 pseudovirus infection in Huh-7 cells(IC50=23.5 nM);##SARS-CoV-2 D614G:inhibition of S protein-mediated cell-cell fusion(IC50=1.3±0.1 nM);inhibition of pseudovirus infection in 293T/ACE2 cells(IC50=98.8 nM);inhibition of pseudovirus infection in Huh-7 cells(IC50=27.5 nM);##SARS-CoV:inhibition of pseudovirus infection in Huh-7 cells(IC50=65.9±13.2 nM);##MERS-CoV:inhibition of pseudovirus infection in Huh-7 cells(IC50=68.4±9.7 nM);##HCoV-NL63:inhibition of pseudovirus infection in Huh-7 cells(IC50=70.8±8.7 nM);##HCoV-229E:inhibition of pseudovirus infection in Huh-7 cells(IC50=1128.4±148.6 nM).",
+      "sample_stratum": "cytotoxic_negative",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP29993",
+      "stratum": "general",
+      "sequence": "GNHILSLVQNAPYGLYFIHFSW",
+      "activity_raw": "Antimicrobial, Antiviral",
+      "hemolytic_raw": "No hemolysis information or data found in the reference(s) presented in this entry",
+      "cytotoxicity_raw": "[Ref.16616792]No cytotoxic at a concentration of 30 μM on L2 cells",
+      "target_organism_raw": "[Ref.16616792]MHV(murine hepatitis virus): inhibition of virus infection in L2 cells(22% inhibition at 30 μM).",
+      "sample_stratum": "cytotoxic_negative",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP30013",
+      "stratum": "general",
+      "sequence": "RGVSGHGQHGVHG",
+      "activity_raw": "Antimicrobial, Antiviral",
+      "hemolytic_raw": "No hemolysis information or data found in the reference(s) presented in this entry",
+      "cytotoxicity_raw": "[Ref.21766388]No cytotoxicity against Vero cells,LLC-MK2 cells and Hep-2 cells up to 143.75 µg/ml.",
+      "target_organism_raw": "[Ref.21766388]HHV-1 McIntyre strain:inhibition of virus replication in Vero cells(IC50=321.10 µg/ml);##HHV-1:inhibition of virus replication in Vero cells(IC50=277.50 µg/ml);inhibition of virus replication in HEp-2 cells(IC50=602.18 µg/ml);##Coxsackie virus 971 PT(971 PT CVB2):inhibition of virus replication in LLC-MK2 cells(IC50=577.73 µg/ml);inhibition of virus replication in Hep-2 cells(IC50=167.71 µg/ml);##CVB2:inhibition of virus replication in LLC-MK2 cells(IC50=355.18 µg/ml).",
+      "sample_stratum": "cytotoxic_negative",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -925,6 +1124,133 @@
       "sample_stratum": "antibacterial_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP30627",
+      "stratum": "general",
+      "sequence": "WQCLTLTHRGFVLLTITVLR",
+      "activity_raw": "Antimicrobial, Antiviral",
+      "hemolytic_raw": "No hemolysis information or data found in the reference(s) presented in this entry",
+      "cytotoxicity_raw": "[Ref.18201721]No cytotixic against HeLa cells and H9 T-lymphocyte cultured cells up to ~62.5 μM.",
+      "target_organism_raw": "[Ref.18201721]HIV-1:Inhibition of 3′-processing catalyzed by integrase(IC50=38 µM);inhibition of strand transfer catalyzed by integrase(IC50=12 µM).##[Ref.19850483]HIV-1:inhibition of integrase catalytic activity(77% inhibition at 62.5μM);inhibition of virus replication in TZM-bl cells(70% inhibition at 62.5μM);inhibition of intergration(63% inhibition at 62.5μM).",
+      "sample_stratum": "cytotoxic_positive",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP30631",
+      "stratum": "general",
+      "sequence": "VSGHGQHGVHG",
+      "activity_raw": "Antimicrobial, Antiviral",
+      "hemolytic_raw": "No hemolysis information or data found in the reference(s) presented in this entry",
+      "cytotoxicity_raw": "[Ref.22883213]No cytotoxic against Vero, Hep-2 and LLC-MK2 cells up to 165 µM.",
+      "target_organism_raw": "[Ref.22883213]Herpesvirus 1 McIntire (HHV-1MC):inhibition of virus replication in Vero cells(IC50=500 µM);##HHV-1 clinical strain:inhibition of virus replication in Hep-2 cells(IC50=117 µM);##Coxsackie virus B2(clinical strain):inhibition of virus replication in Hep-2 cells(IC50=38 µM);##Coxsackie virus 971 PT B2:inhibition of virus replication in HEp-2 cells(IC50=250\tµM);inhibition of virus replication in LLC-MK2 cells(IC50=93 µM).",
+      "sample_stratum": "cytotoxic_negative",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP30632",
+      "stratum": "general",
+      "sequence": "SGHGQHGVHG",
+      "activity_raw": "Antimicrobial, Antiviral",
+      "hemolytic_raw": "No hemolysis information or data found in the reference(s) presented in this entry",
+      "cytotoxicity_raw": "[Ref.22883213]No cytotoxic against Vero, Hep-2 and LLC-MK2 cells up to 420 µM.",
+      "target_organism_raw": "[Ref.22883213]Herpesvirus 1 McIntire (HHV-1MC):inhibition of virus replication in Vero cells(IC50=186 µM);inhibition of virus replication in Hep-2 cells(IC50=310 µM);##HHV-1 clinical strain:inhibition of virus replication in Vero cells(IC50=173 µM);inhibition of virus replication in Hep-2 cells(IC50=450 µM);##Coxsackie virus B2(clinical strain):inhibition of virus replication in Hep-2 cells(IC50=170 µM);inhibition of virus replication in LLC-MK2 cells(IC50=170 µM);##Coxsackie virus 971 PT B2:inhibition of virus replication in HEp-2 cells(IC50=210 µM);inhibition of virus replication in LLC-MK2 cells(IC50=180 µM).",
+      "sample_stratum": "cytotoxic_negative",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP30635",
+      "stratum": "general",
+      "sequence": "GQHGVHG",
+      "activity_raw": "Antimicrobial, Antiviral",
+      "hemolytic_raw": "No hemolysis information or data found in the reference(s) presented in this entry",
+      "cytotoxicity_raw": "[Ref.22883213]No cytotoxic against Vero, Hep-2 and LLC-MK2 cells up to 775 µM.",
+      "target_organism_raw": "[Ref.22883213]Herpesvirus 1 McIntire (HHV-1MC):inhibition of virus replication in Vero cells(IC50=215 µM);inhibition of virus replication in HEp-2 cells(IC50=840 µM);##HHV-1 clinical strain:inhibition of virus replication in Vero cells(IC50=168 µM);inhibition of virus replication in Vero cells(IC50=280 µM);##Coxsackie virus B2(clinical strain):inhibition of virus replication in Hep-2 cells(IC50=170 µM);inhibition of virus replication in LLC-MK2 cells(IC50=190 µM);##Coxsackie virus 971 PT B2:inhibition of virus replication in HEp-2 cells(IC50=870 µM);inhibition of virus replication in LLC-MK2 cells(IC50=170 µM).",
+      "sample_stratum": "cytotoxic_negative",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP30636",
+      "stratum": "general",
+      "sequence": "QHGVHG",
+      "activity_raw": "Antimicrobial, Antiviral",
+      "hemolytic_raw": "No hemolysis information or data found in the reference(s) presented in this entry",
+      "cytotoxicity_raw": "[Ref.22883213]No cytotoxic against Vero, Hep-2 and LLC-MK2 cells up to 380 µM.",
+      "target_organism_raw": "[Ref.22883213]Herpesvirus 1 McIntire (HHV-1MC):inhibition of virus replication in Vero cells(IC50=1300 µM);##HHV-1 clinical strain:inhibition of virus replication in Vero cells(IC50=950 µM);inhibition of virus replication in Hep-2 cells(IC50=280 µM);##Coxsackie virus B2(clinical strain):inhibition of virus replication in Hep-2 cells(IC50=170 µM);##Coxsackie virus 971 PT B2:inhibition of virus replication in HEp-2 cells(IC50=500 µM);inhibition of virus replication in LLC-MK2 cells(IC50=210 µM).",
+      "sample_stratum": "cytotoxic_negative",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP30762",
+      "stratum": "general",
+      "sequence": "AVYLHRIDLGPPISLERLDVGTNLQNAIAKLEDAK",
+      "activity_raw": "Antimicrobial, Antiviral",
+      "hemolytic_raw": "No hemolysis information or data found in the reference(s) presented in this entry",
+      "cytotoxicity_raw": "[Ref.8700906]No significant cytotoxic against HEp2 cells(CC50>100 μM).",
+      "target_organism_raw": "[Ref.8700906]measles virus(MV):protection of HEp2 cell from viral cytopathic effect(CPE)(EC50>100 μg/ml).",
+      "sample_stratum": "cytotoxic_negative",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP30771",
+      "stratum": "general",
+      "sequence": "GPPISLERLDVGTNLGNAIAKLEDAKELLESSDQI",
+      "activity_raw": "Antimicrobial, Antiviral",
+      "hemolytic_raw": "No hemolysis information or data found in the reference(s) presented in this entry",
+      "cytotoxicity_raw": "[Ref.8700906]No significant cytotoxic against HEp2 cells(CC50>100 μM).",
+      "target_organism_raw": "[Ref.8700906]measles virus(MV):protection of HEp2 cell from viral cytopathic effect(CPE)(EC50=10.1 μg/ml).",
+      "sample_stratum": "cytotoxic_negative",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP30774",
+      "stratum": "general",
+      "sequence": "ISLERLDVGTNLGNAIAKLEDAKELLESSDQILRS",
+      "activity_raw": "Antimicrobial, Antiviral",
+      "hemolytic_raw": "No hemolysis information or data found in the reference(s) presented in this entry",
+      "cytotoxicity_raw": "[Ref.8700906]No significant cytotoxic against HEp2 cells(CC50>100 μM).",
+      "target_organism_raw": "[Ref.8700906]measles virus(MV):protection of HEp2 cell from viral cytopathic effect(CPE)(EC50=13.0 μg/ml).",
+      "sample_stratum": "cytotoxic_negative",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP30776",
+      "stratum": "general",
+      "sequence": "LERLDVGTNLGNAIAKLEDAKELLESSDQILRSMK",
+      "activity_raw": "Antimicrobial, Antiviral",
+      "hemolytic_raw": "No hemolysis information or data found in the reference(s) presented in this entry",
+      "cytotoxicity_raw": "[Ref.8700906]No significant cytotoxic against HEp2 cells(CC50>100 μM).",
+      "target_organism_raw": "[Ref.8700906]measles virus(MV):protection of HEp2 cell from viral cytopathic effect(CPE)(EC50=7.3 μg/ml).",
+      "sample_stratum": "cytotoxic_negative",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -938,6 +1264,7 @@
       "sample_stratum": "antibacterial_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -951,6 +1278,7 @@
       "sample_stratum": "antibacterial_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -964,6 +1292,77 @@
       "sample_stratum": "antibacterial_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP31120",
+      "stratum": "general",
+      "sequence": "ATCYCRTGRCATRESRSGVCEISGRLYRLCCR",
+      "activity_raw": "Antimicrobial, Antiviral",
+      "hemolytic_raw": "No hemolysis information or data found in the reference(s) presented in this entry",
+      "cytotoxicity_raw": "[Ref.23269800]No cytotoxicity against CaSki cells up to 100μg/ ml.",
+      "target_organism_raw": "[Ref.23269800]Herpes simplex virus2(HSV-2):Potential for CaSki cell protection from HSV-2 infection(51.2% ± 7.2% cell protection at 100 μg/ml);neutralization activity against HSV-2 during the preinfection stage(IC50=67 μg/ml);",
+      "sample_stratum": "cytotoxic_negative",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP31422",
+      "stratum": "general",
+      "sequence": "KKVTMTCSAS",
+      "activity_raw": "Antimicrobial, Antiviral",
+      "hemolytic_raw": "No hemolysis information or data found in the reference(s) presented in this entry",
+      "cytotoxicity_raw": "[Ref.30654366]20% cytotoxicity against Vero cells at the concentration of 100μg/ mL.",
+      "target_organism_raw": "[Ref.30654366]HSV-1:inhibition of viral replication in Vero cells (45% inhibition at 10 µg/ml, 76% inhibition at 50 µg/ml, 89% inhibition at 100 µg/ml);##Coxsackie virus B5:inhibition of viral replication in Vero cells (75% inhibition at 50 µg/ml, 94% inhibition at 100 µg/ml);##Vesicular Stomatitis Virus (VSV):inhibition of viral replication in Vero cells (78% inhibition at 50 µg/ml, 96% inhibition at 100 µg/ml);##Adenovirus:inhibition of viral replication in Vero cells (75% inhibition at 50 µg/ml, 91% inhibition at 100 µg/ml).",
+      "sample_stratum": "cytotoxic_positive",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP31481",
+      "stratum": "general",
+      "sequence": "EF",
+      "activity_raw": "Antimicrobial, Antiviral",
+      "hemolytic_raw": "No hemolysis information or data found in the reference(s) presented in this entry",
+      "cytotoxicity_raw": "[Ref.24612829]No cytotoxicity against Vero cells up to 500 µM.",
+      "target_organism_raw": "[Ref.24612829]dengue virus 2(DENV2):inhibition of viral entry in Vero cells(IC50=96.50 µM); inhibition of viral replication in Vero cells(83.47% inhibition at 200 μM).",
+      "sample_stratum": "cytotoxic_negative",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP31530",
+      "stratum": "general",
+      "sequence": "LESEVTAIKNALKKTNEAVSTLGNGVRVLATAVRE",
+      "activity_raw": "Antimicrobial, Antiviral",
+      "hemolytic_raw": "No hemolysis information or data found in the reference(s) presented in this entry",
+      "cytotoxicity_raw": "[Ref.17967906]No cytotoxicity against LLC-MK2 cells at the highest concentrations tested (9 μM).",
+      "target_organism_raw": "[Ref.17967906]Human Metapneumovirus(hMPV):inhibition of viral infection in LLC-MK2 cells(IC50=3240 nM).",
+      "sample_stratum": "cytotoxic_negative",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP31583",
+      "stratum": "general",
+      "sequence": "PAWRKARRWARRMKKLAA",
+      "activity_raw": "Antimicrobial, Anticancer",
+      "hemolytic_raw": "Human red blood cells: EC50>444 µM",
+      "cytotoxicity_raw": "Fibroblas: IC50>444 µM",
+      "target_organism_raw": "Tumor cells: HT-29 (IC50=178 µM); Meth A (IC50=87 µM); MT-1 (IC50=92 µM)",
+      "sample_stratum": "cytotoxic_positive",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -977,6 +1376,7 @@
       "sample_stratum": "antibacterial_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -990,6 +1390,35 @@
       "sample_stratum": "hemolytic_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP31776",
+      "stratum": "general",
+      "sequence": "NKWKKILGKIIKVVK",
+      "activity_raw": "Antimicrobial, Anticancer",
+      "hemolytic_raw": "Rat erythrocytes: IC50>200 μM",
+      "cytotoxicity_raw": "HUVEC: IC50=52±7 μM",
+      "target_organism_raw": "Tumor cells: SW480 (IC50=37 µM); HeLa (IC50=5±2 µM); CCRF-CEM (IC50=5±3 µM)",
+      "sample_stratum": "cytotoxic_positive",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP31823",
+      "stratum": "general",
+      "sequence": "FLGALFHALSKLL",
+      "activity_raw": "Antimicrobial, Anticancer",
+      "hemolytic_raw": "Human erythrocytes: 6.8% Hemolysis=30 µM",
+      "cytotoxicity_raw": "MCF-10A: IC50=32 μM",
+      "target_organism_raw": "Tumor cells: A549 (IC50=28 µM); PANC-1 (IC50=57 μM )",
+      "sample_stratum": "cytotoxic_positive",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -1003,6 +1432,7 @@
       "sample_stratum": "antibacterial_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -1016,6 +1446,7 @@
       "sample_stratum": "hemolytic_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -1029,6 +1460,7 @@
       "sample_stratum": "hemolytic_negative",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -1042,6 +1474,7 @@
       "sample_stratum": "hemolytic_negative",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -1055,6 +1488,7 @@
       "sample_stratum": "hemolytic_negative",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -1068,6 +1502,21 @@
       "sample_stratum": "hemolytic_negative",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP32029",
+      "stratum": "general",
+      "sequence": "LKKLFKKILKYL",
+      "activity_raw": "Antimicrobial, Anticancer",
+      "hemolytic_raw": "Rabbit red blood cells: very low hemolytic activity even at the concentration of 160 μm(as show in fig.3)",
+      "cytotoxicity_raw": "GES-1: IC50=73.7±4.5 μM",
+      "target_organism_raw": "Tumor cells: MCF-7 (IC50=5.9±0.2 μM); MCF-7/ADM (IC50=6.3±0.4 μM); K562 (IC50=6.6±0.5 μM); K562/Adr (IC50=7.7±0.4 μM)",
+      "sample_stratum": "cytotoxic_positive",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -1081,6 +1530,21 @@
       "sample_stratum": "hemolytic_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP32274",
+      "stratum": "general",
+      "sequence": "RWKLFKKIEKVGRNVRDGLIKAGPAIAVIGQAKSLGK",
+      "activity_raw": "Antimicrobial, Anticancer",
+      "hemolytic_raw": "Not available",
+      "cytotoxicity_raw": "HEK293T: 40% Killing=100µM",
+      "target_organism_raw": "Tumor cells: HepG2 (20% Killing=100\tµg/ml)",
+      "sample_stratum": "cytotoxic_positive",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -1094,6 +1558,7 @@
       "sample_stratum": "antibacterial_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -1107,6 +1572,35 @@
       "sample_stratum": "antibacterial_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP32936",
+      "stratum": "general",
+      "sequence": "KYLNFAKWLKGANLAKYANA",
+      "activity_raw": "Antimicrobial, Anticancer",
+      "hemolytic_raw": "Not available",
+      "cytotoxicity_raw": "NIH 3T3: IC50>500 μM",
+      "target_organism_raw": "Tumor cells: AGS (IC50>500 µM)",
+      "sample_stratum": "cytotoxic_positive",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP33019",
+      "stratum": "general",
+      "sequence": "KLKKKFKKLQ",
+      "activity_raw": "Antimicrobial, Anticancer",
+      "hemolytic_raw": "Human erythrocytes: 14 ± 1.4% Hemolysis=375 µM; IC50=14 ± 1.4 µM",
+      "cytotoxicity_raw": "Human non-malignant fibroblasts: IC50=7.5 ± 0.7 µM",
+      "target_organism_raw": "Tumor cells: MDA-MB-231 (56 ± 0.06% Growth inhibition=40 μM; IC50=53.2 ± 13 μM); HeLa (IC50=35.0 ± 1 μM); A431 (IC50=49.5 ± 6 μM); PANC-1 (IC50=57.5 ± 6 μM); HepG2 (IC50>60 μM)",
+      "sample_stratum": "cytotoxic_positive",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -1120,6 +1614,35 @@
       "sample_stratum": "antibacterial_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP33669",
+      "stratum": "general",
+      "sequence": "RFRLPFRRIHPPPFVRIHPPPFYRRFL",
+      "activity_raw": "Antimicrobial, Anticancer",
+      "hemolytic_raw": "Human erythrocytes: <5% Hemolysis=64 µM",
+      "cytotoxicity_raw": "Human PBMC: IC50=33.7 ± 3.2 µM",
+      "target_organism_raw": "Tumor cells: U-937 (IC50=4.5 ± 1.6 μM); K562 (IC50=8.4 ± 1.1 μM)",
+      "sample_stratum": "cytotoxic_positive",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP33727",
+      "stratum": "general",
+      "sequence": "FKRIVQKIKDFLR",
+      "activity_raw": "Antimicrobial, Anticancer",
+      "hemolytic_raw": "Human erythrocytes: Not active up to 500 µg/ml",
+      "cytotoxicity_raw": "DLF lung fibroblasts: Not active up to 200 µg/ml",
+      "target_organism_raw": "Tumor cells: A549 (IC50=145.1 μg/ml)",
+      "sample_stratum": "cytotoxic_positive",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -1133,6 +1656,7 @@
       "sample_stratum": "antibacterial_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -1146,6 +1670,7 @@
       "sample_stratum": "antibacterial_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -1159,6 +1684,7 @@
       "sample_stratum": "antibacterial_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -1172,6 +1698,7 @@
       "sample_stratum": "antibacterial_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -1185,6 +1712,7 @@
       "sample_stratum": "antibacterial_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -1198,6 +1726,7 @@
       "sample_stratum": "antibacterial_positive",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -1211,6 +1740,21 @@
       "sample_stratum": "antibacterial_unlabelled",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP37411",
+      "stratum": "general",
+      "sequence": "PFGDSYIVIGVGDSALTLHWFRK",
+      "activity_raw": "Antimrobial; Antiviral",
+      "hemolytic_raw": "No hemolysis information or data found in the reference(s) presented in this entry",
+      "cytotoxicity_raw": "[Ref.36739680]did not exhibit any significant cytotoxic effects towards Vero cells up to 200 μM.",
+      "target_organism_raw": "[Ref.36739680]peptides 5 demonstrated some cell protection effects against DENV-2 and DENV-4 at 59.72%, inhibitions against the other DENV serotypes were very low; exhibited good direct virus-inactivating effects against DENV-2 (64.61%) and DENV-4 (77.08%) whereas lower inhibitions were observed against DENV-1 (16.90%) and DENV-3 (29.80%). The IC50 of the direct virus-inactivating effects of peptide 5 against DENV-4 was determined to be 121.26 μM; peptide 5 demonstrated the highest inhibitory effects against DENV-4 (89.31%) and DENV-2 (19.94%) during post-infection. The IC50 of the inhibition of DENV-4 by peptide 5 during post-infection was determined to be 141.42 μM; Peptide 5 was observed to inhibit DENV-4 replications significantly with reductions of RNA copy numbers by 75.80%.",
+      "sample_stratum": "cytotoxic_negative",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -1224,6 +1768,7 @@
       "sample_stratum": "antibacterial_unlabelled",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -1237,6 +1782,7 @@
       "sample_stratum": "antibacterial_unlabelled",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -1250,6 +1796,7 @@
       "sample_stratum": "antibacterial_unlabelled",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -1263,6 +1810,7 @@
       "sample_stratum": "antibacterial_unlabelled",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -1276,6 +1824,35 @@
       "sample_stratum": "antibacterial_unlabelled",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP37604",
+      "stratum": "general",
+      "sequence": "HATCSLAFALATSVALATRNDLLLRWAAARDAQTILSKRDR",
+      "activity_raw": "[Ref:16603508]:HSV:IC50=No significant inhibition",
+      "hemolytic_raw": "No hemolysis information or data found in the reference(s) presented in this entry",
+      "cytotoxicity_raw": "[Ref:16603508]No cytotoxic effect observed for any peptide at the tested concentrations. Cell viability remained similar to untreated cells.",
+      "target_organism_raw": "HSV-1",
+      "sample_stratum": "cytotoxic_negative",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP37605",
+      "stratum": "general",
+      "sequence": "TSDVAAATNADLRTALARADHQKTLFWL",
+      "activity_raw": "[Ref:16603508]:HSV:IC50=No significant inhibition",
+      "hemolytic_raw": "No hemolysis information or data found in the reference(s) presented in this entry",
+      "cytotoxicity_raw": "[Ref:16603508]No cytotoxic effect observed for any peptide at the tested concentrations. Cell viability remained similar to untreated cells.",
+      "target_organism_raw": "HSV-1",
+      "sample_stratum": "cytotoxic_negative",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -1289,6 +1866,7 @@
       "sample_stratum": "antibacterial_unlabelled",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -1302,6 +1880,7 @@
       "sample_stratum": "antibacterial_unlabelled",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -1315,6 +1894,7 @@
       "sample_stratum": "antibacterial_unlabelled",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     },
     {
@@ -1328,6 +1908,21 @@
       "sample_stratum": "antibacterial_unlabelled",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP39037",
+      "stratum": "general",
+      "sequence": "IfLX",
+      "activity_raw": "Antimicrobial, Antiprotozoal",
+      "hemolytic_raw": "No hemolysis information or data found in the reference(s) presented in this entry",
+      "cytotoxicity_raw": "[Ref.16643062]Noncytotoxic to Vero cells at a concentration of 95 µM",
+      "target_organism_raw": "[Ref.16643062]protozoon:Plasmodium falciparum\nK1(IC50=8.0µM)",
+      "sample_stratum": "cytotoxic_negative",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
       "note": ""
     }
   ]
