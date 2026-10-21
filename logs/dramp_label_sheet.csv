@@ -1,22 +1,56 @@
-﻿# DRAMP parser validation — label sheet
+﻿# DRAMP parser validation - label sheet
 # Fill label_antibacterial, label_hemolytic and label_cytotoxic for every row.
 # Allowed values: positive | negative | unlabelled
 #
 #   positive   = DRAMP asserts the activity
 #   negative   = DRAMP asserts the activity is ABSENT
-#   unlabelled = DRAMP says nothing, or only says no information was found
+#   unlabelled = DRAMP says nothing, or only that no information was found
 #
 # The distinction that matters most: 'No hemolysis information found in the
 # reference' means nobody looked -> unlabelled. 'No hemolytic activity was
 # detected' means somebody looked and found none -> negative.
 #
-# Where a percentage or potency value is given, use your own judgement about
-# what counts as active and record it in `note` if the call was close.
-# Leave `note` blank otherwise.
+# ---------------------------------------------------------------------
+# PINNED DEFINITIONS (config amp-discord-ref-1, tag config/ref-1)
 #
-# Cytotoxicity is usually a viability or death-rate percentage against a
-# named cell line. Judge from the number: 'cell viability 93.7%' is not
-# cytotoxic even though the field is populated.
+# These are the definitions the parser is being tested against. They are
+# stated so that a disagreement means the parser MISREAD the record,
+# rather than that we drew the line in different places. The parser's
+# verdict on any individual row is NOT shown.
+#
+# ANTIBACTERIAL
+#   A bare 'Antimicrobial' term with no explicit antibacterial or
+#   anti-Gram term COUNTS as positive under the configured (broad)
+#   reading. So 'Antimicrobial, Anticancer' is positive.
+#   If you disagree with that reading, label what you think is right and
+#   say so in `note` - those rows are reported as a definitional
+#   divergence, not as parser error.
+#
+# HEMOLYTIC - threshold 50% lysis
+#   positive : reaches >=50% lysis at some tested dose, or quotes a bare
+#              numeric potency (HC50, MHC, LC50, HD50, EC50)
+#   negative : denies hemolysis; or peaks BELOW 50%; or gives a '>X' or
+#              '>=X' bound, meaning the endpoint was never reached;
+#              or 0% lysis
+#   A sub-threshold endpoint (HC10, MHC10) is NEGATIVE, for consistency
+#   with how an explicit '10% hemolysis' reading is treated.
+#
+# CYTOTOXIC - threshold 50% cell death
+#   VIABILITY IS INVERTED: 'cell viability 93.7%' means the cells lived,
+#   so that is NEGATIVE. positive needs viability <= 50%.
+#   'cell death rate 3%' is likewise NEGATIVE.
+#   'viability decreased by 5%' is a LOSS of 5%, i.e. 95% viability,
+#   so also NEGATIVE.
+#   positive : a measured 50% endpoint (IC50, CC50, LC50 = a number),
+#              or >=50% death, or viability <= 50%
+#   negative : explicit denial; a bounded endpoint (CC50 > 200 nM);
+#              death below 50%; viability above 50%; 'not active up to X'
+#   A sub-threshold endpoint (IC10, CC10) alone is NEGATIVE, same rule as
+#   hemolysis.
+# ---------------------------------------------------------------------
+#
+# Record anything that felt like a close call in `note`. Leave it blank
+# otherwise.
 "idx","dramp_id","label_antibacterial","label_hemolytic","label_cytotoxic","note","activity_raw","hemolytic_raw","cytotoxicity_raw","target_organism_raw","sequence"
 "1","DRAMP00068","","","","","Antimicrobial, Antibacterial, Anti-Gram+","[Ref.12054867] No hemolytic activity was detected when purified aureocin A53 was spotted on sheep blood agar plates (data not shown in the reference).","No cytotoxicity information found","Gram-positive bacteria: Listeria monocytogenes, Staphylococcus simulans (MIC=100 nM), Staphylococcus aureus (MRSA), Streptococcus agalactiae, Micrococcus luteus (MIC=0.15 nM).","MSWLNFLKYIAKYGKKAVSAAWKYKGKVLEWLNVGPTLEWVWQKLKKIAGL"
 "2","DRAMP00175","","","","","Antimicrobial, Antibacterial, Anti-Gram+","[Ref:9555877]Non-hemolytic activity","Not included yet","[Ref.9555877]Gram-positive bacteria: Pediococcus acidilactici 347(2400AU/ml), Enterococcus faecium T136(1200AU/ml), Lactococcus lactis subsp.cremoris CNRZ 177(4800AU/ml), Lactobacillus sake 148(600AU/ml).","MGAIAKLVAKFGWPIVKKYYKQIMQFIGEGWAINKIIEWIKKHI"
