@@ -33,6 +33,7 @@ from collections import Counter
 
 import openpyxl
 
+from ..conflict.dramp_terms import rule_divergent_reason
 from ..utils.config import REPO_ROOT, load_config, resolve_path
 
 RAW = resolve_path("raw")
@@ -161,6 +162,41 @@ def score_axis(axis: str, pairs: list[tuple[str, str, str]]) -> dict:
                           for g in CLASSES for p in CLASSES if confusion[(g, p)]}}
 
 
+def rule_divergence_report(axis: str, pairs: list[tuple[str, str, str]],
+                           reasons: dict[str, str | None]) -> dict:
+    """Describe the rule-divergent subset. This is a FINDING, not an error rate.
+
+    These records are ones where the parser and the labeller read the same text
+    and applied different definitions. Reporting them as parser precision would
+    be a category error, so they get their own section and are excluded from the
+    figure that feeds the headline correction.
+    """
+    agree = sum(1 for _, g, p in pairs if g == p)
+    n = len(pairs)
+    by_reason: Counter = Counter(reasons[rid] for rid, _, _ in pairs)
+    verdicts: Counter = Counter(f"human={g} / parser={p}" for _, g, p in pairs)
+
+    print()
+    print("=" * 78)
+    print(f"RULE DIVERGENCE — axis: {axis}   (n={n})")
+    print("=" * 78)
+    print("  A definitional difference, not an extraction error. Excluded from")
+    print("  the precision that feeds the headline correction, because the")
+    print("  analysis already reports both readings of the rule separately.")
+    print()
+    print(f"  records affected    : {n}")
+    print(f"  labeller agrees     : {agree}  ({agree / n * 100:.1f}%)" if n else "")
+    print(f"  labeller diverges   : {n - agree}  "
+          f"({(n - agree) / n * 100:.1f}%)" if n else "")
+    print(f"  by pinned rule      : {dict(by_reason)}")
+    print(f"  verdict pattern     : {dict(verdicts)}")
+
+    return {"n": n, "labeller_agrees": agree, "labeller_diverges": n - agree,
+            "divergence_rate": (n - agree) / n if n else 0.0,
+            "by_reason": dict(by_reason), "verdict_pattern": dict(verdicts),
+            "is_error_rate": False}
+
+
 def three_way(axis: str, rows: list[tuple[str, str, str, str]]) -> dict:
     """rows = [(dramp_id, human, agent, parser)] — reported, never scored."""
     all_agree = [r for r in rows if r[1] == r[2] == r[3]]
@@ -216,6 +252,7 @@ def main() -> None:
 
     pairs: dict[str, list] = {ax: [] for ax in AXES}
     three: dict[str, list] = {ax: [] for ax in AXES}
+    divergent_reason: dict[str, dict[str, str | None]] = {ax: {} for ax in AXES}
     disagreements = []
 
     for rec in records:
@@ -230,6 +267,7 @@ def main() -> None:
         agent_vals = AGENT.get(rid)
 
         for i, ax in enumerate(AXES):
+            divergent_reason[ax][rid] = rule_divergent_reason(ax, rec)
             gold = human[rid][ax]
             p_val = pred.get(ax, "unlabelled")
             a_val = agent_vals[i] if agent_vals and i < len(agent_vals) else None
@@ -240,6 +278,7 @@ def main() -> None:
                 disagreements.append({
                     "dramp_id": rid, "axis": ax, "human": gold, "parser": p_val,
                     "agent": a_val or "", "text": (raw_for[ax] or "")[:170],
+                    "rule_divergent": divergent_reason[ax][rid],
                 })
 
     print("=" * 78)
@@ -249,17 +288,45 @@ def main() -> None:
     print(f"  truth  : logs/{SHEET} (human)")
     print("  agent labels are excluded from scoring; reported separately below")
 
-    scores = {ax: score_axis(ax, pairs[ax]) for ax in AXES}
+    # Two precision figures per axis, never pooled. A labeller differing from
+    # the parser because they apply a different DEFINITION is not the parser
+    # misreading a record, and the two must not be averaged together: the
+    # definitional part is already handled by re-running with the rule off, so
+    # folding it into precision would subtract the same records twice.
+    scores = {}
+    for ax in AXES:
+        matched = [t for t in pairs[ax] if divergent_reason[ax].get(t[0]) is None]
+        diverged = [t for t in pairs[ax] if divergent_reason[ax].get(t[0]) is not None]
+        scores[ax] = {
+            "definition_matched": score_axis(
+                f"{ax}  [definition-matched — feeds the headline correction]", matched),
+            "rule_divergent": (
+                rule_divergence_report(ax, diverged, divergent_reason[ax])
+                if diverged else None),
+        }
 
     print()
     print("=" * 78)
     print(f"PARSER DISAGREEMENTS WITH HUMAN ({len(disagreements)})")
     print("=" * 78)
-    for d in disagreements:
+    extraction = [d for d in disagreements if not d["rule_divergent"]]
+    definitional = [d for d in disagreements if d["rule_divergent"]]
+    print(f"  extraction errors : {len(extraction)}")
+    print(f"  rule divergences  : {len(definitional)}  (not errors)")
+    for title, group in (("EXTRACTION ERRORS — the parser misread the record",
+                          extraction),
+                         ("RULE DIVERGENCES — same reading, different definition",
+                          definitional)):
+        if not group:
+            continue
         print()
-        print(f"  {d['dramp_id']}  {d['axis']}: human={d['human']}  "
-              f"parser={d['parser']}  agent={d['agent'] or '-'}")
-        print(f"      {d['text']}")
+        print(f"  --- {title} ({len(group)}) ---")
+        for d in group:
+            print()
+            print(f"  {d['dramp_id']}  {d['axis']}: human={d['human']}  "
+                  f"parser={d['parser']}  agent={d['agent'] or '-'}"
+                  + (f"  [{d['rule_divergent']}]" if d["rule_divergent"] else ""))
+            print(f"      {d['text']}")
 
     three_out: dict[str, dict] = {}
     for ax in AXES:

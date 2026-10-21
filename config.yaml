@@ -207,6 +207,81 @@ thresholds:
   # `unlabelled` rather than forced into positive or negative.
   hemolysis_zero_is_negative: true
 
+  # --- Hemolysis edge cases, pinned 2026-10-21 -----------------------------
+  # Both were found by disagreement between independent labellers rather than
+  # by inspection, and one of them made a single labeller self-inconsistent
+  # across two runs. Neither has an obviously correct answer, so the ruling is
+  # recorded here and the paper reports which setting was used.
+  #
+  # CASE 1 — a numeric potency value whose endpoint is BELOW the 50% threshold,
+  # e.g. "HC10 = 180 uM", "MHC10 = 64 uM". The value proves hemolysis was
+  # measured, but it reports 10% lysis, not 50%.
+  #   false -> negative. Chosen, because it is the only setting consistent with
+  #            how an explicit "10% hemolysis at 180 uM" reading is treated.
+  #            Treating the same fact as positive when written as HC10 and
+  #            negative when written as a percentage would be incoherent.
+  #   true  -> positive, on the grounds that a potency number implies activity.
+  # Affects DRAMP29076 (HC10=180 uM) and DRAMP21098 (MHC10=64 uM), which is
+  # exactly where two Gemini runs contradicted each other.
+  sub_threshold_potency_is_positive: false
+
+  # A bare MHC / HC50 / LC50 with NO sub-threshold subscript is a different
+  # thing: it reports the concentration at which hemolysis is seen at all, and
+  # is not tied to a 50% endpoint. Those stay positive.
+  bare_potency_measure_is_positive: true
+
+  # CASE 2 — a ">=" bound, e.g. "RBC: IC50 >= 65 uM". The endpoint was not
+  # reached within the tested range, which is the same situation as ">X".
+  #   true -> negative. Chosen for consistency with the ">X" rule above.
+  # Affects DRAMP32262.
+  geq_bound_is_negative: true
+
+# ---------------------------------------------------------------------------
+# DRAMP activity vocabulary. The Activity column is a comma-separated list of
+# curator terms, and how broadly they are read decides thousands of labels.
+# ---------------------------------------------------------------------------
+dramp_activity_terms:
+  # THE CONSEQUENTIAL SETTING. DRAMP uses "Antimicrobial" as a parent term and
+  # also carries specific "Antibacterial" / "Anti-Gram+" terms. When a record
+  # says only "Antimicrobial" (often "Antimicrobial, Anticancer"), does it
+  # assert ANTIBACTERIAL activity?
+  #
+  #   true  -> broad reading. "Antimicrobial" alone counts as antibacterial,
+  #            on the grounds that in AMP databases the term overwhelmingly
+  #            means antibacterial in practice.
+  #   false -> strict reading. Only an explicit antibacterial or anti-Gram
+  #            term counts; bare "Antimicrobial" is `unlabelled`.
+  #
+  # This is not a detail. Two independent labellers agreed on hemolysis
+  # (kappa 0.97) and disagreed on antibacterial (kappa 0.47), and every one of
+  # the 31 disagreements was this single rule. The paper reports BOTH settings;
+  # see notes/sensitivity_bare_antimicrobial.md.
+  bare_antimicrobial_is_antibacterial: true
+
+  # Terms that assert antibacterial activity explicitly.
+  antibacterial_specific:
+    - antibacterial
+    - anti-gram+
+    - anti-gram-
+    - antibiotic
+    - antilisterial
+    - anti-mrsa
+  # Parent terms that may or may not imply antibacterial, per the switch above.
+  # "antimrobial" is a recurring DRAMP misspelling of "antimicrobial", not a
+  # separate claim, so it belongs with the broad terms rather than the specific
+  # ones.
+  antimicrobial_broad:
+    - antimicrobial
+    - antimrobial
+  # Prefixes that invert a term into an assertion of absence.
+  negation_prefixes:
+    - "non-anti"
+    - "non anti"
+  other_axes:
+    antifungal: [antifungal, candidacidal, antiyeast]
+    antiviral: [antiviral]
+    antiparasitic: [antiparasitic, antiprotozoal, antiplasmodial, antimalarial]
+
   # A ">X" concentration is only a negative assertion when X is high enough for
   # "no inhibition up to X" to mean anything. "MIC > 0.32 uM" almost certainly
   # means the assay never bracketed the MIC, not that the peptide is inactive.

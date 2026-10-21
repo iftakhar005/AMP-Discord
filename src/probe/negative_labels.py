@@ -52,6 +52,10 @@ OUT = resolve_path("tables")
 # Activity-axis and label-state rules live in src/conflict/axes.py so that this
 # probe and the Type A/B/U conflict typer apply exactly the same definitions.
 # A divergence between them would silently move the headline number.
+from ..conflict.dramp_terms import (  # noqa: E402
+    dramp_activity_states,
+    dramp_hemolysis_state,
+)
 from ..conflict.axes import (  # noqa: E402
     BACTERIAL_MEASURES,
     ERYTHROCYTE,
@@ -103,27 +107,13 @@ def load_dramp() -> dict:
                 continue
 
             activity_text = str(row[i_act]) if i_act is not None and row[i_act] else ""
-            states = {}
-
-            # Antibacterial axis: DRAMP writes an explicit "Non-antibacterial" /
-            # "Non-antimicrobial" term into the comma-separated Activity list.
-            terms = [t.strip() for t in re.split(r"[,;]", activity_text) if t.strip()]
-            lowered = [t.lower() for t in terms]
-            if any(t.startswith("non-anti") or t.startswith("non anti") for t in lowered):
-                states["antibacterial"] = "negative"
-            elif any("antibacterial" in t or "antimicrobial" in t or "antimrobial" in t
-                     for t in lowered):
-                states["antibacterial"] = "positive"
-            else:
-                states["antibacterial"] = "unlabelled"
-
-            if any("antifungal" in t for t in lowered):
-                states["antifungal"] = "positive"
-            if any("antiviral" in t for t in lowered):
-                states["antiviral"] = "positive"
+            # Activity vocabulary and hemolysis readings come from the shared,
+            # config-driven rules in src/conflict/dramp_terms.py so this probe
+            # and the conflict typer cannot diverge on them.
+            states = dict(dramp_activity_states(activity_text))
 
             if i_hem is not None:
-                states["hemolytic"] = classify_freetext(row[i_hem])
+                states["hemolytic"] = dramp_hemolysis_state(row[i_hem])
             if i_cyt is not None:
                 states["cytotoxic"] = classify_freetext(row[i_cyt])
 

@@ -51,6 +51,7 @@ from .axes import (
     hemolysis_state,
     target_axis,
 )
+from .dramp_terms import dramp_activity_states, dramp_hemolysis_state
 from .organism import Organism, extract_all, normalise, same_organism, split_dbamp_targets
 
 log = logging.getLogger(__name__)
@@ -371,7 +372,6 @@ def assertions_dramp() -> dict[str, list[Assertion]]:
                 orgs = [UNKNOWN_ORG]
 
             text = str(row[i_act]) if i_act is not None and row[i_act] else ""
-            terms = [t.strip().lower() for t in re.split(r"[,;]", text) if t.strip()]
 
             def add(activity: str, state: str):
                 for org in orgs:
@@ -382,20 +382,15 @@ def assertions_dramp() -> dict[str, list[Assertion]]:
                         pmids=pmids,
                     ))
 
-            if any(t.startswith("non-anti") or t.startswith("non anti") for t in terms):
-                add("antibacterial", "negative")
-            elif any("antibacterial" in t or "antimicrobial" in t or "antimrobial" in t
-                     for t in terms):
-                add("antibacterial", "positive")
-            if any("antifungal" in t for t in terms):
-                add("antifungal", "positive")
-            if any("antiviral" in t for t in terms):
-                add("antiviral", "positive")
-            if any("antiprotozoal" in t or "antiparasitic" in t for t in terms):
-                add("antiparasitic", "positive")
+            # Shared, config-driven vocabulary — see src/conflict/dramp_terms.py.
+            # Only asserted states become assertions; `unlabelled` is silence
+            # and must not enter the conflict table.
+            for axis, state in dramp_activity_states(text).items():
+                if state in {"positive", "negative"}:
+                    add(axis, state)
 
             if i_hem is not None:
-                st = classify_freetext(row[i_hem])
+                st = dramp_hemolysis_state(row[i_hem])
                 if st in {"positive", "negative"}:
                     # hemolysis is measured on erythrocytes, not a microbe
                     out[seq].append(Assertion("dramp", "hemolytic", st, UNKNOWN_ORG,

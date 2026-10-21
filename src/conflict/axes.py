@@ -29,7 +29,7 @@ from ..utils.config import load_config
 # Matches first. If a value says "no information/data found", it is unlabelled
 # regardless of what else it contains.
 UNLABELLED_PAT = re.compile(
-    r"no\s+\w*\s*(information|data)\b"
+    r"no\s+(?:\w+\s+){0,3}(information|data)\b"
     r"|not\s+(available|found|included)"
     r"|to\s+be\s+determined",
     re.I,

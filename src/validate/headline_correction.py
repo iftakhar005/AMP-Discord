@@ -44,6 +44,7 @@ from __future__ import annotations
 import json
 import math
 
+from ..conflict.dramp_terms import rule_divergent_reason
 from ..utils.config import REPO_ROOT, resolve_path
 
 OUT = resolve_path("tables")
@@ -74,44 +75,72 @@ def load_type_a_cells() -> dict[str, int]:
 
 
 def measured_precision() -> tuple[int, int, dict] | None:
-    """(tp, n, detail) for the antibacterial positive class, estimated within
-    the antibacterial_positive stratum only. None if labels are not in yet."""
+    """(tp, n, detail) for the antibacterial positive class.
+
+    Restricted twice, and both restrictions matter:
+
+      * to the `antibacterial_positive` stratum, which IS "records the parser
+        calls positive" and whose members are a simple random sample of it, so
+        precision measured there is unbiased;
+      * to records where the labeller and the parser share the same DEFINITION.
+
+    The second restriction is the important one. A labeller who reads DRAMP's
+    bare "Antimicrobial" parent term differently from the configured rule has
+    not caught the parser misreading anything, and that difference is already
+    accounted for by running the analysis with the rule switched off. Counting
+    it here as well would subtract the same records twice.
+
+    It also dominates the number. Pooled, precision reads ~0.57 and looks like
+    an extraction failure; split, extraction is 41/41 on the definition-matched
+    subset while the divergence is 31/31 and purely definitional.
+
+    None if labels are not in yet.
+    """
     vpath = OUT / "dramp_parser_validation.json"
     bpath = LOGS / "dramp_gold_blank.json"
     if not (vpath.exists() and bpath.exists()):
         return None
 
     validation = json.loads(vpath.read_text(encoding="utf-8"))
-    # Guard against a stale report from an earlier schema, or one produced
-    # before the human sheet existed. Either would silently corrupt the
-    # correction, so treat anything unrecognised as "not measured yet".
+    # Reject a stale report from an earlier schema, or one not derived from
+    # human labels. Either would silently corrupt the correction.
     if "human" not in validation.get("ground_truth", ""):
         return None
     if "parser_vs_human" not in validation:
         return None
+
     blank = json.loads(bpath.read_text(encoding="utf-8"))
     stratum_of = {r["dramp_id"]: r["sample_stratum"] for r in blank["records"]}
+    record_of = {r["dramp_id"]: r for r in blank["records"]}
 
-    # Rebuild per-record outcomes for the positive class from the disagreement
-    # list plus the stratum membership: everything in the stratum that is not
-    # listed as a disagreement was scored correct.
     disagree = {
         d["dramp_id"] for d in validation["disagreements"]
         if d["axis"] == "antibacterial" and d["parser"] == "positive"
+        and not d.get("rule_divergent")
     }
-    in_stratum = [rid for rid, s in stratum_of.items()
-                  if s == "antibacterial_positive"]
+    in_stratum = [
+        rid for rid, st in stratum_of.items()
+        if st == "antibacterial_positive"
+        and rule_divergent_reason("antibacterial", record_of[rid]) is None
+    ]
     n = len(in_stratum)
     fp = sum(1 for rid in in_stratum if rid in disagree)
     tp = n - fp
 
-    pooled = validation["parser_vs_human"]["antibacterial"]["per_class"]["positive"]
+    axis_report = validation["parser_vs_human"]["antibacterial"]
+    div = (axis_report.get("rule_divergent") or {}) if isinstance(axis_report, dict) else {}
+
     return tp, n, {
-        "stratum_restricted": {"tp": tp, "fp": fp, "n": n,
+        "estimand": ("precision of the antibacterial positive class on records "
+                     "where labeller and parser share the same definition, "
+                     "within the antibacterial_positive stratum"),
+        "definition_matched": {"tp": tp, "fp": fp, "n": n,
                                "precision": tp / n if n else 0.0},
-        "pooled_over_all_strata_biased": {
-            "tp": pooled["tp"], "fp": pooled["fp"],
-            "precision": pooled["precision"],
+        "rule_divergent_excluded": {
+            "n": div.get("n"),
+            "divergence_rate": div.get("divergence_rate"),
+            "note": ("reported as a finding, never as an error rate; already "
+                     "handled by the rule sensitivity run"),
         },
     }
 
@@ -181,8 +210,9 @@ def main() -> None:
         print("\n" + "-" * 78)
         print("  MEASURED precision, antibacterial positive class")
         print("-" * 78)
-        print(f"    estimated within the antibacterial_positive stratum only")
-        print(f"    (a simple random sample of its 10,343 members)")
+        print("    estimated within the antibacterial_positive stratum, and")
+        print("    restricted to records where labeller and parser share the")
+        print("    same definition (bare-parent-term records excluded)")
         print(f"    tp={tp}  n={n}  precision={p_hat:.4f}")
         print(f"    Wilson 95% CI: [{lo:.4f}, {hi:.4f}]")
         pooled = detail["pooled_over_all_strata_biased"]

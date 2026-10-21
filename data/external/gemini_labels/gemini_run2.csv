@@ -1,0 +1,102 @@
+idx,dramp_id,label_antibacterial,label_hemolytic,note
+1,DRAMP00068,positive,negative,
+2,DRAMP00175,positive,negative,
+3,DRAMP00297,unlabelled,unlabelled,
+4,DRAMP00351,unlabelled,unlabelled,
+5,DRAMP00464,unlabelled,unlabelled,
+6,DRAMP00776,unlabelled,unlabelled,
+7,DRAMP00789,unlabelled,positive,
+8,DRAMP00805,unlabelled,positive,60% lysis at 1.5 uM (>=50%)
+9,DRAMP00842,unlabelled,unlabelled,
+10,DRAMP00926,unlabelled,negative,Antimicrobial only; max 35% lysis (<50%)
+11,DRAMP00958,positive,unlabelled,
+12,DRAMP00963,unlabelled,unlabelled,
+13,DRAMP01006,unlabelled,unlabelled,
+14,DRAMP01196,positive,negative,Listed antibacterial though MIC>200 ug/ml
+15,DRAMP01240,unlabelled,unlabelled,
+16,DRAMP01379,unlabelled,negative,Antimicrobial only; target shows not detectable activity
+17,DRAMP01731,positive,negative,12% lysis at 100 ug/mL (<50%)
+18,DRAMP01789,positive,positive,
+19,DRAMP02044,positive,negative,
+20,DRAMP02067,positive,negative,
+21,DRAMP02071,positive,negative,
+22,DRAMP02170,unlabelled,unlabelled,
+23,DRAMP02374,positive,negative,
+24,DRAMP02497,positive,negative,
+25,DRAMP02517,unlabelled,unlabelled,
+26,DRAMP02560,unlabelled,unlabelled,
+27,DRAMP02568,unlabelled,unlabelled,Antimicrobial listed without specific antibacterial claim
+28,DRAMP02836,positive,unlabelled,
+29,DRAMP02917,unlabelled,unlabelled,Antimicrobial listed without specific antibacterial claim
+30,DRAMP03018,positive,negative,
+31,DRAMP03024,positive,positive,68.2% lysis at 100 uM (>=50%)
+32,DRAMP03217,positive,positive,
+33,DRAMP03236,positive,positive,
+34,DRAMP03286,positive,unlabelled,
+35,DRAMP03385,positive,unlabelled,
+36,DRAMP03563,unlabelled,unlabelled,
+37,DRAMP03741,positive,positive,
+38,DRAMP04119,positive,unlabelled,
+39,DRAMP04146,positive,unlabelled,
+40,DRAMP04530,positive,negative,
+41,DRAMP18144,unlabelled,unlabelled,
+42,DRAMP18149,unlabelled,unlabelled,
+43,DRAMP18298,unlabelled,unlabelled,
+44,DRAMP18319,positive,unlabelled,
+45,DRAMP18493,positive,positive,55-100% lysis at >=25 ug/ml (>=50%)
+46,DRAMP20800,positive,negative,Slight hemolysis (6.65%) at 160 ug/ml (<50%)
+47,DRAMP20836,unlabelled,positive,
+48,DRAMP20840,negative,unlabelled,
+49,DRAMP20847,positive,negative,HC50>500 uM (<50% lysis at 500 uM)
+50,DRAMP20849,positive,negative,HC50>500 uM (<50% lysis at 500 uM)
+51,DRAMP20887,positive,negative,Max 8% lysis at 100 ug/ml (<50%)
+52,DRAMP20947,positive,positive,MHC=1.60 umol/L given
+53,DRAMP21035,positive,negative,Listed antibacterial though MIC>200 ug/ml; <1% lysis
+54,DRAMP21098,positive,positive,MHC10=64 uM (10% lysis potency metric)
+55,DRAMP21110,positive,positive,50-80% lysis at >=50 ug/ml (>=50%)
+56,DRAMP21210,positive,negative,14% lysis at 50 uM (<50%)
+57,DRAMP21401,positive,negative,
+58,DRAMP21612,negative,negative,Non-antimicrobial with bacterial MIC>100 uM; max 1.10% lysis
+59,DRAMP21614,negative,negative,Non-antimicrobial with bacterial MIC>100 uM; max 1.23% lysis
+60,DRAMP21633,positive,negative,0.9% lysis at 50 uM (<50%)
+61,DRAMP21635,positive,negative,1.1% lysis at 50 uM (<50%)
+62,DRAMP29003,negative,unlabelled,Non-Antimicrobial with bacterial MIC>100 ug/mL
+63,DRAMP29006,unlabelled,unlabelled,
+64,DRAMP29068,positive,negative,
+65,DRAMP29076,positive,negative,HC10=180 uM (10% lysis at 180 uM)
+66,DRAMP29086,negative,unlabelled,Non-antimicrobial with bacterial MIC>100 uM
+67,DRAMP29100,positive,negative,25% lysis at 100 uM (<50%)
+68,DRAMP29104,positive,positive,50% lysis at 40.11 uM and 60% at 256 uM
+69,DRAMP29134,positive,positive,
+70,DRAMP30252,unlabelled,unlabelled,
+71,DRAMP30788,unlabelled,unlabelled,
+72,DRAMP30973,unlabelled,unlabelled,
+73,DRAMP31076,unlabelled,unlabelled,
+74,DRAMP31589,unlabelled,unlabelled,Antimicrobial/Anticancer only; no bacterial data
+75,DRAMP31764,unlabelled,negative,IC50>200 uM (<50% lysis at 200 uM)
+76,DRAMP31883,unlabelled,negative,<=10% lysis at 100 ug/ml (<50%)
+77,DRAMP31918,unlabelled,negative,50% hemolysis >64 uM (<50% lysis at 64 uM)
+78,DRAMP31959,unlabelled,negative,
+79,DRAMP31960,unlabelled,negative,
+80,DRAMP31969,unlabelled,negative,
+81,DRAMP31974,unlabelled,negative,
+82,DRAMP32262,unlabelled,negative,RBC IC50 >= 65 uM (unbound/inactive at highest tested)
+83,DRAMP32811,unlabelled,unlabelled,
+84,DRAMP32839,unlabelled,unlabelled,
+85,DRAMP33252,unlabelled,unlabelled,
+86,DRAMP34209,unlabelled,unlabelled,
+87,DRAMP34421,unlabelled,positive,MHC=250 uM given
+88,DRAMP34540,unlabelled,unlabelled,
+89,DRAMP35171,unlabelled,unlabelled,
+90,DRAMP35694,unlabelled,unlabelled,
+91,DRAMP35773,unlabelled,unlabelled,
+92,DRAMP37401,unlabelled,unlabelled,
+93,DRAMP37419,unlabelled,unlabelled,
+94,DRAMP37433,unlabelled,positive,
+95,DRAMP37473,unlabelled,unlabelled,
+96,DRAMP37536,unlabelled,unlabelled,
+97,DRAMP37585,unlabelled,unlabelled,
+98,DRAMP37623,unlabelled,unlabelled,
+99,DRAMP37633,unlabelled,unlabelled,
+100,DRAMP37954,unlabelled,unlabelled,
+101,DRAMP37996,unlabelled,unlabelled,
