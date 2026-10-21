@@ -221,3 +221,149 @@ def rule_divergent_reason(axis: str, record: dict) -> str | None:
     # definitional there: a disagreement is an extraction error until a rule
     # is written down and recorded in config.
     return None
+
+
+# ---------------------------------------------------------------------------
+# Cytotoxicity column
+# ---------------------------------------------------------------------------
+# Pinned BEFORE labelling, unlike the antibacterial rule, so that a
+# definitional dispute cannot masquerade as parser error the way it did there.
+#
+# Four things make this field harder than hemolysis, and each was found by
+# testing against real records rather than by reading the code:
+#
+#   * Viability is INVERTED. "cell viability 93.7%" means the cells lived.
+#   * One cell lists several readings at once, so precedence must be declared.
+#   * Values live INSIDE parentheses here - "U251(IC50=44.49ug/mL)" - so the
+#     parenthetical stripping used on the hemolysis field would delete the
+#     data. Only parentheticals containing no digits are stripped.
+#   * "viability decreased by 5%" is a LOSS of 5%, i.e. 95% viability, so a
+#     decrease phrase flips the percentages back to a death reading.
+
+CYTOTOXIC_POSITIVE_PCT = float(_TH["cytotoxic_positive_pct"])
+VIABILITY_IS_INVERTED = bool(_TH["viability_is_inverted"])
+POTENCY_NEEDS_SEPARATOR = bool(_TH["potency_requires_value_separator"])
+CYTOTOXIC_PRECEDENCE = list(_TH["cytotoxic_rule_precedence"])
+
+
+def _safe_float(v):
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
+# DRAMP negations here are far more varied than on the hemolysis axis, and
+# include a recurring "cytoxicity" misspelling, hence cyto(?:toxic|xic).
+_CYTO_NEGATION = re.compile(
+    r"\bnon[-\s]?(?:toxic|cyto(?:toxic|xic))"
+    r"|\bnot\s+cyto(?:toxic|xic)"
+    r"|\bnot\s+active\s+up\s+to"
+    r"|\bno\s+(?:\w+\s+){0,3}?cyto(?:toxic|xic)"
+    r"|\bno\s+(?:detectable|significant|apparent|discernable|discernible|obvious)"
+    r"\s+(?:\w+\s+){0,2}?(?:toxic|cyto(?:toxic|xic))"
+    r"|\bno\s+(?:toxicity|cytotoxicity)\b"
+    r"|\bno\s+effect\s+on\s+(?:the\s+)?(?:viabilit|proliferat|growth)"
+    r"|\b(?:did|does|was|were)\s+not\s+(?:\w+\s+){0,3}?"
+    r"(?:cyto(?:toxic|xic)|toxic|permeabili|affect|reduce|inhibit|exhibit)"
+    r"|\blittle\s+(?:to\s+no\s+)?(?:effect|cyto(?:toxic|xic)|toxicity)"
+    r"|\bharmless\b|\bbiocompatible\b",
+    re.I,
+)
+
+_SEP = r"\s*[=:]\s*" if POTENCY_NEEDS_SEPARATOR else r"\s*[=:]?\s*"
+_NUMERIC_50 = re.compile(r"\b(?:IC|CC|LC|LD|GI|TC|EC)50\b" + _SEP + r"[\d.]", re.I)
+_BOUNDED_50 = re.compile(
+    r"\b(?:IC|CC|LC|LD|GI|TC|EC)50\b\s*[><\u2265]\s*=?\s*[\d.]", re.I)
+# The separator requirement is what stops the peptide NAME "TC19" in
+# "Up to 40 uM TC19 did not permeabilize..." being read as a TC-19 endpoint.
+_SUB_50 = re.compile(
+    r"\b(?:IC|CC|LC|LD|GI|TC|EC)(\d{1,2})\b" + _SEP + r"[\d.]", re.I)
+
+_ANY_PCT = re.compile(r"([\d.]+)\s*%")
+_VIAB_CTX = re.compile(r"viabilit|surviv|alive|living|proliferat", re.I)
+_DEATH_CTX = re.compile(
+    r"death|dead|kill|lysis|lysed|cyto(?:toxic|xic)|inhibition|hemoly", re.I)
+# "viability was decreased by 5%" is a loss, not a level.
+_DECREASE = re.compile(r"decreas|reduc|lower|drop|loss|declin", re.I)
+
+
+def _strip_empty_parens(text: str) -> str:
+    """Remove only parentheticals that carry no digits.
+
+    "MHC (minimal hemolytic concentration) = 250 uM" loses a useless gloss,
+    while "U251(IC50=44.49ug/mL)" keeps its value.
+    """
+    return re.sub(r"\((?=[^()]*\))(?![^()]*\d)[^()]*\)", " ", text)
+
+
+def dramp_cytotoxicity_state(text: str | None) -> str:
+    """Classify DRAMP free-text Cytotoxicity.
+
+    Precedence is config-declared (`cytotoxic_rule_precedence`) because one
+    cell can hold several readings at once, e.g.
+    "Vero E6: CC10=0.36 nM, CC50=1.99 nM; hACE2-293T: CC50>200 nM".
+    """
+    if text is None:
+        return "unlabelled"
+    s = str(text).strip()
+    if not s:
+        return "unlabelled"
+    flat = _strip_empty_parens(s)
+    pcts = [v for v in (_safe_float(x) for x in _ANY_PCT.findall(s))
+            if v is not None]
+
+    for rule in CYTOTOXIC_PRECEDENCE:
+        if rule == "no_information":
+            # Checked first and never overridden: an absence of information is
+            # not an absence of toxicity.
+            if UNLABELLED_PAT.search(s):
+                return "unlabelled"
+
+        elif rule == "explicit_negation":
+            if _CYTO_NEGATION.search(s) or NEGATIVE_PAT.search(s):
+                return "negative"
+
+        elif rule == "numeric_50_endpoint":
+            if _NUMERIC_50.search(flat):
+                return "positive"
+
+        elif rule == "bounded_50_endpoint":
+            if _BOUNDED_50.search(flat):
+                return "negative"
+
+        elif rule == "death_percentage":
+            if not pcts:
+                continue
+            # A decrease phrase makes the numbers a LOSS of viability, which is
+            # a death reading however the sentence is framed.
+            if _DECREASE.search(s) and _VIAB_CTX.search(s):
+                return ("positive" if max(pcts) >= CYTOTOXIC_POSITIVE_PCT
+                        else "negative")
+            if _DEATH_CTX.search(s) and not _VIAB_CTX.search(s):
+                return ("positive" if max(pcts) >= CYTOTOXIC_POSITIVE_PCT
+                        else "negative")
+
+        elif rule == "viability_percentage":
+            if not pcts or not _VIAB_CTX.search(s):
+                continue
+            if not VIABILITY_IS_INVERTED:
+                return "positive"
+            # Every percentage in the cell is a viability level, so the LOWEST
+            # is the worst the cells fared and it decides.
+            return ("positive" if min(pcts) <= 100.0 - CYTOTOXIC_POSITIVE_PCT
+                    else "negative")
+
+        elif rule == "sub_threshold_potency":
+            m = _SUB_50.search(flat)
+            if m:
+                endpoint = _safe_float(m.group(1))
+                if endpoint is not None and endpoint < CYTOTOXIC_POSITIVE_PCT:
+                    return ("positive" if SUB_THRESHOLD_POTENCY_IS_POSITIVE
+                            else "negative")
+                return "positive"
+
+        elif rule == "unlabelled":
+            return "unlabelled"
+
+    return "unlabelled"

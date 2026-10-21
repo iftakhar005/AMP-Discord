@@ -27,6 +27,7 @@ from collections import Counter, defaultdict
 
 import openpyxl
 
+from ..utils.provenance import stamped
 from ..utils.config import REPO_ROOT, resolve_path
 from .axes import activity_state, target_axis
 from .typed_conflicts import (
@@ -151,7 +152,7 @@ def main() -> None:
     }
     out_path = OUT / "dbamp_self_contradiction.json"
     with open(out_path, "w", encoding="utf-8") as fh:
-        json.dump(report, fh, indent=2, ensure_ascii=False)
+        json.dump(stamped(report), fh, indent=2, ensure_ascii=False)
     print(f"\n  full report -> {out_path.relative_to(REPO_ROOT)}")
 
 

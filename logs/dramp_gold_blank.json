@@ -1,12 +1,12 @@
 {
   "seed": 20260827,
   "population_strata_sizes": {
-    "antibacterial_positive": 10343,
-    "hemolytic_negative": 194,
-    "cytotoxic_positive": 1313,
-    "hemolytic_positive": 2129,
-    "cytotoxic_negative": 219,
-    "antibacterial_unlabelled": 774,
+    "antibacterial_positive": 10346,
+    "hemolytic_negative": 1382,
+    "cytotoxic_negative": 699,
+    "cytotoxic_positive": 693,
+    "hemolytic_positive": 662,
+    "antibacterial_unlabelled": 771,
     "antibacterial_negative": 6
   },
   "target_per_stratum": {
@@ -1925,5 +1925,32 @@
       "gold_cytotoxic": null,
       "note": ""
     }
-  ]
+  ],
+  "population_strata_sizes_at_draw": {
+    "antibacterial_positive": 10343,
+    "hemolytic_negative": 194,
+    "cytotoxic_positive": 1313,
+    "hemolytic_positive": 2129,
+    "cytotoxic_negative": 219,
+    "antibacterial_unlabelled": 774,
+    "antibacterial_negative": 6
+  },
+  "realised_coverage_under_pinned_rules": {
+    "antibacterial": {
+      "positive": 102,
+      "unlabelled": 28,
+      "negative": 6
+    },
+    "hemolytic": {
+      "negative": 43,
+      "unlabelled": 76,
+      "positive": 17
+    },
+    "cytotoxic": {
+      "unlabelled": 82,
+      "positive": 18,
+      "negative": 36
+    }
+  },
+  "membership_note": "Records were selected under the pre-freeze labelling rules. Membership is deliberately unchanged so that labels already collected stay valid; a redraw retains only 7 of 136. The per-stratum simple-random-sample argument is therefore exact for the strata as drawn and approximate for the strata as now defined."
 }

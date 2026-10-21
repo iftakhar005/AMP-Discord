@@ -45,6 +45,7 @@ import json
 import math
 
 from ..conflict.dramp_terms import rule_divergent_reason
+from ..utils.provenance import stamped
 from ..utils.config import REPO_ROOT, resolve_path
 
 OUT = resolve_path("tables")
@@ -247,7 +248,7 @@ def main() -> None:
 
     path = OUT / "headline_correction.json"
     with open(path, "w", encoding="utf-8") as fh:
-        json.dump(out, fh, indent=2)
+        json.dump(stamped(out), fh, indent=2)
     print(f"\n  report -> {path.relative_to(REPO_ROOT)}")
 
 

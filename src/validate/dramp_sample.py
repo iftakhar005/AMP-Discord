@@ -27,7 +27,7 @@ from __future__ import annotations
 
 import json
 import random
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 import openpyxl
 
@@ -49,6 +49,94 @@ TARGET_PER_STRATUM = {
     "cytotoxic_negative": 20,
     "cytotoxic_positive": 15,
 }
+
+
+def reannotate() -> None:
+    """Refresh the recorded strata and population sizes WITHOUT redrawing.
+
+    Needed because the labelling rules were pinned after the sample was drawn.
+    Re-drawing would be statistically tidier but would discard labels already
+    collected on 101 of the records: only 7 of 136 survive a redraw, because
+    the strata populations moved (hemolytic_negative went 194 -> 1,503), so the
+    RNG draws from different pools.
+
+    Keeping the membership is sound here because the realised coverage under
+    the pinned rules is usable on every class: antibacterial negative sits at
+    5 of the 6 that exist in all of DRAMP, which is near-complete enumeration
+    rather than a thin draw.
+
+    The cost is recorded honestly in the file: records entered the sample under
+    the pre-freeze rules, so the per-stratum simple-random-sample argument is
+    exact for the strata as they were and approximate for the strata as they
+    now are.
+    """
+    from ..probe.negative_labels import load_dramp
+
+    cfg = load_config()["strata"]["dramp"]
+    files = {"general": "general_amps.xlsx", "clinical": "clinical_amps.xlsx"}
+
+    blank = json.loads((LOGS / "dramp_gold_blank.json").read_text(encoding="utf-8"))
+    members = [r["dramp_id"] for r in blank["records"]]
+
+    seq_to_id: dict[str, str] = {}
+    for stratum in cfg["primary"]:
+        path = RAW / "dramp" / files[stratum]
+        if not path.exists():
+            continue
+        wb = openpyxl.load_workbook(path, read_only=True)
+        ws = wb[wb.sheetnames[0]]
+        it = ws.iter_rows(values_only=True)
+        header = list(next(it))
+        i_id, i_seq = header.index("DRAMP_ID"), header.index("Sequence")
+        for row in it:
+            if row[i_id] and row[i_seq]:
+                seq_to_id.setdefault(str(row[i_seq]).strip(), str(row[i_id]).strip())
+        wb.close()
+
+    parsed = load_dramp()
+    verdicts: dict[str, dict] = {}
+    for stratum in cfg["primary"]:
+        for seq, states in parsed.get(stratum, {}).get("records", {}).items():
+            rid = seq_to_id.get(seq)
+            if rid:
+                verdicts[rid] = states
+
+    buckets: dict[str, list[str]] = defaultdict(list)
+    for rid, states in verdicts.items():
+        for axis in ("antibacterial", "hemolytic", "cytotoxic"):
+            st = states.get(axis)
+            if st in {"positive", "negative"} or (
+                    axis == "antibacterial" and st == "unlabelled"):
+                buckets[f"{axis}_{st}"].append(rid)
+
+    realised: dict[str, Counter] = {ax: Counter() for ax in
+                                    ("antibacterial", "hemolytic", "cytotoxic")}
+    for rid in members:
+        for ax in realised:
+            realised[ax][verdicts.get(rid, {}).get(ax, "unlabelled")] += 1
+
+    blank["population_strata_sizes_at_draw"] = blank["population_strata_sizes"]
+    blank["population_strata_sizes"] = {k: len(v) for k, v in buckets.items()}
+    blank["realised_coverage_under_pinned_rules"] = {
+        ax: dict(c) for ax, c in realised.items()}
+    blank["membership_note"] = (
+        "Records were selected under the pre-freeze labelling rules. Membership "
+        "is deliberately unchanged so that labels already collected stay valid; "
+        "a redraw retains only 7 of 136. The per-stratum simple-random-sample "
+        "argument is therefore exact for the strata as drawn and approximate "
+        "for the strata as now defined."
+    )
+    with open(LOGS / "dramp_gold_blank.json", "w", encoding="utf-8") as fh:
+        json.dump(blank, fh, indent=2, ensure_ascii=False)
+
+    print("re-annotated without redrawing. population strata under pinned rules:")
+    for k, v in sorted(blank["population_strata_sizes"].items()):
+        was = blank["population_strata_sizes_at_draw"].get(k)
+        mark = "" if was == v else f"   (was {was:,})" if was else "   (new)"
+        print(f"  {k:<28} {v:>7,}{mark}")
+    print("\nrealised coverage of the sample under the pinned rules:")
+    for ax, c in blank["realised_coverage_under_pinned_rules"].items():
+        print(f"  {ax:<16} {dict(c)}")
 
 
 def main() -> None:
@@ -162,4 +250,8 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    if "--reannotate" in sys.argv:
+        reannotate()
+    else:
+        main()

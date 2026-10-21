@@ -10,6 +10,20 @@ That rule is not a detail. It decides the label on thousands of records, and
 645 of 846 Type A contradictions are DRAMP(+) vs DBAASP(-). So this runs the
 whole conflict analysis under both readings and reports them side by side.
 
+NEITHER READING IS TREATED AS CORRECT. They answer different questions:
+
+  broad   "What happens when practitioners pool these databases the way the
+          field actually does?" A pipeline that ingests DRAMP and takes its
+          activity terms at face value treats bare "Antimicrobial" as an AMP
+          label, so this describes the dataset people really train on.
+
+  strict  "Did DRAMP assert antibacterial activity?" The conservative question
+          about the record itself: only an explicit antibacterial or anti-Gram
+          term counts.
+
+The strict reading is narrower, not truer. Reporting it alone would understate
+what pooling does to a training set, which is the thing the paper is about.
+
 It also counts the records directly: how many of the Type A contradictions rest
 on DRAMP evidence that is nothing but the bare parent term.
 
@@ -24,6 +38,7 @@ from collections import Counter
 
 import openpyxl
 
+from ..utils.provenance import stamped
 from ..utils.config import REPO_ROOT, load_config, resolve_path
 
 RAW = resolve_path("raw")
@@ -127,9 +142,17 @@ def main() -> None:
     print("=" * 78)
     print('SENSITIVITY — does bare "Antimicrobial" assert antibacterial activity?')
     print("=" * 78)
-    print("\n  The rule that produced all 31 antibacterial labelling")
+    print()
+    print("  The rule that produced all 31 antibacterial labelling")
     print("  disagreements between two independent labellers (kappa 0.47),")
     print("  against hemolysis agreement of kappa 0.97 on the same records.")
+    print()
+    print("  Neither reading is the correct one; they answer different")
+    print("  questions, and both are reported:")
+    print("    broad  = what pooling these databases actually produces,")
+    print("             which is what practitioners train on")
+    print("    strict = whether DRAMP asserted antibacterial activity,")
+    print("             answered conservatively about the record itself")
 
     bare = count_bare_only_dependence()
     print(f"\n  DRAMP primary records whose ONLY antibacterial evidence is the")
@@ -141,7 +164,9 @@ def main() -> None:
     print("\n" + "=" * 78)
     print("  SIDE BY SIDE")
     print("=" * 78)
-    print(f"\n  {'':<34}{'broad (ON)':>14}{'strict (OFF)':>14}{'delta':>10}")
+    print()
+    print("  broad  = as the field pools it     strict = as DRAMP asserts it")
+    print(f"  {'':<34}{'broad':>14}{'strict':>14}{'delta':>10}")
     rows = [
         ("sequences in >=2 sources", "sequences_in_2plus_sources", None),
         ("Type A contradictions", "type_a_total", None),
@@ -177,7 +202,14 @@ def main() -> None:
     asked_on = on["type_a_by_pair"].get("dramp(+) vs dbaasp(-)", 0)
     asked_off = off["type_a_by_pair"].get("dramp(+) vs dbaasp(-)", 0)
     lost = asked_on - asked_off
-    print(f"\n  THE ASKED NUMBER — DRAMP(+) vs DBAASP(-) in Type A:")
+    print()
+    print("  Type B is where the reading matters: it roughly halves. That is")
+    print("  the label-abstraction finding, and it is a statement about pooled")
+    print("  datasets, so the broad figure is the relevant one for that claim")
+    print("  while the strict figure bounds how much of it rests on DRAMP's")
+    print("  parent term rather than on an explicit assertion.")
+    print()
+    print("  THE ASKED NUMBER — DRAMP(+) vs DBAASP(-) in Type A:")
     print(f"    broad reading  : {asked_on:,}")
     print(f"    strict reading : {asked_off:,}")
     print(f"    rests on the bare parent term alone: {lost:,} "
@@ -185,6 +217,15 @@ def main() -> None:
 
     out = {
         "rule": "dramp_activity_terms.bare_antimicrobial_is_antibacterial",
+        "framing": {
+            "neither_reading_is_default": True,
+            "broad": ("what happens when practitioners pool these databases as "
+                      "the field actually does"),
+            "strict": "did DRAMP assert antibacterial activity",
+            "note": ("the strict reading is narrower, not truer; Type B is the "
+                     "figure sensitive to the choice and it is a claim about "
+                     "pooled datasets"),
+        },
         "bare_term_records": bare,
         "broad_reading_true": on,
         "strict_reading_false": off,
@@ -197,7 +238,7 @@ def main() -> None:
     }
     path = OUT / "bare_antimicrobial_sensitivity.json"
     with open(path, "w", encoding="utf-8") as fh:
-        json.dump(out, fh, indent=2)
+        json.dump(stamped(out), fh, indent=2)
     print(f"\n  report -> {path.relative_to(REPO_ROOT)}")
     print("  config.yaml on disk was NOT modified by this run.")
 

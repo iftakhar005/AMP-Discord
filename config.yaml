@@ -6,6 +6,46 @@
 # Source URLs were verified live on 2026-08-16. See `verified_on` per source.
 # ---------------------------------------------------------------------------
 
+# ---------------------------------------------------------------------------
+# REFERENCE CONFIGURATION
+#
+# Frozen 2026-10-21 and tagged in git. Every number in the paper must come from
+# this configuration and this commit.
+#
+# The reason this exists: the Type A count moved from 846 to 861 with no change
+# to the data, purely because the DRAMP parsing rules improved. Nothing in the
+# output files said which rules produced which number. Two figures from two
+# pipelines is how a result becomes unreproducible, so the configuration is now
+# hashed, the hash is recorded here, and every report carries a provenance
+# block naming the config id, the config hash and the commit. If the live hash
+# does not match `sha256` below, reports mark themselves `config_dirty` and
+# their figures are not the reference figures.
+#
+# sha256 is of this file with the field itself blanked, so the hash is stable
+# under its own insertion. Recompute with:
+#   .venv\Scripts\python.exe -m src.utils.freeze_config --verify
+# ---------------------------------------------------------------------------
+reference_configuration:
+  id: "amp-discord-ref-1"
+  frozen_on: "2026-10-21"
+  git_tag: "config/ref-1"
+  sha256: "27d3872e00480bc4a8fc0406125515bebe267edcd92ee1affded20f894ed6021"
+  covers:
+    - "DRAMP activity vocabulary and the bare-Antimicrobial switch"
+    - "hemolysis thresholds and the two pinned edge cases"
+    - "cytotoxicity thresholds, viability inversion and rule precedence"
+    - "negative-assertion concentration floors"
+    - "conflict typing and organism match level"
+  deferred_and_NOT_in_this_configuration:
+    - "organism-to-axis genus table: fungi are currently misfiled as bacteria
+       for 4,714 of 160,128 antibacterial-axis rows (2.94%). Deliberately
+       deferred until after parser scoring so the parser does not change while
+       labels are being collected."
+    - "cytotoxic assertions are NOT emitted into the conflict table. The rules
+       above classify the axis for scoring purposes only; adding it to the
+       conflict analysis would move the counts and so waits for a later,
+       separately tagged configuration."
+
 paths:
   raw: data/raw
   interim: data/interim
@@ -236,6 +276,53 @@ thresholds:
   # Affects DRAMP32262.
   geq_bound_is_negative: true
 
+  # --- Cytotoxic axis, pinned 2026-10-21 BEFORE any labelling --------------
+  # Pinned in advance deliberately. The antibacterial axis was labelled before
+  # its rule was written down, and the result was that 31 of 72 parser
+  # positives turned out to be a definitional dispute rather than an
+  # extraction error, which made pooled precision (0.57) meaningless. Writing
+  # the cytotoxic rules down first is what stops that repeating here.
+  #
+  # Percent of cells killed at or above which a peptide is called cytotoxic.
+  # Mirrors hemolysis_positive_pct so the two toxicity axes are not judged on
+  # different scales.
+  cytotoxic_positive_pct: 50.0
+
+  # VIABILITY AND SURVIVAL ARE INVERTED. "cell viability 93.7%" means the cells
+  # LIVED, so the peptide is NOT cytotoxic. The parser previously read any
+  # populated cytotoxicity field as positive, which scored
+  # "cell viability 93.7%, 90.1%" and "cell death rate is 3% and 5%" as
+  # cytotoxic. Both are non-toxic readings.
+  #   positive requires viability <= (100 - cytotoxic_positive_pct)
+  viability_is_inverted: true
+
+  # Precedence, applied strictly in this order. It has to be stated because a
+  # single cell can carry several readings at once, e.g.
+  # "Vero E6 cells: CC10=0.36 nM, CC50=1.99 nM; hACE2-293T: CC50>200 nM".
+  #   1 no-information phrasing            -> unlabelled, and nothing overrides it
+  #   2 explicit negation phrasing         -> negative
+  #   3 numeric 50-endpoint potency        -> positive  (a measured value is the
+  #                                          strongest evidence present)
+  #   4 bounded 50-endpoint (">X", ">=X")  -> negative  (endpoint never reached)
+  #   5 death / kill / lysis percentage    -> max >= threshold ? positive : negative
+  #   6 viability / survival percentage    -> min <= 100-threshold ? positive : negative
+  #   7 sub-threshold potency only (IC10)  -> follows sub_threshold_potency_is_positive
+  #   8 otherwise                          -> unlabelled
+  cytotoxic_rule_precedence:
+    - no_information
+    - explicit_negation
+    - numeric_50_endpoint
+    - bounded_50_endpoint
+    - death_percentage
+    - viability_percentage
+    - sub_threshold_potency
+    - unlabelled
+
+  # A potency token only counts when an "=", ":" or bound actually follows it.
+  # Without this, the peptide NAME "TC19" in "Up to 40 uM TC19 did not
+  # permeabilize human fibroblasts" is read as a TC-19 potency endpoint.
+  potency_requires_value_separator: true
+
 # ---------------------------------------------------------------------------
 # DRAMP activity vocabulary. The Activity column is a comma-separated list of
 # curator terms, and how broadly they are read decides thousands of labels.
@@ -254,8 +341,26 @@ dramp_activity_terms:
   #
   # This is not a detail. Two independent labellers agreed on hemolysis
   # (kappa 0.97) and disagreed on antibacterial (kappa 0.47), and every one of
-  # the 31 disagreements was this single rule. The paper reports BOTH settings;
-  # see notes/sensitivity_bare_antimicrobial.md.
+  # the 31 disagreements was this single rule.
+  #
+  # NEITHER READING IS THE CORRECT ONE. They answer different questions, and
+  # the paper reports both under that framing rather than picking a winner:
+  #
+  #   broad (true)   "What happens when practitioners pool these databases the
+  #                  way the field actually does?" A pipeline that ingests
+  #                  DRAMP and takes its activity terms at face value treats
+  #                  bare "Antimicrobial" as an AMP label, so the broad reading
+  #                  describes the dataset people really build and train on.
+  #
+  #   strict (false) "Did DRAMP assert antibacterial activity?" This is the
+  #                  question about the record itself, answered conservatively:
+  #                  only an explicit antibacterial or anti-Gram term counts.
+  #
+  # The distinction matters most for Type B, which halves between the two
+  # (576 -> 297 sequences) while Type A barely moves (861 -> 856). Reporting
+  # only the strict figure would understate what pooling actually does to a
+  # training set; reporting only the broad figure would overstate what DRAMP
+  # claims. Both, labelled by the question each answers.
   bare_antimicrobial_is_antibacterial: true
 
   # Terms that assert antibacterial activity explicitly.

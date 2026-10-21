@@ -34,6 +34,7 @@ from collections import Counter
 import openpyxl
 
 from ..conflict.dramp_terms import rule_divergent_reason
+from ..utils.provenance import stamped
 from ..utils.config import REPO_ROOT, load_config, resolve_path
 
 RAW = resolve_path("raw")
@@ -369,7 +370,7 @@ def main() -> None:
     }
     path = OUT / "dramp_parser_validation.json"
     with open(path, "w", encoding="utf-8") as fh:
-        json.dump(report, fh, indent=2, ensure_ascii=False)
+        json.dump(stamped(report), fh, indent=2, ensure_ascii=False)
     print()
     print(f"  full report -> {path.relative_to(REPO_ROOT)}")
 

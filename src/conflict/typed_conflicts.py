@@ -42,6 +42,7 @@ from pathlib import Path
 
 import openpyxl
 
+from ..utils.provenance import stamped
 from ..utils.config import REPO_ROOT, load_config, resolve_path
 from .axes import (
     BACTERIAL_MEASURES,
@@ -671,7 +672,7 @@ def main() -> None:
     }
     out_path = OUT / "typed_conflicts.json"
     with open(out_path, "w", encoding="utf-8") as fh:
-        json.dump(report, fh, indent=2, ensure_ascii=False)
+        json.dump(stamped(report), fh, indent=2, ensure_ascii=False)
     print(f"\n  full report -> {out_path.relative_to(REPO_ROOT)}")
 
     detail = RAW / "dbaasp" / "peptides_detail.jsonl"
