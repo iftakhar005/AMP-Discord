@@ -58,9 +58,76 @@ GUIDANCE = [
 ]
 
 
+ORIGINAL_STRATA = {
+    "antibacterial_positive", "antibacterial_negative", "antibacterial_unlabelled",
+    "hemolytic_negative", "hemolytic_positive",
+}
+
+
+def write_sheet(path, records, columns, guidance, start_idx_map):
+    with open(path, "w", encoding="utf-8-sig", newline="") as fh:
+        for line in guidance:
+            fh.write(line + chr(10))
+        writer = csv.DictWriter(fh, fieldnames=columns, quoting=csv.QUOTE_ALL)
+        writer.writeheader()
+        for rec in records:
+            row = {c: "" for c in columns}
+            row["idx"] = start_idx_map[rec["dramp_id"]]
+            row["dramp_id"] = rec["dramp_id"]
+            for c in ("activity_raw", "hemolytic_raw", "cytotoxicity_raw",
+                      "target_organism_raw", "sequence"):
+                if c in columns:
+                    row[c] = rec[c]
+            writer.writerow(row)
+    return len(records)
+
+
 def main() -> None:
     blank = json.loads((LOGS / "dramp_gold_blank.json").read_text(encoding="utf-8"))
     records = blank["records"]
+    # Stable row numbers: idx is assigned over the FULL 136-record sample, so a
+    # row keeps the same number whichever sheet it appears in. Scoring keys on
+    # dramp_id regardless, but matching numbers make the sheets comparable by eye.
+    idx_map = {r["dramp_id"]: i for i, r in enumerate(records, start=1)}
+
+    new35 = [r for r in records if r["sample_stratum"] not in ORIGINAL_STRATA]
+    orig101 = [r for r in records if r["sample_stratum"] in ORIGINAL_STRATA]
+
+    # Sheet A: the records added after the first 101. All three axes blank.
+    n_a = write_sheet(
+        LOGS / "dramp_label_sheet_new35.csv", new35, COLUMNS,
+        GUIDANCE + [
+            "#",
+            f"# This sheet holds only the {len(new35)} records added after the first 101,",
+            "# drawn from the cytotoxic strata. All three axes need labelling.",
+        ], idx_map)
+
+    # Sheet B: cytotoxic only, for the records already labelled on two axes.
+    cyto_cols = ["idx", "dramp_id", "label_cytotoxic", "note",
+                 "cytotoxicity_raw", "activity_raw", "sequence"]
+    n_b = write_sheet(
+        LOGS / "dramp_label_sheet_cytotoxic101.csv", orig101, cyto_cols,
+        [
+            "# DRAMP parser validation - cytotoxic axis only",
+            f"# The {len(orig101)} records already labelled for antibacterial and",
+            "# hemolytic. Only label_cytotoxic is needed here.",
+            "# Allowed values: positive | negative | unlabelled",
+            "#",
+            "#   positive   = DRAMP asserts cytotoxicity",
+            "#   negative   = DRAMP asserts cytotoxicity is ABSENT",
+            "#   unlabelled = DRAMP says nothing, or only that no information was found",
+            "#",
+            "# Cytotoxicity is usually a viability or death-rate percentage against a",
+            "# named cell line. Judge from the number, not from the field being",
+            "# populated: 'cell viability 93.7%' is NOT cytotoxic, and 'cell death",
+            "# rate 3%' is not either.",
+            "#",
+            "# activity_raw is included for context only; do not label it here.",
+        ], idx_map)
+
+    print(f"wrote {n_a} rows -> logs/dramp_label_sheet_new35.csv  (3 axes)")
+    print(f"wrote {n_b} rows -> logs/dramp_label_sheet_cytotoxic101.csv  (cytotoxic only)")
+    print("no parser verdicts and no agent labels are present in either file")
 
     path = LOGS / "dramp_label_sheet.csv"
     with open(path, "w", encoding="utf-8-sig", newline="") as fh:

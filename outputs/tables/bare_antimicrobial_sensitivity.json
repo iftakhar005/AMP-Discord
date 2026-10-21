@@ -1,0 +1,82 @@
+{
+  "rule": "dramp_activity_terms.bare_antimicrobial_is_antibacterial",
+  "bare_term_records": {
+    "dramp_sequences_with_bare_term_only": 6233,
+    "sampled_type_a_examples_affected": "2/12"
+  },
+  "broad_reading_true": {
+    "rule_enabled": true,
+    "sequences_in_2plus_sources": 16011,
+    "by_kind": {
+      "U_undetermined": 1654,
+      "A_same_organism": 861,
+      "B_different_organism": 596
+    },
+    "distinct_sequences_by_kind": {
+      "U_undetermined": 1499,
+      "A_same_organism": 745,
+      "B_different_organism": 576
+    },
+    "rates_pct_of_shared": {
+      "A_same_organism": 4.65305102741865,
+      "B_different_organism": 3.5975267003934794,
+      "U_undetermined": 9.362313409530948
+    },
+    "type_a_total": 861,
+    "type_a_by_pair": {
+      "dramp(+) vs dbaasp(-)": 654,
+      "dramp(+) vs dbamp(-)": 48,
+      "dbamp(+) vs dbaasp(-)": 136,
+      "dbaasp(+) vs dbamp(-)": 23
+    },
+    "type_a_same_paper": 488,
+    "type_a_both_cited": 644,
+    "type_a_by_activity": {
+      "antibacterial": 614,
+      "antifungal": 184,
+      "antiviral": 53,
+      "antiparasitic": 10
+    }
+  },
+  "strict_reading_false": {
+    "rule_enabled": false,
+    "sequences_in_2plus_sources": 15660,
+    "by_kind": {
+      "U_undetermined": 1433,
+      "A_same_organism": 856,
+      "B_different_organism": 310
+    },
+    "distinct_sequences_by_kind": {
+      "U_undetermined": 1293,
+      "A_same_organism": 743,
+      "B_different_organism": 297
+    },
+    "rates_pct_of_shared": {
+      "A_same_organism": 4.744572158365261,
+      "B_different_organism": 1.896551724137931,
+      "U_undetermined": 8.256704980842912
+    },
+    "type_a_total": 856,
+    "type_a_by_pair": {
+      "dramp(+) vs dbaasp(-)": 653,
+      "dramp(+) vs dbamp(-)": 44,
+      "dbamp(+) vs dbaasp(-)": 136,
+      "dbaasp(+) vs dbamp(-)": 23
+    },
+    "type_a_same_paper": 487,
+    "type_a_both_cited": 643,
+    "type_a_by_activity": {
+      "antibacterial": 609,
+      "antifungal": 184,
+      "antiviral": 53,
+      "antiparasitic": 10
+    }
+  },
+  "asked_cell": {
+    "broad": 654,
+    "strict": 653,
+    "dependent_on_bare_term": 1,
+    "pct_of_cell": 0.1529051987767584
+  },
+  "config_on_disk_unchanged": true
+}
