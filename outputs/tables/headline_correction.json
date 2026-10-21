@@ -1,0 +1,83 @@
+{
+  "status": "awaiting_human_labels",
+  "type_a_by_cell": {
+    "dramp(+) vs dbaasp(-)": 645,
+    "dramp(+) vs dbamp(-)": 46,
+    "dbamp(+) vs dbaasp(-)": 132,
+    "dbaasp(+) vs dbamp(-)": 23
+  },
+  "type_a_total": 846,
+  "dramp_dependent": 691,
+  "curve": [
+    {
+      "precision": 1.0,
+      "type_a_total": 846,
+      "dramp_positive_cells": 691,
+      "unaffected_cells": 155,
+      "asked_cell_645": 645,
+      "asked_cell_surviving": 645.0,
+      "affected_surviving": 691.0,
+      "type_a_surviving": 846.0
+    },
+    {
+      "precision": 0.98,
+      "type_a_total": 846,
+      "dramp_positive_cells": 691,
+      "unaffected_cells": 155,
+      "asked_cell_645": 645,
+      "asked_cell_surviving": 632.1,
+      "affected_surviving": 677.18,
+      "type_a_surviving": 832.18
+    },
+    {
+      "precision": 0.95,
+      "type_a_total": 846,
+      "dramp_positive_cells": 691,
+      "unaffected_cells": 155,
+      "asked_cell_645": 645,
+      "asked_cell_surviving": 612.75,
+      "affected_surviving": 656.4499999999999,
+      "type_a_surviving": 811.4499999999999
+    },
+    {
+      "precision": 0.9,
+      "type_a_total": 846,
+      "dramp_positive_cells": 691,
+      "unaffected_cells": 155,
+      "asked_cell_645": 645,
+      "asked_cell_surviving": 580.5,
+      "affected_surviving": 621.9,
+      "type_a_surviving": 776.9
+    },
+    {
+      "precision": 0.85,
+      "type_a_total": 846,
+      "dramp_positive_cells": 691,
+      "unaffected_cells": 155,
+      "asked_cell_645": 645,
+      "asked_cell_surviving": 548.25,
+      "affected_surviving": 587.35,
+      "type_a_surviving": 742.35
+    },
+    {
+      "precision": 0.8,
+      "type_a_total": 846,
+      "dramp_positive_cells": 691,
+      "unaffected_cells": 155,
+      "asked_cell_645": 645,
+      "asked_cell_surviving": 516.0,
+      "affected_surviving": 552.8000000000001,
+      "type_a_surviving": 707.8000000000001
+    },
+    {
+      "precision": 0.7,
+      "type_a_total": 846,
+      "dramp_positive_cells": 691,
+      "unaffected_cells": 155,
+      "asked_cell_645": 645,
+      "asked_cell_surviving": 451.49999999999994,
+      "affected_surviving": 483.7,
+      "type_a_surviving": 638.7
+    }
+  ]
+}
