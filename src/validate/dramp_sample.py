@@ -31,6 +31,11 @@ from collections import Counter, defaultdict
 
 import openpyxl
 
+from ..conflict.dramp_terms import (
+    dramp_activity_states,
+    dramp_cytotoxicity_state,
+    dramp_hemolysis_state,
+)
 from ..utils.config import REPO_ROOT, load_config, resolve_path
 
 RAW = resolve_path("raw")
@@ -137,6 +142,157 @@ def reannotate() -> None:
     print("\nrealised coverage of the sample under the pinned rules:")
     for ax, c in blank["realised_coverage_under_pinned_rules"].items():
         print(f"  {ax:<16} {dict(c)}")
+
+
+SEED_TOPUP = 20261022      # distinct from SEED so the two draws are independent
+TOPUP_TARGETS = {
+    # Only these two strata gained members. hemolytic_positive and
+    # cytotoxic_positive strictly SHRANK under the pinned rules, so they have
+    # no new-only subpopulation and nothing to top up.
+    "hemolytic_negative": 15,
+    "cytotoxic_negative": 15,
+}
+
+
+def topup() -> None:
+    """Draw fresh records from the part of each stratum that did not exist at
+    draw time, and append them as a separately identified block.
+
+    Why this and not a redraw: pinning the rules expanded two strata enormously
+    (hemolytic_negative 199 -> 1,503, of which 1,309 are new; cytotoxic_negative
+    234 -> 731, of which 497 are new). A clean redraw keeps only 7 of 136
+    records and discards labels already collected. A top-up instead samples the
+    part that was never eligible, which is precisely where the new rules are
+    untested, and lets precision be computed three ways:
+
+        old-stratum records   unbiased for the strata as drawn
+        new-only records      unbiased for the subpopulation added by pinning
+        weighted combination  unbiased for the strata as now defined
+
+    If the first two agree, the approximation in keeping the original sample is
+    demonstrated rather than assumed.
+
+    The draw within new-only is plain random, not stratified by which old-rule
+    bug the record exposes. New-only is already enriched for those cases by
+    construction, and engineering the draw toward them would forfeit the
+    weighting argument. Composition is reported instead of arranged.
+    """
+    from .legacy_rules import legacy_states
+
+    cfg = load_config()["strata"]["dramp"]
+    files = {"general": "general_amps.xlsx", "clinical": "clinical_amps.xlsx"}
+
+    raw_rows: dict[str, dict] = {}
+    for stratum in cfg["primary"]:
+        path = RAW / "dramp" / files[stratum]
+        if not path.exists():
+            continue
+        wb = openpyxl.load_workbook(path, read_only=True)
+        ws = wb[wb.sheetnames[0]]
+        it = ws.iter_rows(values_only=True)
+        header = list(next(it))
+        idx = {c: header.index(c) for c in header if c}
+        for row in it:
+            rid, seq = row[idx["DRAMP_ID"]], row[idx["Sequence"]]
+            if not rid or not seq:
+                continue
+            raw_rows[str(rid).strip()] = {
+                "dramp_id": str(rid).strip(),
+                "stratum": stratum,
+                "sequence": str(seq).strip(),
+                "activity_raw": str(row[idx["Activity"]]) if idx.get("Activity") is not None and row[idx["Activity"]] else "",
+                "hemolytic_raw": (str(row[idx["Hemolytic_activity"]])
+                                  if idx.get("Hemolytic_activity") is not None
+                                  and row[idx["Hemolytic_activity"]] else ""),
+                "cytotoxicity_raw": (str(row[idx["Cytotoxicity"]])
+                                     if idx.get("Cytotoxicity") is not None
+                                     and row[idx["Cytotoxicity"]] else ""),
+                "target_organism_raw": (str(row[idx["Target_Organism"]])
+                                        if idx.get("Target_Organism") is not None
+                                        and row[idx["Target_Organism"]] else ""),
+            }
+        wb.close()
+
+    new_state, old_state = {}, {}
+    for rid, r in raw_rows.items():
+        new_state[rid] = {
+            "antibacterial": dramp_activity_states(r["activity_raw"]).get("antibacterial"),
+            "hemolytic": dramp_hemolysis_state(r["hemolytic_raw"]),
+            "cytotoxic": dramp_cytotoxicity_state(r["cytotoxicity_raw"]),
+        }
+        old_state[rid] = legacy_states(r["activity_raw"], r["hemolytic_raw"],
+                                       r["cytotoxicity_raw"])
+
+    blank = json.loads((LOGS / "dramp_gold_blank.json").read_text(encoding="utf-8"))
+    existing = {r["dramp_id"] for r in blank["records"]}
+
+    rng = random.Random(SEED_TOPUP)
+    added, pops = [], {}
+    for stratum, want in TOPUP_TARGETS.items():
+        axis, cls = stratum.rsplit("_", 1)
+        new_ids = {rid for rid in raw_rows if new_state[rid][axis] == cls}
+        old_ids = {rid for rid in raw_rows if old_state[rid][axis] == cls}
+        only = sorted((new_ids - old_ids) - existing)
+        pops[stratum] = {
+            "new_total": len(new_ids),
+            "old_eligible": len(new_ids & old_ids),
+            "new_only": len(new_ids - old_ids),
+        }
+        rng.shuffle(only)
+        for rid in only[:want]:
+            rec = dict(raw_rows[rid])
+            rec["sample_stratum"] = f"topup_{stratum}"
+            rec["membership"] = "new_only"
+            rec["gold_antibacterial"] = None
+            rec["gold_hemolytic"] = None
+            rec["gold_cytotoxic"] = None
+            rec["note"] = ""
+            added.append(rec)
+            existing.add(rid)
+
+    # Mark the pre-existing records so the scorer can split the two blocks.
+    for r in blank["records"]:
+        r.setdefault("membership", "old_eligible")
+
+    blank["records"].extend(added)
+    blank["topup"] = {
+        "seed": SEED_TOPUP,
+        "targets": TOPUP_TARGETS,
+        "added": len(added),
+        "stratum_populations": pops,
+        "rationale": (
+            "Drawn from the part of each expanded stratum that did not exist "
+            "when the original sample was taken, so precision can be reported "
+            "on old-stratum records, on new-only records, and as a properly "
+            "weighted combination."
+        ),
+    }
+    with open(LOGS / "dramp_gold_blank.json", "w", encoding="utf-8") as fh:
+        json.dump(blank, fh, indent=2, ensure_ascii=False)
+
+    print(f"appended {len(added)} top-up records; sample is now "
+          f"{len(blank['records'])}")
+    for stratum, pop in pops.items():
+        print(f"  {stratum:<24} new_total={pop['new_total']:>6,}  "
+              f"old_eligible={pop['old_eligible']:>6,}  "
+              f"new_only={pop['new_only']:>6,}")
+
+    # Composition of what was drawn, reported rather than arranged.
+    import re as _re
+    probes = {
+        "'>X' or '>=X' bound": _re.compile(r"[>\u2265]\s*=?\s*[\d.]+"),
+        "haemolysis spelling": _re.compile(r"ha emoly|haemoly", _re.I),
+        "parenthetical gloss": _re.compile(r"\([^()\d]*\)"),
+        "percentage reading": _re.compile(r"[\d.]+\s*%"),
+        "sub-threshold endpoint": _re.compile(r"\b(?:HC|MHC|IC|CC|LC|LD|EC)\d{1,2}\b", _re.I),
+        "viability / survival": _re.compile(r"viabilit|surviv", _re.I),
+    }
+    print("\n  composition of the drawn top-up (overlapping categories):")
+    for name, pat in probes.items():
+        n = sum(1 for r in added
+                if pat.search((r["hemolytic_raw"] or "") + " "
+                              + (r["cytotoxicity_raw"] or "")))
+        print(f"    {name:<26} {n:>3} / {len(added)}")
 
 
 def main() -> None:
@@ -253,5 +409,7 @@ if __name__ == "__main__":
     import sys
     if "--reannotate" in sys.argv:
         reannotate()
+    elif "--topup" in sys.argv:
+        topup()
     else:
         main()

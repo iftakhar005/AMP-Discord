@@ -33,7 +33,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP00175",
@@ -47,7 +48,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP00297",
@@ -61,7 +63,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP00351",
@@ -75,7 +78,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP00464",
@@ -89,7 +93,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP00776",
@@ -103,7 +108,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP00789",
@@ -117,7 +123,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP00805",
@@ -131,7 +138,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP00842",
@@ -145,7 +153,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP00926",
@@ -159,7 +168,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP00958",
@@ -173,7 +183,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP00963",
@@ -187,7 +198,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP01006",
@@ -201,7 +213,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP01196",
@@ -215,7 +228,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP01240",
@@ -229,7 +243,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP01379",
@@ -243,7 +258,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP01731",
@@ -257,7 +273,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP01789",
@@ -271,7 +288,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP02044",
@@ -285,7 +303,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP02067",
@@ -299,7 +318,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP02071",
@@ -313,7 +333,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP02170",
@@ -327,7 +348,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP02374",
@@ -341,7 +363,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP02497",
@@ -355,7 +378,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP02517",
@@ -369,7 +393,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP02560",
@@ -383,7 +408,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP02568",
@@ -397,7 +423,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP02836",
@@ -411,7 +438,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP02917",
@@ -425,7 +453,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP03018",
@@ -439,7 +468,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP03024",
@@ -453,7 +483,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP03217",
@@ -467,7 +498,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP03236",
@@ -481,7 +513,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP03286",
@@ -495,7 +528,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP03385",
@@ -509,7 +543,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP03563",
@@ -523,7 +558,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP03741",
@@ -537,7 +573,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP04119",
@@ -551,7 +588,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP04146",
@@ -565,7 +603,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP04530",
@@ -579,7 +618,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP18144",
@@ -593,7 +633,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP18149",
@@ -607,7 +648,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP18298",
@@ -621,7 +663,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP18319",
@@ -635,7 +678,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP18493",
@@ -649,7 +693,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP20800",
@@ -663,7 +708,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP20836",
@@ -677,7 +723,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP20840",
@@ -691,7 +738,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP20847",
@@ -705,7 +753,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP20849",
@@ -719,7 +768,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP20883",
@@ -733,7 +783,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP20887",
@@ -747,7 +798,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP20947",
@@ -761,7 +813,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP21035",
@@ -775,7 +828,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP21050",
@@ -789,7 +843,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP21063",
@@ -803,7 +858,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP21089",
@@ -817,7 +873,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP21098",
@@ -831,7 +888,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP21110",
@@ -845,7 +903,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP21182",
@@ -859,7 +918,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP21210",
@@ -873,7 +933,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP21401",
@@ -887,7 +948,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP21612",
@@ -901,7 +963,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP21614",
@@ -915,7 +978,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP21633",
@@ -929,7 +993,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP21635",
@@ -943,7 +1008,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP29003",
@@ -957,7 +1023,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP29006",
@@ -971,7 +1038,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP29068",
@@ -985,7 +1053,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP29076",
@@ -999,7 +1068,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP29086",
@@ -1013,7 +1083,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP29100",
@@ -1027,7 +1098,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP29104",
@@ -1041,7 +1113,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP29106",
@@ -1055,7 +1128,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP29134",
@@ -1069,7 +1143,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP29227",
@@ -1083,7 +1158,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP29993",
@@ -1097,7 +1173,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP30013",
@@ -1111,7 +1188,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP30252",
@@ -1125,7 +1203,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP30627",
@@ -1139,7 +1218,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP30631",
@@ -1153,7 +1233,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP30632",
@@ -1167,7 +1248,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP30635",
@@ -1181,7 +1263,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP30636",
@@ -1195,7 +1278,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP30762",
@@ -1209,7 +1293,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP30771",
@@ -1223,7 +1308,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP30774",
@@ -1237,7 +1323,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP30776",
@@ -1251,7 +1338,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP30788",
@@ -1265,7 +1353,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP30973",
@@ -1279,7 +1368,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP31076",
@@ -1293,7 +1383,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP31120",
@@ -1307,7 +1398,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP31422",
@@ -1321,7 +1413,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP31481",
@@ -1335,7 +1428,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP31530",
@@ -1349,7 +1443,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP31583",
@@ -1363,7 +1458,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP31589",
@@ -1377,7 +1473,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP31764",
@@ -1391,7 +1488,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP31776",
@@ -1405,7 +1503,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP31823",
@@ -1419,7 +1518,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP31883",
@@ -1433,7 +1533,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP31918",
@@ -1447,7 +1548,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP31959",
@@ -1461,7 +1563,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP31960",
@@ -1475,7 +1578,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP31969",
@@ -1489,7 +1593,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP31974",
@@ -1503,7 +1608,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP32029",
@@ -1517,7 +1623,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP32262",
@@ -1531,7 +1638,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP32274",
@@ -1545,7 +1653,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP32811",
@@ -1559,7 +1668,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP32839",
@@ -1573,7 +1683,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP32936",
@@ -1587,7 +1698,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP33019",
@@ -1601,7 +1713,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP33252",
@@ -1615,7 +1728,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP33669",
@@ -1629,7 +1743,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP33727",
@@ -1643,7 +1758,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP34209",
@@ -1657,7 +1773,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP34421",
@@ -1671,7 +1788,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP34540",
@@ -1685,7 +1803,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP35171",
@@ -1699,7 +1818,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP35694",
@@ -1713,7 +1833,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP35773",
@@ -1727,7 +1848,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP37401",
@@ -1741,7 +1863,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP37411",
@@ -1755,7 +1878,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP37419",
@@ -1769,7 +1893,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP37433",
@@ -1783,7 +1908,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP37473",
@@ -1797,7 +1923,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP37536",
@@ -1811,7 +1938,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP37585",
@@ -1825,7 +1953,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP37604",
@@ -1839,7 +1968,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP37605",
@@ -1853,7 +1983,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP37623",
@@ -1867,7 +1998,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP37633",
@@ -1881,7 +2013,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP37954",
@@ -1895,7 +2028,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP37996",
@@ -1909,7 +2043,8 @@
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
-      "note": ""
+      "note": "",
+      "membership": "old_eligible"
     },
     {
       "dramp_id": "DRAMP39037",
@@ -1920,6 +2055,457 @@
       "cytotoxicity_raw": "[Ref.16643062]Noncytotoxic to Vero cells at a concentration of 95 µM",
       "target_organism_raw": "[Ref.16643062]protozoon:Plasmodium falciparum\nK1(IC50=8.0µM)",
       "sample_stratum": "cytotoxic_negative",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": "",
+      "membership": "old_eligible"
+    },
+    {
+      "dramp_id": "DRAMP01748",
+      "stratum": "general",
+      "sequence": "FFPIVGKRLYGLL",
+      "activity_raw": "Antimicrobial, Antibacterial, Anti-Gram+, Anti-Gram-, Antifungal",
+      "hemolytic_raw": "[Ref.22828809] 1.79% hemolysis at 25μg/ml, 5.22% hemolysis at 50μg/ml, 7.92% hemolysis at 100μg/ml, 10.85% hemolysis at 200μg/ml against rabbit red blood cells",
+      "cytotoxicity_raw": "Not included yet",
+      "target_organism_raw": "[Ref.22828809] Gram-negative bacteria: Escherichia coli ATCC 25922(MIC=70 μg/ml), B. dysenteriae(MIC=18.75 μg/ml) ;## Gram-positive bacteria: Staphylococcus aureus ATCC 2592(MIC=4.7 μg/ml), Bacillus subtilis ATCC 6633(MIC=9.38 μg/ml);## Yeast: Candida albicans ATCC 2002(MIC=37.5 μg/ml).",
+      "sample_stratum": "topup_hemolytic_negative",
+      "membership": "new_only",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP33480",
+      "stratum": "general",
+      "sequence": "GLKKWFKKAVHVGKKVGKVALNAYL",
+      "activity_raw": "Antimicrobial, Anticancer",
+      "hemolytic_raw": "Human erythrocytes: 50% Hemolysis>256 µg/ml",
+      "cytotoxicity_raw": "Zebrafish embryos: >10% Killing=5 µg/ml (4, 28, 52hpf embryo)",
+      "target_organism_raw": "Tumor cells: HL-60 (50% Cell death=16 µg/ml)",
+      "sample_stratum": "topup_hemolytic_negative",
+      "membership": "new_only",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP01248",
+      "stratum": "general",
+      "sequence": "FLIGMTHGLICLISRKC",
+      "activity_raw": "Antimicrobial, Antibacterial, Anti-Gram+",
+      "hemolytic_raw": "[Ref:17698251] It has 0.99% hemolytic activity at 100 μg/ml against huamn red blood cells",
+      "cytotoxicity_raw": "No cytotoxicity information found",
+      "target_organism_raw": "[Ref.17698251]Gram-positive bacteria: Micrococcus luteus ATCC4698 (MIC=12.5 µg/ml), Staphylococcus aureus KCTC3881 (MIC=25 µg/ml), Bacillus subtilis ATCC6633 (MIC=50 µg/ml), Staphylococcus epidermidis ATCC 12228 (MIC=60 µg/ml).",
+      "sample_stratum": "topup_hemolytic_negative",
+      "membership": "new_only",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP03775",
+      "stratum": "general",
+      "sequence": "FWGKLWEGVKNAI",
+      "activity_raw": "Antimicrobial, Antibacterial, Anti-Gram-",
+      "hemolytic_raw": "[Ref.23182832]3% hemolytic activity at 12.5 μM, 6% hemolytic activity at 25 μM, 5% hemolytic activity at 50 μM, 35% hemolytic activity at 100 μM against human erythrocytes",
+      "cytotoxicity_raw": "Not included yet",
+      "target_organism_raw": "[Ref.23182832]Gram-negative bacteria: Escherichia coli ATCC 25922 (MIC=25 µM), Pseudomonas aeruginosa ATCC 9027 (MIC=40 µM).",
+      "sample_stratum": "topup_hemolytic_negative",
+      "membership": "new_only",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP33467",
+      "stratum": "general",
+      "sequence": "KKLIKVWAKGFKKAKKLFKGIG",
+      "activity_raw": "Antimicrobial, Anticancer",
+      "hemolytic_raw": "Sheep erythrocytes: 10% Hemolysis=15 µM",
+      "cytotoxicity_raw": "Not available",
+      "target_organism_raw": "Tumor cells: HeLa  (21% Cytotoxicity=15 µM)",
+      "sample_stratum": "topup_hemolytic_negative",
+      "membership": "new_only",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP04664",
+      "stratum": "general",
+      "sequence": "AKRLKKLAKKIWKWK",
+      "activity_raw": "Antimicrobial, Antibacterial, Anti-gram+, Anti-gram-, Antifungal",
+      "hemolytic_raw": "[Ref.22982494] 0% hemolysis at 250 μM against human red blood cells",
+      "cytotoxicity_raw": "Not included yet",
+      "target_organism_raw": "[Ref.22982494] Gram-positive bacteria : Staphylococcus aureus(MIC=4 μM), Listeria monocytogenes(MIC=2 μM), Staphylococcus epidermidis(MIC=2-4 μM), Bacillus subtilis(MIC=2 μM);##Gram-negative bacteria : Escherichia coli(MIC=4 μM), Pseudomonas aeruginosa(MIC=2 μM), Primula vulgaris(MIC=2-4 μM), Salmonella typhimurium(MIC=2 μM);##Fungi : Candida albicans(MIC=8 μM), Trichosporon beigelii(MIC=16 μM), Aspergillus awamori(MIC=8 μM), Aspergillus flavus(MIC=8 μM), Aspergillus fumigatus(MIC=4 μM), Aspergillus parasiticus(MIC=8 μM)",
+      "sample_stratum": "topup_hemolytic_negative",
+      "membership": "new_only",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP33687",
+      "stratum": "general",
+      "sequence": "IHKLVKLWLNLGKKF",
+      "activity_raw": "Antimicrobial, Anticancer",
+      "hemolytic_raw": "Human erythrocytes: 10% Hemolysis=39.3 µM",
+      "cytotoxicity_raw": "Not available",
+      "target_organism_raw": "Tumor cells: A549 (CC50>200 μM)",
+      "sample_stratum": "topup_hemolytic_negative",
+      "membership": "new_only",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP38991",
+      "stratum": "general",
+      "sequence": "VRRRRRPR",
+      "activity_raw": "Antimicrobial, Antiprotozoal",
+      "hemolytic_raw": "[Ref.21262294] EC50>100 μg/mL.",
+      "cytotoxicity_raw": "[Ref.21262294] LC50 = 37.57±0.27 μg/mL targeting on dendritic cells. CLIP was used as control peptide.",
+      "target_organism_raw": "[Ref.21262294]protozoon:Leishmania panamensis intracellular (EC50=23.7±0.37μg/mL);Leishmania panamensis intracellular (EC50≥10μg/mL); Leishmania major promastigotes(EC50>100μg/mL);Leishmania major intracellular (EC50:ND)",
+      "sample_stratum": "topup_hemolytic_negative",
+      "membership": "new_only",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP33505",
+      "stratum": "general",
+      "sequence": "VKRFKKFFRKLKKSV",
+      "activity_raw": "Antimicrobial, Anticancer",
+      "hemolytic_raw": "Human erythrocytes: <20% Hemolysis\t=160 µM",
+      "cytotoxicity_raw": "GES-1: IC50=81.3 ± 6.8 µM; HEK293: IC50=81.3 ± 6.8 µM",
+      "target_organism_raw": "Tumor cells: MCF-7/Taxol (IC50=2.0 ± 0.1 µM); MCF-7  (IC50=2.3 ± 0.1 µM); K562 (IC50=3.9 ± 0.2 µM); K562/ADM (IC50=4.2 ± 0.5 µM)",
+      "sample_stratum": "topup_hemolytic_negative",
+      "membership": "new_only",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP31662",
+      "stratum": "general",
+      "sequence": "KILRGVSKKIMRTFLRRISKDILTGKK",
+      "activity_raw": "Antimicrobial, Anticancer",
+      "hemolytic_raw": "Human erythrocytes: 25% Hemolysis=100 µg/ml",
+      "cytotoxicity_raw": "Not available",
+      "target_organism_raw": "Tumor cells: HeLa ((38.4±10.3)% Cytotoxicity=100 µg/ml)",
+      "sample_stratum": "topup_hemolytic_negative",
+      "membership": "new_only",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP21432",
+      "stratum": "general",
+      "sequence": "KKKLAFA",
+      "activity_raw": "Antimicrobial, Antibacterial, Anti-Gram+, Anti-Gram-",
+      "hemolytic_raw": "[Ref.30842436] EC10=46μM, 39% hemolysis at 150 µM against human red blood cells",
+      "cytotoxicity_raw": "[Ref.30842436] No cytotoxicity information found.",
+      "target_organism_raw": "[Ref.30842436] Gram-positive bacteria:MRSP C22963(MIC=8µg/ml), MSSA ATCC 29213(MIC=16µg/ml);##Gram-negative bacteria:Pseudomonas aeruginosa(MIC=16µg/ml)",
+      "sample_stratum": "topup_hemolytic_negative",
+      "membership": "new_only",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP04691",
+      "stratum": "general",
+      "sequence": "GGSVPCGESCVFIPCITSLAGCSCKNKVCYYD",
+      "activity_raw": "Toxin",
+      "hemolytic_raw": "[Ref.22074926] It has 28% and 41% hemolysis at 20 μM and 40 μM against human red blood cells.",
+      "cytotoxicity_raw": "[Ref.22074926] It exhibited cytotoxic effects on SF-9 cells with CC50 values to be 1.7 μm at 24 h, 10.3 μm at 48 h and 73.1 μm at 72 h.",
+      "target_organism_raw": "[Swiss_Prot Entry B3EWF1]No antibacterial activity against E.coli strain ATCC 8739 and S.aureus strain ATCC 25923",
+      "sample_stratum": "topup_hemolytic_negative",
+      "membership": "new_only",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP21376",
+      "stratum": "general",
+      "sequence": "GIKFFLKKLKKHI",
+      "activity_raw": "Antimicrobial, Antibacterial, Anti-Gram-",
+      "hemolytic_raw": "[Ref.31163671] 10% hemolysis at >100  μg/mL against human blood cells.",
+      "cytotoxicity_raw": "[Ref.31163671] The cell viability of Hepa 1-6 induced by SP4 is 102.0%, 114.2%, 100.7%, 93.2%, 108.1% and 83.1% at peptide concentrations of 3.125, 6.25, 12.5, 25, 50 and 100 μg/mL.",
+      "target_organism_raw": "[Ref.31163671] Gram-negative bacteria:Escherichia coli ATCC 25922 (MIC=25–50 µg/mL)",
+      "sample_stratum": "topup_hemolytic_negative",
+      "membership": "new_only",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP21213",
+      "stratum": "general",
+      "sequence": "irikirik",
+      "activity_raw": "Antimicrobial, Antibacterial, Anti-Gram+, Anti-Gram-, Antifungal",
+      "hemolytic_raw": "[Ref.24211081] HC10=1750 mg/L against rabbit red blood cells",
+      "cytotoxicity_raw": "[Ref.24211081] The cell viability of mouse alveolar macrophage RAW264.7 cells is 100%, 100%, 95%, 90%, 83.8%, 86.2%, 50%, 8.8% and 5% at peptide concentrations of 1, 2, 4, 8, 16, 31, 62, 100 and 125 mg/L. ##The cell viability of human fetatl lung fibrobl",
+      "target_organism_raw": "[Ref.24211081] Gram-positive bacteria : Staphylococcus epidermidis(MIC=2.0 mg/L), Staphylococcus aureus(MIC=3.9 mg/L);##Gram-negative bacteria : Escherichia coli(MIC=3.9 mg/L), Pseudomonas aeruginosa(MIC=7.8 mg/L);##Fungi : Candida albicans(MIC=3.9 mg/L)",
+      "sample_stratum": "topup_hemolytic_negative",
+      "membership": "new_only",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP21141",
+      "stratum": "general",
+      "sequence": "KWCRKWQWRGVKFIKCV",
+      "activity_raw": "Antimicrobial, Antibacterial, Anti-Gram+, Anti-Gram-",
+      "hemolytic_raw": "[Ref.23893489] <1% hemolysis at 1 μg/ml , <1% hemolysis at 12.5 μg/ml , 5.30% hemolysis at 100 μg/ml , 6.9% hemolysis at 250 μg/ml , 12.5% hemolysis at 500 μg/ml against sheep red blood cells",
+      "cytotoxicity_raw": "[Ref.23893489] The cytotoxicity (vs control) of P126 is 5% against HUVEC (endothelial) cells at a peptide concentration of 100 μg/ml. ##The cytotoxicity (vs control) of P126 is 6% agaisnt WI-38 (fibroblast) cells at a peptide concentration of 100 μg/ml.",
+      "target_organism_raw": "[Ref.23893489] Gram-positive bacteria : Staphylococcus aureus(MBC=46.5 μg/ml, 20.65 μM), MRSA(MBC>100 μg/ml, 55 μM), Streptococcus agalactiae(MBC=2.81 μg/ml, 1.24 μM);##Gram-negative bacteria : Pseudomonas aeruginosa(MBC=0.40 μg/ml, 0.17 μM), Escherichia coli(MBC=2.22 μg/ml, 0.98 μM), Salmonella enteritidis(MBC=10.8 μg/ml, 4.80 μM), Stenotrophomonas maltophilia(MBC=16.6 μg/ml, 7.37 μM)",
+      "sample_stratum": "topup_hemolytic_negative",
+      "membership": "new_only",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP21377",
+      "stratum": "general",
+      "sequence": "IRPAKLRWFKKIK",
+      "activity_raw": "Antimicrobial, Antibacterial, Anti-Gram-",
+      "hemolytic_raw": "[Ref.31163671] 10% hemolysis at >100  μg/mL against human blood cells.",
+      "cytotoxicity_raw": "[Ref.31163671] The cell viability of Hepa 1-6 induced by SP5 is 110.8%, 100.7%, 104.7%, 110.1%, 87.8% and 90.5% at peptide concentrations of 3.125, 6.25, 12.5, 25, 50 and 100 μg/mL.",
+      "target_organism_raw": "[Ref.31163671] Gram-negative bacteria:Escherichia coli ATCC 25922 (MIC >100 µg/mL)",
+      "sample_stratum": "topup_cytotoxic_negative",
+      "membership": "new_only",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP32819",
+      "stratum": "general",
+      "sequence": "QLGKKKHRRRPSKKKRHW",
+      "activity_raw": "Antimicrobial, Anticancer",
+      "hemolytic_raw": "Not available",
+      "cytotoxicity_raw": "HaCat: Not active up to 100 µM",
+      "target_organism_raw": "Tumor cells: MDA-MB-231 (5%Killing=100 µM)",
+      "sample_stratum": "topup_cytotoxic_negative",
+      "membership": "new_only",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP33711",
+      "stratum": "general",
+      "sequence": "KVMREVLGYERNSYKKFFLR",
+      "activity_raw": "Antimicrobial, Anticancer",
+      "hemolytic_raw": "Not available",
+      "cytotoxicity_raw": "HEK-293: Not active up to 128 µM",
+      "target_organism_raw": "Tumor cells: HeLa  (19% Killing=128 µM)",
+      "sample_stratum": "topup_cytotoxic_negative",
+      "membership": "new_only",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP21312",
+      "stratum": "general",
+      "sequence": "RRLRWKTRWRLK",
+      "activity_raw": "Antimicrobial, Antibacterial, Anti-Gram+, Anti-Gram-",
+      "hemolytic_raw": "[Ref.31276398] MHC>128μM. The minimum hemolytic concentration (MHC) is measured as the lowest concentration of the peptides that caused 5% hemolysis of human red blood cells (hRBCs).",
+      "cytotoxicity_raw": "[Ref.31276398] The cell viability of the murine macrophage cell line RAW264.7 induced by 2W-2 is 94.8%, 92.1%, 95.5%, 98.3%, 94.5%, 95%, 89.5% and  84.1% at peptide concentrations of 1, 2, 4, 8, 16, 32, 64 and 128 μM",
+      "target_organism_raw": "[Ref.31276398] Gram-positive bacteria:Staphylococcus aureus 29213 (MIC=16 μM), Staphylococcus aureus 25923 (MIC=16 μM), Staphylococcus  epidermidis 12228 (MIC=16 μM);##Gram-negative bacteria: Escherichia coli 25922 (MIC=16 μM), Escherichia coli 1005 (MIC=4 μM), Staphylococcus typhi (MIC=32 μM)",
+      "sample_stratum": "topup_cytotoxic_negative",
+      "membership": "new_only",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP32318",
+      "stratum": "general",
+      "sequence": "RRIPFWPIPLRWQWPPPWFPPSFPIPRISRKR",
+      "activity_raw": "Antimicrobial, Anticancer",
+      "hemolytic_raw": "Human erythrocytes:25% Hemolysis=32µM",
+      "cytotoxicity_raw": "HaCat: \t10% Killing=32µM",
+      "target_organism_raw": "Tumor cells: MEC-1 (80% killing=32μM)",
+      "sample_stratum": "topup_cytotoxic_negative",
+      "membership": "new_only",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP37462",
+      "stratum": "general",
+      "sequence": "Not reported",
+      "activity_raw": "Antimrobial; Antiviral",
+      "hemolytic_raw": "No hemolysis information or data found in the reference(s) presented in this entry",
+      "cytotoxicity_raw": "[Ref:30225997]No toxicity was observed at the peptide concentration between 0.01 µM and 1mM.",
+      "target_organism_raw": "[Ref:30225997] DENV:IC50 values of 0.18 µg/mL",
+      "sample_stratum": "topup_cytotoxic_negative",
+      "membership": "new_only",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP32343",
+      "stratum": "general",
+      "sequence": "CLLKKLLKKLLKK",
+      "activity_raw": "Antimicrobial, Anticancer",
+      "hemolytic_raw": "Not available",
+      "cytotoxicity_raw": "HDF: IC50>100 µM",
+      "target_organism_raw": "Tumor cells: HCT 116 (IC50=23±2 µM); HeLa (IC50=83±9 µM)",
+      "sample_stratum": "topup_cytotoxic_negative",
+      "membership": "new_only",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP30120",
+      "stratum": "general",
+      "sequence": "RMIYKNILFYLVPGPGHGAEPERRNIKYL",
+      "activity_raw": "Antimicrobial, Antiviral",
+      "hemolytic_raw": "No hemolysis information or data found in the reference(s) presented in this entry",
+      "cytotoxicity_raw": "[Ref.12054767]P4 cells: Cell viability estimated by the MTT assay was decreased by about 5% at peptide concentrations higher than 100 μM.",
+      "target_organism_raw": "[Ref.12054767]HIV-1:Inhibition of 3′-end processing catalyzed by integrase(IC50=85 µM).",
+      "sample_stratum": "topup_cytotoxic_negative",
+      "membership": "new_only",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP30130",
+      "stratum": "general",
+      "sequence": "YQLLIRAIYKNI",
+      "activity_raw": "Antimicrobial, Antiviral",
+      "hemolytic_raw": "No hemolysis information or data found in the reference(s) presented in this entry",
+      "cytotoxicity_raw": "[Ref.12054767]P4 cells: Cell viability estimated by the MTT assay was decreased by about 5% at peptide concentrations higher than 100 μM.",
+      "target_organism_raw": "[Ref.12054767]HIV-1:Inhibition of 3′-end processing catalyzed by integrase(IC50=70 µM);inhibition of HIV-1 infection in HeLa CD4-β-Gal cells(IC50~100 μM).",
+      "sample_stratum": "topup_cytotoxic_negative",
+      "membership": "new_only",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP33865",
+      "stratum": "general",
+      "sequence": "VDKPPYLPRPRWLRrIYNr",
+      "activity_raw": "Antimicrobial, Anticancer",
+      "hemolytic_raw": "Not available",
+      "cytotoxicity_raw": "HEK293: 44% Killing=600 µg/ml",
+      "target_organism_raw": "Tumor cells: HepG2 (50% Killing=600 µg/ml)",
+      "sample_stratum": "topup_cytotoxic_negative",
+      "membership": "new_only",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP30441",
+      "stratum": "general",
+      "sequence": "SLTQINTTLLDLEYEMKKLEEVVKKLEESYIDLKEL",
+      "activity_raw": "Antimicrobial, Antiviral",
+      "hemolytic_raw": "No hemolysis information or data found in the reference(s) presented in this entry",
+      "cytotoxicity_raw": "[Ref.29442512]Calu-3 cell:CC50>100 μM",
+      "target_organism_raw": "[Ref.29442512]MERS-CoV:inhibition of cell-cell fusion in Huh-7 cells(EC50=0.75 ± 0.09 μM);##WT MERS-CoV pseudovirus:inhibition of pseudovirus infection in calu-3 cells(EC50=1.07±0.21 μM);##Q1020H-MERS-CoV pseudovirus:inhibition of pseudovirus infection in calu-3 cells(EC50=1.25± 0.18 μM);##Q1020R-MERS-CoV pseudovirus:inhibition of pseudovirus infection in calu-3 cells(EC50=0.64± 0.16 μM).",
+      "sample_stratum": "topup_cytotoxic_negative",
+      "membership": "new_only",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP30442",
+      "stratum": "general",
+      "sequence": "FNATYLNLTGEIDDLEFRSEKLHNTTVELAILIDNI",
+      "activity_raw": "Antimicrobial, Antiviral",
+      "hemolytic_raw": "No hemolysis information or data found in the reference(s) presented in this entry",
+      "cytotoxicity_raw": "[Ref.24312629]Fcwf-4 cell:CC50>200 μM.",
+      "target_organism_raw": "[Ref.24312629]feline coronavirus(FCoV):inhibition of virus replication in Fcwf-4 cells(IC50=14.21 μM).",
+      "sample_stratum": "topup_cytotoxic_negative",
+      "membership": "new_only",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP33723",
+      "stratum": "general",
+      "sequence": "FKRIVQRIRDFLR",
+      "activity_raw": "Antimicrobial, Anticancer",
+      "hemolytic_raw": "Human erythrocytes: Not active up to 500 µg/ml",
+      "cytotoxicity_raw": "DLF lung fibroblasts: Not active up to 200 µg/ml",
+      "target_organism_raw": "Tumor cells: A549 (IC50=56 μg/ml)",
+      "sample_stratum": "topup_cytotoxic_negative",
+      "membership": "new_only",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP31961",
+      "stratum": "general",
+      "sequence": "CPKILKKCRRDSDCPGACICRGNGYCGSGSDGGV",
+      "activity_raw": "Antimicrobial, Anticancer",
+      "hemolytic_raw": "Human red blood cells:  no hemolytic activity(as show in Fig.4)",
+      "cytotoxicity_raw": "HUVEC: IC50>100 μM",
+      "target_organism_raw": "Tumor cells: HT-29 (IC50>100 μM); MCF-7 (IC50>100 μM); PC-3 (IC50>100 μM)",
+      "sample_stratum": "topup_cytotoxic_negative",
+      "membership": "new_only",
+      "gold_antibacterial": null,
+      "gold_hemolytic": null,
+      "gold_cytotoxic": null,
+      "note": ""
+    },
+    {
+      "dramp_id": "DRAMP32260",
+      "stratum": "general",
+      "sequence": "VRRFPAWWPFLRR",
+      "activity_raw": "Antimicrobial, Anticancer",
+      "hemolytic_raw": "RBC: IC50 ≥ 65 µM",
+      "cytotoxicity_raw": "PBMC: IC50 ≥ 65 µM",
+      "target_organism_raw": "Tumor cells: Jurkat (IC50=36.5 µM)",
+      "sample_stratum": "topup_cytotoxic_negative",
+      "membership": "new_only",
       "gold_antibacterial": null,
       "gold_hemolytic": null,
       "gold_cytotoxic": null,
@@ -1952,5 +2538,26 @@
       "negative": 36
     }
   },
-  "membership_note": "Records were selected under the pre-freeze labelling rules. Membership is deliberately unchanged so that labels already collected stay valid; a redraw retains only 7 of 136. The per-stratum simple-random-sample argument is therefore exact for the strata as drawn and approximate for the strata as now defined."
+  "membership_note": "Records were selected under the pre-freeze labelling rules. Membership is deliberately unchanged so that labels already collected stay valid; a redraw retains only 7 of 136. The per-stratum simple-random-sample argument is therefore exact for the strata as drawn and approximate for the strata as now defined.",
+  "topup": {
+    "seed": 20261022,
+    "targets": {
+      "hemolytic_negative": 15,
+      "cytotoxic_negative": 15
+    },
+    "added": 30,
+    "stratum_populations": {
+      "hemolytic_negative": {
+        "new_total": 1503,
+        "old_eligible": 194,
+        "new_only": 1309
+      },
+      "cytotoxic_negative": {
+        "new_total": 731,
+        "old_eligible": 234,
+        "new_only": 497
+      }
+    },
+    "rationale": "Drawn from the part of each expanded stratum that did not exist when the original sample was taken, so precision can be reported on old-stratum records, on new-only records, and as a properly weighted combination."
+  }
 }

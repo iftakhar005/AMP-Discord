@@ -124,17 +124,31 @@ def main() -> None:
     # dramp_id regardless, but matching numbers make the sheets comparable by eye.
     idx_map = {r["dramp_id"]: i for i, r in enumerate(records, start=1)}
 
-    new35 = [r for r in records if r["sample_stratum"] not in ORIGINAL_STRATA]
-    orig101 = [r for r in records if r["sample_stratum"] in ORIGINAL_STRATA]
+    topup = [r for r in records if r.get("membership") == "new_only"]
+    rest = [r for r in records if r.get("membership") != "new_only"]
+    new35 = [r for r in rest if r["sample_stratum"] not in ORIGINAL_STRATA]
+    orig101 = [r for r in rest if r["sample_stratum"] in ORIGINAL_STRATA]
 
-    # Sheet A: the records added after the first 101. All three axes blank.
+    topup_note = [
+        "#",
+        f"# TOP-UP BLOCK ({len(topup)} records) is appended at the end of this",
+        "# sheet, after the main block. Those records were drawn from the part",
+        "# of the hemolytic-negative and cytotoxic-negative strata that did not",
+        "# exist when the original sample was taken, so they are enriched for",
+        "# the cases the previous rules mishandled: '>X' bounds, sub-threshold",
+        "# endpoints, parenthetical glosses. Label them the same way; they are",
+        "# scored as a separate block so precision can be reported on the",
+        "# original records, on these, and as a weighted combination.",
+    ] if topup else []
+
+    # Sheet A: records added after the first 101, plus the top-up block.
     n_a = write_sheet(
-        LOGS / "dramp_label_sheet_new35.csv", new35, COLUMNS,
+        LOGS / "dramp_label_sheet_new35.csv", new35 + topup, COLUMNS,
         GUIDANCE + [
             "#",
-            f"# This sheet holds only the {len(new35)} records added after the first 101,",
+            f"# Main block: {len(new35)} records added after the first 101,",
             "# drawn from the cytotoxic strata. All three axes need labelling.",
-        ], idx_map)
+        ] + topup_note, idx_map)
 
     # Sheet B: cytotoxic only, for the records already labelled on two axes.
     cyto_cols = ["idx", "dramp_id", "label_cytotoxic", "note",
@@ -159,19 +173,20 @@ def main() -> None:
             "# activity_raw is included for context only; do not label it here.",
         ], idx_map)
 
-    print(f"wrote {n_a} rows -> logs/dramp_label_sheet_new35.csv  (3 axes)")
+    print(f"wrote {n_a} rows -> logs/dramp_label_sheet_new35.csv  (3 axes"
+          f"{f'; {len(topup)} of them the top-up block' if topup else ''})")
     print(f"wrote {n_b} rows -> logs/dramp_label_sheet_cytotoxic101.csv  (cytotoxic only)")
     print("no parser verdicts and no agent labels are present in either file")
 
     path = LOGS / "dramp_label_sheet.csv"
     with open(path, "w", encoding="utf-8-sig", newline="") as fh:
-        for line in GUIDANCE:
-            fh.write(line + "\n")
+        for line in GUIDANCE + topup_note:
+            fh.write(line + chr(10))
         writer = csv.DictWriter(fh, fieldnames=COLUMNS, quoting=csv.QUOTE_ALL)
         writer.writeheader()
-        for i, rec in enumerate(records, start=1):
+        for rec in records:
             writer.writerow({
-                "idx": i,
+                "idx": idx_map[rec["dramp_id"]],
                 "dramp_id": rec["dramp_id"],
                 "label_antibacterial": "",
                 "label_hemolytic": "",

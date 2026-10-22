@@ -1,0 +1,32 @@
+{
+  "provenance": {
+    "generated_at": "2026-10-22T04:20:52+00:00",
+    "config_id": "amp-discord-ref-1",
+    "config_frozen_on": "2026-10-21",
+    "config_sha256": "27d3872e00480bc4a8fc0406125515bebe267edcd92ee1affded20f894ed6021",
+    "config_sha256_expected": "27d3872e00480bc4a8fc0406125515bebe267edcd92ee1affded20f894ed6021",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "2c66fddeb1d47b50eb2050fbc2dc61f8896d43d2",
+    "git_describe": "config/ref-1-1-g2c66fdd-dirty",
+    "git_branch": "main",
+    "git_dirty": true
+  },
+  "status": "awaiting_labels",
+  "weights": {
+    "hemolytic_negative": {
+      "new_total": 1503,
+      "old_eligible": 194,
+      "new_only": 1309
+    },
+    "cytotoxic_negative": {
+      "new_total": 731,
+      "old_eligible": 234,
+      "new_only": 497
+    }
+  },
+  "block_sizes": {
+    "old_stratum": 136,
+    "new_only": 30
+  }
+}
