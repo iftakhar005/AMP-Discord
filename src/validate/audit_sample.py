@@ -10,8 +10,9 @@ sample of the unanimous records is what bounds that risk.
            id. Writes a blank sheet in the same format as the main label sheet,
            with the same pinned definitions and with NO model or parser labels.
 
-    score  once the sheet is filled: human vs consensus agreement per axis,
-           with a Wilson lower bound on consensus accuracy, plus the cell that
+    score  on the returned sheet (logs/dramp_audit_human.csv): human vs
+           consensus per axis, never pooled, with a Wilson lower bound on
+           consensus accuracy where the axis is a validity figure, plus the cell that
            matters most - records where consensus and parser AGREE and the
            human disagrees. That cell is a shared blind spot, invisible to any
            comparison that does not include a human.
@@ -73,6 +74,7 @@ ENUMERATION_EXTRA = ["DRAMP21596"]
 CONSENSUS = LOGS / "dramp_labels_model_consensus.csv"
 MANIFEST = LOGS / "dramp_audit_manifest.json"
 SHEET = LOGS / "dramp_audit_sheet.csv"
+HUMAN = LOGS / "dramp_audit_human.csv"   # the returned, labelled sheet
 
 
 def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
@@ -234,51 +236,146 @@ def draw() -> None:
     print(f"manifest -> {MANIFEST.relative_to(REPO_ROOT)}")
 
 
+def classify_miss(axis: str, row: dict) -> str:
+    """Why the human and the consensus differ on one record.
+
+    `definitional` - the human drew the line elsewhere on a rule the paper
+    already reports both ways (the bare-"Antimicrobial" broad/strict split).
+    Not an error by anyone; filed with that split.
+    `genuine` - everything else. A real disagreement about what the record says.
+    """
+    from ..conflict.dramp_terms import bare_antimicrobial_only
+    if axis == "antibacterial" and bare_antimicrobial_only(row["activity_raw"]):
+        return "definitional"
+    return "genuine"
+
+
 def score() -> None:
-    if not SHEET.exists():
-        raise SystemExit("no audit sheet; run `draw` first")
-    rows = read_csv_skip_comments(SHEET)
+    """Score the human audit PER AXIS. Never pooled.
+
+    The three axes are labelled on the same 30 records by the same person, so
+    they are correlated within record. 30/30 + 30/30 is not 60 independent
+    trials and must not be reported as 60/60.
+
+    An axis is a validity figure only if the human scored it under the same
+    definition the consensus applied. Where the human applied a different
+    definition on any audited record, the agreement count mixes two questions
+    and is reported as counts only, with no bound.
+    """
+    sheet = HUMAN if HUMAN.exists() else SHEET
+    rows = read_csv_skip_comments(sheet)
     filled = [r for r in rows if all((r.get(f"label_{a}") or "").strip() for a in AXES)]
     if len(filled) < len(rows):
         raise SystemExit(f"{len(rows) - len(filled)} of {len(rows)} rows incomplete; "
                          "a partial audit biases the bound")
 
-    from ..conflict.dramp_terms import record_states
+    from ..conflict.dramp_terms import bare_antimicrobial_only, record_states
     consensus = load_consensus()
     audit = [r for r in rows if r.get("block") == "audit"]
     extra = [r for r in rows if r.get("block") != "audit"]
 
     print("=" * 74)
-    print("HUMAN AUDIT — reliability bound on the model-consensus ground truth")
+    print("HUMAN AUDIT - reliability bound on the model-consensus ground truth")
+    print(f"sheet: {sheet.relative_to(REPO_ROOT)}")
     print("=" * 74)
+    print("  Per axis only. The axes share records and a labeller, so they are")
+    print("  correlated within record and are never pooled.")
+
     result = {}
     for a in AXES:
         n = len(audit)
-        k = sum(1 for r in audit
-                if r[f"label_{a}"].strip().lower() == consensus[r["dramp_id"]][f"label_{a}"])
-        lo, hi = wilson(k, n)
-        blind = []
+        misses, blind, parser_wrong_human_agrees = [], [], []
+        k = 0
         for r in audit:
             h = r[f"label_{a}"].strip().lower()
             c = consensus[r["dramp_id"]][f"label_{a}"]
             p = record_states(r["activity_raw"], r["hemolytic_raw"],
                               r["cytotoxicity_raw"])[a]
-            if c == p and h != c:
-                blind.append({"dramp_id": r["dramp_id"], "human": h,
-                              "consensus": c, "parser": p})
-        print(f"\n  {a}")
-        print(f"    human agrees with consensus : {k}/{n}   "
-              f"95% Wilson [{lo:.3f}, {hi:.3f}]")
-        print(f"    SHARED BLIND SPOT (consensus = parser != human): {len(blind)}")
-        for b in blind:
-            print(f"      {b}")
-        result[a] = {"agree": k, "n": n, "wilson95": [lo, hi],
-                     "consensus_accuracy_lower_bound": lo,
-                     "shared_blind_spot": blind}
+            if h == c:
+                k += 1
+                if p != c:
+                    parser_wrong_human_agrees.append(
+                        {"dramp_id": r["dramp_id"], "consensus_and_human": c, "parser": p})
+                continue
+            m = {"dramp_id": r["dramp_id"], "human": h, "consensus": c, "parser": p,
+                 "kind": classify_miss(a, r), "activity_raw": r["activity_raw"],
+                 "note": r.get("note", "")}
+            misses.append(m)
+            # A definitional miss is a different line, not a misreading, so it
+            # is not a blind spot even when consensus and parser agree.
+            if c == p and m["kind"] == "genuine":
+                blind.append(m)
 
+        definitional = [m for m in misses if m["kind"] == "definitional"]
+        genuine = [m for m in misses if m["kind"] == "genuine"]
+        is_validity = not definitional
+        lo, hi = wilson(k, n)
+
+        print(f"\n  {a}")
+        if is_validity:
+            print(f"    human agrees with consensus : {k}/{n}   "
+                  f"95% Wilson [{lo:.3f}, {hi:.3f}]   <- validity figure")
+        else:
+            print(f"    human agrees with consensus : {k}/{n}   NOT a validity figure")
+            print(f"    {len(definitional)} of {len(misses)} misses are definitional: the")
+            print("    human applied a different reading of a rule the paper reports")
+            print("    both ways. This axis is UNBOUNDED by this audit.")
+        print(f"    misses: {len(definitional)} definitional, {len(genuine)} genuine")
+        for m in misses:
+            print(f"      [{m['kind']:<12}] {m['dramp_id']}  human={m['human']:<10} "
+                  f"consensus={m['consensus']:<10} parser={m['parser']:<10} "
+                  f"{m['activity_raw'][:40]!r}")
+        print(f"    SHARED BLIND SPOT (consensus = parser != human, genuine): {len(blind)}")
+        if parser_wrong_human_agrees:
+            print("    parser != consensus = human (human confirms a parser error):")
+            for x in parser_wrong_human_agrees:
+                print(f"      {x}")
+
+        bare = [r for r in audit if a == "antibacterial"
+                and bare_antimicrobial_only(r["activity_raw"])]
+        reading = None
+        if bare:
+            reading = {
+                "records": len(bare),
+                "human_strict_unlabelled": sum(
+                    1 for r in bare if r[f"label_{a}"].strip().lower() == "unlabelled"),
+                "human_broad_positive": [
+                    {"dramp_id": r["dramp_id"], "note": r.get("note", "")}
+                    for r in bare if r[f"label_{a}"].strip().lower() == "positive"],
+            }
+            print(f"    bare-term records in the audit: {reading['records']}; human "
+                  f"strict on {reading['human_strict_unlabelled']}, broad on "
+                  f"{len(reading['human_broad_positive'])}")
+            for x in reading["human_broad_positive"]:
+                print(f"      broad-labelled: {x['dramp_id']}  note={x['note']!r}")
+
+        result[a] = {
+            "agree": k, "n": n,
+            "validity_figure": is_validity,
+            "wilson95": [lo, hi] if is_validity else None,
+            "consensus_accuracy_lower_bound": lo if is_validity else None,
+            "status": ("bounded" if is_validity else
+                       "unbounded by this audit: human applied a different "
+                       "definition on part of the sample"),
+            "misses_definitional": definitional,
+            "misses_genuine": genuine,
+            "shared_blind_spot": blind,
+            "parser_error_confirmed_by_human": parser_wrong_human_agrees,
+            "bare_term_reading": reading,
+        }
+
+    enum = []
     for r in extra:
-        print(f"\n  enumeration row {r['dramp_id']}: "
-              + ", ".join(f"{a}={r[f'label_{a}']}" for a in AXES))
+        p = record_states(r["activity_raw"], r["hemolytic_raw"], r["cytotoxicity_raw"])
+        e = {"dramp_id": r["dramp_id"],
+             "human": {a: r[f"label_{a}"].strip().lower() for a in AXES},
+             "parser": p,
+             "activity_raw": r["activity_raw"]}
+        enum.append(e)
+        print(f"\n  enumeration row {e['dramp_id']} (not in the random audit):")
+        for a in AXES:
+            flag = "" if e["human"][a] == p[a] else "   <- human != parser"
+            print(f"    {a:<14} human={e['human'][a]:<10} parser={p[a]}{flag}")
 
     print("\n  Reading the bound: parser precision measured against consensus is")
     print("  only as good as the consensus. If consensus accuracy is at least L,")
@@ -286,11 +383,12 @@ def score() -> None:
     print("  in the worst case, where every consensus error is a shared blind spot.")
 
     with open(OUT / "audit_reliability_bound.json", "w", encoding="utf-8") as fh:
-        json.dump(stamped({"results": result,
-                           "enumeration_extra": [
-                               {"dramp_id": r["dramp_id"],
-                                **{a: r[f"label_{a}"] for a in AXES}} for r in extra]}),
-                  fh, indent=2)
+        json.dump(stamped({
+            "sheet": str(sheet.relative_to(REPO_ROOT)),
+            "pooling": ("none - axes share records and labeller, so they are "
+                        "correlated within record; never report a pooled figure"),
+            "results": result,
+            "enumeration_extra": enum}), fh, indent=2, ensure_ascii=False)
     print("\n  report -> outputs/tables/audit_reliability_bound.json")
 
 

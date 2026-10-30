@@ -1,10 +1,12 @@
 """Sensitivity of Type A to the bare-"Antimicrobial" reading rule.
 
-Two independent labellers agreed on hemolysis (kappa 0.97) and disagreed on
-antibacterial (kappa 0.47). Every one of the 31 disagreements was one rule:
-whether a DRAMP record whose only antibacterial evidence is the parent term
-"Antimicrobial" (typically "Antimicrobial, Anticancer") asserts antibacterial
-activity at all.
+With the rule unstated, two Gemini runs agreed with EACH OTHER on all 101
+antibacterial labels (kappa 1.00) and with the parser's rule on 70 of 101
+(kappa 0.47). Every one of the 31 disagreements was one rule: whether a DRAMP
+record whose only antibacterial evidence is the parent term "Antimicrobial"
+(typically "Antimicrobial, Anticancer") asserts antibacterial activity at all.
+The labellers were not inconsistent; they read the rule differently from the
+parser. That is a statement about the rule, not a validation of either reading.
 
 That rule is not a detail. It decides the label on thousands of records, and
 645 of 846 Type A contradictions are DRAMP(+) vs DBAASP(-). So this runs the
@@ -143,9 +145,9 @@ def main() -> None:
     print('SENSITIVITY — does bare "Antimicrobial" assert antibacterial activity?')
     print("=" * 78)
     print()
-    print("  The rule that produced all 31 antibacterial labelling")
-    print("  disagreements between two independent labellers (kappa 0.47),")
-    print("  against hemolysis agreement of kappa 0.97 on the same records.")
+    print("  The rule behind all 31 antibacterial disagreements between unpinned")
+    print("  labellers and the parser's rule (kappa 0.47); the labellers agreed")
+    print("  with each other on all 101 (kappa 1.00).")
     print()
     print("  Neither reading is the correct one; they answer different")
     print("  questions, and both are reported:")

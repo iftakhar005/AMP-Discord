@@ -7,12 +7,14 @@ dbAMP-vs-DBAASP cannot help here, because DRAMP has no datum to share.
 
 Both rule sets live in one module, used by the probe and by the conflict typer,
 so the two cannot drift. Every judgement call reads from config.yaml rather than
-being hard-coded, because two of them were found by independent labellers
-disagreeing and the paper has to be able to report either setting.
+being hard-coded, because several were found by labellers disagreeing with
+the parser and the paper has to be able to report either setting.
 
-The consequential one is `bare_antimicrobial_is_antibacterial`. Two independent
-labellers agreed on hemolysis (kappa 0.97) and disagreed on antibacterial
-(kappa 0.47), and all 31 disagreements were that single rule.
+The consequential one is `bare_antimicrobial_is_antibacterial`. Unpinned, two
+Gemini runs agreed with each other on every antibacterial label (kappa 1.00)
+and with the parser's rule on 70 of 101 (kappa 0.47); all 31 disagreements
+were that single rule. Agreement measures how consistently a rule is applied,
+not whether it is right.
 """
 
 from __future__ import annotations
