@@ -213,6 +213,7 @@ def main() -> None:
 
     print("\n" + "=" * 78)
     print("COMPOSED HEADLINE - one conflict table per fix combination")
+    print("HELD: fixes not independently validated - do not quote")
     print("=" * 78)
     runs = {}
     try:
@@ -243,6 +244,10 @@ def main() -> None:
 
     with open(OUT / "bound_token_audit.json", "w", encoding="utf-8") as fh:
         json.dump(stamped({
+            "status": ("HELD - the candidate fixes are not yet independently "
+                       "validated (src/validate/flip_validation.py); the composed "
+                       "figures must not be quoted until every cell they rely on "
+                       "is VALID"),
             "candidate_fixes": "src/conflict/bounds.py (not imported by ref-2)",
             "parser_unchanged": True,
             "audit": a,

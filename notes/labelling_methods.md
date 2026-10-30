@@ -1,7 +1,7 @@
 # Labelling and parser validation — methods record
 
 **Reference configuration:** `amp-discord-ref-2` (tag `config/ref-2`), supersedes `ref-1`.
-**Ground truth status:** model consensus of three runs, audited by a human on 30 records (§6).
+**Ground truth status:** model consensus of three runs, audited by a human on 30 records (§6). One-axis antibacterial sheet (§10) and flip-validation sheet (§7c) out for labelling.
 
 ---
 
@@ -81,22 +81,30 @@ The stratum the headline correction uses, `antibacterial_positive`, contains no 
 | Axis | Definition-matched | Rule-divergent class | Overall |
 |---|---|---|---|
 | antibacterial | 89/89 | 77/77 | **166/166** |
-| hemolytic | 151/156 | 10/10 | **161/166** |
+| hemolytic | 151/155 | 10/10 | **161/165** (DRAMP33019 on the adjudication track, excluded) |
 | cytotoxic | 162/163 | — (3 adjudicated, excluded) | **162/163** |
 
-Antibacterial positive precision 1.000 (57/57 definition-matched). The headline correction is a no-op *if* the consensus holds. For hemolytic and cytotoxic the audit bounds that (§6). For antibacterial it does not.
+Antibacterial positive precision 1.000 (57/57 definition-matched). The headline correction is a no-op *if* the consensus holds. For hemolytic and cytotoxic the audit bounds that (§6). For antibacterial it does not; the one-axis sheet in §10 is designed to.
 
-**Six genuine parser errors**, each a small rule gap, **deliberately not fixed in ref-2**:
+**Five genuine parser errors**, each a small rule gap, **deliberately not fixed in ref-2**:
 
 | Record | Gap |
 |---|---|
 | DRAMP29134 | `(LC50=110 µM)` — hemolysis strips all parentheticals, deleting the value |
 | DRAMP30627 | `No cytotixic` — misspelling not covered by the negation pattern |
 | DRAMP32029 | `very low hemolytic activity` — no low/weak/negligible pattern |
-| DRAMP33019 | `14% Hemolysis=375 µM; IC50=14 µM` — hemolysis checks percentages before a numeric 50-endpoint; cytotoxicity does the reverse |
 | DRAMP33727, DRAMP33723 | `Not active up to 500 µg/ml` — present in the cytotoxic negation list, absent from hemolysis |
 
-Fixing them and rescoring the same 166 records would measure a parser tuned on its own test set, and would change the parser under the labels. None affects the headline. They belong in a `ref-3` validated on held-out records. The human audit independently confirms two of them (§6).
+Fixing them and rescoring the same 166 records would measure a parser tuned on its own test set, and would change the parser under the labels. They belong in `ref-3`, validated on held-out records.
+
+**DRAMP33019 is withdrawn from this list** and is on the adjudication track (`logs/adjudication_pending.json`), excluded from parser-error scoring until settled:
+
+- The cell reads `Human erythrocytes: 14 ± 1.4% Hemolysis=375 µM; IC50=14 ± 1.4 µM`. The same mean and error bar appear in two incompatible units. An IC50 of 14 µM is inconsistent with 14% lysis at 375 µM.
+- **Not a pipeline artefact.** The string is in DRAMP's bulk xlsx and on DRAMP's own record page (checked 2026-10-30).
+- **It is systematic in the source.** The paper (PMID 20708052, Feliu et al. 2010) has 66 DRAMP primary records. All 8 that carry an IC50 in the hemolysis cell repeat the percentage's mean and error bar exactly: BPC88, 94, 96, 98, 184, 194, 198 and 202, e.g. BPC202 `2 ± 0.2% Hemolysis=375 µM; IC50=2 ± 0.2 µM`. The abstract says BPC88/96/98/194 "showed low hemolytic activity", which is incompatible with HC50s of 17–36 µM.
+- **Unresolved:** BPC198's own value is in the full text (paywalled), not yet read.
+- **The parser's ref-2 negative was right by accident.** ref-2 reads the percentage as **1.4%**, i.e. the error bar (§7c). With the error-bar fix it reads 14% and is still negative, now for the right reason.
+- If the duplication is confirmed, the three-model and human positive is a shared artefact of a corrupted cell, and the parser's negative is correct.
 
 ---
 
@@ -108,6 +116,8 @@ Fixing them and rescoring the same 166 records would measure a parser tuned on i
 
 ## 6. Human audit results (`logs/dramp_audit_human.csv`)
 
+**The returned labels are preserved exactly as returned.** Rulings and adjudication are recorded alongside each record in `outputs/tables/audit_reliability_bound.json`, never in place of the label. The artefact also stamps the sheet's sha256.
+
 Scored **per axis, never pooled.** The three axes are labelled on the same records by the same person, so they are correlated within record. 30/30 + 30/30 is not 60 independent trials.
 
 | Axis | Human = consensus | 95% Wilson | Status |
@@ -116,25 +126,22 @@ Scored **per axis, never pooled.** The three axes are labelled on the same recor
 | cytotoxic | 30/30 | **[0.886, 1.000]** | validity figure |
 | antibacterial | 18/30 | — | **not a validity figure; unbounded by this audit** |
 
-**Hemolytic and cytotoxic.** There is no shared blind spot (consensus = parser ≠ human) on either axis. The human also sides with the consensus against the parser on two of the six deferred parser errors: DRAMP33019 (hemolytic: consensus and human positive, parser negative) and DRAMP33723 (hemolytic: consensus and human negative, parser unlabelled). So those two are confirmed as parser errors by someone outside the model set.
+**Hemolytic and cytotoxic.** There is no shared blind spot (consensus = parser ≠ human) on either axis. The human sides with the consensus against the parser on DRAMP33723 (hemolytic: negative vs parser unlabelled), confirming that parser error from outside the model set. The human also sides with the consensus on DRAMP33019, but that cell is on the adjudication track (§4) and confirms nothing until it is settled. If the duplication is confirmed, the hemolytic audit reads 29/30 against the truth (Wilson lower bound 0.833) while still reading 30/30 against the record text.
 
-**Antibacterial — 12 misses, two kinds.**
+**Antibacterial.**
 
-*Ten are definitional.* All ten are bare-`Antimicrobial` records where the auditor applied the strict reading (unlabelled) and the consensus applied the configured broad reading (positive). These are filed with the existing broad/strict split. They are neither parser error nor consensus error: the auditor drew the line elsewhere on a rule the paper already reports both ways.
+*Bare-term records: the auditor's reading is strict on 12 of 12, unanimous.* Dissent from the configured broad reading was recorded in the label or in the note. These records are filed with the existing broad/strict split. They are neither parser error nor consensus error: the auditor drew the line elsewhere on a rule the paper already reports both ways. For the broad/strict discussion this is direct human evidence: asked to apply the broad reading, an expert dissented from it on every bare-term record in the sample. That supports reporting the strict reading alongside the broad one as a primary figure, not a footnote. It does not make the strict reading correct for the pooling question the broad reading answers.
 
-> The audit holds 12 bare-term records. The auditor labelled 10 strict and 2 broad: DRAMP30441 and DRAMP30631, both `Antimicrobial, Antiviral`, both labelled positive. But both carry the note *"only antiviral specified, no bacterial claim"*, which argues the strict reading. The label and the note disagree. If the note reflects intent, the auditor is strict on 12/12. Nothing reported depends on which, because the axis is unbounded either way. Left as returned; flagged for the auditor.
+> The sheet's own instruction text said: "If you disagree with that reading, label what you think is right and say so in `note`." Per the study lead, the auditor was separately instructed to label bare-term records the rule's way and record dissent in the note. That instruction is not on the sheet. The count above takes the dissent wherever it was recorded.
 
-*Two are genuine, plus the enumeration row: one rule, three instances.* DRAMP21614, DRAMP29003 (audit) and DRAMP21596 (enumeration) all have `activity_raw = Non-antimicrobial` and bounded MICs against named bacteria (>100 µM, >100 µg/mL, >200 µM, all above the 4 µM negative floor). The auditor marked all three unlabelled; consensus and parser say negative. All three go the same way: the auditor's reading counts fewer negatives. If it were adopted, 3 of DRAMP primary's 6 antibacterial negatives would become unlabelled. The one `Non-antibacterial` record in the audit (DRAMP20840) the auditor did label negative.
+*`Non-antimicrobial`: three records, now ruled.* DRAMP21614, DRAMP29003 (audit) and DRAMP21596 (enumeration) all read `Non-antimicrobial`. The auditor returned unlabelled; consensus and parser say negative. The returned labels stand as returned. **Ruling (2026-10-30): a negated parent term is an antibacterial negative.**
+- **Justification — entailment direction under negation.** A positive parent-term claim does not entail the narrower positive: an antimicrobial may be antifungal alone. A negative parent-term claim does entail the narrower negative: denying a superset denies its subsets. The asymmetry with the strict reading of bare `Antimicrobial` is logical, not pragmatic.
+- **Corroboration, not basis:** all three records carry bounded MICs against named bacteria above the 4 µM / 4 µg/ml floor.
+- The returned labels read like the strict reading applied symmetrically. The ruling says that symmetry is not valid under negation.
 
-This rule is **unresolved and recorded, not ruled**. For the record, the parser's negative has two independent supports:
-- Denying the broader class entails denying the narrower one. "Not antimicrobial" implies "not antibacterial", whereas "antimicrobial" does not imply "antibacterial". This is why the configured strict reading being asymmetric is defensible: it unlabels bare `Antimicrobial` but keeps `Non-antimicrobial` negative. (The asymmetry comes from negation being checked before the bare-term switch. It was not documented as a ruling until now.)
-- The records carry measured inactivity against bacteria, above the concentration floor.
+**Consequence for the headline.** No Type A or Type B contradiction rests on a DRAMP antibacterial negative. Each of DRAMP's six antibacterial negatives produces exactly one Type U contradiction against dbAMP, and two of those (DRAMP21612, DRAMP21614) are artefacts of the dbAMP bound gap (§7b).
 
-The auditor's labels read like the strict reading applied symmetrically, i.e. the parent term treated as uninformative in both directions.
-
-**Consequence for the headline.** No Type A or Type B contradiction rests on a DRAMP antibacterial negative, so this disagreement cannot move 861 or 596. Each of DRAMP's six antibacterial negatives produces exactly one Type U contradiction against dbAMP, six in all (`activity_term_misspellings.json`, `conflicts_resting_on_dramp_negative`). Three of them are the disputed records. Adopting the auditor's reading would remove at most 3 of 1,654 Type U contradictions. Separately, two of the six (DRAMP21612, DRAMP21614) are artefacts of the dbAMP parsing gap in §7b.
-
-**The antibacterial axis is unbounded by this audit.** The parser-vs-consensus antibacterial figures in §4 have no human bound, and that is stated in the limitations.
+**The antibacterial axis is unbounded by this audit.** §10 is the instrument that bounds it.
 
 ---
 
@@ -163,46 +170,107 @@ Verdicts that change when the spellings are corrected:
 
 Under the strict reading, four primary records (DRAMP00060, 00245–00247, `Antimicrobial, Antbacterial, Antiviral`) are wrongly treated as bare-term records and lose their antibacterial label. All 78 patent `Anitibacterial` records are affected the same way.
 
-Conflict table (primary), as spelled → corrected:
+On its own, the spelling fix moves Type A 861 → 863 (both antifungal, DRAMP(+) vs DBAASP(−)); no antibacterial cell moves. It is non-trivial for the antifungal axis and trivial for the antibacterial headline.
 
-| | broad | strict |
-|---|---|---|
-| Type A | 861 → **863** | 856 → 858 |
-| Type B | 596 → 596 | 310 → 310 |
-| Type U | 1,654 → 1,654 | 1,433 → 1,433 |
+### 7b. dbAMP bounds written without `=`
 
-Both added Type A contradictions are antifungal, DRAMP(+) vs DBAASP(−). No antibacterial cell moves.
+The dbAMP Targets pattern expects `(MIC=>64ug/ml)`. A bound written `(MIC > 100 μM)` has no `=`, does not match, and falls through to a **positive listing**. Measured inactivity is counted as activity. On its own (`src/validate/dbamp_bound_parsing.py`), reading these as bounds moves Type A 861 → 867. This was one instance of a source-independent bug class; §7c audits the class.
 
-**Reading.** The count of affected records is non-trivial for the antifungal axis (36 primary records lose their only antifungal term) and for the strict-reading classification. It is trivial for the antibacterial headline. It is a separate extraction-recall issue, recorded as such and queued for ref-3. It is not pooled with the definitional finding.
+### 7c. Bound- and number-token audit, all sources (`src/validate/flip_validation.py`)
 
-### 7b. dbAMP bounds written without `=` (found during this check)
+Every parser entry point feeding the conflict table was run on its distinct inputs (81,298) under ref-2 and under the ref-3 candidate fixes in `src/conflict/bounds.py`. The candidate fixes cover:
+- unicode and full-width qualifiers (`≥ ≤ ＞ ＜`, HTML entities);
+- `=` optional before a dbAMP bound;
+- `<X` / `≤X` read as activity;
+- `not active up to X` read as a bound;
+- Greek μ normalised so the negative floor sees the unit.
 
-Checking which conflicts rest on DRAMP's antibacterial negatives turned up a parser gap on the dbAMP side. The Targets pattern expects `(MIC=>64ug/ml)`. A bound written `(MIC > 100 μM)` has no `=`, does not match, and falls through to a **positive listing**. Measured inactivity is counted as activity. `src/validate/dbamp_bound_parsing.py` measures it with the parser unchanged:
+**Bound-token fix**, verdict flips by source and direction (distinct inputs / occurrences):
 
-- 211 of 140,486 dbAMP assertions are affected: 167 antibacterial, 32 antiviral, 12 antifungal.
-- Read as bounds: **Type A 861 → 867** (+6: four antibacterial and two antifungal, all DRAMP(+) vs dbAMP(−)); Type B 596 → 597; Type U 1,654 → 1,680.
+| Source | Direction | Distinct | Occurrences |
+|---|---|---|---|
+| dbAMP | positive → negative | 139 | 194 |
+| dbAMP | no verdict → positive | 365 | 618 |
+| DBAASP activity | no verdict → negative | 5 | 26 |
+| DBAASP activity | no verdict → positive | 236 | 999 |
+| DBAASP hemolysis | no verdict → positive | 10 | 32 |
+| DRAMP hemolysis | no verdict → negative | 10 | 34 |
 
-So the reference headline undercounts Type A by 6 (0.7%) because of this gap. It is not fixed in ref-2, because the configuration is frozen. It is the first item for ref-3.
+**Error-bar bug — its own line item.** ref-2 reads `84 ± 6.9%` as **6.9%**: the percentage patterns take the number immediately before `%`, which is the error bar. That is a threshold error of up to a hundredfold, and it flips verdicts in both directions. Measured with only this fix applied to ref-2 (`outputs/tables/error_bar_scope.json`):
+
+| Source | Direction | Distinct | Occurrences |
+|---|---|---|---|
+| DBAASP hemolysis | no verdict → positive | 118 | 125 |
+| DBAASP hemolysis | no verdict → negative | 9 | 11 |
+| DBAASP hemolysis | negative → no verdict | 2 | 2 |
+| DRAMP hemolysis | negative → positive | 15 | 15 |
+| DRAMP cytotoxicity (validation only, not in the conflict table) | both directions | 8 | 8 |
+
+dbAMP and DBAASP activity are unaffected: their values lead with the mean. An earlier tally attributed 23 dbAMP flips to `±`; separated properly, those are bound-token effects. Another 30 of the earlier 2,086 changes were a listing becoming a measured positive, not a verdict change.
+
+**Status: HELD.** The fixes were written and spot-checked by their author. That is the circularity ruled out everywhere else in this project, and these fixes move the headline rather than describe it. They are being validated as follows:
+- **Sample:** a random sample of flipped inputs, stratified by fix × source × direction, up to 15 per cell (111 items, seed 20261031, `logs/flip_validation_sheet.csv`).
+- **Labelled by:** the model runs, against the pinned bound rules stated on the sheet, with no verdicts shown.
+- **Rule:** any cell with a disagreement or an unresolved split invalidates that fix for that cell, and invalidates the composed run for it.
+- **Why direction is stratified:** errors in opposite directions cancel in aggregate and still corrupt Type A.
+
+No composed figure is quoted until then.
+
+**Headline reporting, once validated.** The paper reports:
+- the corrected count from ref-3;
+- ref-2's 861 as superseded, with the delta stated;
+- the span of the count across defensible parsing configurations (spelling, bound and error-bar fixes on or off; bare-term reading broad or strict).
+
+861 was never precise to ±6. The sensitivity of the count to extraction choices is itself a finding: it is the paper's argument applied to our own pipeline.
 
 ---
 
 ## 8. Limitations (labelling and validation)
 
-- **The antibacterial axis has no human validity bound.** The auditor applied the strict bare-term reading on the bare-term records, so antibacterial agreement (18/30) mixes a definitional difference with reading accuracy and is not reported as a figure. Parser antibacterial precision (1.000 vs consensus) therefore rests on model consensus alone. The headline correction, which uses that precision, remains a sensitivity curve rather than a measured correction. The audit contained 8 explicit-term antibacterial positives and the auditor agreed on all 8. That is too few to bound anything and is not reported as a figure.
-- **`Non-antimicrobial` with bounded MICs is an open rule** (§6). It affects 3 of DRAMP primary's 6 antibacterial negatives and no reported contradiction.
-- **The hemolytic and cytotoxic bounds are 0.886, from n = 30.** That rules out a large shared blind spot, not a small one. The draw over-represents minority classes, so it is weighted toward where a blind spot would do most damage.
+- **The antibacterial axis has no human validity bound yet.** The auditor applied the strict bare-term reading on all 12 bare-term records, so antibacterial agreement (18/30) is not a validity figure. Parser antibacterial precision (1.000 vs consensus) rests on model consensus until the §10 sheet is returned. The headline correction remains a sensitivity curve until then.
+- **The headline correction must not apply antibacterial precision to non-antibacterial cells.** The DRAMP-dependent Type A cells include 127 antifungal and 9 antiparasitic contradictions (§10). Their DRAMP positive precision is not measured by any instrument here.
+- **The hemolytic and cytotoxic bounds are 0.886, from n = 30.** That rules out a large shared blind spot, not a small one. The hemolytic figure is contingent on DRAMP33019 (§6).
 - **κ measures consistency of applying our definitions, not their correctness** (§1). No result here validates the thresholds.
 - **One auditor.** There is no inter-human agreement figure.
-- **Misspelled activity terms** are a residual extraction-recall gap (§7). It is +2 Type A when corrected, both antifungal. The census only covers near-spellings of terms the parser already knows.
-- **dbAMP bounds written without `=` are read as positive** (§7b): 211 assertions. The ref-2 headline of 861 Type A undercounts by 6 (867 with bounds read). This is a parser error in the conflict path, not a labelling issue, and is fixed only in ref-3.
+- **ref-2 token handling is wrong in identifiable places** (§7, §7b, §7c). The ref-2 headline of 861 is therefore not the reported figure. The corrected figure waits on the flip validation.
+- **dbAMP Targets granularity.** A segment such as `Gram-positive bacteria: A (MIC…), B (MIC…)` is parsed as one assertion carrying only its first measurement. Not yet measured.
 - **The fungus-as-bacterium organism misfiling** (2.94% of rows) is unfixed. The genus table is deferred until after scoring.
 
 ---
 
-## 9. Errata queued for ref-3
+## 9. Errata and work queued for ref-3
 
-- `config.yaml` comments (ref-1, ref-2) under `bare_antimicrobial_is_antibacterial` and the hemolysis edge cases: "two independent labellers … (kappa 0.47)" → the unpinned labellers agreed with each other (κ 1.00); 0.47 was labeller vs the parser's rule.
-- The six parser rule gaps in §4, validated on held-out records.
-- **First:** dbAMP Targets bounds without `=` (§7b), with Greek μ normalised so the negative floor sees the unit.
-- Misspelled activity terms (§7), if ruled worth fixing; validated the same way.
-- Related, not yet measured: a dbAMP Targets segment such as `Gram-positive bacteria: A (MIC…), B (MIC…)` is parsed as one assertion carrying only its first measurement.
+ref-3 must land before submission.
+- `config.yaml` comments (ref-1, ref-2): "two independent labellers … (kappa 0.47)" → the unpinned labellers agreed with each other (κ 1.00); 0.47 was labeller vs the parser's rule.
+- The bound- and error-bar fixes in `src/conflict/bounds.py`, admitted cell by cell per the flip validation.
+- Misspelled activity terms (§7), moved into config.
+- The `Non-antimicrobial` ruling pinned in config with its justification.
+- The five DRAMP rule gaps (§4), validated on held-out records.
+- DRAMP33019 settled against the full text.
+
+---
+
+## 10. One-axis antibacterial sheet (`logs/antibacterial_sheet.csv`)
+
+**Reconciliation: 566 vs 654.** These count different cells of the ref-2 Type A table (861):
+
+| Type A, DRAMP positive | Count |
+|---|---|
+| DRAMP(+) vs DBAASP(−), antibacterial | 522 |
+| DRAMP(+) vs DBAASP(−), antifungal | 123 |
+| DRAMP(+) vs DBAASP(−), antiparasitic | 9 |
+| **DRAMP(+) vs DBAASP(−), all activities — the 654** | **654** |
+| DRAMP(+) vs dbAMP(−), antibacterial | 44 |
+| DRAMP(+) vs dbAMP(−), antifungal | 4 |
+| **DRAMP(+), antibacterial, either negative source — the 566** | **522 + 44 = 566** |
+
+So 566 = 654 − 132 non-antibacterial + 44 against dbAMP. Of the 566, 561 sit on sequences with at least one explicit-term DRAMP record. The other 5 rest only on bare-term records and are outside this frame by construction.
+
+**Frame.** DRAMP primary records whose Activity carries an explicit antibacterial term, not negated:
+- 4,286 records carry such a term: `Antibacterial` 4,269, `Anti-Gram+` 2,759, `Anti-Gram−` 2,621, `Antibiotic` 8, `Antilisterial` 2. DRAMP has no `Gram-positive` / `Gram-negative` activity term.
+- 557 of those sit on a sequence carrying ≥ 1 Type A DRAMP(+) antibacterial contradiction under ref-2.
+- **546** remain after excluding the 166 already-labelled records.
+
+Each record supports at most two contradictions, so sampling by record is effectively sampling by contradiction.
+
+**Sample.** n = 80, simple random without replacement, seed 20261101, recorded with the frame definition and the sample ids in `logs/antibacterial_sheet_manifest.json`. One axis, no definitional judgment, parser verdict withheld. A corpus-wide stratum over all explicit-term records is available as a separate draw (`--corpus`, seed 20261102), reported separately and never pooled.

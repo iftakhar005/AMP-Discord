@@ -247,6 +247,18 @@ def draw() -> None:
 #   reading of bare "Antimicrobial" is logical, not pragmatic. Bounded MICs on
 #   the record above the negative floor corroborate it; they are not the basis.
 RULED_NEGATED_PARENT_IS_NEGATIVE = True
+RULING_NEGATED_PARENT = {
+    "ruling": "negated parent term (Non-antimicrobial) is an antibacterial negative",
+    "date": "2026-10-30",
+    "justification": ("entailment direction under negation: a positive parent-term "
+                      "claim does not entail the narrower positive (an "
+                      "antimicrobial may be antifungal alone); a negative "
+                      "parent-term claim does entail the narrower negative "
+                      "(denying a superset denies its subsets). The asymmetry "
+                      "is logical, not pragmatic."),
+    "corroboration": "bounded MICs on the record above the 4 µM / 4 µg/ml floor",
+    "returned_label_overwritten": False,
+}
 
 
 def classify_miss(axis: str, row: dict) -> str:
@@ -340,9 +352,12 @@ def score() -> None:
                     (on_track if r["dramp_id"] in pending[a]
                      else parser_wrong_human_agrees).append(x)
                 continue
-            m = {"dramp_id": r["dramp_id"], "human": h, "consensus": c, "parser": p,
+            m = {"dramp_id": r["dramp_id"], "human_as_returned": h,
+                 "consensus": c, "parser": p,
                  "kind": classify_miss(a, r), "activity_raw": r["activity_raw"],
-                 "note": r.get("note", "")}
+                 "note_as_returned": r.get("note", "")}
+            if m["kind"] == "resolved_by_ruling":
+                m["adjudication"] = RULING_NEGATED_PARENT
             misses.append(m)
             # A definitional miss is a different line, not a misreading, so it
             # is not a blind spot even when consensus and parser agree.
@@ -367,7 +382,7 @@ def score() -> None:
         print(f"    misses: {len(definitional)} definitional, {len(ruled)} resolved by "
               f"ruling, {len(genuine)} genuine")
         for m in misses:
-            print(f"      [{m['kind']:<12}] {m['dramp_id']}  human={m['human']:<10} "
+            print(f"      [{m['kind']:<12}] {m['dramp_id']}  human={m['human_as_returned']:<10} "
                   f"consensus={m['consensus']:<10} parser={m['parser']:<10} "
                   f"{m['activity_raw'][:40]!r}")
         print(f"    SHARED BLIND SPOT (consensus = parser != human, genuine): {len(blind)}")
@@ -387,6 +402,10 @@ def score() -> None:
         if bare:
             strict = sum(1 for r in bare if strict_dissent(r))
             reading = {"records": len(bare), "auditor_strict": strict,
+                       "as_returned": [
+                           {"dramp_id": r["dramp_id"],
+                            "label": r[f"label_{a}"].strip().lower(),
+                            "note": r.get("note", "")} for r in bare],
                        "unanimous": strict in (0, len(bare)),
                        "dissent_recorded_in": "label or note"}
             print(f"    bare-term records in the audit: {len(bare)}; auditor reading "
@@ -414,14 +433,18 @@ def score() -> None:
     for r in extra:
         p = record_states(r["activity_raw"], r["hemolytic_raw"], r["cytotoxicity_raw"])
         e = {"dramp_id": r["dramp_id"],
-             "human": {a: r[f"label_{a}"].strip().lower() for a in AXES},
+             "human_as_returned": {a: r[f"label_{a}"].strip().lower() for a in AXES},
+             "note_as_returned": r.get("note", ""),
              "parser": p,
              "activity_raw": r["activity_raw"]}
         enum.append(e)
         print(f"\n  enumeration row {e['dramp_id']} (not in the random audit):")
         for a in AXES:
-            flag = "" if e["human"][a] == p[a] else "   <- human != parser"
-            print(f"    {a:<14} human={e['human'][a]:<10} parser={p[a]}{flag}")
+            flag = "" if e["human_as_returned"][a] == p[a] else "   <- human != parser"
+            print(f"    {a:<14} human={e['human_as_returned'][a]:<10} parser={p[a]}{flag}")
+        if classify_miss("antibacterial", r) == "resolved_by_ruling" and \
+                e["human_as_returned"]["antibacterial"] != p["antibacterial"]:
+            e["adjudication"] = {"antibacterial": RULING_NEGATED_PARENT}
 
     print("\n  Reading the bound: parser precision measured against consensus is")
     print("  only as good as the consensus. If consensus accuracy is at least L,")
@@ -431,6 +454,9 @@ def score() -> None:
     with open(OUT / "audit_reliability_bound.json", "w", encoding="utf-8") as fh:
         json.dump(stamped({
             "sheet": str(sheet.relative_to(REPO_ROOT)),
+            "sheet_sha256": __import__("hashlib").sha256(sheet.read_bytes()).hexdigest(),
+            "human_labels": ("preserved exactly as returned; rulings and "
+                             "adjudication are recorded alongside, never in place"),
             "pooling": ("none - axes share records and labeller, so they are "
                         "correlated within record; never report a pooled figure"),
             "results": result,
