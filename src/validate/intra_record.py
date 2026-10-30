@@ -60,6 +60,21 @@ def claim_class(axis: str, activity: str) -> str:
     return "explicit"
 
 
+_PMID = re.compile(r"\b\d{6,9}\b")
+
+
+def n_references(pubmed_field, target_organism) -> int:
+    """Distinct references on a record: Pubmed_ID values plus [Ref.N] tags.
+
+    DRAMP 4.0 documents that a same-sequence entry from a new reference has
+    its activity data ADDED to the existing record. A record carrying several
+    references is where that merge can have joined contradictory evidence.
+    """
+    ids = set(_PMID.findall(str(pubmed_field or "")))
+    ids |= set(re.findall(r"\[Ref[.:]\s*(\d{6,9})", str(target_organism or "")))
+    return len(ids)
+
+
 def informative(m) -> bool:
     return m.value >= negative_floor(m.unit)
 
@@ -102,7 +117,11 @@ def main() -> None:
                         t["on_axis_organisms_without_measurement"] += 1
                     continue
                 t["with_axis_measurement"] += 1
+                multi = n_references(row[ix["Pubmed_ID"]] if "Pubmed_ID" in ix else None,
+                                     row[ix["Target_Organism"]]) > 1
+                t["measured_multi_reference"] += multi
                 if all(m.kind == "bound" for m in ms):
+                    t["all_bound_multi_reference"] += multi
                     t["all_bound"] += 1
                     ids[f"{stratum}|{axis}|{cls}"].append(str(rid).strip())
                     if all(informative(m) for m in ms):
@@ -133,6 +152,10 @@ def main() -> None:
               f"{t['no_parsed_evidence']:,}, only other kingdoms "
               f"{t['evidence_only_other_kingdoms']:,}, on-axis organisms without a "
               f"measurement {t['on_axis_organisms_without_measurement']:,}")
+        if wm:
+            print(f"    multi-reference records: all-bound "
+                  f"{t['all_bound_multi_reference']}/{t['all_bound']}, all measured "
+                  f"{t['measured_multi_reference']}/{wm}")
         print(f"    on-axis kingdom inferred from organism NAME (no header): "
               f"{t['kingdom_from_name']:,}")
 

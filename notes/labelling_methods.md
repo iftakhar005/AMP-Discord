@@ -243,6 +243,8 @@ No composed figure is quoted until then.
 - **No DRAMP(+) cell is corrected for parser precision.** There is no non-circular precision instrument for the antibacterial, antifungal or antiparasitic activity terms (§10). Activity-term extraction is a string match, audited by code inspection and constructed cases; the hard-case sheet (§13) covers the cases where the parser makes a judgment.
 - **A share of the headline is intra-DRAMP** (§11): 41 of 127 antifungal and 53 of 566 antibacterial Type A DRAMP(+) contradictions have DRAMP's own evidence all-bound on that axis.
 - **Clipped fields exist in the sources** (§12): 5 DRAMP and 2 dbAMP evidence fields end inside a measurement.
+- **Type A is not one kind of disagreement** (§14). Only 326 of 861 are evidence vs evidence. A further 200 arise from the typer attributing DRAMP's record-level label to organisms DRAMP itself records as inactive; how to report them is open.
+- **DRAMP's Activity assignment rule is undocumented** (§11). The mechanism stated here is our inference from the all-bound rates.
 - **The hemolytic and cytotoxic bounds are 0.886, from n = 30.** That rules out a large shared blind spot, not a small one. The hemolytic figure is contingent on DRAMP33019 (§6).
 - **κ measures consistency of applying our definitions, not their correctness** (§1). No result here validates the thresholds.
 - **One auditor.** There is no inter-human agreement figure.
@@ -287,7 +289,7 @@ ref-3 must land before submission.
 
 **Definition** (`src/validate/intra_record.py`): the Activity field names the axis, the record carries at least one measurement against an organism of that kingdom (parsed from Target_Organism by `src/conflict/dramp_evidence.py`), and **every** such measurement is an unreached bound. This needs no human labels and is unaffected by the halt. Kingdom comes from the section header first (`Fungi:`, `Yeast:`, `Gram-negative bacteria:`), then from the organism name.
 
-**Sample check.** The parser reproduces the study lead's antifungal list exactly: 17 of 60, the same 17 records. On antibacterial it finds **4 of 80**, not 3. The fourth is DRAMP18201, whose sole evidence is `Staphylococcus aureus ATCC 29213 (MIC >31.59uM)`, with no section header and a space before `>`.
+**Sample check.** The parser reproduces the study lead's antifungal list exactly: 17 of 60, the same 17 records. On antibacterial it finds **4 of 80**, accepted over the earlier 3. The fourth is DRAMP18201, whose sole evidence is `Staphylococcus aureus ATCC 29213 (MIC >31.59uM)`, with no section header and a space before `>`; the earlier pattern required a section header.
 
 **Corpus-wide (DRAMP primary; the patent file has no evidence field):**
 
@@ -312,7 +314,29 @@ Every all-bound record also meets the 4 µM / 4 µg/ml floor, so these are infor
 
 For a third of the antifungal contradictions, the cross-database conflict already exists inside DRAMP. DRAMP's own record shows the inactivity that the other database records, and the conflict is a DRAMP label contradicting DRAMP's evidence.
 
-**The asymmetry and the hypothesis.** The all-bound rate on measured claims is highest where the claim is least specific: 24.3% for bare `Antimicrobial`, 5.2% antifungal, 3.0% explicit antibacterial. That is consistent with the Activity field recording what was *tested* rather than what was *found*, e.g. fungal or bacterial breadth checks tagged with the activity after finding nothing. DRAMP33019's duplicated IC50 (§4) is a second instance of DRAMP's evidence and claims diverging inside one record. As a corpus-wide prevalence the effect is a few percent. As a share of the contradictions the paper counts, it is a third of the antifungal headline: label published without supporting evidence, inside a single database, before any cross-database propagation.
+**What DRAMP documents, and what is our inference.**
+
+*The assignment rule is undocumented.* Neither the DRAMP 3.0 descriptor (Shi et al., *Nucleic Acids Res* 2022, 50:D488, PMID 34390348) nor DRAMP 4.0 (Ma et al., *Nucleic Acids Res* 2025, 53:D403, PMID 39526377) states a rule for assigning the Activity field. Both describe the database as manually annotated. Neither says anything about organism classes that were tested and found inactive. The absence of a published assignment rule for the field that drives every downstream label is itself reportable.
+
+*Our inference, not DRAMP's documented practice.* The all-bound rate on measured claims is highest where the claim is least specific: 24.3% for bare `Antimicrobial`, 5.2% antifungal, 3.0% explicit antibacterial. From those rates and their ordering we infer that the Activity field may record what was *tested* rather than what was *found*, e.g. a fungal breadth check tagged `Antifungal` after finding nothing. That is an inference from our counts; DRAMP does not say it.
+
+*Two citable supports.*
+- DRAMP 3.0 states that its new entries include "some peptides with insignificant antimicrobial activity" (Results, *New entries*). Inactive peptides are admitted by design.
+- DRAMP 4.0 documents its update rule (Methods, data update): when a new reference reports an existing sequence with the same modifications, the new reference's activity, cytotoxicity, hemolytic activity and stability data are added to the existing entry. No reconciliation step is described. This is a documented mechanism by which one record can come to hold contradictory evidence.
+
+*DRAMP 4.0 also states that each updated entry is double-checked by a different person.* That claim is reported alongside our defect counts: 180 corpus records contradicted by their own evidence (§11), 5 evidence fields clipped inside a measurement (§12), and 8 IC50 values duplicating hemolysis percentages in one paper (§4).
+
+*The merge policy does not explain what we observe.* If merging references drove intra-record contradiction, contradicted records would carry several references more often than other measured claims. They do not:
+
+| Claims with an on-axis measurement | Contradicted records with >1 reference | All measured claims with >1 reference |
+|---|---|---|
+| general, antifungal | 7/49 (14.3%) | 143/937 (15.3%) |
+| general, antibacterial, explicit | 2/73 (2.7%) | 286/2,407 (11.9%) |
+| general, bare `Antimicrobial` | 0/57 | 13/235 (5.5%) |
+
+Most contradicted records cite a single reference whose own data shows no activity. The merge policy is a documented cause; it is not the observed one. **DRAMP33019 is not covered by it either.** That record has one reference (PMID 20708052), and the duplicated IC50 recurs in all 8 such records from that same paper, so it is a within-paper transcription pattern, not a merge.
+
+As a corpus-wide prevalence the effect is a few percent. As a share of the contradictions the paper counts, it is a third of the antifungal headline: a label published without supporting evidence, inside a single database, before any cross-database propagation.
 
 ---
 
@@ -356,8 +380,58 @@ Corpus-wide (`outputs/tables/field_integrity.json`):
 
 **Header.** It states that the parser may be wrong on any record. It does not say the records were selected for containing a term.
 
+**Scoring — never pooled.** Inclusion rates are 100% (S1), 49% (S2), 15% (S3) and 8.7% (S4). Pooling the 66 rows would over-weight S1 about 6× and under-weight S4 about 2×.
+- Each stratum is reported on its own.
+- A combined figure, if needed, is the stratified estimate with expansion weights N_h/n_h (1.00, 2.05, 6.65, 11.45), with stratified variance and a finite-population correction.
+- Precision uses the stratified ratio estimator with linearised variance.
+- No plain Wilson interval is computed on the 66 (`hard_case_sheet score`).
+
+**Hard-case share of the headline.** Of the 702 DRAMP(+) Type A cells:
+- **2** rest only on records in the hard-case frame, and **1** more touches one;
+- **690** rest only on easy-case records;
+- **9** are antiparasitic, outside the frame.
+
+Hard-case precision therefore applies to at most 3 cells, and the rest take the easy-case figure. On its own, a hard-case precision is a lower bound on overall precision, not an estimate of it, because hard cases are where errors concentrate by construction. The easy-case figure is a string match with no measured precision; it is audited by code inspection. The hard-case sheet's main value is characterising extraction errors, not correcting the headline. S2 and S4 errors are missed positives, which would *add* DRAMP(+) contradictions rather than remove them.
+
 **Two labels per row:**
 - `label_activity_field`: what the Activity field alone asserts. This scores extraction.
 - `label_record`: what the record as a whole asserts (positive / negative / unlabelled / conflicting). This separates the Activity-field claim from the record's evidence.
 
 The parser's verdict is in the manifest, not on the sheet.
+
+---
+
+## 14. Type A by conflict kind (`src/validate/headline_split.py`, ref-2 cells)
+
+A single 861 invites reading every Type A contradiction as two laboratories measuring the same thing and disagreeing. Each contradiction is classified by what its **positive** side is:
+
+| Kind | Meaning | Count |
+|---|---|---|
+| (a) evidence vs evidence | the positive side is a measured positive value | **326** |
+| (b1) label vs all its own evidence | a DRAMP label whose record's on-axis evidence is all unreached bounds; the other database's negative agrees with that evidence | **94** |
+| (b2) label attributed to an organism its own record shows inactive | a DRAMP record-level label, supported by values against *other* organisms, paired with an organism for which DRAMP's own measurement is a bound | **200** |
+| (c) label without evidence for that organism | dbAMP FASTA membership or listing (115); DRAMP with no on-axis measurement (92) or none for that organism (25) | **232** |
+| (u) unassessed | DRAMP antiparasitic labels; the evidence parser does not resolve that kingdom | **9** |
+| | | **861** |
+
+**(b1) is the ~94 reported earlier.** Inside DRAMP, the label contradicts every on-axis measurement in the same record. The databases agree on the measurement and differ only on DRAMP's label.
+
+**(b2) is a property of our construction.** DRAMP's Activity field is a record-level claim, and DRAMP makes no per-organism claim. The ref-2 typer attaches that claim to every organism in Target_Organism. Take DRAMP00336, labelled `Antibacterial`. Its own entry for *Staphylococcus aureus* reads `MIC >80 µM`, and DBAASP's *S. aureus* row is negative. That yields a "same-organism" contradiction in which both databases record the same inactivity. Under activity-field-governs these 200 meet the definition, but they are not disagreements about that organism.
+
+How to report them is a decision for the study lead. The options are:
+- keep them as Type A with this split shown;
+- move them to a separate "label granularity" class;
+- redefine DRAMP's positive assertion as attaching only to organisms without a contrary measurement in the same record.
+
+The typer is unchanged until that is decided.
+
+**Organism level vs axis level.** (b1) and (b2) together are the 292 cells where DRAMP's own measurement for the matched organism is a bound. Of the 693 assessed DRAMP(+) cells:
+
+| DRAMP's own evidence | Cells |
+|---|---|
+| a value for the matched organism | 282 |
+| a bound for it, and every on-axis entry bound | 92 |
+| a bound for it, values for other organisms | 200 |
+| no measurement for it, values for others | 25 |
+| no measurement for it, others all bound | 2 (counted in b1) |
+| no on-axis measurement | 92 |

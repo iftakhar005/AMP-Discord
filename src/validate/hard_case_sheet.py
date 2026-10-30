@@ -39,12 +39,24 @@ Each row gets TWO labels:
                         Activity-field claim from the record's evidence)
 The header states that the parser may be wrong on any record.
 
-    .venv\\Scripts\\python.exe -m src.validate.hard_case_sheet
+Scoring (`score`) — never pooled
+---------------------------------
+Inclusion rates differ by stratum (S1 6/6, S2 20/41, S3 20/133, S4 20/229), so
+pooling the rows over-weights S1 about 6x and under-weights S4 about 2x. Results
+are reported PER STRATUM. A combined figure, when needed, is the stratified
+estimate with expansion weights N_h/n_h and the stratified variance with a
+finite-population correction; no plain Wilson interval is computed on the
+pooled rows. Precision, a ratio (correct positives over parser positives), uses
+the stratified ratio estimator with linearised variance.
+
+    .venv\\Scripts\\python.exe -m src.validate.hard_case_sheet          (draw)
+    .venv\\Scripts\\python.exe -m src.validate.hard_case_sheet score
 """
 
 from __future__ import annotations
 
 import csv
+import io
 import json
 import random
 import re
@@ -254,5 +266,138 @@ def main() -> None:
     print(f"rows: {len(picked)}  sheet -> {SHEET.relative_to(REPO_ROOT)}")
 
 
+HUMAN = LOGS / "hard_case_human.csv"
+
+
+def _wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
+    import math
+    if n == 0:
+        return (0.0, 1.0)
+    p = k / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = (z / d) * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))
+    return (max(0.0, c - h), min(1.0, c + h))
+
+
+def stratified_proportion(strata: dict) -> dict:
+    """p_st = sum W_h p_h, W_h = N_h / N; var with FPC (1 - n_h/N_h)."""
+    import math
+    N = sum(v["N"] for v in strata.values())
+    p = var = 0.0
+    for v in strata.values():
+        if v["n"] == 0:
+            continue
+        w, ph = v["N"] / N, v["k"] / v["n"]
+        p += w * ph
+        if v["n"] > 1:
+            var += w * w * (1 - v["n"] / v["N"]) * ph * (1 - ph) / (v["n"] - 1)
+    se = math.sqrt(var)
+    return {"estimate": p, "se": se, "ci95_normal": [max(0.0, p - 1.96 * se),
+                                                    min(1.0, p + 1.96 * se)]}
+
+
+def stratified_ratio(units: dict) -> dict | None:
+    """Ratio R = sum_h (N_h/n_h) sum y / sum_h (N_h/n_h) sum x, linearised var."""
+    import math
+    Y = X = 0.0
+    for v in units.values():
+        w = v["N"] / v["n"] if v["n"] else 0.0
+        Y += w * sum(y for y, _ in v["pairs"])
+        X += w * sum(x for _, x in v["pairs"])
+    if X == 0:
+        return None
+    R = Y / X
+    var = 0.0
+    for v in units.values():
+        n, N = v["n"], v["N"]
+        if n < 2:
+            continue
+        e = [y - R * x for y, x in v["pairs"]]
+        m = sum(e) / n
+        s2 = sum((x - m) ** 2 for x in e) / (n - 1)
+        var += N * N * (1 - n / N) * s2 / n
+    se = math.sqrt(var) / X
+    return {"estimate": R, "se": se,
+            "ci95_normal": [max(0.0, R - 1.96 * se), min(1.0, R + 1.96 * se)]}
+
+
+def score() -> None:
+    manifest = json.loads((LOGS / "hard_case_manifest.json").read_text(encoding="utf-8"))
+    sizes = manifest["population_sizes_before_draw"]
+    meta = {r["idx"]: r for r in manifest["rows"]}
+    with open(HUMAN, encoding="utf-8-sig") as fh:
+        body = "".join(l for l in fh if not l.startswith("#"))
+    rows = list(csv.DictReader(io.StringIO(body)))
+    ok_a = {"positive", "negative", "unlabelled"}
+    bad = [r["idx"] for r in rows
+           if (r["label_activity_field"] or "").strip().lower() not in ok_a
+           or (r["label_record"] or "").strip().lower() not in ok_a | {"conflicting"}]
+    if bad:
+        raise SystemExit(f"blank or invalid labels on rows {bad[:15]}")
+
+    per = defaultdict(lambda: {"agree": 0, "n": 0, "tp": 0, "pp": 0, "pairs": [],
+                               "record_differs": 0, "disagreements": []})
+    for r in rows:
+        m = meta[int(r["idx"])]
+        st = per[m["stratum"]]
+        parser = m["parser_activity_state"] if m["parser_activity_state"] != "absent" \
+            else "unlabelled"
+        lab = r["label_activity_field"].strip().lower()
+        st["n"] += 1
+        st["agree"] += parser == lab
+        if parser == "positive":
+            st["pp"] += 1
+            st["tp"] += lab == "positive"
+        st["pairs"].append((1 if (parser == "positive" and lab == "positive") else 0,
+                            1 if parser == "positive" else 0))
+        st["record_differs"] += lab != r["label_record"].strip().lower()
+        if parser != lab:
+            st["disagreements"].append({"dramp_id": r["dramp_id"], "axis": r["axis"],
+                                        "parser": parser, "activity_field": lab,
+                                        "record": r["label_record"].strip().lower(),
+                                        "note": r.get("note", "")})
+
+    print("=" * 78)
+    print("HARD-CASE SHEET - per stratum (never pooled)")
+    print("=" * 78)
+    out, agree_units, prec_units = {}, {}, {}
+    for s_ in sorted(per):
+        v, N = per[s_], sizes[s_]["eligible"]
+        lo, hi = _wilson(v["agree"], v["n"])
+        plo, phi = _wilson(v["tp"], v["pp"]) if v["pp"] else (None, None)
+        print(f"  {s_:<22} N={N:<4} n={v['n']:<3} weight N/n={N / v['n']:.2f}")
+        print(f"    parser = Activity-field label : {v['agree']}/{v['n']}  "
+              f"Wilson [{lo:.3f}, {hi:.3f}]")
+        if v["pp"]:
+            print(f"    precision (parser positives)  : {v['tp']}/{v['pp']}  "
+                  f"Wilson [{plo:.3f}, {phi:.3f}]")
+        print(f"    record label differs from Activity-field label: {v['record_differs']}")
+        out[s_] = {"N": N, "n": v["n"], "agree": v["agree"], "agree_wilson95": [lo, hi],
+                   "precision": {"tp": v["tp"], "parser_positive": v["pp"],
+                                 "wilson95": [plo, phi]} if v["pp"] else None,
+                   "record_differs_from_activity_field": v["record_differs"],
+                   "disagreements": v["disagreements"]}
+        agree_units[s_] = {"N": N, "n": v["n"], "k": v["agree"]}
+        prec_units[s_] = {"N": N, "n": v["n"], "pairs": v["pairs"]}
+
+    comb_a = stratified_proportion(agree_units)
+    comb_p = stratified_ratio(prec_units)
+    print("\n  COMBINED, stratified (weights N_h/n_h; normal CI with FPC):")
+    print(f"    agreement  {comb_a['estimate']:.3f}  SE {comb_a['se']:.3f}  "
+          f"CI [{comb_a['ci95_normal'][0]:.3f}, {comb_a['ci95_normal'][1]:.3f}]")
+    if comb_p:
+        print(f"    precision  {comb_p['estimate']:.3f}  SE {comb_p['se']:.3f}  "
+              f"CI [{comb_p['ci95_normal'][0]:.3f}, {comb_p['ci95_normal'][1]:.3f}]  "
+              "(ratio estimator, linearised)")
+    print("  A hard-case figure is a LOWER bound on overall precision, not an")
+    print("  estimate of it: hard cases are where errors concentrate by construction.")
+    with open(resolve_path("tables") / "hard_case_scores.json", "w", encoding="utf-8") as fh:
+        json.dump(stamped({"per_stratum": out,
+                           "combined_stratified": {"agreement": comb_a, "precision": comb_p},
+                           "pooled_rows_reported": False}), fh, indent=2, ensure_ascii=False)
+    print("\n  report -> outputs/tables/hard_case_scores.json")
+
+
 if __name__ == "__main__":
-    main()
+    score() if len(sys.argv) > 1 and sys.argv[1] == "score" else main()
