@@ -1,16 +1,16 @@
 {
   "provenance": {
-    "generated_at": "2026-10-30T17:34:25+00:00",
+    "generated_at": "2026-10-30T17:37:05+00:00",
     "config_id": "amp-discord-ref-2",
     "config_frozen_on": "2026-10-30",
     "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_dirty": false,
     "config_uncommitted": false,
-    "git_commit": "fc536391b2472212778cd4a4f54ca0310e0509ad",
-    "git_describe": "config/ref-2-12-gfc53639-dirty",
+    "git_commit": "a28f6271d7601995d9c369fba0de2ad5418dd0e0",
+    "git_describe": "config/ref-2-13-ga28f627",
     "git_branch": "main",
-    "git_dirty": true
+    "git_dirty": false
   },
   "seed": 20261105,
   "per_stratum": 20,

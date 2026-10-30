@@ -1,0 +1,206 @@
+{
+  "provenance": {
+    "generated_at": "2026-10-30T17:36:57+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "a28f6271d7601995d9c369fba0de2ad5418dd0e0",
+    "git_describe": "config/ref-2-13-ga28f627",
+    "git_branch": "main",
+    "git_dirty": false
+  },
+  "by_source_field": {
+    "dramp_general|Activity": {
+      "fields": 11686,
+      "measurements": 160,
+      "unbalanced": 2,
+      "fields_with_unitless_measurement": 8,
+      "unitless_measurements": 8,
+      "clipped": 0
+    },
+    "dramp_general|Target_Organism": {
+      "fields": 11683,
+      "measurements": 23122,
+      "fields_with_unitless_measurement": 115,
+      "unitless_measurements": 416,
+      "unbalanced": 54,
+      "clipped": 5
+    },
+    "dramp_general|Hemolytic_activity": {
+      "fields": 11679,
+      "measurements": 981,
+      "fields_with_unitless_measurement": 12,
+      "unitless_measurements": 12,
+      "unbalanced": 1,
+      "clipped": 0
+    },
+    "dramp_general|Cytotoxicity": {
+      "fields": 11686,
+      "measurements": 964,
+      "unbalanced": 7,
+      "fields_with_unitless_measurement": 1,
+      "unitless_measurements": 1,
+      "clipped": 0
+    },
+    "dramp_clinical|Activity": {
+      "fields": 96,
+      "measurements": 0,
+      "unbalanced": 0,
+      "clipped": 0,
+      "fields_with_unitless_measurement": 0,
+      "unitless_measurements": 0
+    },
+    "dramp_clinical|Target_Organism": {
+      "fields": 94,
+      "measurements": 99,
+      "fields_with_unitless_measurement": 4,
+      "unitless_measurements": 27,
+      "unbalanced": 0,
+      "clipped": 0
+    },
+    "dramp_patent|Activity": {
+      "fields": 18715,
+      "measurements": 0,
+      "unbalanced": 0,
+      "clipped": 0,
+      "fields_with_unitless_measurement": 0,
+      "unitless_measurements": 0
+    },
+    "dbamp|Targets": {
+      "fields": 17816,
+      "measurements": 96320,
+      "fields_with_unitless_measurement": 255,
+      "unitless_measurements": 609,
+      "unbalanced": 22,
+      "clipped": 2
+    }
+  },
+  "examples": {
+    "dramp_general|Target_Organism|unitless": [
+      "DRAMP00090: [Ref.8163526]Gram-positive bacteria: Lactobacillus plantarum ATCC 4008 (MIC=2 AU/μg), Pedi",
+      "DRAMP02142: Acinetobacter baumannii (MIC=12,5; Klebsiella pneumoniae=25 ",
+      "DRAMP02740: [Ref.19253295]Gram-negative bacterium (LS, HS): Escherichia coli ML35p (MIC=0.65, >20 µmol",
+      "DRAMP02923: Gram-positive bacteria: Listeria monocytogenes(MIC=6 mµg/ml), Staphylococcus aureus (MIC=1",
+      "DRAMP03153: Gram-positive bacteria: Staphylococcus aureus (MIC=5 µg/ml), Micrococcus luteus (MIC=0. 5 "
+    ],
+    "dramp_general|Target_Organism|unbalanced": [
+      "DRAMP18382: ...aeruginosa LD90 8.7 ug/ml), and B. subtilis (LD90 14 ug/ml).",
+      "DRAMP02142: ...Acinetobacter baumannii (MIC=12,5; Klebsiella pneumoniae=25 ",
+      "DRAMP03229: ...S115 (MIC=20 µM), Saccharomyces cerevisiae Y190 (MIC=20 µM).",
+      "DRAMP00268: ...s parasiticus (EC50=80 µM), Didymella bryoniae (EC50=40 µM).",
+      "DRAMP00278: ...6.25μg/mL)), Trichosporon beigelii KCTC 7707(MIC=6.25μg/mL))"
+    ],
+    "dramp_general|Target_Organism|clipped": [
+      "DRAMP02142: ...Acinetobacter baumannii (MIC=12,5; Klebsiella pneumoniae=25 ",
+      "DRAMP18204: ...HSV(EC50: 0.29",
+      "DRAMP18491: ...Gram-positive bacteria: Staphylococcus aureus (MIC= 1.81 ",
+      "DRAMP18492: ...Gram-positive bacteria: Bacillus subtilis KCTC1021 (MIC=0.4 ",
+      "DRAMP21039: ...Gram-positive bacteria : Bacillus subtilis(KCTC 3068)(MIC=4 "
+    ],
+    "dramp_general|Hemolytic_activity|unitless": [
+      "DRAMP03023: [Ref.20108158]ED50 =3.4 × 10−5 M against rat red blood cells",
+      "DRAMP18187: [Ref.19946788]ED50=1.3 × 10−4 M against rabbit erythrocytes",
+      "DRAMP21039: [Ref.19778562] MHC>400 ",
+      "DRAMP21040: [Ref.19778562] MHC>400 [Ref.19778562] MHC>400 μM against human red blood cells",
+      "DRAMP21062: [Ref.28960954] MHC10=1 [Ref.28960954] MHC10=1 μg/ml against human red blood cells"
+    ],
+    "dramp_general|Cytotoxicity|unbalanced": [
+      "DRAMP20910: ...l.## The cell viability of WRL-68 cell line is not affected(",
+      "DRAMP37564: ... that DDIP1 had a TC50 (toxic concentration at 50% cell deat",
+      "DRAMP37570: ...V-GP).EBOV-5 show cytotoxicity (CC50) at >= 44.0 microM (whe",
+      "DRAMP37571: ...V-GP).EBOV-5 show cytotoxicity (CC50) at >= 42.6 microM (whe",
+      "DRAMP37572: ...V-GP).EBOV-5 show cytotoxicity (CC50) at >= 47.4 microM (whe"
+    ],
+    "dramp_general|Activity|unbalanced": [
+      "DRAMP37441: ...OVEL-1 and NOVEL-2 (~90% inhibition at 5 μM, plaque formatio",
+      "DRAMP37444: ...EL-1 and NOVEL-2 (~90% inhibition at 5 μM, plaque formation "
+    ],
+    "dramp_general|Activity|unitless": [
+      "DRAMP37622: [Ref:20476787]C17H35CO-ARLPRTMV-NH2:Inhibition of influenza A/H1N1/Puerto Rico/8/34 virus ",
+      "DRAMP37625: [Ref:24146939]IAV:IC50=5.90 (µg/mL)",
+      "DRAMP37627: [Ref:26382764]IAV:IC50=9.61 (µg/mL)",
+      "DRAMP37982: [Ref:22780881]DENV-2:IC50=15.1Ki (µM)",
+      "DRAMP37983: [Ref:22780881]DENV-2:IC50=>100Ki (µM)"
+    ],
+    "dramp_general|Hemolytic_activity|unbalanced": [
+      "DRAMP39115: ...[Ref.21262294]HC₅₀>100 μg/mL)"
+    ],
+    "dramp_general|Cytotoxicity|unitless": [
+      "DRAMP31780: HUVEC: IC50=50± μM"
+    ],
+    "dramp_clinical|Target_Organism|unitless": [
+      "DRAMP18092: Gram-negative bacteria: E. coli J5 (MIC90=0.01X10-6 M), E. coli J96 (MIC90=0.1X10-6 M), E.",
+      "DRAMP18094: Gram-negative bacteria: E. coli J5 (MIC90=0.003X10-6 M), E. coli J96 (MIC90=0.25X10-6 M), ",
+      "DRAMP18095: Gram-negative bacteria: E. coli J96 (MIC90=0.08X10-6 M), E. coli H5 (MIC90=0.08X10-6 M), E",
+      "DRAMP18096: Gram-negative bacteria: E. coli J96 (MIC90=0.7X10-6 M), E. coli H5 (MIC90=0.4X10-6 M), E. "
+    ],
+    "dbamp|Targets|unitless": [
+      "dbAMP_01158: Gram-positive bacteria: (- Ca2+, + Ca2+): Clavibacter michiganensis (IC50=50, >50 µg/ml);&",
+      "dbAMP_01159: Gram-positive bacteria: (- Ca2+, + Ca2+): Clavibacter michiganensis (IC50=50, >50 µg/ml);&",
+      "dbAMP_01533: Gram-positive bacteria: (- Ca2+, + Ca2+): Clavibacter michiganensis (IC50=50, >50 µg/ml).&",
+      "dbAMP_01881: Staphylococcus aureus NCTC 10788 (MIC=8µM)&&Staphylococcus aureus NCTC 10788 (MBC=32µM)&&E",
+      "dbAMP_02745: Escherichia coli ATCC 25922 (MIC=1µM)&&Escherichia coli ML-35 (MIC=0.5µM)&&Salmonella ente"
+    ],
+    "dbamp|Targets|unbalanced": [
+      "dbAMP_05950: ...6.25μg/mL)), Trichosporon beigelii KCTC 7707(MIC=6.25μg/mL))",
+      "dbAMP_10087: ...s parasiticus (EC50=80 µM), Didymella bryoniae (EC50=40 µM).",
+      "dbAMP_11179: ...HSV(EC50: 0.29",
+      "dbAMP_11984: ...aeruginosa LD90 8.7 ug/ml), and B. subtilis (LD90 14 ug/ml).",
+      "dbAMP_31207: ...uM)&& C.albicans&& C.krusei&& and C.glabrata (MIC=34-69 uM))"
+    ],
+    "dbamp|Targets|clipped": [
+      "dbAMP_11179: ...HSV(EC50: 0.29",
+      "dbAMP_33615: ... 26922 (MIC = && Pseudomonas aeruginosa BAA ATCC 1744 (MIC ="
+    ]
+  },
+  "sheet_fidelity": {
+    "antibacterial_sheet.csv": {
+      "fields_checked": 160,
+      "mismatched": 0,
+      "examples": []
+    },
+    "antibacterial_sheet_human.csv": {
+      "fields_checked": 160,
+      "mismatched": 0,
+      "examples": []
+    },
+    "antifungal_sheet.csv": {
+      "fields_checked": 120,
+      "mismatched": 0,
+      "examples": []
+    },
+    "dramp_audit_sheet.csv": {
+      "fields_checked": 124,
+      "mismatched": 0,
+      "examples": []
+    },
+    "dramp_label_sheet.csv": {
+      "fields_checked": 664,
+      "mismatched": 0,
+      "examples": []
+    },
+    "dramp_label_sheet_cytotoxic101.csv": {
+      "fields_checked": 202,
+      "mismatched": 0,
+      "examples": []
+    },
+    "dramp_label_sheet_new35.csv": {
+      "fields_checked": 260,
+      "mismatched": 0,
+      "examples": []
+    },
+    "hard_case_sheet.csv": {
+      "fields_checked": 132,
+      "mismatched": 0,
+      "examples": []
+    },
+    "dramp_audit_human.csv": {
+      "fields_checked": 124,
+      "mismatched": 0,
+      "examples": []
+    }
+  }
+}

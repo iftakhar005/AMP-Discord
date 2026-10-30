@@ -1,14 +1,14 @@
 {
   "provenance": {
-    "generated_at": "2026-10-30T16:17:10+00:00",
+    "generated_at": "2026-10-30T17:36:57+00:00",
     "config_id": "amp-discord-ref-2",
     "config_frozen_on": "2026-10-30",
     "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_dirty": false,
     "config_uncommitted": false,
-    "git_commit": "509d3db923972431e3f95ac0ad4a77b305ff953d",
-    "git_describe": "config/ref-2-11-g509d3db",
+    "git_commit": "a28f6271d7601995d9c369fba0de2ad5418dd0e0",
+    "git_describe": "config/ref-2-13-ga28f627",
     "git_branch": "main",
     "git_dirty": false
   },
@@ -23,7 +23,7 @@
         "dramp(+) vs dbamp(-)": 44
       },
       "n": 566,
-      "status": "sheet not returned - left UNCORRECTED, not extrapolated"
+      "status": "no non-circular precision instrument - reported uncorrected"
     },
     "antifungal": {
       "cells": {
@@ -31,14 +31,14 @@
         "dramp(+) vs dbamp(-)": 4
       },
       "n": 127,
-      "status": "sheet not returned - left UNCORRECTED, not extrapolated"
+      "status": "no non-circular precision instrument - reported uncorrected"
     },
     "antiparasitic": {
       "cells": {
         "dramp(+) vs dbaasp(-)": 9
       },
       "n": 9,
-      "status": "not measured - reported as-is"
+      "status": "no non-circular precision instrument - reported uncorrected"
     }
   },
   "type_a_corrected": {

@@ -1,0 +1,25 @@
+{
+  "provenance": {
+    "generated_at": "2026-10-30T17:36:59+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "a28f6271d7601995d9c369fba0de2ad5418dd0e0",
+    "git_describe": "config/ref-2-13-ga28f627",
+    "git_branch": "main",
+    "git_dirty": false
+  },
+  "axis": "antibacterial",
+  "status": "halted: circular frame; weak check only",
+  "rows": 80,
+  "labels_as_returned": {
+    "positive": 80
+  },
+  "reading": "weak check against gross extraction failure in the trivial stratum only",
+  "circularity": "records were selected because the Activity field contains an explicit axis term, and the labelling instruction was the same term test; agreement is fixed by construction",
+  "interval": null,
+  "feeds_headline_correction": false
+}
