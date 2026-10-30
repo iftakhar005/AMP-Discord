@@ -1,0 +1,233 @@
+{
+  "provenance": {
+    "generated_at": "2026-10-30T11:00:04+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "01452db7232bc01848c529a53f9885cd25a9a139",
+    "git_describe": "config/ref-2-3-g01452db",
+    "git_branch": "main",
+    "git_dirty": false
+  },
+  "sheet": "logs\\dramp_audit_human.csv",
+  "pooling": "none - axes share records and labeller, so they are correlated within record; never report a pooled figure",
+  "results": {
+    "antibacterial": {
+      "agree": 18,
+      "n": 30,
+      "validity_figure": false,
+      "wilson95": null,
+      "consensus_accuracy_lower_bound": null,
+      "status": "unbounded by this audit: human applied a different definition on part of the sample",
+      "misses_definitional": [
+        {
+          "dramp_id": "DRAMP02560",
+          "human": "unlabelled",
+          "consensus": "positive",
+          "parser": "positive",
+          "kind": "definitional",
+          "activity_raw": "Antimicrobial, Antiviral",
+          "note": ""
+        },
+        {
+          "dramp_id": "DRAMP31823",
+          "human": "unlabelled",
+          "consensus": "positive",
+          "parser": "positive",
+          "kind": "definitional",
+          "activity_raw": "Antimicrobial, Anticancer",
+          "note": ""
+        },
+        {
+          "dramp_id": "DRAMP31918",
+          "human": "unlabelled",
+          "consensus": "positive",
+          "parser": "positive",
+          "kind": "definitional",
+          "activity_raw": "Antimicrobial, Anticancer",
+          "note": ""
+        },
+        {
+          "dramp_id": "DRAMP31969",
+          "human": "unlabelled",
+          "consensus": "positive",
+          "parser": "positive",
+          "kind": "definitional",
+          "activity_raw": "Antimicrobial, Anticancer",
+          "note": ""
+        },
+        {
+          "dramp_id": "DRAMP31974",
+          "human": "unlabelled",
+          "consensus": "positive",
+          "parser": "positive",
+          "kind": "definitional",
+          "activity_raw": "Antimicrobial, Anticancer",
+          "note": ""
+        },
+        {
+          "dramp_id": "DRAMP32811",
+          "human": "unlabelled",
+          "consensus": "positive",
+          "parser": "positive",
+          "kind": "definitional",
+          "activity_raw": "Antimicrobial, Anticancer",
+          "note": ""
+        },
+        {
+          "dramp_id": "DRAMP33019",
+          "human": "unlabelled",
+          "consensus": "positive",
+          "parser": "positive",
+          "kind": "definitional",
+          "activity_raw": "Antimicrobial, Anticancer",
+          "note": ""
+        },
+        {
+          "dramp_id": "DRAMP33252",
+          "human": "unlabelled",
+          "consensus": "positive",
+          "parser": "positive",
+          "kind": "definitional",
+          "activity_raw": "Antimicrobial, Anticancer",
+          "note": ""
+        },
+        {
+          "dramp_id": "DRAMP33723",
+          "human": "unlabelled",
+          "consensus": "positive",
+          "parser": "positive",
+          "kind": "definitional",
+          "activity_raw": "Antimicrobial, Anticancer",
+          "note": ""
+        },
+        {
+          "dramp_id": "DRAMP37462",
+          "human": "unlabelled",
+          "consensus": "positive",
+          "parser": "positive",
+          "kind": "definitional",
+          "activity_raw": "Antimrobial; Antiviral",
+          "note": ""
+        }
+      ],
+      "misses_genuine": [
+        {
+          "dramp_id": "DRAMP21614",
+          "human": "unlabelled",
+          "consensus": "negative",
+          "parser": "negative",
+          "kind": "genuine",
+          "activity_raw": "Non-antimicrobial",
+          "note": ""
+        },
+        {
+          "dramp_id": "DRAMP29003",
+          "human": "unlabelled",
+          "consensus": "negative",
+          "parser": "negative",
+          "kind": "genuine",
+          "activity_raw": "Non-Antimicrobial",
+          "note": ""
+        }
+      ],
+      "shared_blind_spot": [
+        {
+          "dramp_id": "DRAMP21614",
+          "human": "unlabelled",
+          "consensus": "negative",
+          "parser": "negative",
+          "kind": "genuine",
+          "activity_raw": "Non-antimicrobial",
+          "note": ""
+        },
+        {
+          "dramp_id": "DRAMP29003",
+          "human": "unlabelled",
+          "consensus": "negative",
+          "parser": "negative",
+          "kind": "genuine",
+          "activity_raw": "Non-Antimicrobial",
+          "note": ""
+        }
+      ],
+      "parser_error_confirmed_by_human": [],
+      "bare_term_reading": {
+        "records": 12,
+        "human_strict_unlabelled": 10,
+        "human_broad_positive": [
+          {
+            "dramp_id": "DRAMP30441",
+            "note": "only antiviral specified, no bacterial claim"
+          },
+          {
+            "dramp_id": "DRAMP30631",
+            "note": "only antiviral specified, no bacterial claim"
+          }
+        ]
+      }
+    },
+    "hemolytic": {
+      "agree": 30,
+      "n": 30,
+      "validity_figure": true,
+      "wilson95": [
+        0.8864829086095221,
+        1.0
+      ],
+      "consensus_accuracy_lower_bound": 0.8864829086095221,
+      "status": "bounded",
+      "misses_definitional": [],
+      "misses_genuine": [],
+      "shared_blind_spot": [],
+      "parser_error_confirmed_by_human": [
+        {
+          "dramp_id": "DRAMP33019",
+          "consensus_and_human": "positive",
+          "parser": "negative"
+        },
+        {
+          "dramp_id": "DRAMP33723",
+          "consensus_and_human": "negative",
+          "parser": "unlabelled"
+        }
+      ],
+      "bare_term_reading": null
+    },
+    "cytotoxic": {
+      "agree": 30,
+      "n": 30,
+      "validity_figure": true,
+      "wilson95": [
+        0.8864829086095221,
+        1.0
+      ],
+      "consensus_accuracy_lower_bound": 0.8864829086095221,
+      "status": "bounded",
+      "misses_definitional": [],
+      "misses_genuine": [],
+      "shared_blind_spot": [],
+      "parser_error_confirmed_by_human": [],
+      "bare_term_reading": null
+    }
+  },
+  "enumeration_extra": [
+    {
+      "dramp_id": "DRAMP21596",
+      "human": {
+        "antibacterial": "unlabelled",
+        "hemolytic": "negative",
+        "cytotoxic": "unlabelled"
+      },
+      "parser": {
+        "antibacterial": "negative",
+        "hemolytic": "negative",
+        "cytotoxic": "unlabelled"
+      },
+      "activity_raw": "Non-antimicrobial"
+    }
+  ]
+}

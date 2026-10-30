@@ -1,16 +1,16 @@
 {
   "provenance": {
-    "generated_at": "2026-10-21T17:08:14+00:00",
-    "config_id": "amp-discord-ref-1",
-    "config_frozen_on": "2026-10-21",
-    "config_sha256": "27d3872e00480bc4a8fc0406125515bebe267edcd92ee1affded20f894ed6021",
-    "config_sha256_expected": "27d3872e00480bc4a8fc0406125515bebe267edcd92ee1affded20f894ed6021",
+    "generated_at": "2026-10-30T10:50:27+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_dirty": false,
-    "config_uncommitted": true,
-    "git_commit": "b013871d639dea1e70e1bfb6804c42427fd4b196",
-    "git_describe": "b013871-dirty",
+    "config_uncommitted": false,
+    "git_commit": "42d34457018a3debf47017bf9abba0928b7daf1a",
+    "git_describe": "config/ref-2-2-g42d3445",
     "git_branch": "main",
-    "git_dirty": true
+    "git_dirty": false
   },
   "sequences_total": 44523,
   "sequences_in_2plus_sources": 16011,
@@ -1361,6 +1361,20 @@
       },
       {
         "sequence": "GAWKNFWSSLRKGFYDGEAGRAIRR",
+        "activity": "antiviral",
+        "positive_db": "dbamp",
+        "negative_db": "dbaasp",
+        "matched_organism": "",
+        "positive_organisms": [],
+        "negative_organisms": [],
+        "evidence": [
+          "POS member of dbAMP_Antiviral.fasta",
+          "POS dbAMP_02440: Targets = HIV-1 IIIB (IC50 REP=>34.1µM)",
+          "NEG DBAASPR_2299: IC50 REP >34.1 µM vs HIV-1 IIIB"
+        ]
+      },
+      {
+        "sequence": "GAWKNFWSSLRKGFYDGEAGRAIRR",
         "activity": "antibacterial",
         "positive_db": "dbamp",
         "negative_db": "dbaasp",
@@ -1380,20 +1394,6 @@
           "POS member of dbAMP_AntiGram_p.fasta",
           "NEG DBAASPR_3493: MIC >=0.40 µM vs Lacticaseibacillus casei subsp. casei NCDO 161",
           "NEG DBAASPR_3493: MIC >=0.40 µM vs Lacticaseibacillus casei NCDO 2713"
-        ]
-      },
-      {
-        "sequence": "GAWKNFWSSLRKGFYDGEAGRAIRR",
-        "activity": "antiviral",
-        "positive_db": "dbamp",
-        "negative_db": "dbaasp",
-        "matched_organism": "",
-        "positive_organisms": [],
-        "negative_organisms": [],
-        "evidence": [
-          "POS member of dbAMP_Antiviral.fasta",
-          "POS dbAMP_02440: Targets = HIV-1 IIIB (IC50 REP=>34.1µM)",
-          "NEG DBAASPR_2299: IC50 REP >34.1 µM vs HIV-1 IIIB"
         ]
       },
       {
