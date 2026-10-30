@@ -124,11 +124,35 @@ def parser_verdicts() -> dict[str, dict]:
     from ..conflict.dramp_terms import record_states
 
     blank = json.loads((LOGS / "dramp_gold_blank.json").read_text(encoding="utf-8"))
-    return {
-        r["dramp_id"]: record_states(r.get("activity_raw"), r.get("hemolytic_raw"),
-                                     r.get("cytotoxicity_raw"))
-        for r in blank["records"]
-    }
+    out = {}
+    for r in blank["records"]:
+        v = record_states(r.get("activity_raw"), r.get("hemolytic_raw"),
+                          r.get("cytotoxicity_raw"))
+        if PARSER != "ref2":
+            v = {**v, **candidate_states(r)}
+        out[r["dramp_id"]] = v
+    return out
+
+
+# Which parser is scored. `ref2` is the frozen parser and the default.
+#   error_bar      ref-2 with ONLY the "mean ± error" fix: answers whether the
+#                  reported ref-2 scores were affected by the error-bar bug
+#   ref3_candidate all token fixes in src/conflict/bounds.py. NOT a held-out
+#                  figure: "not active up to" in hemolysis was found on this
+#                  very sample (DRAMP33723/33727)
+PARSER = "ref2"
+
+
+def candidate_states(r: dict) -> dict:
+    from ..conflict import bounds, dramp_terms
+    h, c, a = r.get("hemolytic_raw"), r.get("cytotoxicity_raw"), r.get("activity_raw")
+    if PARSER == "error_bar":
+        def strip(x):
+            return None if x is None else bounds.strip_error_bars(str(x))
+        return {"hemolytic": dramp_terms.dramp_hemolysis_state(strip(h)),
+                "cytotoxic": dramp_terms.dramp_cytotoxic_state(a, strip(c))}
+    return {"hemolytic": bounds.dramp_hemolysis_state(h),
+            "cytotoxic": bounds.dramp_cytotoxic_state(a, c)}
 
 
 def prf(tp: int, fp: int, fn: int) -> tuple[float, float, float]:
@@ -265,7 +289,12 @@ def main() -> None:
     ap.add_argument("--kind", default="human",
                     help="what the ground truth is; anything other than 'human' "
                          "is written to a separate report")
+    ap.add_argument("--parser", default="ref2",
+                    choices=["ref2", "error_bar", "ref3_candidate"],
+                    help="which parser to score (default: the frozen ref-2)")
     args = ap.parse_args()
+    global PARSER
+    PARSER = args.parser
     truth_path = pathlib.Path(args.truth) if args.truth else (LOGS / SHEET)
     kind = args.kind
     global TRUTH_KIND
@@ -403,6 +432,7 @@ def main() -> None:
         "seed": blank["seed"],
         "ground_truth": f"{truth_path.as_posix()} ({kind})",
         "ground_truth_kind": kind,
+        "parser_scored": PARSER,
         "adjudicated_excluded": {ax: sorted(v) for ax, v in ADJUDICATED.items()},
         "adjudication_pending_excluded": {ax: v for ax, v in PENDING.items() if v},
         "population_strata_sizes": pop,
@@ -413,8 +443,9 @@ def main() -> None:
     }
     # A non-human ground truth goes to its own file, so the headline
     # correction (which only accepts human-derived reports) cannot consume it.
-    path = OUT / ("dramp_parser_validation.json" if kind == "human"
-                  else f"dramp_parser_validation_{kind}.json")
+    suffix = "" if PARSER == "ref2" else f"__{PARSER}"
+    path = OUT / (f"dramp_parser_validation{suffix}.json" if kind == "human"
+                  else f"dramp_parser_validation_{kind}{suffix}.json")
     with open(path, "w", encoding="utf-8") as fh:
         json.dump(stamped(report), fh, indent=2, ensure_ascii=False)
     print()

@@ -1,40 +1,30 @@
-"""Propagate measured DRAMP parser precision into the Type A headline.
+"""Propagate measured DRAMP parser precision into the Type A headline, PER AXIS.
 
-645 of 846 Type A contradictions are DRAMP(+) vs DBAASP(-). The DRAMP side of
-each rests entirely on the regex parser having correctly read "DRAMP asserts
-antibacterial activity" out of free text. If the parser's precision on that
-class is p, then roughly (1 - p) of those 645 rest on a misread record and
-should not be counted.
+The DRAMP side of a DRAMP(+) contradiction rests on the regex parser having
+read "DRAMP asserts activity X" out of free text. If the parser's precision on
+axis X is p_X, roughly (1 - p_X) of the DRAMP(+) cells on axis X rest on a
+misread record. The negative side needs no correction: it is a recorded
+measurement, not a parse of prose.
 
-The DBAASP side needs no correction: it is a recorded measurement (`MIC >80 uM`),
-not a parse of prose.
+Precision is applied ONLY to the axis it was measured on. An earlier version
+applied antibacterial precision to every DRAMP(+) cell, including 127 antifungal
+contradictions. That extrapolates the strongest extraction axis onto the one
+with demonstrated extraction failure (36 primary records lose their only
+antifungal term to misspellings). Now:
 
-Which cells are affected
-------------------------
-Only cells whose POSITIVE side is DRAMP:
-    DRAMP(+) vs DBAASP(-)   645   <- the cell asked about
-    DRAMP(+) vs dbAMP(-)     46   <- shares the same dependency
-    dbAMP(+) vs DBAASP(-)   132   unaffected
-    DBAASP(+) vs dbAMP(-)    23   unaffected
+    antibacterial  corrected with precision from the antibacterial sheet
+    antifungal     corrected with precision from the antifungal sheet
+    antiparasitic  NOT measured; its 9 contradictions are reported as-is
+    an axis whose sheet has not come back is left uncorrected, never filled in
+    from another axis
 
-Estimating p without bias
--------------------------
-The validation sample is stratified, and the strata are defined BY the parser's
-own verdict, so "records the parser calls antibacterial-positive" is exactly the
-`antibacterial_positive` stratum. The records drawn from it are a simple random
-sample of its 10,343 members, so precision measured within that stratum is an
-unbiased estimate of population precision for that class.
+Precision comes from `src.validate.axis_sheet score` (human labels only), each
+a simple random sample from the records feeding that axis's Type A cells, held
+out from the 166-record validation sample. Wilson 95% intervals; the headline
+is given as a range.
 
-Records drawn for other strata can also happen to be antibacterial-positive, but
-they entered the sample with a different probability, so pooling them would bias
-the estimate. They are therefore excluded from the precision estimate and the
-exclusion is reported.
-
-n is small (30), so a Wilson score interval is reported rather than a bare point
-estimate, and the headline is given as a range.
-
-Run before labels exist:  shows the correction as a curve over hypothetical p.
-Run after labels exist:   uses the measured p from the validation report.
+Cell counts come from the reconciliation the sheet draw recorded under ref-2.
+When ref-3 lands, the sheets' frames and these cells are recomputed together.
 
     .venv\\Scripts\\python.exe -m src.validate.headline_correction
 """
@@ -42,210 +32,92 @@ Run after labels exist:   uses the measured p from the validation report.
 from __future__ import annotations
 
 import json
-import math
 
-from ..conflict.dramp_terms import rule_divergent_reason
-from ..utils.provenance import stamped
 from ..utils.config import REPO_ROOT, resolve_path
+from ..utils.provenance import stamped
 
 OUT = resolve_path("tables")
 LOGS = resolve_path("logs")
 
-# Cells whose positive side is a DRAMP free-text parse.
-DRAMP_POSITIVE_CELLS = ["dramp(+) vs dbaasp(-)", "dramp(+) vs dbamp(-)"]
+MEASURED_AXES = ("antibacterial", "antifungal")
 
 
-def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
-    """Wilson score interval. Behaves sensibly at k == n, unlike the normal
-    approximation, which is the case we are most likely to hit here."""
-    if n == 0:
-        return (0.0, 1.0)
-    p = k / n
-    denom = 1 + z * z / n
-    centre = (p + z * z / (2 * n)) / denom
-    half = (z / denom) * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))
-    return (max(0.0, centre - half), min(1.0, centre + half))
+def load_cells() -> tuple[int, dict[str, dict[str, int]]]:
+    """Type A total, and DRAMP(+) cells by axis -> {negative source: count}."""
+    m = json.loads((LOGS / "antibacterial_sheet_manifest.json").read_text(encoding="utf-8"))
+    rec = m["reconciliation"]
+    by_axis: dict[str, dict[str, int]] = {}
+    for key, v in rec["type_a_dramp_positive_by_negative_db_and_activity"].items():
+        pair, axis = (s.strip() for s in key.split("|"))
+        by_axis.setdefault(axis, {})[pair] = v
+    return rec["type_a_total_ref2"], by_axis
 
 
-def load_type_a_cells() -> dict[str, int]:
-    path = OUT / "typed_conflicts.json"
+def measured(axis: str) -> dict | None:
+    path = OUT / f"{axis}_precision.json"
     if not path.exists():
-        raise SystemExit("run src.conflict.typed_conflicts first")
-    report = json.loads(path.read_text(encoding="utf-8"))
-    return report["by_kind_db_pair"]["A_same_organism"]
-
-
-def measured_precision() -> tuple[int, int, dict] | None:
-    """(tp, n, detail) for the antibacterial positive class.
-
-    Restricted twice, and both restrictions matter:
-
-      * to the `antibacterial_positive` stratum, which IS "records the parser
-        calls positive" and whose members are a simple random sample of it, so
-        precision measured there is unbiased;
-      * to records where the labeller and the parser share the same DEFINITION.
-
-    The second restriction is the important one. A labeller who reads DRAMP's
-    bare "Antimicrobial" parent term differently from the configured rule has
-    not caught the parser misreading anything, and that difference is already
-    accounted for by running the analysis with the rule switched off. Counting
-    it here as well would subtract the same records twice.
-
-    It also dominates the number. Pooled, precision reads ~0.57 and looks like
-    an extraction failure; split, extraction is 41/41 on the definition-matched
-    subset while the divergence is 31/31 and purely definitional.
-
-    None if labels are not in yet.
-    """
-    vpath = OUT / "dramp_parser_validation.json"
-    bpath = LOGS / "dramp_gold_blank.json"
-    if not (vpath.exists() and bpath.exists()):
         return None
-
-    validation = json.loads(vpath.read_text(encoding="utf-8"))
-    # Reject a stale report from an earlier schema, or one not derived from
-    # human labels. Either would silently corrupt the correction.
-    if "human" not in validation.get("ground_truth", ""):
+    r = json.loads(path.read_text(encoding="utf-8"))
+    # Only human-labelled precision may correct the headline.
+    if r.get("ground_truth_kind") != "human" or r.get("axis") != axis:
         return None
-    if "parser_vs_human" not in validation:
-        return None
-
-    blank = json.loads(bpath.read_text(encoding="utf-8"))
-    stratum_of = {r["dramp_id"]: r["sample_stratum"] for r in blank["records"]}
-    record_of = {r["dramp_id"]: r for r in blank["records"]}
-
-    disagree = {
-        d["dramp_id"] for d in validation["disagreements"]
-        if d["axis"] == "antibacterial" and d["parser"] == "positive"
-        and not d.get("rule_divergent")
-    }
-    in_stratum = [
-        rid for rid, st in stratum_of.items()
-        if st == "antibacterial_positive"
-        and rule_divergent_reason("antibacterial", record_of[rid]) is None
-    ]
-    n = len(in_stratum)
-    fp = sum(1 for rid in in_stratum if rid in disagree)
-    tp = n - fp
-
-    axis_report = validation["parser_vs_human"]["antibacterial"]
-    div = (axis_report.get("rule_divergent") or {}) if isinstance(axis_report, dict) else {}
-
-    return tp, n, {
-        "estimand": ("precision of the antibacterial positive class on records "
-                     "where labeller and parser share the same definition, "
-                     "within the antibacterial_positive stratum"),
-        "definition_matched": {"tp": tp, "fp": fp, "n": n,
-                               "precision": tp / n if n else 0.0},
-        "rule_divergent_excluded": {
-            "n": div.get("n"),
-            "divergence_rate": div.get("divergence_rate"),
-            "note": ("reported as a finding, never as an error rate; already "
-                     "handled by the rule sensitivity run"),
-        },
-    }
-
-
-def apply_correction(cells: dict[str, int], p: float) -> dict:
-    total = sum(cells.values())
-    affected = sum(v for k, v in cells.items() if k.lower() in DRAMP_POSITIVE_CELLS)
-    unaffected = total - affected
-    asked_cell = next((v for k, v in cells.items()
-                       if k.lower() == "dramp(+) vs dbaasp(-)"), 0)
-    return {
-        "precision": p,
-        "type_a_total": total,
-        "dramp_positive_cells": affected,
-        "unaffected_cells": unaffected,
-        "asked_cell_645": asked_cell,
-        "asked_cell_surviving": asked_cell * p,
-        "affected_surviving": affected * p,
-        "type_a_surviving": unaffected + affected * p,
-    }
+    return r
 
 
 def main() -> None:
-    cells = load_type_a_cells()
-    total = sum(cells.values())
+    total, by_axis = load_cells()
+    dramp_pos = sum(sum(v.values()) for v in by_axis.values())
+    independent = total - dramp_pos
 
     print("=" * 78)
-    print("HEADLINE CORRECTION — DRAMP parser precision propagated into Type A")
+    print("HEADLINE CORRECTION - DRAMP parser precision, per axis, ref-2 cells")
     print("=" * 78)
-    print("\n  Type A by source pair:")
-    for k, v in sorted(cells.items(), key=lambda kv: -kv[1]):
-        tag = "  <- depends on DRAMP parse" if k.lower() in DRAMP_POSITIVE_CELLS else ""
-        print(f"    {k:<26} {v:>5,}{tag}")
-    affected = sum(v for k, v in cells.items() if k.lower() in DRAMP_POSITIVE_CELLS)
-    print(f"\n  Type A total                : {total:,}")
-    print(f"  resting on a DRAMP parse    : {affected:,} "
-          f"({affected / total * 100:.1f}%)")
-    print(f"  independent of DRAMP        : {total - affected:,}")
+    print(f"  Type A total {total:,}; DRAMP(+) {dramp_pos:,}; independent of DRAMP "
+          f"{independent:,}")
 
-    meas = measured_precision()
+    point = lo_sum = hi_sum = float(independent)
+    rows = {}
+    for axis in sorted(by_axis):
+        n_cells = sum(by_axis[axis].values())
+        m = measured(axis) if axis in MEASURED_AXES else None
+        if m is None:
+            status = ("not measured - reported as-is" if axis not in MEASURED_AXES
+                      else "sheet not returned - left UNCORRECTED, not extrapolated")
+            point += n_cells
+            lo_sum += n_cells
+            hi_sum += n_cells
+            rows[axis] = {"cells": by_axis[axis], "n": n_cells, "status": status}
+            print(f"  {axis:<14} {n_cells:>4}  {status}")
+            continue
+        p, (lo, hi) = m["precision"], m["wilson95"]
+        point += n_cells * p
+        lo_sum += n_cells * lo
+        hi_sum += n_cells * hi
+        rows[axis] = {"cells": by_axis[axis], "n": n_cells, "status": "corrected",
+                      "precision": p, "wilson95": [lo, hi],
+                      "sample": f"{m['confirmed_positive']}/{m['n']}",
+                      "surviving": {"point": n_cells * p, "lower": n_cells * lo,
+                                    "upper": n_cells * hi}}
+        print(f"  {axis:<14} {n_cells:>4}  p={p:.3f} [{lo:.3f}, {hi:.3f}] "
+              f"({m['confirmed_positive']}/{m['n']}) -> {n_cells * p:.0f} "
+              f"[{n_cells * lo:.0f}, {n_cells * hi:.0f}]")
 
-    if meas is None:
-        print("\n" + "-" * 78)
-        print("  Human labels not in yet — showing the correction as a curve.")
-        print("-" * 78)
-        print(f"\n  {'precision':>10}{'645 cell':>12}{'all DRAMP':>12}"
-              f"{'Type A':>10}{'vs 846':>10}")
-        for p in (1.00, 0.98, 0.95, 0.90, 0.85, 0.80, 0.70):
-            r = apply_correction(cells, p)
-            print(f"  {p:>10.2f}{r['asked_cell_surviving']:>12.0f}"
-                  f"{r['affected_surviving']:>12.0f}"
-                  f"{r['type_a_surviving']:>10.0f}"
-                  f"{r['type_a_surviving'] / total * 100:>9.1f}%")
-        print("\n  Read: at precision 0.90, the 645 cell contributes ~580 and")
-        print("  Type A lands near 777 of 846. The headline is not fragile to")
-        print("  plausible parser error, but the exact figure needs the labels.")
-        out = {"status": "awaiting_human_labels",
-               "type_a_by_cell": cells,
-               "type_a_total": total,
-               "dramp_dependent": affected,
-               "curve": [apply_correction(cells, p)
-                         for p in (1.0, 0.98, 0.95, 0.90, 0.85, 0.80, 0.70)]}
-    else:
-        tp, n, detail = meas
-        p_hat = tp / n if n else 0.0
-        lo, hi = wilson(tp, n)
-        print("\n" + "-" * 78)
-        print("  MEASURED precision, antibacterial positive class")
-        print("-" * 78)
-        print("    estimated within the antibacterial_positive stratum, and")
-        print("    restricted to records where labeller and parser share the")
-        print("    same definition (bare-parent-term records excluded)")
-        print(f"    tp={tp}  n={n}  precision={p_hat:.4f}")
-        print(f"    Wilson 95% CI: [{lo:.4f}, {hi:.4f}]")
-        pooled = detail["pooled_over_all_strata_biased"]
-        print(f"\n    for comparison, pooling every sampled record gives "
-              f"{pooled['precision']:.4f}")
-        print(f"    — not used: records from other strata entered the sample")
-        print(f"      with different probabilities, which biases the estimate")
+    corrected_any = any(r["status"] == "corrected" for r in rows.values())
+    print(f"\n  Type A after correction: {point:.0f}  [{lo_sum:.0f}, {hi_sum:.0f}]"
+          + ("" if corrected_any else "   (no axis measured yet: equals ref-2)"))
+    print("\n  Corrects for the parser misreading DRAMP, and nothing else. It does")
+    print("  not address whether DRAMP's own curation is right.")
 
-        print("\n  Corrected headline:")
-        for label, p in (("point estimate", p_hat), ("CI lower", lo), ("CI upper", hi)):
-            r = apply_correction(cells, p)
-            print(f"    {label:<16} p={p:.4f}  645 cell -> "
-                  f"{r['asked_cell_surviving']:>6.0f}   "
-                  f"Type A -> {r['type_a_surviving']:>6.0f} of {total:,} "
-                  f"({r['type_a_surviving'] / total * 100:.1f}%)")
-
-        out = {"status": "measured",
-               "type_a_by_cell": cells,
-               "type_a_total": total,
-               "dramp_dependent": affected,
-               "precision_estimate": {
-                   "tp": tp, "n": n, "point": p_hat,
-                   "wilson_95ci": [lo, hi], "detail": detail},
-               "corrected": {
-                   "point": apply_correction(cells, p_hat),
-                   "ci_lower": apply_correction(cells, lo),
-                   "ci_upper": apply_correction(cells, hi)}}
-
-    print("\n  Caveat: this corrects for the parser misreading DRAMP, and for")
-    print("  nothing else. It does not address whether DRAMP's own curation is")
-    print("  right, which is a separate question the parser cannot answer.")
-
+    out = {
+        "status": "measured" if corrected_any else "awaiting_human_labels",
+        "configuration_of_cells": "ref-2",
+        "type_a_total": total,
+        "independent_of_dramp_parse": independent,
+        "by_axis": rows,
+        "type_a_corrected": {"point": point, "lower": lo_sum, "upper": hi_sum},
+        "rule": ("precision applied only to the axis it was measured on; "
+                 "unmeasured axes are reported uncorrected"),
+    }
     path = OUT / "headline_correction.json"
     with open(path, "w", encoding="utf-8") as fh:
         json.dump(stamped(out), fh, indent=2)

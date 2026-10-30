@@ -1,18 +1,19 @@
 {
   "provenance": {
-    "generated_at": "2026-10-30T11:41:34+00:00",
+    "generated_at": "2026-10-30T16:13:56+00:00",
     "config_id": "amp-discord-ref-2",
     "config_frozen_on": "2026-10-30",
     "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_dirty": false,
     "config_uncommitted": false,
-    "git_commit": "61609902f4823a247a4971bcd04b8ab95ceb1cb3",
-    "git_describe": "config/ref-2-9-g6160990",
+    "git_commit": "093904657603f3b1e1d28bc0fbdf3d6efad88629",
+    "git_describe": "config/ref-2-10-g0939046-dirty",
     "git_branch": "main",
-    "git_dirty": false
+    "git_dirty": true
   },
-  "frame_definition": "DRAMP primary, explicit antibacterial term, not negated, sequence carries >=1 Type A DRAMP(+) antibacterial contradiction under ref-2, excluding the 166 already-labelled records",
+  "axis": "antibacterial",
+  "frame_definition": "DRAMP primary, ref-2 parser antibacterial-positive from an explicit term, sequence carries >=1 Type A DRAMP(+) antibacterial contradiction under ref-2, excluding the 166 already-labelled records",
   "explicit_term_records_primary": 4286,
   "frame_before_exclusion": 557,
   "excluded_already_labelled": 11,
@@ -111,10 +112,9 @@
       "dramp(+) vs dbamp(-) | antibacterial": 44,
       "dramp(+) vs dbamp(-) | antifungal": 4
     },
-    "dramp_vs_dbaasp_all_activities (the 654)": 654,
-    "dramp_positive_antibacterial_any_negative_db (the 566)": 566,
+    "dramp_positive_antibacterial_any_negative_db": 566,
     "antibacterial_on_sequences_with_an_explicit_term_record": 561,
-    "antibacterial_on_bare_term_only_sequences": 5
+    "antibacterial_on_sequences_without_one": 5
   },
   "corpus_stratum": "optional, separate, never pooled (run with --corpus)"
 }

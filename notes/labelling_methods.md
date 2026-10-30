@@ -84,6 +84,18 @@ The stratum the headline correction uses, `antibacterial_positive`, contains no 
 | hemolytic | 151/155 | 10/10 | **161/165** (DRAMP33019 on the adjudication track, excluded) |
 | cytotoxic | 162/163 | — (3 adjudicated, excluded) | **162/163** |
 
+**These scores are not affected by the error-bar bug.** All were computed with ref-2, i.e. with the bug live. Re-scoring with only the error-bar fix applied changes no verdict on any of the 166 records (`score_dramp --parser error_bar`). The bug's 15 DRAMP hemolysis flips and 8 DRAMP cytotoxicity flips are all outside the sample:
+- 11 sample records carry `±` in the cytotoxicity cell, and in every one the mean and the error bar fall on the same side of the threshold;
+- the one sample record with `±` in the hemolysis cell is DRAMP33019, which is negative either way.
+
+| Parser scored | antibacterial | hemolytic | cytotoxic |
+|---|---|---|---|
+| ref-2 (frozen) | 166/166 | 161/165 | 162/163 |
+| ref-2 + error-bar fix only | 166/166 | 161/165 | 162/163 |
+| all ref-3 candidate token fixes ¹ | 166/166 | 163/165 | 162/163 |
+
+¹ Not a held-out figure. The `not active up to` hemolysis fix that recovers DRAMP33723/33727 was found on this sample.
+
 Antibacterial positive precision 1.000 (57/57 definition-matched). The headline correction is a no-op *if* the consensus holds. For hemolytic and cytotoxic the audit bounds that (§6). For antibacterial it does not; the one-axis sheet in §10 is designed to.
 
 **Five genuine parser errors**, each a small rule gap, **deliberately not fixed in ref-2**:
@@ -211,7 +223,7 @@ dbAMP and DBAASP activity are unaffected: their values lead with the mean. An ea
 **Status: HELD.** The fixes were written and spot-checked by their author. That is the circularity ruled out everywhere else in this project, and these fixes move the headline rather than describe it. They are being validated as follows:
 - **Sample:** a random sample of flipped inputs, stratified by fix × source × direction, up to 15 per cell (111 items, seed 20261031, `logs/flip_validation_sheet.csv`).
 - **Labelled by:** the model runs, against the pinned bound rules stated on the sheet, with no verdicts shown.
-- **Rule:** any cell with a disagreement or an unresolved split invalidates that fix for that cell, and invalidates the composed run for it.
+- **Rule:** a cell where every item is unanimous and agrees with the fixed verdict is admitted. A cell with any disagreement or model split is **not discarded**: its disputed items go to human adjudication (`logs/flip_adjudication_sheet.csv`). The cell is then admitted if every final label (the human's where adjudicated, the models' otherwise) equals the fixed verdict, and rejected otherwise. Discarding a demonstrably correct fix on one model error would leave a known-wrong parse in the headline. A rejected fix that is revised needs a fresh draw.
 - **Why direction is stratified:** errors in opposite directions cancel in aggregate and still corrupt Type A.
 
 No composed figure is quoted until then.
@@ -228,7 +240,7 @@ No composed figure is quoted until then.
 ## 8. Limitations (labelling and validation)
 
 - **The antibacterial axis has no human validity bound yet.** The auditor applied the strict bare-term reading on all 12 bare-term records, so antibacterial agreement (18/30) is not a validity figure. Parser antibacterial precision (1.000 vs consensus) rests on model consensus until the §10 sheet is returned. The headline correction remains a sensitivity curve until then.
-- **The headline correction must not apply antibacterial precision to non-antibacterial cells.** The DRAMP-dependent Type A cells include 127 antifungal and 9 antiparasitic contradictions (§10). Their DRAMP positive precision is not measured by any instrument here.
+- **Antiparasitic DRAMP(+) cells are uncorrected.** The headline correction applies each axis's precision only to that axis's cells (§10). The 9 antiparasitic contradictions have no instrument and are reported as-is. An axis whose sheet has not come back is left uncorrected; it is never filled in from another axis.
 - **The hemolytic and cytotoxic bounds are 0.886, from n = 30.** That rules out a large shared blind spot, not a small one. The hemolytic figure is contingent on DRAMP33019 (§6).
 - **κ measures consistency of applying our definitions, not their correctness** (§1). No result here validates the thresholds.
 - **One auditor.** There is no inter-human agreement figure.
@@ -250,7 +262,19 @@ ref-3 must land before submission.
 
 ---
 
-## 10. One-axis antibacterial sheet (`logs/antibacterial_sheet.csv`)
+## 10. One-axis precision sheets (`src/validate/axis_sheet.py`)
+
+The headline correction scales the DRAMP(+) Type A cells by the parser's precision **on the same axis**. An earlier version applied antibacterial precision to all 702 DRAMP(+) cells, including 127 antifungal contradictions. That extrapolated the strongest extraction axis onto the weakest one: the spelling audit (§7) found 36 primary records losing their only antifungal term. Antifungal is now measured on its own, and the 9 antiparasitic contradictions are reported uncorrected.
+
+| Axis | Type A DRAMP(+) cells | Frame | n | Seed |
+|---|---|---|---|---|
+| antibacterial | 566 | 546 | 80 | 20261101 |
+| antifungal | 127 (123 vs DBAASP + 4 vs dbAMP) | 121 | 60 | 20261103 |
+| antiparasitic | 9 | — | — | uncorrected |
+
+The antifungal frame is 123 parser-antifungal-positive records on sequences carrying a Type A DRAMP(+) antifungal contradiction, minus 2 already labelled. Every one of the 127 contradictions sits on a sequence in that frame. With half the frame sampled, the Wilson interval reported is conservative; a finite-population correction would tighten it.
+
+### 10a. Antibacterial
 
 **Reconciliation: 566 vs 654.** These count different cells of the ref-2 Type A table (861):
 

@@ -18,10 +18,20 @@ sample, labelled by the model runs against stated rules, never by the author.
             simple random, seeded. Writes a blank sheet with the pinned bound
             rules and NO verdicts, plus a manifest and the error-bar line item.
 
-    score   Read the model-run label files, take the unanimous label per item
-            (splits reported, not resolved), and report agreement with the
-            FIXED verdict per cell. A cell with any disagreement invalidates
-            that fix for that cell, and the composed run for it.
+    score   Read the model-run label files, take the unanimous label per item,
+            and report agreement with the FIXED verdict per cell. A cell where
+            every item is unanimous and agrees is ADMITTED. A cell with any
+            disagreement or split is NOT discarded: its disputed items go to a
+            human adjudication sheet. Discarding a demonstrably correct fix on
+            one model error would leave a known-wrong parse in the headline.
+
+    adjudicate  Read the human labels for the disputed items. Each item's final
+            label is the human's where adjudicated, the unanimous model label
+            otherwise. A cell is ADMITTED if every final label equals the fixed
+            verdict, and REJECTED otherwise: a confirmed wrong verdict means the
+            fix misparses inputs in that cell. A rejected fix that is then
+            revised needs a fresh draw; re-scoring the same items would tune it
+            on its own test set.
 
 Inputs are sampled as distinct texts, not occurrences: the verdict is a
 deterministic function of the text, so validating a distinct input validates
@@ -54,6 +64,8 @@ PER_CELL = 15
 SHEET = LOGS / "flip_validation_sheet.csv"
 MANIFEST = LOGS / "flip_validation_manifest.json"
 LABEL_DIR = REPO_ROOT / "data" / "external" / "flip_labels"
+ADJ_SHEET = LOGS / "flip_adjudication_sheet.csv"
+ADJ_HUMAN = LOGS / "flip_adjudication_human.csv"
 CLASSES = {"positive", "negative", "no_verdict"}
 
 SOURCES = ("dbamp", "dbaasp_activity", "dbaasp_hemolysis", "dramp_hemolysis")
@@ -362,20 +374,91 @@ def score() -> None:
     print("=" * 78)
     print(f"FLIP VALIDATION - model consensus ({', '.join(runs)}) vs fixed verdict")
     print("=" * 78)
-    result = {}
+    result, disputed = {}, []
     for cell in sorted(per_cell):
         c = per_cell[cell]
-        valid = not c["disagree"] and not c["split"]
+        clean = not c["disagree"] and not c["split"]
+        status = "ADMITTED" if clean else "TO ADJUDICATION"
         print(f"  {cell:<58} {c['agree_fixed']:>3}/{c['n']:<3} splits {len(c['split'])}"
-              f"   {'VALID' if valid else 'INVALID - fix not admitted for this cell'}")
+              f"   {status}")
         for d in c["disagree"]:
             print(f"      {d}")
-        result[cell] = {**c, "valid": valid}
+        disputed += [d["item_id"] for d in c["disagree"]] + [d["item_id"] for d in c["split"]]
+        result[cell] = {**c, "status": status.lower().replace(" ", "_")}
+
+    if disputed:
+        write_adjudication_sheet(sorted(disputed))
+        print(f"\n  {len(disputed)} disputed items -> {ADJ_SHEET.relative_to(REPO_ROOT)}")
+        print("  for human adjudication; fill and save as "
+              f"{ADJ_HUMAN.relative_to(REPO_ROOT)}, then run `adjudicate`")
     with open(OUT / "flip_validation.json", "w", encoding="utf-8") as fh:
-        json.dump(stamped({"runs": list(runs), "cells": result}), fh, indent=2,
+        json.dump(stamped({"runs": list(runs), "cells": result,
+                           "disputed_items": sorted(disputed),
+                           "final": not disputed}), fh, indent=2, ensure_ascii=False)
+    print("\n  report -> outputs/tables/flip_validation.json")
+
+
+def write_adjudication_sheet(item_ids: list[str]) -> None:
+    """The disputed items, same text and rules, no model labels, no verdicts."""
+    with open(SHEET, encoding="utf-8-sig") as fh:
+        lines = fh.readlines()
+    header = [l for l in lines if l.startswith("#")]
+    body = "".join(l for l in lines if not l.startswith("#"))
+    rows = {r["item_id"]: r for r in csv.DictReader(io.StringIO(body))}
+    with open(ADJ_SHEET, "w", encoding="utf-8-sig", newline="") as fh:
+        fh.write("# HUMAN ADJUDICATION of disputed flip-validation items\n")
+        fh.writelines(header)
+        w = csv.DictWriter(fh, fieldnames=["item_id", "source", "label", "note", "text"],
+                           quoting=csv.QUOTE_ALL)
+        w.writeheader()
+        for iid in item_ids:
+            r = rows[iid]
+            w.writerow({"item_id": iid, "source": r["source"], "label": "", "note": "",
+                        "text": r["text"]})
+
+
+def adjudicate() -> None:
+    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    report = json.loads((OUT / "flip_validation.json").read_text(encoding="utf-8"))
+    runs = {p.stem: read_labels(p) for p in sorted(LABEL_DIR.glob("*.csv"))}
+    human = read_labels(ADJ_HUMAN)
+    missing = set(report["disputed_items"]) - set(human)
+    if missing:
+        raise SystemExit(f"adjudication missing items: {sorted(missing)}")
+
+    final = {}
+    for iid, it in manifest["items"].items():
+        if iid in human:
+            final[iid] = ("human", human[iid])
+        else:
+            final[iid] = ("models", next(iter({r[iid] for r in runs.values()})))
+
+    print("=" * 78)
+    print("FLIP VALIDATION - after human adjudication of disputed items")
+    print("=" * 78)
+    cells = defaultdict(list)
+    for iid, it in manifest["items"].items():
+        cells[it["cell"]].append((iid, it, *final[iid]))
+    out = {}
+    for cell in sorted(cells):
+        wrong = [{"item_id": i, "final": lab, "by": by, "fixed": it["fixed"],
+                  "stock": it["stock"]}
+                 for i, it, by, lab in cells[cell] if lab != it["fixed"]]
+        n_adj = sum(1 for _, _, by, _ in cells[cell] if by == "human")
+        status = "ADMITTED" if not wrong else "REJECTED"
+        print(f"  {cell:<58} {len(cells[cell]) - len(wrong):>3}/{len(cells[cell]):<3} "
+              f"adjudicated {n_adj}   {status}")
+        for w_ in wrong:
+            print(f"      {w_}")
+        out[cell] = {"n": len(cells[cell]), "adjudicated": n_adj,
+                     "status": status.lower(), "confirmed_wrong": wrong}
+    with open(OUT / "flip_validation.json", "w", encoding="utf-8") as fh:
+        json.dump(stamped({**{k: v for k, v in report.items() if k != "provenance"},
+                           "after_adjudication": out, "final": True}), fh, indent=2,
                   ensure_ascii=False)
     print("\n  report -> outputs/tables/flip_validation.json")
 
 
 if __name__ == "__main__":
-    {"draw": draw, "score": score}[sys.argv[1] if len(sys.argv) > 1 else "draw"]()
+    {"draw": draw, "score": score, "adjudicate": adjudicate}[
+        sys.argv[1] if len(sys.argv) > 1 else "draw"]()
