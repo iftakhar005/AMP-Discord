@@ -50,10 +50,11 @@ def stamp() -> dict[str, Any]:
     ref = cfg.get("reference_configuration") or {}
     sha = config_sha256()
 
-    # Generated reports under outputs/ are excluded: a run that writes several
-    # tables would otherwise mark every table after the first as dirty. Inputs
-    # (code, config, logs/ label files) still count.
-    status = _git("status", "--porcelain", "--", ".", ":(exclude)outputs")
+    # Generated reports are excluded: a run that writes several would otherwise
+    # mark every report after the first as dirty. That covers outputs/ and the
+    # draw manifests in logs/. Inputs (code, config, logs/ label sheets) count.
+    status = _git("status", "--porcelain", "--", ".", ":(exclude)outputs",
+                  ":(exclude,glob)logs/*_manifest.json")
     describe = _git("describe", "--tags", "--always")
     tracked_config = _git("diff", "--name-only", "--", "config.yaml")
 
