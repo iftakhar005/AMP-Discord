@@ -50,7 +50,11 @@ def stamp() -> dict[str, Any]:
     ref = cfg.get("reference_configuration") or {}
     sha = config_sha256()
 
-    status = _git("status", "--porcelain")
+    # Generated reports under outputs/ are excluded: a run that writes several
+    # tables would otherwise mark every table after the first as dirty. Inputs
+    # (code, config, logs/ label files) still count.
+    status = _git("status", "--porcelain", "--", ".", ":(exclude)outputs")
+    describe = _git("describe", "--tags", "--always")
     tracked_config = _git("diff", "--name-only", "--", "config.yaml")
 
     return {
@@ -64,7 +68,7 @@ def stamp() -> dict[str, Any]:
         "config_dirty": bool(ref.get("sha256")) and sha != ref.get("sha256"),
         "config_uncommitted": bool(tracked_config),
         "git_commit": _git("rev-parse", "HEAD"),
-        "git_describe": _git("describe", "--tags", "--always", "--dirty"),
+        "git_describe": (describe + "-dirty") if describe and status else describe,
         "git_branch": _git("rev-parse", "--abbrev-ref", "HEAD"),
         "git_dirty": bool(status),
     }
