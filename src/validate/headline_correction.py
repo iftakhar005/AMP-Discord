@@ -39,7 +39,12 @@ from ..utils.provenance import stamped
 OUT = resolve_path("tables")
 LOGS = resolve_path("logs")
 
-MEASURED_AXES = ("antibacterial", "antifungal")
+# No axis is measured. The one-axis sheets that were meant to measure
+# antibacterial and antifungal precision were halted as circular (see
+# src/validate/axis_sheet.py): their frames fixed agreement by construction.
+# Every DRAMP(+) cell is therefore reported uncorrected until an instrument
+# that is not circular exists.
+MEASURED_AXES: tuple[str, ...] = ()
 
 
 def load_cells() -> tuple[int, dict[str, dict[str, int]]]:
@@ -81,8 +86,7 @@ def main() -> None:
         n_cells = sum(by_axis[axis].values())
         m = measured(axis) if axis in MEASURED_AXES else None
         if m is None:
-            status = ("not measured - reported as-is" if axis not in MEASURED_AXES
-                      else "sheet not returned - left UNCORRECTED, not extrapolated")
+            status = "no non-circular precision instrument - reported uncorrected"
             point += n_cells
             lo_sum += n_cells
             hi_sum += n_cells

@@ -1,0 +1,591 @@
+{
+  "provenance": {
+    "generated_at": "2026-10-30T17:34:25+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "fc536391b2472212778cd4a4f54ca0310e0509ad",
+    "git_describe": "config/ref-2-12-gfc53639-dirty",
+    "git_branch": "main",
+    "git_dirty": true
+  },
+  "seed": 20261105,
+  "per_stratum": 20,
+  "allocation": "equal per stratum, whole stratum if smaller",
+  "population_sizes_before_draw": {
+    "S1_negated_or_scoped": {
+      "population": 13,
+      "excluded_already_labelled": 7,
+      "eligible": 6,
+      "by_axis": {
+        "antibacterial": 4,
+        "antifungal": 2
+      },
+      "sampled": 6
+    },
+    "S2_misspelled": {
+      "population": 41,
+      "excluded_already_labelled": 0,
+      "eligible": 41,
+      "by_axis": {
+        "antibacterial": 5,
+        "antifungal": 36
+      },
+      "sampled": 20
+    },
+    "S3_kingdom_mismatch": {
+      "population": 135,
+      "excluded_already_labelled": 2,
+      "eligible": 133,
+      "by_axis": {
+        "antibacterial": 34,
+        "antifungal": 99
+      },
+      "sampled": 20
+    },
+    "S4_claim_elsewhere": {
+      "population": 249,
+      "excluded_already_labelled": 20,
+      "eligible": 229,
+      "by_axis": {
+        "antibacterial": 42,
+        "antifungal": 187
+      },
+      "sampled": 20
+    }
+  },
+  "rows": [
+    {
+      "idx": 1,
+      "stratum": "S4_claim_elsewhere",
+      "dramp_id": "DRAMP02127",
+      "axis": "antifungal",
+      "why": "on-axis measured value in Target_Organism",
+      "parser_activity_state": "unlabelled"
+    },
+    {
+      "idx": 2,
+      "stratum": "S3_kingdom_mismatch",
+      "dramp_id": "DRAMP39131",
+      "axis": "antibacterial",
+      "why": "evidence kingdoms: other",
+      "parser_activity_state": "positive"
+    },
+    {
+      "idx": 3,
+      "stratum": "S3_kingdom_mismatch",
+      "dramp_id": "DRAMP02644",
+      "axis": "antibacterial",
+      "why": "evidence kingdoms: antifungal",
+      "parser_activity_state": "positive"
+    },
+    {
+      "idx": 4,
+      "stratum": "S3_kingdom_mismatch",
+      "dramp_id": "DRAMP00392",
+      "axis": "antibacterial",
+      "why": "evidence kingdoms: antifungal",
+      "parser_activity_state": "positive"
+    },
+    {
+      "idx": 5,
+      "stratum": "S4_claim_elsewhere",
+      "dramp_id": "DRAMP32923",
+      "axis": "antifungal",
+      "why": "'antifungal' in Comments/Title",
+      "parser_activity_state": "unlabelled"
+    },
+    {
+      "idx": 6,
+      "stratum": "S4_claim_elsewhere",
+      "dramp_id": "DRAMP18619",
+      "axis": "antifungal",
+      "why": "on-axis measured value in Target_Organism",
+      "parser_activity_state": "unlabelled"
+    },
+    {
+      "idx": 7,
+      "stratum": "S3_kingdom_mismatch",
+      "dramp_id": "DRAMP02241",
+      "axis": "antifungal",
+      "why": "evidence kingdoms: antibacterial",
+      "parser_activity_state": "positive"
+    },
+    {
+      "idx": 8,
+      "stratum": "S4_claim_elsewhere",
+      "dramp_id": "DRAMP18593",
+      "axis": "antifungal",
+      "why": "on-axis measured value in Target_Organism",
+      "parser_activity_state": "unlabelled"
+    },
+    {
+      "idx": 9,
+      "stratum": "S3_kingdom_mismatch",
+      "dramp_id": "DRAMP03176",
+      "axis": "antifungal",
+      "why": "evidence kingdoms: antibacterial",
+      "parser_activity_state": "positive"
+    },
+    {
+      "idx": 10,
+      "stratum": "S3_kingdom_mismatch",
+      "dramp_id": "DRAMP18442",
+      "axis": "antifungal",
+      "why": "evidence kingdoms: antibacterial",
+      "parser_activity_state": "positive"
+    },
+    {
+      "idx": 11,
+      "stratum": "S4_claim_elsewhere",
+      "dramp_id": "DRAMP34383",
+      "axis": "antifungal",
+      "why": "'Antifungal' in Comments/Title",
+      "parser_activity_state": "unlabelled"
+    },
+    {
+      "idx": 12,
+      "stratum": "S3_kingdom_mismatch",
+      "dramp_id": "DRAMP02393",
+      "axis": "antifungal",
+      "why": "evidence kingdoms: antibacterial",
+      "parser_activity_state": "positive"
+    },
+    {
+      "idx": 13,
+      "stratum": "S2_misspelled",
+      "dramp_id": "DRAMP18587",
+      "axis": "antifungal",
+      "why": "anitifungal",
+      "parser_activity_state": "unlabelled"
+    },
+    {
+      "idx": 14,
+      "stratum": "S3_kingdom_mismatch",
+      "dramp_id": "DRAMP02912",
+      "axis": "antifungal",
+      "why": "evidence kingdoms: antibacterial",
+      "parser_activity_state": "positive"
+    },
+    {
+      "idx": 15,
+      "stratum": "S4_claim_elsewhere",
+      "dramp_id": "DRAMP18117",
+      "axis": "antibacterial",
+      "why": "on-axis measured value in Target_Organism",
+      "parser_activity_state": "unlabelled"
+    },
+    {
+      "idx": 16,
+      "stratum": "S4_claim_elsewhere",
+      "dramp_id": "DRAMP20953",
+      "axis": "antifungal",
+      "why": "on-axis measured value in Target_Organism",
+      "parser_activity_state": "unlabelled"
+    },
+    {
+      "idx": 17,
+      "stratum": "S4_claim_elsewhere",
+      "dramp_id": "DRAMP04560",
+      "axis": "antifungal",
+      "why": "'antifungal' in Comments/Title",
+      "parser_activity_state": "unlabelled"
+    },
+    {
+      "idx": 18,
+      "stratum": "S3_kingdom_mismatch",
+      "dramp_id": "DRAMP01818",
+      "axis": "antifungal",
+      "why": "evidence kingdoms: antibacterial",
+      "parser_activity_state": "positive"
+    },
+    {
+      "idx": 19,
+      "stratum": "S2_misspelled",
+      "dramp_id": "DRAMP00247",
+      "axis": "antibacterial",
+      "why": "antbacterial",
+      "parser_activity_state": "positive"
+    },
+    {
+      "idx": 20,
+      "stratum": "S3_kingdom_mismatch",
+      "dramp_id": "DRAMP01090",
+      "axis": "antifungal",
+      "why": "evidence kingdoms: antibacterial",
+      "parser_activity_state": "positive"
+    },
+    {
+      "idx": 21,
+      "stratum": "S4_claim_elsewhere",
+      "dramp_id": "DRAMP03553",
+      "axis": "antibacterial",
+      "why": "'Antibacterial' in Comments/Title",
+      "parser_activity_state": "unlabelled"
+    },
+    {
+      "idx": 22,
+      "stratum": "S1_negated_or_scoped",
+      "dramp_id": "DRAMP18083",
+      "axis": "antifungal",
+      "why": "anti-candidal",
+      "parser_activity_state": "unlabelled"
+    },
+    {
+      "idx": 23,
+      "stratum": "S3_kingdom_mismatch",
+      "dramp_id": "DRAMP01551",
+      "axis": "antibacterial",
+      "why": "evidence kingdoms: other",
+      "parser_activity_state": "positive"
+    },
+    {
+      "idx": 24,
+      "stratum": "S2_misspelled",
+      "dramp_id": "DRAMP18589",
+      "axis": "antifungal",
+      "why": "anitifungal",
+      "parser_activity_state": "unlabelled"
+    },
+    {
+      "idx": 25,
+      "stratum": "S1_negated_or_scoped",
+      "dramp_id": "DRAMP18180",
+      "axis": "antibacterial",
+      "why": "antibacterial(nucleic acids)",
+      "parser_activity_state": "positive"
+    },
+    {
+      "idx": 26,
+      "stratum": "S4_claim_elsewhere",
+      "dramp_id": "DRAMP20781",
+      "axis": "antifungal",
+      "why": "on-axis measured value in Target_Organism",
+      "parser_activity_state": "unlabelled"
+    },
+    {
+      "idx": 27,
+      "stratum": "S2_misspelled",
+      "dramp_id": "DRAMP18574",
+      "axis": "antifungal",
+      "why": "anitifungal",
+      "parser_activity_state": "unlabelled"
+    },
+    {
+      "idx": 28,
+      "stratum": "S2_misspelled",
+      "dramp_id": "DRAMP18594",
+      "axis": "antifungal",
+      "why": "anitifungal",
+      "parser_activity_state": "unlabelled"
+    },
+    {
+      "idx": 29,
+      "stratum": "S4_claim_elsewhere",
+      "dramp_id": "DRAMP34355",
+      "axis": "antifungal",
+      "why": "'antifungal' in Comments/Title",
+      "parser_activity_state": "unlabelled"
+    },
+    {
+      "idx": 30,
+      "stratum": "S2_misspelled",
+      "dramp_id": "DRAMP18623",
+      "axis": "antifungal",
+      "why": "anitifungal",
+      "parser_activity_state": "unlabelled"
+    },
+    {
+      "idx": 31,
+      "stratum": "S4_claim_elsewhere",
+      "dramp_id": "DRAMP04658",
+      "axis": "antifungal",
+      "why": "on-axis measured value in Target_Organism",
+      "parser_activity_state": "unlabelled"
+    },
+    {
+      "idx": 32,
+      "stratum": "S3_kingdom_mismatch",
+      "dramp_id": "DRAMP03110",
+      "axis": "antibacterial",
+      "why": "evidence kingdoms: other",
+      "parser_activity_state": "positive"
+    },
+    {
+      "idx": 33,
+      "stratum": "S2_misspelled",
+      "dramp_id": "DRAMP18663",
+      "axis": "antifungal",
+      "why": "anitifungal",
+      "parser_activity_state": "unlabelled"
+    },
+    {
+      "idx": 34,
+      "stratum": "S3_kingdom_mismatch",
+      "dramp_id": "DRAMP00390",
+      "axis": "antibacterial",
+      "why": "evidence kingdoms: antifungal",
+      "parser_activity_state": "positive"
+    },
+    {
+      "idx": 35,
+      "stratum": "S2_misspelled",
+      "dramp_id": "DRAMP18567",
+      "axis": "antifungal",
+      "why": "anitifungal",
+      "parser_activity_state": "unlabelled"
+    },
+    {
+      "idx": 36,
+      "stratum": "S3_kingdom_mismatch",
+      "dramp_id": "DRAMP01055",
+      "axis": "antifungal",
+      "why": "evidence kingdoms: antibacterial",
+      "parser_activity_state": "positive"
+    },
+    {
+      "idx": 37,
+      "stratum": "S4_claim_elsewhere",
+      "dramp_id": "DRAMP20830",
+      "axis": "antibacterial",
+      "why": "'antibacterial' in Comments/Title",
+      "parser_activity_state": "unlabelled"
+    },
+    {
+      "idx": 38,
+      "stratum": "S1_negated_or_scoped",
+      "dramp_id": "DRAMP18069",
+      "axis": "antibacterial",
+      "why": "antiendotoxin(bacterial membranes)",
+      "parser_activity_state": "positive"
+    },
+    {
+      "idx": 39,
+      "stratum": "S2_misspelled",
+      "dramp_id": "DRAMP18568",
+      "axis": "antifungal",
+      "why": "anitifungal",
+      "parser_activity_state": "unlabelled"
+    },
+    {
+      "idx": 40,
+      "stratum": "S3_kingdom_mismatch",
+      "dramp_id": "DRAMP02956",
+      "axis": "antifungal",
+      "why": "evidence kingdoms: antibacterial",
+      "parser_activity_state": "positive"
+    },
+    {
+      "idx": 41,
+      "stratum": "S2_misspelled",
+      "dramp_id": "DRAMP18613",
+      "axis": "antifungal",
+      "why": "anitifungal",
+      "parser_activity_state": "unlabelled"
+    },
+    {
+      "idx": 42,
+      "stratum": "S4_claim_elsewhere",
+      "dramp_id": "DRAMP00226",
+      "axis": "antifungal",
+      "why": "'antifungal' in Comments/Title",
+      "parser_activity_state": "unlabelled"
+    },
+    {
+      "idx": 43,
+      "stratum": "S4_claim_elsewhere",
+      "dramp_id": "DRAMP04602",
+      "axis": "antifungal",
+      "why": "'fungicid' in Comments/Title",
+      "parser_activity_state": "unlabelled"
+    },
+    {
+      "idx": 44,
+      "stratum": "S4_claim_elsewhere",
+      "dramp_id": "DRAMP04217",
+      "axis": "antifungal",
+      "why": "'antifungal' in Comments/Title",
+      "parser_activity_state": "unlabelled"
+    },
+    {
+      "idx": 45,
+      "stratum": "S3_kingdom_mismatch",
+      "dramp_id": "DRAMP18380",
+      "axis": "antifungal",
+      "why": "evidence kingdoms: antibacterial",
+      "parser_activity_state": "positive"
+    },
+    {
+      "idx": 46,
+      "stratum": "S4_claim_elsewhere",
+      "dramp_id": "DRAMP04574",
+      "axis": "antifungal",
+      "why": "'antifungal' in Comments/Title",
+      "parser_activity_state": "unlabelled"
+    },
+    {
+      "idx": 47,
+      "stratum": "S1_negated_or_scoped",
+      "dramp_id": "DRAMP18175",
+      "axis": "antibacterial",
+      "why": "antibacterial(membrane)",
+      "parser_activity_state": "positive"
+    },
+    {
+      "idx": 48,
+      "stratum": "S2_misspelled",
+      "dramp_id": "DRAMP18621",
+      "axis": "antifungal",
+      "why": "anitifungal",
+      "parser_activity_state": "unlabelled"
+    },
+    {
+      "idx": 49,
+      "stratum": "S4_claim_elsewhere",
+      "dramp_id": "DRAMP18110",
+      "axis": "antibacterial",
+      "why": "on-axis measured value in Target_Organism",
+      "parser_activity_state": "unlabelled"
+    },
+    {
+      "idx": 50,
+      "stratum": "S2_misspelled",
+      "dramp_id": "DRAMP18509",
+      "axis": "antifungal",
+      "why": "anitifungal",
+      "parser_activity_state": "unlabelled"
+    },
+    {
+      "idx": 51,
+      "stratum": "S3_kingdom_mismatch",
+      "dramp_id": "DRAMP02104",
+      "axis": "antifungal",
+      "why": "evidence kingdoms: antibacterial",
+      "parser_activity_state": "positive"
+    },
+    {
+      "idx": 52,
+      "stratum": "S3_kingdom_mismatch",
+      "dramp_id": "DRAMP18064",
+      "axis": "antifungal",
+      "why": "evidence kingdoms: antibacterial",
+      "parser_activity_state": "positive"
+    },
+    {
+      "idx": 53,
+      "stratum": "S4_claim_elsewhere",
+      "dramp_id": "DRAMP20939",
+      "axis": "antifungal",
+      "why": "on-axis measured value in Target_Organism",
+      "parser_activity_state": "unlabelled"
+    },
+    {
+      "idx": 54,
+      "stratum": "S2_misspelled",
+      "dramp_id": "DRAMP18622",
+      "axis": "antifungal",
+      "why": "anitifungal",
+      "parser_activity_state": "unlabelled"
+    },
+    {
+      "idx": 55,
+      "stratum": "S2_misspelled",
+      "dramp_id": "DRAMP18661",
+      "axis": "antifungal",
+      "why": "anitifungal",
+      "parser_activity_state": "unlabelled"
+    },
+    {
+      "idx": 56,
+      "stratum": "S2_misspelled",
+      "dramp_id": "DRAMP18615",
+      "axis": "antifungal",
+      "why": "anitifungal",
+      "parser_activity_state": "unlabelled"
+    },
+    {
+      "idx": 57,
+      "stratum": "S4_claim_elsewhere",
+      "dramp_id": "DRAMP03687",
+      "axis": "antifungal",
+      "why": "on-axis measured value in Target_Organism",
+      "parser_activity_state": "unlabelled"
+    },
+    {
+      "idx": 58,
+      "stratum": "S3_kingdom_mismatch",
+      "dramp_id": "DRAMP00017",
+      "axis": "antibacterial",
+      "why": "evidence kingdoms: other",
+      "parser_activity_state": "positive"
+    },
+    {
+      "idx": 59,
+      "stratum": "S2_misspelled",
+      "dramp_id": "DRAMP18585",
+      "axis": "antifungal",
+      "why": "anitifungal",
+      "parser_activity_state": "unlabelled"
+    },
+    {
+      "idx": 60,
+      "stratum": "S1_negated_or_scoped",
+      "dramp_id": "DRAMP18176",
+      "axis": "antibacterial",
+      "why": "antibacterial(membrane)",
+      "parser_activity_state": "positive"
+    },
+    {
+      "idx": 61,
+      "stratum": "S2_misspelled",
+      "dramp_id": "DRAMP18662",
+      "axis": "antifungal",
+      "why": "anitifungal",
+      "parser_activity_state": "unlabelled"
+    },
+    {
+      "idx": 62,
+      "stratum": "S2_misspelled",
+      "dramp_id": "DRAMP18575",
+      "axis": "antifungal",
+      "why": "anitifungal",
+      "parser_activity_state": "unlabelled"
+    },
+    {
+      "idx": 63,
+      "stratum": "S2_misspelled",
+      "dramp_id": "DRAMP18586",
+      "axis": "antifungal",
+      "why": "anitifungal",
+      "parser_activity_state": "unlabelled"
+    },
+    {
+      "idx": 64,
+      "stratum": "S2_misspelled",
+      "dramp_id": "DRAMP00060",
+      "axis": "antibacterial",
+      "why": "antbacterial",
+      "parser_activity_state": "positive"
+    },
+    {
+      "idx": 65,
+      "stratum": "S3_kingdom_mismatch",
+      "dramp_id": "DRAMP01355",
+      "axis": "antifungal",
+      "why": "evidence kingdoms: antibacterial",
+      "parser_activity_state": "positive"
+    },
+    {
+      "idx": 66,
+      "stratum": "S1_negated_or_scoped",
+      "dramp_id": "DRAMP18061",
+      "axis": "antifungal",
+      "why": "antifungal(fungal cell membrane",
+      "parser_activity_state": "positive"
+    }
+  ],
+  "parser_verdict_withheld_from_sheet": true
+}

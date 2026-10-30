@@ -1,7 +1,7 @@
 # Labelling and parser validation — methods record
 
 **Reference configuration:** `amp-discord-ref-2` (tag `config/ref-2`), supersedes `ref-1`.
-**Ground truth status:** model consensus of three runs, audited by a human on 30 records (§6). One-axis antibacterial sheet (§10) and flip-validation sheet (§7c) out for labelling.
+**Ground truth status:** model consensus of three runs, audited by a human on 30 records (§6). One-axis sheets halted as circular (§10). Out for labelling: flip-validation sheet (§7c, model runs) and hard-case sheet (§13, human).
 
 ---
 
@@ -239,8 +239,10 @@ No composed figure is quoted until then.
 
 ## 8. Limitations (labelling and validation)
 
-- **The antibacterial axis has no human validity bound yet.** The auditor applied the strict bare-term reading on all 12 bare-term records, so antibacterial agreement (18/30) is not a validity figure. Parser antibacterial precision (1.000 vs consensus) rests on model consensus until the §10 sheet is returned. The headline correction remains a sensitivity curve until then.
-- **Antiparasitic DRAMP(+) cells are uncorrected.** The headline correction applies each axis's precision only to that axis's cells (§10). The 9 antiparasitic contradictions have no instrument and are reported as-is. An axis whose sheet has not come back is left uncorrected; it is never filled in from another axis.
+- **The antibacterial axis has no human validity bound yet.** The auditor applied the strict bare-term reading on all 12 bare-term records, so antibacterial agreement (18/30) is not a validity figure. Parser antibacterial precision (1.000 vs consensus) rests on model consensus. The one-axis sheets meant to bound it were halted as circular (§10).
+- **No DRAMP(+) cell is corrected for parser precision.** There is no non-circular precision instrument for the antibacterial, antifungal or antiparasitic activity terms (§10). Activity-term extraction is a string match, audited by code inspection and constructed cases; the hard-case sheet (§13) covers the cases where the parser makes a judgment.
+- **A share of the headline is intra-DRAMP** (§11): 41 of 127 antifungal and 53 of 566 antibacterial Type A DRAMP(+) contradictions have DRAMP's own evidence all-bound on that axis.
+- **Clipped fields exist in the sources** (§12): 5 DRAMP and 2 dbAMP evidence fields end inside a measurement.
 - **The hemolytic and cytotoxic bounds are 0.886, from n = 30.** That rules out a large shared blind spot, not a small one. The hemolytic figure is contingent on DRAMP33019 (§6).
 - **κ measures consistency of applying our definitions, not their correctness** (§1). No result here validates the thresholds.
 - **One auditor.** There is no inter-human agreement figure.
@@ -262,39 +264,100 @@ ref-3 must land before submission.
 
 ---
 
-## 10. One-axis precision sheets (`src/validate/axis_sheet.py`)
+## 10. One-axis precision sheets — HALTED (circular frames)
 
-The headline correction scales the DRAMP(+) Type A cells by the parser's precision **on the same axis**. An earlier version applied antibacterial precision to all 702 DRAMP(+) cells, including 127 antifungal contradictions. That extrapolated the strongest extraction axis onto the weakest one: the spelling audit (§7) found 36 primary records losing their only antifungal term. Antifungal is now measured on its own, and the 9 antiparasitic contradictions are reported uncorrected.
+**What was built.** Two sheets, antibacterial (n = 80 from 546) and antifungal (n = 60 from 121). Each frame selected DRAMP records whose Activity field contains an explicit axis term, on sequences carrying a Type A DRAMP(+) contradiction. The labelling instruction asked whether the record asserts the activity.
 
-| Axis | Type A DRAMP(+) cells | Frame | n | Seed |
+**Why they were halted.** The selection rule and the labelling instruction were the same term test. Human-vs-parser agreement was therefore fixed by construction. The sheets measure string-match execution and cannot produce a precision bound. This is the same failure as the pinned-definition κ (§1): a test whose answer is fixed by its own selection rule.
+
+**What is kept.**
+- **Antibacterial:** returned with 80 of 80 rows labelled positive. Reported only as a weak check against gross extraction failure in the trivial stratum, with the circularity stated (`axis_sheet weak-check`, `outputs/tables/antibacterial_sheet_weak_check.json`). No Wilson bound is quoted, and nothing is fed to `headline_correction`. The study lead's count was 55 labelled; the returned file holds 80 labelled rows, recorded as returned.
+- **Antifungal:** cancelled, unlabelled.
+- **Headline correction:** reports every DRAMP(+) cell uncorrected. Each axis's precision would apply only to that axis, but no non-circular instrument exists yet.
+- **Reconciliation (566 vs 654), kept for the record.** 654 = 522 antibacterial + 123 antifungal + 9 antiparasitic, all DRAMP(+) vs DBAASP(−). 566 = 522 vs DBAASP + 44 vs dbAMP, antibacterial only.
+- **Clustering, for the record.** There were 77 distinct evidence texts in the 80 antibacterial rows and 57 in the 60 antifungal rows. DRAMP03591, DRAMP21052 and DRAMP21183 appeared in both sheets, on different axes, which was correct. No interval follows from either sheet.
+
+**Why this generalises.** Activity-field term extraction is a string match. It is audited by code inspection and constructed test cases: the term list is in config, the matcher is about ten lines, and its failure modes are enumerable (negation, scoping, misspelling, tokenisation). Human labelling belongs where the parser makes a **judgment**, not where it matches a literal. That is what the hard-case sheet (§13) does.
+
+**Activity field governs — as a definition, not a scoring rule.** A DRAMP record asserts activity on an axis when its Activity field names that axis, even when every measurement on that axis is an unreached bound. This is the definition of the contradiction measurement. It is what makes "label unsupported by its own evidence" (§11) a well-defined quantity. It is not a basis for scoring extraction precision; that reasoning produced the circular frames.
+
+---
+
+## 11. Intra-record contradiction — a DRAMP label unsupported by its own evidence
+
+**Definition** (`src/validate/intra_record.py`): the Activity field names the axis, the record carries at least one measurement against an organism of that kingdom (parsed from Target_Organism by `src/conflict/dramp_evidence.py`), and **every** such measurement is an unreached bound. This needs no human labels and is unaffected by the halt. Kingdom comes from the section header first (`Fungi:`, `Yeast:`, `Gram-negative bacteria:`), then from the organism name.
+
+**Sample check.** The parser reproduces the study lead's antifungal list exactly: 17 of 60, the same 17 records. On antibacterial it finds **4 of 80**, not 3. The fourth is DRAMP18201, whose sole evidence is `Staphylococcus aureus ATCC 29213 (MIC >31.59uM)`, with no section header and a space before `>`.
+
+**Corpus-wide (DRAMP primary; the patent file has no evidence field):**
+
+| Entry type, axis, claim | Claims | With on-axis measurement | All bound | % of claims | % of measured |
+|---|---|---|---|---|---|
+| general, antifungal | 1,852 | 937 | **49** | 2.6% | **5.2%** |
+| general, antibacterial, explicit term | 4,238 | 2,407 | **73** | 1.7% | **3.0%** |
+| general, antibacterial, bare `Antimicrobial` | 6,675 | 235 | **57** | 0.9% | **24.3%** |
+| clinical, antibacterial | 48 | 6 | 1 | 2.1% | — |
+| clinical, antifungal | 9 | 0 | 0 | — | — |
+
+Every all-bound record also meets the 4 µM / 4 µg/ml floor, so these are informative inactivity claims, not trivially low bounds.
+
+**The 28% does not hold corpus-wide.** The antifungal rate is 5.2% of measured claims. The sample's 28% came from a frame conditioned on a Type A contradiction, i.e. on another database already holding a negative, so it was enriched for inactivity by construction.
+
+**Where it does hold is inside the headline.** Of the ref-2 Type A contradictions with DRAMP on the positive side:
+
+| Axis | Type A DRAMP(+) | DRAMP contradicted by its own evidence | Supported | No on-axis measurement |
 |---|---|---|---|---|
-| antibacterial | 566 | 546 | 80 | 20261101 |
-| antifungal | 127 (123 vs DBAASP + 4 vs dbAMP) | 121 | 60 | 20261103 |
-| antiparasitic | 9 | — | — | uncorrected |
+| antifungal | 127 | **41 (32%)** | 69 | 17 |
+| antibacterial | 566 | **53 (9.4%)** | 438 | 75 |
 
-The antifungal frame is 123 parser-antifungal-positive records on sequences carrying a Type A DRAMP(+) antifungal contradiction, minus 2 already labelled. Every one of the 127 contradictions sits on a sequence in that frame. With half the frame sampled, the Wilson interval reported is conservative; a finite-population correction would tighten it.
+For a third of the antifungal contradictions, the cross-database conflict already exists inside DRAMP. DRAMP's own record shows the inactivity that the other database records, and the conflict is a DRAMP label contradicting DRAMP's evidence.
 
-### 10a. Antibacterial
+**The asymmetry and the hypothesis.** The all-bound rate on measured claims is highest where the claim is least specific: 24.3% for bare `Antimicrobial`, 5.2% antifungal, 3.0% explicit antibacterial. That is consistent with the Activity field recording what was *tested* rather than what was *found*, e.g. fungal or bacterial breadth checks tagged with the activity after finding nothing. DRAMP33019's duplicated IC50 (§4) is a second instance of DRAMP's evidence and claims diverging inside one record. As a corpus-wide prevalence the effect is a few percent. As a share of the contradictions the paper counts, it is a third of the antifungal headline: label published without supporting evidence, inside a single database, before any cross-database propagation.
 
-**Reconciliation: 566 vs 654.** These count different cells of the ref-2 Type A table (861):
+---
 
-| Type A, DRAMP positive | Count |
-|---|---|
-| DRAMP(+) vs DBAASP(−), antibacterial | 522 |
-| DRAMP(+) vs DBAASP(−), antifungal | 123 |
-| DRAMP(+) vs DBAASP(−), antiparasitic | 9 |
-| **DRAMP(+) vs DBAASP(−), all activities — the 654** | **654** |
-| DRAMP(+) vs dbAMP(−), antibacterial | 44 |
-| DRAMP(+) vs dbAMP(−), antifungal | 4 |
-| **DRAMP(+), antibacterial, either negative source — the 566** | **522 + 44 = 566** |
+## 12. Clipped evidence fields
 
-So 566 = 654 − 132 non-antibacterial + 44 against dbAMP. Of the 566, 561 sit on sequences with at least one explicit-term DRAMP record. The other 5 rest only on bare-term records and are outside this frame by construction.
+DRAMP18491's Target_Organism ends `Staphylococcus aureus (MIC= 1.81`, with no unit and an unbalanced bracket. **The clip is in DRAMP, not in our pipeline.** The bulk xlsx cell is 57 characters, and DRAMP's own record page ends at the same point. Every evidence field on every sheet we wrote equals the raw DRAMP text (`field_integrity.py`, `sheet_fidelity`: 0 mismatches across 8 sheets).
 
-**Frame.** DRAMP primary records whose Activity carries an explicit antibacterial term, not negated:
-- 4,286 records carry such a term: `Antibacterial` 4,269, `Anti-Gram+` 2,759, `Anti-Gram−` 2,621, `Antibiotic` 8, `Antilisterial` 2. DRAMP has no `Gram-positive` / `Gram-negative` activity term.
-- 557 of those sit on a sequence carrying ≥ 1 Type A DRAMP(+) antibacterial contradiction under ref-2.
-- **546** remain after excluding the 166 already-labelled records.
+Corpus-wide (`outputs/tables/field_integrity.json`):
 
-Each record supports at most two contradictions, so sampling by record is effectively sampling by contradiction.
+| Source, field | Fields | Unbalanced brackets | Clipped inside a measurement | Fields with a unit-less measurement |
+|---|---|---|---|---|
+| DRAMP general, Target_Organism | 11,683 | 54 | **5** | 115 |
+| DRAMP general, Hemolytic_activity | 11,679 | 1 | 0 | 12 |
+| DRAMP general, Cytotoxicity | 11,686 | 7 | 0 | 1 |
+| DRAMP general, Activity | 11,686 | 2 | 0 | 8 |
+| DRAMP clinical, Target_Organism | 94 | 0 | 0 | 4 |
+| dbAMP, Targets | 17,816 | 22 | **2** | 255 |
 
-**Sample.** n = 80, simple random without replacement, seed 20261101, recorded with the frame definition and the sample ids in `logs/antibacterial_sheet_manifest.json`. One axis, no definitional judgment, parser verdict withheld. A corpus-wide stratum over all explicit-term records is available as a separate draw (`--corpus`, seed 20261102), reported separately and never pooled.
+**What the unit-less fields mostly are.** Unusual units the pattern does not list (`AU/μg`, `0.01X10-6 M`, `pmol/ml`), paired values sharing one trailing unit (`IC50=50, >50 µg/ml`), and stray spaces (`0. 5 µg/ml`). Counts are upper bounds.
+
+**Effect on the conflict table.** The ref-2 typer reads only organism names from DRAMP's Target_Organism, so a clipped DRAMP value cannot change a verdict. The two clipped dbAMP fields end with no value at all (`MIC =`, `EC50: 0.29` with no closing bracket). Both fall through to positive listings, the same path as §7b.
+
+---
+
+## 13. Hard-case sheet (`logs/hard_case_sheet.csv`)
+
+**Frame:** where the parser's verdict is not a plain term match. DRAMP primary, antibacterial and antifungal axes. Population sizes were recorded before drawing (`logs/hard_case_manifest.json`):
+
+| Stratum | Definition | Population | Already labelled | Eligible | Drawn |
+|---|---|---|---|---|---|
+| S1 | Activity token negates or scopes an axis term (`Non-antimicrobial`, `Antibacterial(membrane)`, `Anti-candidal`, `Antiendotoxin(bacterial membranes)`) | 13 | 7 | 6 | 6 |
+| S2 | misspelled axis term the parser misses (the 41) | 41 | 0 | 41 | 20 |
+| S3 | explicit axis claim; evidence lists organisms, none of that kingdom | 135 | 2 | 133 | 20 |
+| S4 | parser not positive, but the claim appears outside Activity (an on-axis measured value, or the axis named in Comments/Title) | 249 | 20 | 229 | 20 |
+
+**Design.**
+- **Allocation:** equal, at most 20 per stratum, so no stratum is swamped. Seed 20261105, 66 rows.
+- **Exclusions:** records in the 166 sample, the human audit, and both halted sheets.
+- **Bare `Antimicrobial` is excluded from S3.** It is the definitional broad/strict split, not an extraction judgment.
+- **Full-width-comma tokens are excluded from S1.** They still resolve by substring match.
+
+**Header.** It states that the parser may be wrong on any record. It does not say the records were selected for containing a term.
+
+**Two labels per row:**
+- `label_activity_field`: what the Activity field alone asserts. This scores extraction.
+- `label_record`: what the record as a whole asserts (positive / negative / unlabelled / conflicting). This separates the Activity-field claim from the record's evidence.
+
+The parser's verdict is in the manifest, not on the sheet.

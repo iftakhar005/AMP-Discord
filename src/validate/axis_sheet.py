@@ -1,4 +1,24 @@
-"""One-axis human sheets: DRAMP positive precision where the headline needs it.
+"""One-axis human sheets — HALTED 2026-10-30. The frames are circular.
+
+Each frame selected records whose Activity field contains an explicit axis
+term, and the labelling instruction was that same term test. Human-vs-parser
+agreement was therefore fixed by construction: the sheets measure string-match
+execution, not precision, and cannot bound anything. It is the same failure as
+the pinned-definition kappa: a test whose answer is fixed by its own selection
+rule.
+
+    antibacterial  returned (80 rows, all positive). Kept ONLY as a weak check
+                   against gross extraction failure in the trivial stratum, with
+                   the circularity stated (`weak-check`). No Wilson bound is
+                   quoted and nothing is fed to headline_correction.
+    antifungal     cancelled unlabelled.
+
+Human labelling now goes where the parser makes a judgment:
+src/validate/hard_case_sheet.py. The text below describes the original design
+and is kept as the record of what was halted.
+
+Original design
+---------------
 
 The headline correction scales the Type A cells whose POSITIVE side is a DRAMP
 free-text parse by the parser's precision on that axis. Precision must be
@@ -145,6 +165,9 @@ def write_sheet(path, axis, rows, header_lines) -> None:
 
 
 def draw(axis: str, force: bool, corpus: bool) -> None:
+    if not force:
+        raise SystemExit(f"{axis} sheet {HALTED[axis]}; redraw only with --force "
+                         "to reproduce the halted sheet")
     spec = AXES[axis]
     sheet = LOGS / f"{axis}_sheet.csv"
     if sheet.exists() and not force:
@@ -238,8 +261,37 @@ def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
     return (max(0.0, c - h), min(1.0, c + h))
 
 
+HALTED = {"antibacterial": "halted: circular frame; weak check only",
+          "antifungal": "cancelled unlabelled: circular frame"}
+
+
+def weak_check(axis: str) -> None:
+    """Report a returned sheet as a weak check, with no interval."""
+    path = LOGS / f"{axis}_sheet_human.csv"
+    with open(path, encoding="utf-8-sig") as fh:
+        body = "".join(l for l in fh if not l.startswith("#"))
+    rows = list(csv.DictReader(io.StringIO(body)))
+    labels = Counter((r.get(f"label_{axis}") or "").strip().lower() or "blank" for r in rows)
+    print(f"{axis} weak check: {dict(labels)} over {len(rows)} rows (as returned)")
+    with open(OUT / f"{axis}_sheet_weak_check.json", "w", encoding="utf-8") as fh:
+        json.dump(stamped({
+            "axis": axis, "status": HALTED[axis], "rows": len(rows),
+            "labels_as_returned": dict(labels),
+            "reading": ("weak check against gross extraction failure in the "
+                        "trivial stratum only"),
+            "circularity": ("records were selected because the Activity field "
+                            "contains an explicit axis term, and the labelling "
+                            "instruction was the same term test; agreement is "
+                            "fixed by construction"),
+            "interval": None,
+            "feeds_headline_correction": False,
+        }), fh, indent=2, ensure_ascii=False)
+
+
 def score(axis: str) -> None:
     """Parser positive precision on the axis, from the returned human sheet."""
+    raise SystemExit(f"{axis} sheet {HALTED[axis]}; no precision is scored from it. "
+                     "Use `weak-check` for the returned antibacterial sheet.")
     path = LOGS / f"{axis}_sheet_human.csv"
     if not path.exists():
         raise SystemExit(f"missing {path.relative_to(REPO_ROOT)}")
@@ -265,9 +317,10 @@ def score(axis: str) -> None:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("mode", choices=["draw", "score"])
+    ap.add_argument("mode", choices=["draw", "score", "weak-check"])
     ap.add_argument("--axis", required=True, choices=sorted(AXES))
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--corpus", action="store_true")
     a = ap.parse_args()
-    draw(a.axis, a.force, a.corpus) if a.mode == "draw" else score(a.axis)
+    {"draw": lambda: draw(a.axis, a.force, a.corpus), "score": lambda: score(a.axis),
+     "weak-check": lambda: weak_check(a.axis)}[a.mode]()
