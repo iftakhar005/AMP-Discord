@@ -1,0 +1,850 @@
+{
+  "provenance": {
+    "generated_at": "2026-10-30T11:38:24+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "7cc78837a910412273d8fcd1e3e9febd15358160",
+    "git_describe": "config/ref-2-6-g7cc7883-dirty",
+    "git_branch": "main",
+    "git_dirty": true
+  },
+  "seed": 20261031,
+  "per_cell": 15,
+  "sampling_unit": "distinct input text within cell",
+  "cells": {
+    "bound|dbaasp_activity|no_verdict->negative": {
+      "distinct_inputs": 5,
+      "occurrences": 26,
+      "sampled": 5
+    },
+    "bound|dbaasp_activity|no_verdict->positive": {
+      "distinct_inputs": 236,
+      "occurrences": 999,
+      "sampled": 15
+    },
+    "bound|dbaasp_hemolysis|no_verdict->positive": {
+      "distinct_inputs": 10,
+      "occurrences": 32,
+      "sampled": 10
+    },
+    "bound|dbamp|no_verdict->positive": {
+      "distinct_inputs": 365,
+      "occurrences": 618,
+      "sampled": 15
+    },
+    "bound|dbamp|positive->negative": {
+      "distinct_inputs": 139,
+      "occurrences": 194,
+      "sampled": 15
+    },
+    "bound|dramp_hemolysis|no_verdict->negative": {
+      "distinct_inputs": 10,
+      "occurrences": 34,
+      "sampled": 10
+    },
+    "error_bar|dbaasp_hemolysis|negative->no_verdict": {
+      "distinct_inputs": 2,
+      "occurrences": 2,
+      "sampled": 2
+    },
+    "error_bar|dbaasp_hemolysis|no_verdict->negative": {
+      "distinct_inputs": 9,
+      "occurrences": 11,
+      "sampled": 9
+    },
+    "error_bar|dbaasp_hemolysis|no_verdict->positive": {
+      "distinct_inputs": 118,
+      "occurrences": 125,
+      "sampled": 15
+    },
+    "error_bar|dramp_hemolysis|negative->positive": {
+      "distinct_inputs": 15,
+      "occurrences": 15,
+      "sampled": 15
+    }
+  },
+  "items": {
+    "F001": {
+      "cell": "error_bar|dbaasp_hemolysis|no_verdict->positive",
+      "source": "dbaasp_hemolysis",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 1
+    },
+    "F002": {
+      "cell": "error_bar|dbaasp_hemolysis|no_verdict->positive",
+      "source": "dbaasp_hemolysis",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 1
+    },
+    "F003": {
+      "cell": "error_bar|dbaasp_hemolysis|no_verdict->positive",
+      "source": "dbaasp_hemolysis",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 1
+    },
+    "F004": {
+      "cell": "bound|dbamp|positive->negative",
+      "source": "dbamp",
+      "stock": "positive",
+      "fixed": "negative",
+      "occurrences": 2
+    },
+    "F005": {
+      "cell": "error_bar|dbaasp_hemolysis|no_verdict->positive",
+      "source": "dbaasp_hemolysis",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 1
+    },
+    "F006": {
+      "cell": "bound|dbaasp_activity|no_verdict->positive",
+      "source": "dbaasp_activity",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 29
+    },
+    "F007": {
+      "cell": "error_bar|dramp_hemolysis|negative->positive",
+      "source": "dramp_hemolysis",
+      "stock": "negative",
+      "fixed": "positive",
+      "occurrences": 1
+    },
+    "F008": {
+      "cell": "bound|dbamp|no_verdict->positive",
+      "source": "dbamp",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 1
+    },
+    "F009": {
+      "cell": "bound|dramp_hemolysis|no_verdict->negative",
+      "source": "dramp_hemolysis",
+      "stock": "no_verdict",
+      "fixed": "negative",
+      "occurrences": 3
+    },
+    "F010": {
+      "cell": "error_bar|dbaasp_hemolysis|no_verdict->positive",
+      "source": "dbaasp_hemolysis",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 1
+    },
+    "F011": {
+      "cell": "bound|dbaasp_activity|no_verdict->negative",
+      "source": "dbaasp_activity",
+      "stock": "no_verdict",
+      "fixed": "negative",
+      "occurrences": 10
+    },
+    "F012": {
+      "cell": "bound|dramp_hemolysis|no_verdict->negative",
+      "source": "dramp_hemolysis",
+      "stock": "no_verdict",
+      "fixed": "negative",
+      "occurrences": 1
+    },
+    "F013": {
+      "cell": "bound|dbamp|positive->negative",
+      "source": "dbamp",
+      "stock": "positive",
+      "fixed": "negative",
+      "occurrences": 1
+    },
+    "F014": {
+      "cell": "bound|dbamp|no_verdict->positive",
+      "source": "dbamp",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 3
+    },
+    "F015": {
+      "cell": "bound|dbaasp_hemolysis|no_verdict->positive",
+      "source": "dbaasp_hemolysis",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 1
+    },
+    "F016": {
+      "cell": "error_bar|dramp_hemolysis|negative->positive",
+      "source": "dramp_hemolysis",
+      "stock": "negative",
+      "fixed": "positive",
+      "occurrences": 1
+    },
+    "F017": {
+      "cell": "bound|dbaasp_activity|no_verdict->positive",
+      "source": "dbaasp_activity",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 5
+    },
+    "F018": {
+      "cell": "bound|dbamp|no_verdict->positive",
+      "source": "dbamp",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 1
+    },
+    "F019": {
+      "cell": "error_bar|dbaasp_hemolysis|no_verdict->positive",
+      "source": "dbaasp_hemolysis",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 1
+    },
+    "F020": {
+      "cell": "bound|dbamp|positive->negative",
+      "source": "dbamp",
+      "stock": "positive",
+      "fixed": "negative",
+      "occurrences": 1
+    },
+    "F021": {
+      "cell": "bound|dbamp|positive->negative",
+      "source": "dbamp",
+      "stock": "positive",
+      "fixed": "negative",
+      "occurrences": 1
+    },
+    "F022": {
+      "cell": "error_bar|dbaasp_hemolysis|no_verdict->negative",
+      "source": "dbaasp_hemolysis",
+      "stock": "no_verdict",
+      "fixed": "negative",
+      "occurrences": 1
+    },
+    "F023": {
+      "cell": "bound|dbamp|no_verdict->positive",
+      "source": "dbamp",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 1
+    },
+    "F024": {
+      "cell": "bound|dbamp|positive->negative",
+      "source": "dbamp",
+      "stock": "positive",
+      "fixed": "negative",
+      "occurrences": 2
+    },
+    "F025": {
+      "cell": "error_bar|dbaasp_hemolysis|no_verdict->positive",
+      "source": "dbaasp_hemolysis",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 1
+    },
+    "F026": {
+      "cell": "bound|dbamp|no_verdict->positive",
+      "source": "dbamp",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 1
+    },
+    "F027": {
+      "cell": "error_bar|dbaasp_hemolysis|no_verdict->positive",
+      "source": "dbaasp_hemolysis",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 1
+    },
+    "F028": {
+      "cell": "bound|dbaasp_hemolysis|no_verdict->positive",
+      "source": "dbaasp_hemolysis",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 2
+    },
+    "F029": {
+      "cell": "bound|dbamp|positive->negative",
+      "source": "dbamp",
+      "stock": "positive",
+      "fixed": "negative",
+      "occurrences": 1
+    },
+    "F030": {
+      "cell": "bound|dramp_hemolysis|no_verdict->negative",
+      "source": "dramp_hemolysis",
+      "stock": "no_verdict",
+      "fixed": "negative",
+      "occurrences": 3
+    },
+    "F031": {
+      "cell": "bound|dbaasp_activity|no_verdict->positive",
+      "source": "dbaasp_activity",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 4
+    },
+    "F032": {
+      "cell": "bound|dbaasp_hemolysis|no_verdict->positive",
+      "source": "dbaasp_hemolysis",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 1
+    },
+    "F033": {
+      "cell": "error_bar|dramp_hemolysis|negative->positive",
+      "source": "dramp_hemolysis",
+      "stock": "negative",
+      "fixed": "positive",
+      "occurrences": 1
+    },
+    "F034": {
+      "cell": "bound|dbaasp_activity|no_verdict->positive",
+      "source": "dbaasp_activity",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 1
+    },
+    "F035": {
+      "cell": "bound|dbamp|no_verdict->positive",
+      "source": "dbamp",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 1
+    },
+    "F036": {
+      "cell": "bound|dbamp|positive->negative",
+      "source": "dbamp",
+      "stock": "positive",
+      "fixed": "negative",
+      "occurrences": 7
+    },
+    "F037": {
+      "cell": "error_bar|dramp_hemolysis|negative->positive",
+      "source": "dramp_hemolysis",
+      "stock": "negative",
+      "fixed": "positive",
+      "occurrences": 1
+    },
+    "F038": {
+      "cell": "error_bar|dbaasp_hemolysis|no_verdict->negative",
+      "source": "dbaasp_hemolysis",
+      "stock": "no_verdict",
+      "fixed": "negative",
+      "occurrences": 3
+    },
+    "F039": {
+      "cell": "bound|dbaasp_activity|no_verdict->positive",
+      "source": "dbaasp_activity",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 4
+    },
+    "F040": {
+      "cell": "bound|dbaasp_activity|no_verdict->positive",
+      "source": "dbaasp_activity",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 1
+    },
+    "F041": {
+      "cell": "error_bar|dbaasp_hemolysis|no_verdict->negative",
+      "source": "dbaasp_hemolysis",
+      "stock": "no_verdict",
+      "fixed": "negative",
+      "occurrences": 1
+    },
+    "F042": {
+      "cell": "bound|dbamp|positive->negative",
+      "source": "dbamp",
+      "stock": "positive",
+      "fixed": "negative",
+      "occurrences": 1
+    },
+    "F043": {
+      "cell": "error_bar|dbaasp_hemolysis|no_verdict->negative",
+      "source": "dbaasp_hemolysis",
+      "stock": "no_verdict",
+      "fixed": "negative",
+      "occurrences": 1
+    },
+    "F044": {
+      "cell": "bound|dramp_hemolysis|no_verdict->negative",
+      "source": "dramp_hemolysis",
+      "stock": "no_verdict",
+      "fixed": "negative",
+      "occurrences": 1
+    },
+    "F045": {
+      "cell": "error_bar|dbaasp_hemolysis|no_verdict->negative",
+      "source": "dbaasp_hemolysis",
+      "stock": "no_verdict",
+      "fixed": "negative",
+      "occurrences": 1
+    },
+    "F046": {
+      "cell": "bound|dbaasp_hemolysis|no_verdict->positive",
+      "source": "dbaasp_hemolysis",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 4
+    },
+    "F047": {
+      "cell": "bound|dbaasp_activity|no_verdict->negative",
+      "source": "dbaasp_activity",
+      "stock": "no_verdict",
+      "fixed": "negative",
+      "occurrences": 1
+    },
+    "F048": {
+      "cell": "bound|dbaasp_hemolysis|no_verdict->positive",
+      "source": "dbaasp_hemolysis",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 2
+    },
+    "F049": {
+      "cell": "error_bar|dramp_hemolysis|negative->positive",
+      "source": "dramp_hemolysis",
+      "stock": "negative",
+      "fixed": "positive",
+      "occurrences": 1
+    },
+    "F050": {
+      "cell": "bound|dbaasp_activity|no_verdict->positive",
+      "source": "dbaasp_activity",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 3
+    },
+    "F051": {
+      "cell": "error_bar|dramp_hemolysis|negative->positive",
+      "source": "dramp_hemolysis",
+      "stock": "negative",
+      "fixed": "positive",
+      "occurrences": 1
+    },
+    "F052": {
+      "cell": "bound|dramp_hemolysis|no_verdict->negative",
+      "source": "dramp_hemolysis",
+      "stock": "no_verdict",
+      "fixed": "negative",
+      "occurrences": 1
+    },
+    "F053": {
+      "cell": "bound|dbaasp_hemolysis|no_verdict->positive",
+      "source": "dbaasp_hemolysis",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 5
+    },
+    "F054": {
+      "cell": "bound|dbaasp_activity|no_verdict->positive",
+      "source": "dbaasp_activity",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 9
+    },
+    "F055": {
+      "cell": "bound|dbamp|positive->negative",
+      "source": "dbamp",
+      "stock": "positive",
+      "fixed": "negative",
+      "occurrences": 1
+    },
+    "F056": {
+      "cell": "bound|dbaasp_activity|no_verdict->positive",
+      "source": "dbaasp_activity",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 2
+    },
+    "F057": {
+      "cell": "error_bar|dbaasp_hemolysis|no_verdict->positive",
+      "source": "dbaasp_hemolysis",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 1
+    },
+    "F058": {
+      "cell": "bound|dbamp|positive->negative",
+      "source": "dbamp",
+      "stock": "positive",
+      "fixed": "negative",
+      "occurrences": 1
+    },
+    "F059": {
+      "cell": "bound|dbaasp_activity|no_verdict->positive",
+      "source": "dbaasp_activity",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 1
+    },
+    "F060": {
+      "cell": "bound|dbaasp_activity|no_verdict->negative",
+      "source": "dbaasp_activity",
+      "stock": "no_verdict",
+      "fixed": "negative",
+      "occurrences": 2
+    },
+    "F061": {
+      "cell": "bound|dbaasp_activity|no_verdict->negative",
+      "source": "dbaasp_activity",
+      "stock": "no_verdict",
+      "fixed": "negative",
+      "occurrences": 7
+    },
+    "F062": {
+      "cell": "bound|dbaasp_hemolysis|no_verdict->positive",
+      "source": "dbaasp_hemolysis",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 3
+    },
+    "F063": {
+      "cell": "bound|dbamp|positive->negative",
+      "source": "dbamp",
+      "stock": "positive",
+      "fixed": "negative",
+      "occurrences": 2
+    },
+    "F064": {
+      "cell": "bound|dbamp|no_verdict->positive",
+      "source": "dbamp",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 2
+    },
+    "F065": {
+      "cell": "error_bar|dbaasp_hemolysis|no_verdict->positive",
+      "source": "dbaasp_hemolysis",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 1
+    },
+    "F066": {
+      "cell": "bound|dbamp|no_verdict->positive",
+      "source": "dbamp",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 2
+    },
+    "F067": {
+      "cell": "bound|dbamp|positive->negative",
+      "source": "dbamp",
+      "stock": "positive",
+      "fixed": "negative",
+      "occurrences": 1
+    },
+    "F068": {
+      "cell": "error_bar|dramp_hemolysis|negative->positive",
+      "source": "dramp_hemolysis",
+      "stock": "negative",
+      "fixed": "positive",
+      "occurrences": 1
+    },
+    "F069": {
+      "cell": "error_bar|dbaasp_hemolysis|no_verdict->positive",
+      "source": "dbaasp_hemolysis",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 1
+    },
+    "F070": {
+      "cell": "bound|dbamp|no_verdict->positive",
+      "source": "dbamp",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 1
+    },
+    "F071": {
+      "cell": "bound|dramp_hemolysis|no_verdict->negative",
+      "source": "dramp_hemolysis",
+      "stock": "no_verdict",
+      "fixed": "negative",
+      "occurrences": 1
+    },
+    "F072": {
+      "cell": "error_bar|dramp_hemolysis|negative->positive",
+      "source": "dramp_hemolysis",
+      "stock": "negative",
+      "fixed": "positive",
+      "occurrences": 1
+    },
+    "F073": {
+      "cell": "bound|dbamp|no_verdict->positive",
+      "source": "dbamp",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 2
+    },
+    "F074": {
+      "cell": "bound|dbaasp_activity|no_verdict->positive",
+      "source": "dbaasp_activity",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 1
+    },
+    "F075": {
+      "cell": "bound|dbaasp_hemolysis|no_verdict->positive",
+      "source": "dbaasp_hemolysis",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 3
+    },
+    "F076": {
+      "cell": "bound|dbamp|positive->negative",
+      "source": "dbamp",
+      "stock": "positive",
+      "fixed": "negative",
+      "occurrences": 1
+    },
+    "F077": {
+      "cell": "error_bar|dbaasp_hemolysis|no_verdict->positive",
+      "source": "dbaasp_hemolysis",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 1
+    },
+    "F078": {
+      "cell": "error_bar|dbaasp_hemolysis|no_verdict->positive",
+      "source": "dbaasp_hemolysis",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 1
+    },
+    "F079": {
+      "cell": "bound|dbamp|no_verdict->positive",
+      "source": "dbamp",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 1
+    },
+    "F080": {
+      "cell": "error_bar|dbaasp_hemolysis|no_verdict->negative",
+      "source": "dbaasp_hemolysis",
+      "stock": "no_verdict",
+      "fixed": "negative",
+      "occurrences": 1
+    },
+    "F081": {
+      "cell": "error_bar|dbaasp_hemolysis|no_verdict->negative",
+      "source": "dbaasp_hemolysis",
+      "stock": "no_verdict",
+      "fixed": "negative",
+      "occurrences": 1
+    },
+    "F082": {
+      "cell": "error_bar|dbaasp_hemolysis|no_verdict->positive",
+      "source": "dbaasp_hemolysis",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 1
+    },
+    "F083": {
+      "cell": "bound|dbaasp_hemolysis|no_verdict->positive",
+      "source": "dbaasp_hemolysis",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 1
+    },
+    "F084": {
+      "cell": "error_bar|dramp_hemolysis|negative->positive",
+      "source": "dramp_hemolysis",
+      "stock": "negative",
+      "fixed": "positive",
+      "occurrences": 1
+    },
+    "F085": {
+      "cell": "error_bar|dramp_hemolysis|negative->positive",
+      "source": "dramp_hemolysis",
+      "stock": "negative",
+      "fixed": "positive",
+      "occurrences": 1
+    },
+    "F086": {
+      "cell": "bound|dbamp|positive->negative",
+      "source": "dbamp",
+      "stock": "positive",
+      "fixed": "negative",
+      "occurrences": 2
+    },
+    "F087": {
+      "cell": "bound|dbamp|no_verdict->positive",
+      "source": "dbamp",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 1
+    },
+    "F088": {
+      "cell": "error_bar|dbaasp_hemolysis|negative->no_verdict",
+      "source": "dbaasp_hemolysis",
+      "stock": "negative",
+      "fixed": "no_verdict",
+      "occurrences": 1
+    },
+    "F089": {
+      "cell": "bound|dbaasp_activity|no_verdict->positive",
+      "source": "dbaasp_activity",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 3
+    },
+    "F090": {
+      "cell": "bound|dbamp|no_verdict->positive",
+      "source": "dbamp",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 1
+    },
+    "F091": {
+      "cell": "error_bar|dbaasp_hemolysis|no_verdict->negative",
+      "source": "dbaasp_hemolysis",
+      "stock": "no_verdict",
+      "fixed": "negative",
+      "occurrences": 1
+    },
+    "F092": {
+      "cell": "error_bar|dramp_hemolysis|negative->positive",
+      "source": "dramp_hemolysis",
+      "stock": "negative",
+      "fixed": "positive",
+      "occurrences": 1
+    },
+    "F093": {
+      "cell": "bound|dbaasp_hemolysis|no_verdict->positive",
+      "source": "dbaasp_hemolysis",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 10
+    },
+    "F094": {
+      "cell": "error_bar|dramp_hemolysis|negative->positive",
+      "source": "dramp_hemolysis",
+      "stock": "negative",
+      "fixed": "positive",
+      "occurrences": 1
+    },
+    "F095": {
+      "cell": "bound|dbaasp_activity|no_verdict->positive",
+      "source": "dbaasp_activity",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 1
+    },
+    "F096": {
+      "cell": "bound|dbaasp_activity|no_verdict->positive",
+      "source": "dbaasp_activity",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 25
+    },
+    "F097": {
+      "cell": "bound|dbamp|no_verdict->positive",
+      "source": "dbamp",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 1
+    },
+    "F098": {
+      "cell": "error_bar|dbaasp_hemolysis|no_verdict->negative",
+      "source": "dbaasp_hemolysis",
+      "stock": "no_verdict",
+      "fixed": "negative",
+      "occurrences": 1
+    },
+    "F099": {
+      "cell": "error_bar|dbaasp_hemolysis|negative->no_verdict",
+      "source": "dbaasp_hemolysis",
+      "stock": "negative",
+      "fixed": "no_verdict",
+      "occurrences": 1
+    },
+    "F100": {
+      "cell": "error_bar|dramp_hemolysis|negative->positive",
+      "source": "dramp_hemolysis",
+      "stock": "negative",
+      "fixed": "positive",
+      "occurrences": 1
+    },
+    "F101": {
+      "cell": "bound|dramp_hemolysis|no_verdict->negative",
+      "source": "dramp_hemolysis",
+      "stock": "no_verdict",
+      "fixed": "negative",
+      "occurrences": 5
+    },
+    "F102": {
+      "cell": "error_bar|dramp_hemolysis|negative->positive",
+      "source": "dramp_hemolysis",
+      "stock": "negative",
+      "fixed": "positive",
+      "occurrences": 1
+    },
+    "F103": {
+      "cell": "bound|dramp_hemolysis|no_verdict->negative",
+      "source": "dramp_hemolysis",
+      "stock": "no_verdict",
+      "fixed": "negative",
+      "occurrences": 1
+    },
+    "F104": {
+      "cell": "bound|dbamp|no_verdict->positive",
+      "source": "dbamp",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 4
+    },
+    "F105": {
+      "cell": "bound|dbaasp_activity|no_verdict->negative",
+      "source": "dbaasp_activity",
+      "stock": "no_verdict",
+      "fixed": "negative",
+      "occurrences": 6
+    },
+    "F106": {
+      "cell": "error_bar|dramp_hemolysis|negative->positive",
+      "source": "dramp_hemolysis",
+      "stock": "negative",
+      "fixed": "positive",
+      "occurrences": 1
+    },
+    "F107": {
+      "cell": "bound|dbaasp_activity|no_verdict->positive",
+      "source": "dbaasp_activity",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 4
+    },
+    "F108": {
+      "cell": "bound|dramp_hemolysis|no_verdict->negative",
+      "source": "dramp_hemolysis",
+      "stock": "no_verdict",
+      "fixed": "negative",
+      "occurrences": 14
+    },
+    "F109": {
+      "cell": "bound|dbamp|positive->negative",
+      "source": "dbamp",
+      "stock": "positive",
+      "fixed": "negative",
+      "occurrences": 1
+    },
+    "F110": {
+      "cell": "error_bar|dbaasp_hemolysis|no_verdict->positive",
+      "source": "dbaasp_hemolysis",
+      "stock": "no_verdict",
+      "fixed": "positive",
+      "occurrences": 1
+    },
+    "F111": {
+      "cell": "bound|dramp_hemolysis|no_verdict->negative",
+      "source": "dramp_hemolysis",
+      "stock": "no_verdict",
+      "fixed": "negative",
+      "occurrences": 4
+    }
+  },
+  "verdicts_withheld_from_sheet": true
+}
