@@ -1,16 +1,16 @@
 {
   "provenance": {
-    "generated_at": "2026-10-30T11:40:15+00:00",
+    "generated_at": "2026-10-30T11:41:36+00:00",
     "config_id": "amp-discord-ref-2",
     "config_frozen_on": "2026-10-30",
     "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_dirty": false,
     "config_uncommitted": false,
-    "git_commit": "0203818d66cb76c80be7d1440aab5a0776781b11",
-    "git_describe": "config/ref-2-7-g0203818-dirty",
+    "git_commit": "61609902f4823a247a4971bcd04b8ab95ceb1cb3",
+    "git_describe": "config/ref-2-9-g6160990",
     "git_branch": "main",
-    "git_dirty": true
+    "git_dirty": false
   },
   "sheet": "logs\\dramp_audit_human.csv",
   "sheet_sha256": "ad4dbf8fd57d6f386aabb5cd7defc32ffafafb3b728911e1eb4e9ba251af5d17",
