@@ -1,16 +1,16 @@
 {
   "provenance": {
-    "generated_at": "2026-10-30T16:13:56+00:00",
+    "generated_at": "2026-10-30T16:16:30+00:00",
     "config_id": "amp-discord-ref-2",
     "config_frozen_on": "2026-10-30",
     "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_dirty": false,
     "config_uncommitted": false,
-    "git_commit": "093904657603f3b1e1d28bc0fbdf3d6efad88629",
-    "git_describe": "config/ref-2-10-g0939046-dirty",
+    "git_commit": "509d3db923972431e3f95ac0ad4a77b305ff953d",
+    "git_describe": "config/ref-2-11-g509d3db",
     "git_branch": "main",
-    "git_dirty": true
+    "git_dirty": false
   },
   "axis": "antibacterial",
   "frame_definition": "DRAMP primary, ref-2 parser antibacterial-positive from an explicit term, sequence carries >=1 Type A DRAMP(+) antibacterial contradiction under ref-2, excluding the 166 already-labelled records",

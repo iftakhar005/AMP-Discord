@@ -1,0 +1,266 @@
+{
+  "provenance": {
+    "generated_at": "2026-10-30T16:17:08+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "509d3db923972431e3f95ac0ad4a77b305ff953d",
+    "git_describe": "config/ref-2-11-g509d3db",
+    "git_branch": "main",
+    "git_dirty": false
+  },
+  "sample_size": 166,
+  "seed": 20260827,
+  "ground_truth": "logs/dramp_labels_model_consensus.csv (model_consensus)",
+  "ground_truth_kind": "model_consensus",
+  "parser_scored": "error_bar",
+  "adjudicated_excluded": {
+    "antibacterial": [],
+    "hemolytic": [],
+    "cytotoxic": [
+      "DRAMP00297",
+      "DRAMP00963",
+      "DRAMP03024"
+    ]
+  },
+  "adjudication_pending_excluded": {
+    "hemolytic": {
+      "DRAMP33019": "suspected DRAMP curation duplication: the IC50 repeats the hemolysis percentage's mean AND error bar in a different unit, and an HC50 of 14 µM is incompatible with 14% lysis at 375 µM"
+    }
+  },
+  "population_strata_sizes": {
+    "antibacterial_positive": 10346,
+    "hemolytic_negative": 1382,
+    "cytotoxic_negative": 699,
+    "cytotoxic_positive": 693,
+    "hemolytic_positive": 662,
+    "antibacterial_unlabelled": 771,
+    "antibacterial_negative": 6
+  },
+  "parser_vs_human": {
+    "antibacterial": {
+      "definition_matched": {
+        "per_class": {
+          "positive": {
+            "tp": 57,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 57
+          },
+          "negative": {
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "unlabelled": {
+            "tp": 27,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 27
+          }
+        },
+        "accuracy": 1.0,
+        "n": 89,
+        "confusion": {
+          "positive->positive": 57,
+          "negative->negative": 5,
+          "unlabelled->unlabelled": 27
+        }
+      },
+      "rule_divergent": {
+        "n": 77,
+        "labeller_agrees": 77,
+        "labeller_diverges": 0,
+        "divergence_rate": 0.0,
+        "by_reason": {
+          "bare_antimicrobial_parent_term": 77
+        },
+        "verdict_pattern": {
+          "human=positive / parser=positive": 77
+        },
+        "is_error_rate": false
+      }
+    },
+    "hemolytic": {
+      "definition_matched": {
+        "per_class": {
+          "positive": {
+            "tp": 16,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.9411764705882353,
+            "f1": 0.9696969696969697,
+            "support": 17
+          },
+          "negative": {
+            "tp": 54,
+            "fp": 0,
+            "fn": 3,
+            "precision": 1.0,
+            "recall": 0.9473684210526315,
+            "f1": 0.972972972972973,
+            "support": 57
+          },
+          "unlabelled": {
+            "tp": 81,
+            "fp": 4,
+            "fn": 0,
+            "precision": 0.9529411764705882,
+            "recall": 1.0,
+            "f1": 0.9759036144578312,
+            "support": 81
+          }
+        },
+        "accuracy": 0.9741935483870968,
+        "n": 155,
+        "confusion": {
+          "positive->positive": 16,
+          "positive->unlabelled": 1,
+          "negative->negative": 54,
+          "negative->unlabelled": 3,
+          "unlabelled->unlabelled": 81
+        }
+      },
+      "rule_divergent": {
+        "n": 10,
+        "labeller_agrees": 10,
+        "labeller_diverges": 0,
+        "divergence_rate": 0.0,
+        "by_reason": {
+          "sub_threshold_potency_endpoint": 8,
+          "geq_bound": 2
+        },
+        "verdict_pattern": {
+          "human=negative / parser=negative": 10
+        },
+        "is_error_rate": false
+      }
+    },
+    "cytotoxic": {
+      "definition_matched": {
+        "per_class": {
+          "positive": {
+            "tp": 22,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 22
+          },
+          "negative": {
+            "tp": 54,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.9818181818181818,
+            "f1": 0.9908256880733944,
+            "support": 55
+          },
+          "unlabelled": {
+            "tp": 86,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.9885057471264368,
+            "recall": 1.0,
+            "f1": 0.9942196531791908,
+            "support": 86
+          }
+        },
+        "accuracy": 0.9938650306748467,
+        "n": 163,
+        "confusion": {
+          "positive->positive": 22,
+          "negative->negative": 54,
+          "negative->unlabelled": 1,
+          "unlabelled->unlabelled": 86
+        }
+      },
+      "rule_divergent": null
+    }
+  },
+  "three_way_agreement": {
+    "antibacterial": {
+      "n": 101,
+      "all_agree": 101,
+      "parser_error_both_labellers_agree": 0,
+      "agent_error": 0,
+      "shared_blind_spot_agent_and_parser": 0,
+      "all_differ": 0,
+      "human_agent_agreement": 1.0,
+      "examples_shared_blind_spot": []
+    },
+    "hemolytic": {
+      "n": 101,
+      "all_agree": 98,
+      "parser_error_both_labellers_agree": 1,
+      "agent_error": 2,
+      "shared_blind_spot_agent_and_parser": 0,
+      "all_differ": 0,
+      "human_agent_agreement": 0.9801980198019802,
+      "examples_shared_blind_spot": []
+    }
+  },
+  "n_disagreements": 5,
+  "disagreements": [
+    {
+      "dramp_id": "DRAMP29134",
+      "axis": "hemolytic",
+      "human": "positive",
+      "parser": "unlabelled",
+      "agent": "positive",
+      "text": "[Ref.18554256]Hemolysis against human erythrocytes (LC50=110 µM).",
+      "rule_divergent": null
+    },
+    {
+      "dramp_id": "DRAMP30627",
+      "axis": "cytotoxic",
+      "human": "negative",
+      "parser": "unlabelled",
+      "agent": "",
+      "text": "[Ref.18201721]No cytotixic against HeLa cells and H9 T-lymphocyte cultured cells up to ~62.5 μM.",
+      "rule_divergent": null
+    },
+    {
+      "dramp_id": "DRAMP32029",
+      "axis": "hemolytic",
+      "human": "negative",
+      "parser": "unlabelled",
+      "agent": "",
+      "text": "Rabbit red blood cells: very low hemolytic activity even at the concentration of 160 μm(as show in fig.3)",
+      "rule_divergent": null
+    },
+    {
+      "dramp_id": "DRAMP33727",
+      "axis": "hemolytic",
+      "human": "negative",
+      "parser": "unlabelled",
+      "agent": "",
+      "text": "Human erythrocytes: Not active up to 500 µg/ml",
+      "rule_divergent": null
+    },
+    {
+      "dramp_id": "DRAMP33723",
+      "axis": "hemolytic",
+      "human": "negative",
+      "parser": "unlabelled",
+      "agent": "",
+      "text": "Human erythrocytes: Not active up to 500 µg/ml",
+      "rule_divergent": null
+    }
+  ]
+}

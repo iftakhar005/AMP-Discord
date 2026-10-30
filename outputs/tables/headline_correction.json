@@ -1,96 +1,50 @@
 {
   "provenance": {
-    "generated_at": "2026-10-21T17:08:30+00:00",
-    "config_id": "amp-discord-ref-1",
-    "config_frozen_on": "2026-10-21",
-    "config_sha256": "27d3872e00480bc4a8fc0406125515bebe267edcd92ee1affded20f894ed6021",
-    "config_sha256_expected": "27d3872e00480bc4a8fc0406125515bebe267edcd92ee1affded20f894ed6021",
+    "generated_at": "2026-10-30T16:17:10+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_dirty": false,
-    "config_uncommitted": true,
-    "git_commit": "b013871d639dea1e70e1bfb6804c42427fd4b196",
-    "git_describe": "b013871-dirty",
+    "config_uncommitted": false,
+    "git_commit": "509d3db923972431e3f95ac0ad4a77b305ff953d",
+    "git_describe": "config/ref-2-11-g509d3db",
     "git_branch": "main",
-    "git_dirty": true
+    "git_dirty": false
   },
   "status": "awaiting_human_labels",
-  "type_a_by_cell": {
-    "dramp(+) vs dbaasp(-)": 654,
-    "dramp(+) vs dbamp(-)": 48,
-    "dbamp(+) vs dbaasp(-)": 136,
-    "dbaasp(+) vs dbamp(-)": 23
-  },
+  "configuration_of_cells": "ref-2",
   "type_a_total": 861,
-  "dramp_dependent": 702,
-  "curve": [
-    {
-      "precision": 1.0,
-      "type_a_total": 861,
-      "dramp_positive_cells": 702,
-      "unaffected_cells": 159,
-      "asked_cell_645": 654,
-      "asked_cell_surviving": 654.0,
-      "affected_surviving": 702.0,
-      "type_a_surviving": 861.0
+  "independent_of_dramp_parse": 159,
+  "by_axis": {
+    "antibacterial": {
+      "cells": {
+        "dramp(+) vs dbaasp(-)": 522,
+        "dramp(+) vs dbamp(-)": 44
+      },
+      "n": 566,
+      "status": "sheet not returned - left UNCORRECTED, not extrapolated"
     },
-    {
-      "precision": 0.98,
-      "type_a_total": 861,
-      "dramp_positive_cells": 702,
-      "unaffected_cells": 159,
-      "asked_cell_645": 654,
-      "asked_cell_surviving": 640.92,
-      "affected_surviving": 687.96,
-      "type_a_surviving": 846.96
+    "antifungal": {
+      "cells": {
+        "dramp(+) vs dbaasp(-)": 123,
+        "dramp(+) vs dbamp(-)": 4
+      },
+      "n": 127,
+      "status": "sheet not returned - left UNCORRECTED, not extrapolated"
     },
-    {
-      "precision": 0.95,
-      "type_a_total": 861,
-      "dramp_positive_cells": 702,
-      "unaffected_cells": 159,
-      "asked_cell_645": 654,
-      "asked_cell_surviving": 621.3,
-      "affected_surviving": 666.9,
-      "type_a_surviving": 825.9
-    },
-    {
-      "precision": 0.9,
-      "type_a_total": 861,
-      "dramp_positive_cells": 702,
-      "unaffected_cells": 159,
-      "asked_cell_645": 654,
-      "asked_cell_surviving": 588.6,
-      "affected_surviving": 631.8000000000001,
-      "type_a_surviving": 790.8000000000001
-    },
-    {
-      "precision": 0.85,
-      "type_a_total": 861,
-      "dramp_positive_cells": 702,
-      "unaffected_cells": 159,
-      "asked_cell_645": 654,
-      "asked_cell_surviving": 555.9,
-      "affected_surviving": 596.6999999999999,
-      "type_a_surviving": 755.6999999999999
-    },
-    {
-      "precision": 0.8,
-      "type_a_total": 861,
-      "dramp_positive_cells": 702,
-      "unaffected_cells": 159,
-      "asked_cell_645": 654,
-      "asked_cell_surviving": 523.2,
-      "affected_surviving": 561.6,
-      "type_a_surviving": 720.6
-    },
-    {
-      "precision": 0.7,
-      "type_a_total": 861,
-      "dramp_positive_cells": 702,
-      "unaffected_cells": 159,
-      "asked_cell_645": 654,
-      "asked_cell_surviving": 457.79999999999995,
-      "affected_surviving": 491.4,
-      "type_a_surviving": 650.4
+    "antiparasitic": {
+      "cells": {
+        "dramp(+) vs dbaasp(-)": 9
+      },
+      "n": 9,
+      "status": "not measured - reported as-is"
     }
-  ]
+  },
+  "type_a_corrected": {
+    "point": 861.0,
+    "lower": 861.0,
+    "upper": 861.0
+  },
+  "rule": "precision applied only to the axis it was measured on; unmeasured axes are reported uncorrected"
 }
