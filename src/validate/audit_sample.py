@@ -236,18 +236,58 @@ def draw() -> None:
     print(f"manifest -> {MANIFEST.relative_to(REPO_ROOT)}")
 
 
+# Rulings made on audit disagreements. Recorded here because ref-2 is frozen;
+# they are pinned in config at ref-3.
+#
+# 2026-10-30  A negated parent term ("Non-antimicrobial") is an antibacterial
+#   NEGATIVE. Entailment direction under negation: a positive parent-term claim
+#   does not entail the narrower positive (an antimicrobial may be antifungal
+#   alone), but a negative parent-term claim does entail the narrower negative
+#   (denying a superset denies its subsets). The asymmetry with the strict
+#   reading of bare "Antimicrobial" is logical, not pragmatic. Bounded MICs on
+#   the record above the negative floor corroborate it; they are not the basis.
+RULED_NEGATED_PARENT_IS_NEGATIVE = True
+
+
 def classify_miss(axis: str, row: dict) -> str:
     """Why the human and the consensus differ on one record.
 
     `definitional` - the human drew the line elsewhere on a rule the paper
     already reports both ways (the bare-"Antimicrobial" broad/strict split).
     Not an error by anyone; filed with that split.
+    `resolved_by_ruling` - a disagreement settled by a recorded ruling in
+    favour of the consensus (see RULED_* above). Not a blind spot.
     `genuine` - everything else. A real disagreement about what the record says.
     """
-    from ..conflict.dramp_terms import bare_antimicrobial_only
+    from ..conflict.dramp_terms import NEG_PREFIXES, bare_antimicrobial_only
     if axis == "antibacterial" and bare_antimicrobial_only(row["activity_raw"]):
         return "definitional"
+    terms = [t.strip().lower() for t in (row["activity_raw"] or "").replace(";", ",").split(",")]
+    if (axis == "antibacterial" and RULED_NEGATED_PARENT_IS_NEGATIVE
+            and any(t.startswith(p) for t in terms for p in NEG_PREFIXES)):
+        return "resolved_by_ruling"
     return "genuine"
+
+
+def strict_dissent(row: dict) -> bool:
+    """Did the auditor take the strict reading on this bare-term record?
+
+    Dissent from the configured broad reading may be recorded in the label
+    (unlabelled) or in the note with the label left as the rule gives it.
+    Either way the judgment is the strict reading.
+    """
+    label = row["label_antibacterial"].strip().lower()
+    return label == "unlabelled" or (label == "positive" and bool((row.get("note") or "").strip()))
+
+
+def load_pending() -> dict[str, set[str]]:
+    path = LOGS / "adjudication_pending.json"
+    out: dict[str, set[str]] = {a: set() for a in AXES}
+    if path.exists():
+        for e in json.loads(path.read_text(encoding="utf-8"))["records"]:
+            if e.get("status") == "pending":
+                out[e["axis"]].add(e["dramp_id"])
+    return out
 
 
 def score() -> None:
@@ -271,6 +311,7 @@ def score() -> None:
 
     from ..conflict.dramp_terms import bare_antimicrobial_only, record_states
     consensus = load_consensus()
+    pending = load_pending()
     audit = [r for r in rows if r.get("block") == "audit"]
     extra = [r for r in rows if r.get("block") != "audit"]
 
@@ -284,7 +325,7 @@ def score() -> None:
     result = {}
     for a in AXES:
         n = len(audit)
-        misses, blind, parser_wrong_human_agrees = [], [], []
+        misses, blind, parser_wrong_human_agrees, on_track = [], [], [], []
         k = 0
         for r in audit:
             h = r[f"label_{a}"].strip().lower()
@@ -294,8 +335,10 @@ def score() -> None:
             if h == c:
                 k += 1
                 if p != c:
-                    parser_wrong_human_agrees.append(
-                        {"dramp_id": r["dramp_id"], "consensus_and_human": c, "parser": p})
+                    x = {"dramp_id": r["dramp_id"], "consensus_and_human": c, "parser": p}
+                    # A source-disputed cell cannot confirm anything yet.
+                    (on_track if r["dramp_id"] in pending[a]
+                     else parser_wrong_human_agrees).append(x)
                 continue
             m = {"dramp_id": r["dramp_id"], "human": h, "consensus": c, "parser": p,
                  "kind": classify_miss(a, r), "activity_raw": r["activity_raw"],
@@ -307,6 +350,7 @@ def score() -> None:
                 blind.append(m)
 
         definitional = [m for m in misses if m["kind"] == "definitional"]
+        ruled = [m for m in misses if m["kind"] == "resolved_by_ruling"]
         genuine = [m for m in misses if m["kind"] == "genuine"]
         is_validity = not definitional
         lo, hi = wilson(k, n)
@@ -320,7 +364,8 @@ def score() -> None:
             print(f"    {len(definitional)} of {len(misses)} misses are definitional: the")
             print("    human applied a different reading of a rule the paper reports")
             print("    both ways. This axis is UNBOUNDED by this audit.")
-        print(f"    misses: {len(definitional)} definitional, {len(genuine)} genuine")
+        print(f"    misses: {len(definitional)} definitional, {len(ruled)} resolved by "
+              f"ruling, {len(genuine)} genuine")
         for m in misses:
             print(f"      [{m['kind']:<12}] {m['dramp_id']}  human={m['human']:<10} "
                   f"consensus={m['consensus']:<10} parser={m['parser']:<10} "
@@ -330,24 +375,23 @@ def score() -> None:
             print("    parser != consensus = human (human confirms a parser error):")
             for x in parser_wrong_human_agrees:
                 print(f"      {x}")
+        if on_track:
+            print("    parser != consensus = human, cell on the adjudication track (not")
+            print("    counted as confirmed):")
+            for x in on_track:
+                print(f"      {x}")
 
         bare = [r for r in audit if a == "antibacterial"
                 and bare_antimicrobial_only(r["activity_raw"])]
         reading = None
         if bare:
-            reading = {
-                "records": len(bare),
-                "human_strict_unlabelled": sum(
-                    1 for r in bare if r[f"label_{a}"].strip().lower() == "unlabelled"),
-                "human_broad_positive": [
-                    {"dramp_id": r["dramp_id"], "note": r.get("note", "")}
-                    for r in bare if r[f"label_{a}"].strip().lower() == "positive"],
-            }
-            print(f"    bare-term records in the audit: {reading['records']}; human "
-                  f"strict on {reading['human_strict_unlabelled']}, broad on "
-                  f"{len(reading['human_broad_positive'])}")
-            for x in reading["human_broad_positive"]:
-                print(f"      broad-labelled: {x['dramp_id']}  note={x['note']!r}")
+            strict = sum(1 for r in bare if strict_dissent(r))
+            reading = {"records": len(bare), "auditor_strict": strict,
+                       "unanimous": strict in (0, len(bare)),
+                       "dissent_recorded_in": "label or note"}
+            print(f"    bare-term records in the audit: {len(bare)}; auditor reading "
+                  f"strict on {strict} of {len(bare)}"
+                  + (" (unanimous)" if reading["unanimous"] else ""))
 
         result[a] = {
             "agree": k, "n": n,
@@ -358,9 +402,11 @@ def score() -> None:
                        "unbounded by this audit: human applied a different "
                        "definition on part of the sample"),
             "misses_definitional": definitional,
+            "misses_resolved_by_ruling": ruled,
             "misses_genuine": genuine,
             "shared_blind_spot": blind,
             "parser_error_confirmed_by_human": parser_wrong_human_agrees,
+            "parser_disagrees_on_adjudication_track": on_track,
             "bare_term_reading": reading,
         }
 

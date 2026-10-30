@@ -51,6 +51,19 @@ TRUTH_KIND = "human"
 
 
 ADJUDICATED: dict[str, set[str]] = {ax: set() for ax in AXES}
+# Rows whose label is disputed on SOURCE grounds (e.g. a corrupted DRAMP cell),
+# kept in logs/adjudication_pending.json. Excluded from parser-error scoring on
+# that axis until settled: neither side of the comparison is trustworthy yet.
+PENDING: dict[str, dict[str, str]] = {ax: {} for ax in AXES}
+
+
+def load_pending() -> None:
+    path = LOGS / "adjudication_pending.json"
+    if not path.exists():
+        return
+    for e in json.loads(path.read_text(encoding="utf-8"))["records"]:
+        if e.get("status") == "pending":
+            PENDING[e["axis"]][e["dramp_id"]] = e["reason"]
 
 
 def read_human_labels(path=None) -> dict[str, dict[str, str]]:
@@ -61,6 +74,7 @@ def read_human_labels(path=None) -> dict[str, dict[str, str]]:
     are excluded from that axis's score: the parser implements the same rule,
     so counting them would score the rule against itself.
     """
+    load_pending()
     path = path or (LOGS / SHEET)
     if not path.exists():
         sys.exit(f"missing {path.relative_to(REPO_ROOT)} — run "
@@ -285,7 +299,7 @@ def main() -> None:
         agent_vals = AGENT.get(rid)
 
         for i, ax in enumerate(AXES):
-            if rid in ADJUDICATED[ax]:
+            if rid in ADJUDICATED[ax] or rid in PENDING[ax]:
                 continue
             divergent_reason[ax][rid] = rule_divergent_reason(ax, rec)
             gold = human[rid][ax]
@@ -310,6 +324,9 @@ def main() -> None:
         if ADJUDICATED[ax]:
             print(f"  excluded from {ax}: {len(ADJUDICATED[ax])} rule-adjudicated "
                   f"rows {sorted(ADJUDICATED[ax])}")
+        if PENDING[ax]:
+            print(f"  excluded from {ax}: {len(PENDING[ax])} on the adjudication "
+                  f"track (source dispute) {sorted(PENDING[ax])}")
     print("  agent labels are excluded from scoring; reported separately below")
 
     # Two precision figures per axis, never pooled. A labeller differing from
@@ -387,6 +404,7 @@ def main() -> None:
         "ground_truth": f"{truth_path.as_posix()} ({kind})",
         "ground_truth_kind": kind,
         "adjudicated_excluded": {ax: sorted(v) for ax, v in ADJUDICATED.items()},
+        "adjudication_pending_excluded": {ax: v for ax, v in PENDING.items() if v},
         "population_strata_sizes": pop,
         "parser_vs_human": scores,
         "three_way_agreement": three_out,

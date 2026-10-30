@@ -1,0 +1,19 @@
+{
+  "purpose": "records whose label on an axis is disputed on SOURCE grounds, not reading grounds. Excluded from parser-error scoring on that axis until settled against the source reference.",
+  "records": [
+    {
+      "dramp_id": "DRAMP33019",
+      "axis": "hemolytic",
+      "status": "pending",
+      "opened": "2026-10-30",
+      "cell": "Human erythrocytes: 14 ± 1.4% Hemolysis=375 µM; IC50=14 ± 1.4 µM",
+      "reason": "suspected DRAMP curation duplication: the IC50 repeats the hemolysis percentage's mean AND error bar in a different unit, and an HC50 of 14 µM is incompatible with 14% lysis at 375 µM",
+      "evidence": [
+        "same paper (PMID 20708052, Feliu et al. 2010, Peptides 31:2017) has 66 DRAMP primary records; all 8 that carry an IC50 in the hemolysis cell (BPC88, 94, 96, 98, 184, 194, 198, 202) repeat the percentage's mean and error bar exactly, e.g. BPC202 '2 ± 0.2% Hemolysis=375 µM; IC50=2 ± 0.2 µM'",
+        "the abstract states BPC88, BPC96, BPC98 and BPC194 'showed low hemolytic activity', incompatible with HC50s of 17-36 µM"
+      ],
+      "unresolved": "BPC198's own hemolysis figure is in the full text (Elsevier, paywalled), not the abstract; not yet read",
+      "consequence_if_confirmed": "parser negative correct; the consensus and audit positive are a shared artefact of a corrupted cell"
+    }
+  ]
+}
