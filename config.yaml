@@ -26,10 +26,15 @@
 #   .venv\Scripts\python.exe -m src.utils.freeze_config --verify
 # ---------------------------------------------------------------------------
 reference_configuration:
-  id: "amp-discord-ref-1"
-  frozen_on: "2026-10-21"
-  git_tag: "config/ref-1"
-  sha256: "27d3872e00480bc4a8fc0406125515bebe267edcd92ee1affded20f894ed6021"
+  id: "amp-discord-ref-2"
+  frozen_on: "2026-10-30"
+  git_tag: "config/ref-2"
+  supersedes: "amp-discord-ref-1 (tag config/ref-1)"
+  change_from_previous: "Pinned the cytotoxic activity-term rule. Changes only
+    the parser's cytotoxic verdict on records whose Cytotoxicity column is
+    silent; conflict counts are unaffected because cytotoxic assertions are
+    not emitted into the conflict table."
+  sha256: "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede"
   covers:
     - "DRAMP activity vocabulary and the bare-Antimicrobial switch"
     - "hemolysis thresholds and the two pinned edge cases"
@@ -322,6 +327,72 @@ thresholds:
   # Without this, the peptide NAME "TC19" in "Up to 40 uM TC19 did not
   # permeabilize human fibroblasts" is read as a TC-19 potency endpoint.
   potency_requires_value_separator: true
+
+  # --- Cytotoxic ACTIVITY-LIST terms, pinned 2026-10-30 ----------------------
+  # Question: does a term in DRAMP's Activity list ("Cytotoxic", "Anti
+  # Mammalian cells") count as a cytotoxicity assertion when the dedicated
+  # Cytotoxicity column is empty or says no information was found?
+  #
+  # Found the same way as every other pinned rule: three model labellers agreed
+  # on 163 of 166 rows and split on exactly three - DRAMP00297, DRAMP00963
+  # ("Cytotoxic") and DRAMP03024 ("Anti Mammalian cells") - all with an empty
+  # column. One labeller (Argon run 1) was inconsistent with itself, calling
+  # "Cytotoxic" positive and "Anti Mammalian cells" unlabelled.
+  #
+  # RULING: yes, positive.
+  #   1. Consistency. Every other axis already takes its positives from the
+  #      Activity list: a bare "Antimicrobial" counts as antibacterial, and
+  #      antifungal, antiviral and antiparasitic come from activity terms
+  #      alone. Requiring cytotoxicity, and only cytotoxicity, to be
+  #      corroborated by a second field would be an unexplained exception.
+  #   2. Silence is not denial. "Not included yet" and "No cytotoxicity
+  #      information found" mean the column was not curated. There is no
+  #      contrary assertion for the activity term to be weighed against.
+  #   3. The labellers already apply it. All three unanimously called the
+  #      "Toxin" record DRAMP04691 cytotoxic-positive on an empty column; they
+  #      split only on which terms qualify, not on whether a term can.
+  #
+  # PRECEDENCE: the column wins whenever it carries a reading. The activity
+  # term applies only when the column is silent. The column is the specific,
+  # measurement-bearing field and the activity list is a category label, so a
+  # column that says "no cytotoxicity against HEK293" outranks a "Cytotoxic"
+  # tag. Corpus-wide this collision occurs once.
+  cytotoxic_activity_term_counts: true
+  cytotoxic_column_overrides_activity_term: true
+
+  # Which terms qualify. Matched against each comma- or semicolon-separated
+  # Activity term after lowercasing and collapsing hyphens and spaces; a term
+  # qualifies if it starts with one of these.
+  #   cytotoxic / cytotoxicity  63 records, 58 with an empty column
+  #   anti mammalian cells       8 records, all with an empty column
+  #   cytolytic                  1 record
+  #   toxin                     23 records, 22 with an empty column. The
+  #                             WEAKEST term: a toxin can act on whole organisms
+  #                             (ion channels, neurotoxicity) without lysing
+  #                             cells. Included because all three labellers
+  #                             treated it as an assertion; it is listed
+  #                             separately so it can be dropped as a
+  #                             sensitivity check.
+  cytotoxic_activity_terms:
+    - cytotoxic
+    - anti mammalian
+    - cytolytic
+  cytotoxic_activity_terms_weak:
+    - toxin
+
+  # EXCLUDED, with the reason recorded because the count is large. An
+  # anticancer claim is about SELECTIVE toxicity to tumour cells, a therapeutic
+  # property, not the general toxicity to mammalian cells this axis measures -
+  # an ideal anticancer peptide is one that is NOT cytotoxic to normal cells.
+  # All three labellers agreed: 16 of 16 anticancer records with an empty
+  # column were labelled unlabelled. Including it would move 2,445 records.
+  cytotoxic_activity_terms_excluded:
+    - anticancer
+    - anti cancer
+    - antitumor
+    - antitumour
+    - anti tumor
+    - anti tumour
 
 # ---------------------------------------------------------------------------
 # DRAMP activity vocabulary. The Activity column is a comma-separated list of

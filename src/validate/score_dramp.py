@@ -26,6 +26,7 @@ Run:  .venv\\Scripts\\python.exe -m src.validate.score_dramp
 from __future__ import annotations
 
 import csv
+import pathlib
 import io
 import json
 import sys
@@ -44,11 +45,23 @@ OUT = resolve_path("tables")
 CLASSES = ["positive", "negative", "unlabelled"]
 AXES = ["antibacterial", "hemolytic", "cytotoxic"]
 SHEET = "dramp_label_sheet.csv"
+# What the ground truth is. Printed in every heading so a model-consensus
+# score can never be read, or pasted into a draft, as a human-validated one.
+TRUTH_KIND = "human"
 
 
-def read_human_labels() -> dict[str, dict[str, str]]:
-    """Read the human-filled sheet. Refuses to guess at missing or bad values."""
-    path = LOGS / SHEET
+ADJUDICATED: dict[str, set[str]] = {ax: set() for ax in AXES}
+
+
+def read_human_labels(path=None) -> dict[str, dict[str, str]]:
+    """Read a filled label sheet. Refuses to guess at missing or bad values.
+
+    Rows may carry `adjudicated_<axis>` = 1, meaning that axis's label was
+    settled by a pinned rule rather than by agreement between labellers. Those
+    are excluded from that axis's score: the parser implements the same rule,
+    so counting them would score the rule against itself.
+    """
+    path = path or (LOGS / SHEET)
     if not path.exists():
         sys.exit(f"missing {path.relative_to(REPO_ROOT)} — run "
                  "`python -m src.validate.export_label_sheet` and fill it in first")
@@ -62,6 +75,9 @@ def read_human_labels() -> dict[str, dict[str, str]]:
     for row in rows:
         rid = (row.get("dramp_id") or "").strip()
         vals = {ax: (row.get(f"label_{ax}") or "").strip().lower() for ax in AXES}
+        for ax in AXES:
+            if (row.get(f"adjudicated_{ax}") or "").strip() == "1":
+                ADJUDICATED[ax].add(rid)
         if any(not v for v in vals.values()):
             blank.append(rid)
             continue
@@ -83,34 +99,22 @@ def read_human_labels() -> dict[str, dict[str, str]]:
 
 
 def parser_verdicts() -> dict[str, dict]:
-    """Run the parser under test and key its output by DRAMP_ID."""
-    from ..probe.negative_labels import load_dramp
+    """Parser verdict for every sampled record, from that record's OWN text.
 
-    cfg = load_config()["strata"]["dramp"]
-    files = {"general": "general_amps.xlsx", "clinical": "clinical_amps.xlsx"}
-    seq_to_id: dict[str, str] = {}
-    for stratum in cfg["primary"]:
-        path = RAW / "dramp" / files[stratum]
-        if not path.exists():
-            continue
-        wb = openpyxl.load_workbook(path, read_only=True)
-        ws = wb[wb.sheetnames[0]]
-        it = ws.iter_rows(values_only=True)
-        header = list(next(it))
-        i_id, i_seq = header.index("DRAMP_ID"), header.index("Sequence")
-        for row in it:
-            if row[i_id] and row[i_seq]:
-                seq_to_id.setdefault(str(row[i_seq]).strip(), str(row[i_id]).strip())
-        wb.close()
+    Previously this ran the sequence-keyed probe loader and mapped sequences
+    back to ids. DRAMP has 320 sequences carried by more than one record, so
+    records sharing a sequence were scored against another record's verdict:
+    17 axis-verdicts in the 166-record sample were wrong and 4 records had none.
+    The labeller judged the record's own text, so the parser must too.
+    """
+    from ..conflict.dramp_terms import record_states
 
-    parsed = load_dramp()
-    out: dict[str, dict] = {}
-    for stratum in cfg["primary"]:
-        for seq, states in parsed.get(stratum, {}).get("records", {}).items():
-            rid = seq_to_id.get(seq)
-            if rid:
-                out[rid] = states
-    return out
+    blank = json.loads((LOGS / "dramp_gold_blank.json").read_text(encoding="utf-8"))
+    return {
+        r["dramp_id"]: record_states(r.get("activity_raw"), r.get("hemolytic_raw"),
+                                     r.get("cytotoxicity_raw"))
+        for r in blank["records"]
+    }
 
 
 def prf(tp: int, fp: int, fn: int) -> tuple[float, float, float]:
@@ -140,7 +144,7 @@ def score_axis(axis: str, pairs: list[tuple[str, str, str]]) -> dict:
 
     print()
     print("=" * 78)
-    print(f"PARSER vs HUMAN — axis: {axis}   (n={total})")
+    print(f"PARSER vs {TRUTH_KIND.upper()} — axis: {axis}   (n={total})")
     print("=" * 78)
     print(f"  accuracy: {correct}/{total} = {correct / total * 100:.1f}%")
     print()
@@ -152,7 +156,7 @@ def score_axis(axis: str, pairs: list[tuple[str, str, str]]) -> dict:
               f"{m['f1']:>8.3f}{m['support']:>9}{m['tp']:>5}{m['fp']:>5}{m['fn']:>5}")
 
     print()
-    print("  confusion (rows = human, cols = parser):")
+    print(f"  confusion (rows = {TRUTH_KIND}, cols = parser):")
     print(f"    {'':<12}" + "".join(f"{c:>12}" for c in CLASSES))
     for g in CLASSES:
         print(f"    {g:<12}" + "".join(f"{confusion[(g, p)]:>12}" for p in CLASSES))
@@ -240,7 +244,20 @@ def three_way(axis: str, rows: list[tuple[str, str, str, str]]) -> dict:
 
 
 def main() -> None:
-    human = read_human_labels()
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--truth", default=None,
+                    help="label CSV to treat as ground truth (default: human sheet)")
+    ap.add_argument("--kind", default="human",
+                    help="what the ground truth is; anything other than 'human' "
+                         "is written to a separate report")
+    args = ap.parse_args()
+    truth_path = pathlib.Path(args.truth) if args.truth else (LOGS / SHEET)
+    kind = args.kind
+    global TRUTH_KIND
+    TRUTH_KIND = kind
+
+    human = read_human_labels(truth_path)
     blank = json.loads((LOGS / "dramp_gold_blank.json").read_text(encoding="utf-8"))
     records = blank["records"]
     pop = blank["population_strata_sizes"]
@@ -268,6 +285,8 @@ def main() -> None:
         agent_vals = AGENT.get(rid)
 
         for i, ax in enumerate(AXES):
+            if rid in ADJUDICATED[ax]:
+                continue
             divergent_reason[ax][rid] = rule_divergent_reason(ax, rec)
             gold = human[rid][ax]
             p_val = pred.get(ax, "unlabelled")
@@ -283,10 +302,14 @@ def main() -> None:
                 })
 
     print("=" * 78)
-    print("CHECK 1 — DRAMP regex parser validated against HUMAN labels")
+    print(f"CHECK 1 — DRAMP regex parser validated against {kind.upper()} labels")
     print("=" * 78)
     print(f"  sample : {len(human)} labelled records, stratified, seed {blank['seed']}")
-    print(f"  truth  : logs/{SHEET} (human)")
+    print(f"  truth  : {truth_path} ({kind})")
+    for ax in AXES:
+        if ADJUDICATED[ax]:
+            print(f"  excluded from {ax}: {len(ADJUDICATED[ax])} rule-adjudicated "
+                  f"rows {sorted(ADJUDICATED[ax])}")
     print("  agent labels are excluded from scoring; reported separately below")
 
     # Two precision figures per axis, never pooled. A labeller differing from
@@ -308,7 +331,7 @@ def main() -> None:
 
     print()
     print("=" * 78)
-    print(f"PARSER DISAGREEMENTS WITH HUMAN ({len(disagreements)})")
+    print(f"PARSER DISAGREEMENTS WITH {TRUTH_KIND.upper()} ({len(disagreements)})")
     print("=" * 78)
     extraction = [d for d in disagreements if not d["rule_divergent"]]
     definitional = [d for d in disagreements if d["rule_divergent"]]
@@ -361,14 +384,19 @@ def main() -> None:
     report = {
         "sample_size": len(human),
         "seed": blank["seed"],
-        "ground_truth": f"logs/{SHEET} (human)",
+        "ground_truth": f"{truth_path.as_posix()} ({kind})",
+        "ground_truth_kind": kind,
+        "adjudicated_excluded": {ax: sorted(v) for ax, v in ADJUDICATED.items()},
         "population_strata_sizes": pop,
         "parser_vs_human": scores,
         "three_way_agreement": three_out,
         "n_disagreements": len(disagreements),
         "disagreements": disagreements,
     }
-    path = OUT / "dramp_parser_validation.json"
+    # A non-human ground truth goes to its own file, so the headline
+    # correction (which only accepts human-derived reports) cannot consume it.
+    path = OUT / ("dramp_parser_validation.json" if kind == "human"
+                  else f"dramp_parser_validation_{kind}.json")
     with open(path, "w", encoding="utf-8") as fh:
         json.dump(stamped(report), fh, indent=2, ensure_ascii=False)
     print()

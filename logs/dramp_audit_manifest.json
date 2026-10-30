@@ -1,0 +1,192 @@
+{
+  "provenance": {
+    "generated_at": "2026-10-30T06:03:23+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": false,
+    "config_uncommitted": true,
+    "git_commit": "9a7373ec962bc3c7b4b3a1bfcd72391098b456dc",
+    "git_describe": "config/ref-1-2-g9a7373e-dirty",
+    "git_branch": "main",
+    "git_dirty": true
+  },
+  "purpose": "human audit of unanimous model-consensus labels",
+  "seed": 20261030,
+  "pool": "records unanimous on all three axes",
+  "pool_size": 163,
+  "audit_size": 30,
+  "quotas": [
+    {
+      "axis": "antibacterial",
+      "class": "negative",
+      "min": 3
+    },
+    {
+      "axis": "hemolytic",
+      "class": "positive",
+      "min": 4
+    },
+    {
+      "axis": "cytotoxic",
+      "class": "positive",
+      "min": 4
+    },
+    {
+      "axis": "antibacterial",
+      "class": "unlabelled",
+      "min": 4
+    },
+    {
+      "axis": "cytotoxic",
+      "class": "negative",
+      "min": 4
+    },
+    {
+      "axis": "hemolytic",
+      "class": "negative",
+      "min": 4
+    }
+  ],
+  "selection": {
+    "DRAMP00351": [
+      "random_fill"
+    ],
+    "DRAMP00789": [
+      "quota:hemolytic_positive",
+      "satisfies:hemolytic_positive",
+      "satisfies:cytotoxic_positive",
+      "satisfies:antibacterial_unlabelled"
+    ],
+    "DRAMP02071": [
+      "random_fill"
+    ],
+    "DRAMP02560": [
+      "random_fill"
+    ],
+    "DRAMP04691": [
+      "quota:antibacterial_unlabelled",
+      "satisfies:antibacterial_unlabelled",
+      "satisfies:hemolytic_negative"
+    ],
+    "DRAMP18493": [
+      "quota:hemolytic_positive",
+      "satisfies:hemolytic_positive"
+    ],
+    "DRAMP20800": [
+      "quota:cytotoxic_positive",
+      "satisfies:cytotoxic_positive",
+      "satisfies:hemolytic_negative"
+    ],
+    "DRAMP20836": [
+      "quota:hemolytic_positive",
+      "satisfies:hemolytic_positive",
+      "satisfies:antibacterial_unlabelled"
+    ],
+    "DRAMP20840": [
+      "quota:antibacterial_negative",
+      "satisfies:antibacterial_negative"
+    ],
+    "DRAMP20849": [
+      "random_fill"
+    ],
+    "DRAMP20947": [
+      "random_fill"
+    ],
+    "DRAMP21312": [
+      "quota:cytotoxic_negative",
+      "satisfies:cytotoxic_negative",
+      "satisfies:hemolytic_negative"
+    ],
+    "DRAMP21614": [
+      "quota:antibacterial_negative",
+      "satisfies:antibacterial_negative",
+      "satisfies:hemolytic_negative"
+    ],
+    "DRAMP21633": [
+      "random_fill"
+    ],
+    "DRAMP29003": [
+      "quota:antibacterial_negative",
+      "satisfies:antibacterial_negative"
+    ],
+    "DRAMP29006": [
+      "random_fill"
+    ],
+    "DRAMP29068": [
+      "random_fill"
+    ],
+    "DRAMP30441": [
+      "random_fill"
+    ],
+    "DRAMP30631": [
+      "random_fill"
+    ],
+    "DRAMP31823": [
+      "random_fill"
+    ],
+    "DRAMP31918": [
+      "quota:cytotoxic_positive",
+      "satisfies:cytotoxic_positive",
+      "satisfies:hemolytic_negative"
+    ],
+    "DRAMP31969": [
+      "random_fill"
+    ],
+    "DRAMP31974": [
+      "random_fill"
+    ],
+    "DRAMP32811": [
+      "random_fill"
+    ],
+    "DRAMP33019": [
+      "quota:hemolytic_positive",
+      "satisfies:hemolytic_positive",
+      "satisfies:cytotoxic_positive"
+    ],
+    "DRAMP33252": [
+      "random_fill"
+    ],
+    "DRAMP33723": [
+      "random_fill"
+    ],
+    "DRAMP37419": [
+      "quota:cytotoxic_negative",
+      "satisfies:cytotoxic_negative"
+    ],
+    "DRAMP37462": [
+      "quota:cytotoxic_negative",
+      "satisfies:cytotoxic_negative"
+    ],
+    "DRAMP37604": [
+      "quota:antibacterial_unlabelled",
+      "satisfies:antibacterial_unlabelled",
+      "satisfies:cytotoxic_negative"
+    ]
+  },
+  "coverage_by_consensus_label": {
+    "antibacterial": {
+      "unlabelled": 7,
+      "positive": 20,
+      "negative": 3
+    },
+    "hemolytic": {
+      "unlabelled": 12,
+      "positive": 5,
+      "negative": 13
+    },
+    "cytotoxic": {
+      "unlabelled": 15,
+      "positive": 7,
+      "negative": 8
+    }
+  },
+  "enumeration_extra": {
+    "ids": [
+      "DRAMP21596"
+    ],
+    "reason": "sixth antibacterial negative in DRAMP; the sequence-keyed sampler drew its sequence-twin DRAMP21035 instead, so the sample held 5 of 6. Not part of the random audit."
+  },
+  "consensus_labels_withheld_from_sheet": true
+}

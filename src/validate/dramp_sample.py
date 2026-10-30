@@ -98,13 +98,28 @@ def reannotate() -> None:
                 seq_to_id.setdefault(str(row[i_seq]).strip(), str(row[i_id]).strip())
         wb.close()
 
-    parsed = load_dramp()
+    # Per-RECORD verdicts. Keying by sequence gave records that share a
+    # sequence another record's verdict.
+    from ..conflict.dramp_terms import record_states
     verdicts: dict[str, dict] = {}
     for stratum in cfg["primary"]:
-        for seq, states in parsed.get(stratum, {}).get("records", {}).items():
-            rid = seq_to_id.get(seq)
-            if rid:
-                verdicts[rid] = states
+        path = RAW / "dramp" / files[stratum]
+        if not path.exists():
+            continue
+        wb = openpyxl.load_workbook(path, read_only=True)
+        ws = wb[wb.sheetnames[0]]
+        it = ws.iter_rows(values_only=True)
+        header = list(next(it))
+        ix = {c: header.index(c) for c in header if c}
+        for row in it:
+            rid = row[ix["DRAMP_ID"]]
+            if not rid or not row[ix["Sequence"]]:
+                continue
+            verdicts[str(rid).strip()] = record_states(
+                row[ix["Activity"]] if "Activity" in ix else None,
+                row[ix["Hemolytic_activity"]] if "Hemolytic_activity" in ix else None,
+                row[ix["Cytotoxicity"]] if "Cytotoxicity" in ix else None)
+        wb.close()
 
     buckets: dict[str, list[str]] = defaultdict(list)
     for rid, states in verdicts.items():
@@ -120,7 +135,11 @@ def reannotate() -> None:
         for ax in realised:
             realised[ax][verdicts.get(rid, {}).get(ax, "unlabelled")] += 1
 
-    blank["population_strata_sizes_at_draw"] = blank["population_strata_sizes"]
+    # Record the at-draw sizes once. A second re-annotation must not replace
+    # them with the sizes from the previous re-annotation, or the record of
+    # what the sample was actually drawn from is lost.
+    blank.setdefault("population_strata_sizes_at_draw",
+                     blank["population_strata_sizes"])
     blank["population_strata_sizes"] = {k: len(v) for k, v in buckets.items()}
     blank["realised_coverage_under_pinned_rules"] = {
         ax: dict(c) for ax, c in realised.items()}
@@ -296,6 +315,17 @@ def topup() -> None:
 
 
 def main() -> None:
+    """The ORIGINAL draw procedure, kept as the historical record of how the
+    first 136 records were selected. It keyed parser verdicts by sequence, so
+    records sharing a sequence were stratified on another record's verdict.
+    The sample of record is logs/dramp_gold_blank.json, not a re-run of this.
+    It refuses to overwrite that file, which carries labels in flight.
+    """
+    import sys as _sys
+    if (LOGS / "dramp_gold_blank.json").exists() and "--force" not in _sys.argv:
+        raise SystemExit("logs/dramp_gold_blank.json exists and is the sample of "
+                         "record; a re-draw would discard labelled records. "
+                         "Use --reannotate or --topup, or --force deliberately.")
     from ..probe.negative_labels import load_dramp  # parser under test
 
     cfg = load_config()["strata"]["dramp"]

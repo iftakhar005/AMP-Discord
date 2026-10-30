@@ -1,0 +1,98 @@
+﻿# DRAMP parser validation - label sheet
+# Fill label_antibacterial, label_hemolytic and label_cytotoxic for every row.
+# Allowed values: positive | negative | unlabelled
+#
+#   positive   = DRAMP asserts the activity
+#   negative   = DRAMP asserts the activity is ABSENT
+#   unlabelled = DRAMP says nothing, or only that no information was found
+#
+# The distinction that matters most: 'No hemolysis information found in the
+# reference' means nobody looked -> unlabelled. 'No hemolytic activity was
+# detected' means somebody looked and found none -> negative.
+#
+# ---------------------------------------------------------------------
+# PINNED DEFINITIONS (config amp-discord-ref-1, tag config/ref-1)
+#
+# These are the definitions the parser is being tested against. They are
+# stated so that a disagreement means the parser MISREAD the record,
+# rather than that we drew the line in different places. The parser's
+# verdict on any individual row is NOT shown.
+#
+# ANTIBACTERIAL
+#   A bare 'Antimicrobial' term with no explicit antibacterial or
+#   anti-Gram term COUNTS as positive under the configured (broad)
+#   reading. So 'Antimicrobial, Anticancer' is positive.
+#   If you disagree with that reading, label what you think is right and
+#   say so in `note` - those rows are reported as a definitional
+#   divergence, not as parser error.
+#
+# HEMOLYTIC - threshold 50% lysis
+#   positive : reaches >=50% lysis at some tested dose, or quotes a bare
+#              numeric potency (HC50, MHC, LC50, HD50, EC50)
+#   negative : denies hemolysis; or peaks BELOW 50%; or gives a '>X' or
+#              '>=X' bound, meaning the endpoint was never reached;
+#              or 0% lysis
+#   A sub-threshold endpoint (HC10, MHC10) is NEGATIVE, for consistency
+#   with how an explicit '10% hemolysis' reading is treated.
+#
+# CYTOTOXIC - threshold 50% cell death
+#   VIABILITY IS INVERTED: 'cell viability 93.7%' means the cells lived,
+#   so that is NEGATIVE. positive needs viability <= 50%.
+#   'cell death rate 3%' is likewise NEGATIVE.
+#   'viability decreased by 5%' is a LOSS of 5%, i.e. 95% viability,
+#   so also NEGATIVE.
+#   positive : a measured 50% endpoint (IC50, CC50, LC50 = a number),
+#              or >=50% death, or viability <= 50%
+#   negative : explicit denial; a bounded endpoint (CC50 > 200 nM);
+#              death below 50%; viability above 50%; 'not active up to X'
+#   A sub-threshold endpoint (IC10, CC10) alone is NEGATIVE, same rule as
+#   hemolysis.
+# ---------------------------------------------------------------------
+#
+# Record anything that felt like a close call in `note`. Leave it blank
+# otherwise.
+#
+# ---------------------------------------------------------------------
+# HUMAN AUDIT SHEET  config amp-discord-ref-2  seed 20261030
+# config sha256 6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede
+#
+# Main block: 30 records drawn at random from rows on which
+# three model labellers agreed unanimously, stratified so every axis's
+# minority classes appear. You are the check on whether those models
+# shared a blind spot. No model labels and no parser verdicts are shown.
+#
+# Final block (1 row): enumeration completion, NOT part of
+# the random audit. Label it the same way.
+# ---------------------------------------------------------------------
+"idx","dramp_id","label_antibacterial","label_hemolytic","label_cytotoxic","note","activity_raw","hemolytic_raw","cytotoxicity_raw","target_organism_raw","sequence","block"
+"1","DRAMP00351","","","","","Not found","No hemolysis information or data found in the reference(s) presented in this entry","Not included yet","No MICs found in DRAMP database","AITCGQVTSNLAPCLAYLRNTGPLGRCCGGVKALVNSARTTEDRQIACTCLKSAAGAISGINLGKAAGLPSTCGVNIPYKISPSTDCSKVQ","audit"
+"2","DRAMP00789","","","","","Anti-cancer","[Ref.20580652] HD50=33.04µM against human type O red blood cells.","[Ref.20580652] Cytotoxicity: U251(IC50=44.49μg/mL), MDA-MB-231(IC50>10μg/mL), A549(IC50>10μg/mL), DU145(IC50>10μg/mL), BEL-7402(IC50>10μg/mL).","Human tumor cell lines: RPMI-8226/s (IC50=5.90 µM), RPMI-8226/Dox40 (IC50=3.14 µM), RPMI-8226/LR-5 (IC50=6.31 µM), U-937GTB (IC50=7.07 µM), U-937Vcr (IC50=7.45 µM), ACHN (IC50=2.63 µM), CCRF-CEM (IC50=7.13 µM), CCRF-CEM/VM-1 (IC50=7.15 µM), NCI-H69 (IC50=7.49 µM), NCI-H69AR (IC50=7.12 µM).","GVPICGETCTLGTCYTAGCSCSWPVCTRN","audit"
+"3","DRAMP02071","","","","","Antimicrobial, Antibacterial, Anti-Gram+, Anti-Gram-, Antifungal","[Ref.22029824] It shows no hemolytic activity against human red blood cells at the concentration of 50 μg/mL.","No cytotoxicity information found","Gram-negative bacteria: Escherichia coli ATCC 25922 (MIC=6.6 µg/ml), Bacillus pyocyaneus CMCCB 10104 (MIC=6.6 µg/ml).##Gram-positive bacterium: Staphylococcus aureus ATCC 25923 (MIC=3.3 µg/ml).##Fungi: Candida albicans (MIC=3.3 µg/ml).","SVMGTVKDLLIGAGKSAAQSVLKSLSCKLSNDC","audit"
+"4","DRAMP02560","","","","","Antimicrobial, Antiviral","No hemolysis information or data found in the reference(s) presented in this entry","Not included yet","No MICs found in DRAMP database","MAEPRRWYLITYDIRDPKRWRKVHALLKGYGEWLQLSVFRCSLTDRDREKLRWELSRRMDAVDTLLVIGLCGGCVERVRAINAKEDWPEEPAPFKVL","audit"
+"5","DRAMP04691","","","","","Toxin","[Ref.22074926] It has 28% and 41% hemolysis at 20 μM and 40 μM against human red blood cells.","[Ref.22074926] It exhibited cytotoxic effects on SF-9 cells with CC50 values to be 1.7 μm at 24 h, 10.3 μm at 48 h and 73.1 μm at 72 h.","[Swiss_Prot Entry B3EWF1]No antibacterial activity against E.coli strain ATCC 8739 and S.aureus strain ATCC 25923","GGSVPCGESCVFIPCITSLAGCSCKNKVCYYD","audit"
+"6","DRAMP18493","","","","","Antibacterial, wound healing, immunomodulatory, Anti-Gram+, Antimicrobial","[Ref.29040295] 2% hemolysis at 3.13 μg/ml, 5% hemolysis at 6.25 μg/ml, 10% hemolysis at 12.50 μg/ml, 55% hemolysis at 25.00 μg/ml, 85% hemolysis at 50.00 μg/ml, 100% hemolysis at 100.00 μg/ml against mouse red blood cell","Not included yet","[Ref.29040295] Gram-positive bacteria: Staphylococcus aureus (MIC=256 μg/ml; MBC=256 μg/ml), Methicillin-resistant Staphylococcus aureus (MIC=256 μg/ml; MBC>256 μg/ml);##Fungi: Candida albicans (MIC=128 μg/ml; MBC=128 μg/ml)","FIHHIIGGLISVGKHIHGLIHGH","audit"
+"7","DRAMP20800","","","","","Antimicrobial, Antibacterial, Anti-Gram-","[Ref.19573572] No significant hemolytic activity is observed at 10 and 40 μg/ml. Slight hemolysis (6.65%) is shown at 160 μg/ml.","[Ref.19573572] The cell viability of CHO-K1 cells is 127%, 123%,78% and 10% at peptide concentrations of 10 μg/ml, 40 μg/ml, 160 μg/ml and 640 μg/ml","[Ref.19573572] Gram-negative bacteria: Escherichia coli (MIC=40-80 μg/ml or 24-48 μM), Vibrio alginolyticus (MIC=10-20 μg/ml or 6-12 μM), Vibrio harveyi (MIC=5-10 μg/ml or 3-6 μM).","KKKKPLFGLFFGLF","audit"
+"8","DRAMP20836","","","","","Candidacidal","[Ref.29359791] HC50=128μM against human red blood cells","[Ref.29359791] No cytotoxicity information found","No MICs found in DRAMP database","VLDKVLEELGKVSRKIAVGI","audit"
+"9","DRAMP20840","","","","","Non-antibacterial","[Ref.29307492] No hemolytic activity information found.","No cytotoxicity information found","[Ref.29307492] Gram-negative bacteria: E. coli W3110 (MBC > 128 μM), Acinetobacter baumannii 5075 (MBC > 128 μM), Pseudomonas aeruginosa 14 (MBC > 128 μM), E. coli conferring New Delhi metallo-beta-lactamase (MBC > 128 μM).","PDRAIDTYRTSPVADQRYNA","audit"
+"10","DRAMP20849","","","","","Antimicrobial, Antibacterial, Anti-Gram+, Anti-Gram-","[Ref.27060618] HC50>500μM against human red blood cells","[Ref.27060618] No cytotoxicity information found","[Ref.27060618]Gram-negative bacteria:Escherichia coli(MIC=12.5μM);Pseudomonas aeruginosa(MIC=6.25μM);##Gram-positive bacteria:Staphylococcus aureus(MIC= 12.25μM);B. cereus(MIC=6.25μM);S. lactis(MIC=12.25μM);E. faecalis (MIC=12.25μM);E. faecium(MIC=12.5μM)","VWRRWRRFW","audit"
+"11","DRAMP20947","","","","","Antimicrobial, Antibacterial","[Ref.27912176] MHC=1.60 μmol/L against human red blood cells","[Ref.27912176] No cytotoxicity information found","[Ref.27912176] Gram-negative bacteria: Escherichia coli (SBS 363)(MIC=1.56μmol/L);Pseudomonas aeruginosa (ATCC 27853)(MIC=0.78μmol/L);Escherichia coli (D31)(MIC=1.56μmol/L);Serratia marcescens (ATCC 4112)(MIC=1.56μmol/L);Enterobacter cloacae (beta-12)(MIC=6.25μmol/L);##Gram-positive bacteria: Micrococcus luteus (A270)(MIC=0.78μmol/L);Staphylococcus aureus (ATCC 29213)(MIC=3.12μmol/L);Bacillus subtilis (ATCC 6633)(MIC=6.25μmol/L);Staphylococcus epidermidis (ATCC 12228)(MIC=3.12μmol/L);##Fungi: Candida albicans MDM8(MIC=3.12μmol/L);Candida tropicalis (IOC 4560)(MIC=3.12μmol/L);Candida parapsilosis (IOC 4564)(MIC=6.25μmol/L);##Aspergillus niger(MIC=12.5μmol/L);##Cladosporium herbarum (ATCC 26362)(MIC=25μmol/L);##Cryptococcus neoformans(MIC=3.12μmol/L)","FLKALWNVAKSVF","audit"
+"12","DRAMP21312","","","","","Antimicrobial, Antibacterial, Anti-Gram+, Anti-Gram-","[Ref.31276398] MHC>128μM. The minimum hemolytic concentration (MHC) is measured as the lowest concentration of the peptides that caused 5% hemolysis of human red blood cells (hRBCs).","[Ref.31276398] The cell viability of the murine macrophage cell line RAW264.7 induced by 2W-2 is 94.8%, 92.1%, 95.5%, 98.3%, 94.5%, 95%, 89.5% and  84.1% at peptide concentrations of 1, 2, 4, 8, 16, 32, 64 and 128 μM","[Ref.31276398] Gram-positive bacteria:Staphylococcus aureus 29213 (MIC=16 μM), Staphylococcus aureus 25923 (MIC=16 μM), Staphylococcus  epidermidis 12228 (MIC=16 μM);##Gram-negative bacteria: Escherichia coli 25922 (MIC=16 μM), Escherichia coli 1005 (MIC=4 μM), Staphylococcus typhi (MIC=32 μM)","RRLRWKTRWRLK","audit"
+"13","DRAMP21614","","","","","Non-antimicrobial","0.60%, 0.67%, 0.73%, 0.70%, 0.72%, 1.01%, 0.91% and 1.23% hemolysis against human red blood cells at 0.8, 1.6, 3.1, 6.3, 12.5, 25.0, 50.0 and 100.0 μM.","No cytotoxicity information found.","Gram-positive bacteria: Bacillus subtilis ATCC 6633 (MIC > 100 μM), Staphylococcus aureus ATCC 6538p (MIC > 100 μM), Staphylococcus epidermis ATCC 12228 (MIC > 100 μM);##Gram-negative bacteria: Escherichia coli ATCC 25922 (MIC > 100 μM), Shigella dysentariae ATCC 9752 (MIC > 100 μM), Salmonella typhimurium ATCC 14028 (MIC > 100 μM), Klebsiella pneumonia ATCC 10031 (MIC > 100 μM), Pseudomonas aeruginosa ATCC 27853 (MIC > 100 μM).","KXAWKXA","audit"
+"14","DRAMP21633","","","","","Antimicrobial, Antibacterial, Anti-Gram-","[Ref.29307492] The peptide showed 0.9% hemolysis against human red blood cells at 50 μM. PBS was uesd as a negative control and 1% triton was used as a positive control for 100% lysis.","No cytotoxicity information found","[Ref.29307492] Gram-negative bacteria: E. coli W3110 (MBC ≤ 2 μM), Acinetobacter baumannii 5075 (MBC = 4 μM), Pseudomonas aeruginosa 14 (MBC ≤ 2 μM), E. coli conferring New Delhi metallo-beta-lactamase (MBC = 4 μM).","TCRTNRPCFYDLDLNVCRCS","audit"
+"15","DRAMP29003","","","","","Non-Antimicrobial","No hemolysis information or data found in the reference(s) presented in this entry","No cytotoxicity information found in the reference","Gram-positive bacteria: Staphylococcus aureus ATCC25923 (MIC > 100 μg/mL). Methicillin-resistant Staphylococcus aureus (MRSA) (MIC > 100 μg/mL)","WWRRWWR","audit"
+"16","DRAMP29006","","","","","Anticancer","No hemolysis information or data found in the reference(s) presented in this entry","No cytotoxicity information found in the reference","[Ref.33363118] Cancer cell lines: C4-2B (IC50 = 29.05 μM), A549 (IC50 = 14.97 μM), U87 (IC50 = 14.8 μM), MCF-7 (14.16 μM)","GLFAVIKKVASVIKGL","audit"
+"17","DRAMP29068","","","","","Antimicrobial, Antibacterial, Anti-Gram+","[Ref.32590058]It showed almost no hemolytic activity, even at concentrations up to 128 μg/ml.","Not found","[Ref.32590058] Gram-positive: S. aureus ATCC 25923 (MIC = 16 μg/mL, MIC = 16 μg/mL in 10% serum, MIC = 32 μg/mL in 150 mM)","kFwSLLkKAlrLwKkVL","audit"
+"18","DRAMP30441","","","","","Antimicrobial, Antiviral","No hemolysis information or data found in the reference(s) presented in this entry","[Ref.29442512]Calu-3 cell:CC50>100 μM","[Ref.29442512]MERS-CoV:inhibition of cell-cell fusion in Huh-7 cells(EC50=0.75 ± 0.09 μM);##WT MERS-CoV pseudovirus:inhibition of pseudovirus infection in calu-3 cells(EC50=1.07±0.21 μM);##Q1020H-MERS-CoV pseudovirus:inhibition of pseudovirus infection in calu-3 cells(EC50=1.25± 0.18 μM);##Q1020R-MERS-CoV pseudovirus:inhibition of pseudovirus infection in calu-3 cells(EC50=0.64± 0.16 μM).","SLTQINTTLLDLEYEMKKLEEVVKKLEESYIDLKEL","audit"
+"19","DRAMP30631","","","","","Antimicrobial, Antiviral","No hemolysis information or data found in the reference(s) presented in this entry","[Ref.22883213]No cytotoxic against Vero, Hep-2 and LLC-MK2 cells up to 165 µM.","[Ref.22883213]Herpesvirus 1 McIntire (HHV-1MC):inhibition of virus replication in Vero cells(IC50=500 µM);##HHV-1 clinical strain:inhibition of virus replication in Hep-2 cells(IC50=117 µM);##Coxsackie virus B2(clinical strain):inhibition of virus replication in Hep-2 cells(IC50=38 µM);##Coxsackie virus 971 PT B2:inhibition of virus replication in HEp-2 cells(IC50=250	µM);inhibition of virus replication in LLC-MK2 cells(IC50=93 µM).","VSGHGQHGVHG","audit"
+"20","DRAMP31823","","","","","Antimicrobial, Anticancer","Human erythrocytes: 6.8% Hemolysis=30 µM","MCF-10A: IC50=32 μM","Tumor cells: A549 (IC50=28 µM); PANC-1 (IC50=57 μM )","FLGALFHALSKLL","audit"
+"21","DRAMP31918","","","","","Antimicrobial, Anticancer","Human erythrocytes: 50% Hemolysis>64µM","HFF-1: CC50=12.45±0.99µM","Tumor cells: MM96L (CC50=21.94±1.90µM); HeLa (CC50=36.92±3.25µM)","GLPTCGETCTLGKCNTPKCTCNWPICYKD","audit"
+"22","DRAMP31969","","","","","Antimicrobial, Anticancer","Human red blood cells:  no hemolytic activity(as show in Fig.4)","HUVEC: IC50>100 μM","Tumor cells: HT-29 (IC50=43.29±0.04 μM); MCF-7 (IC50=55.13±0.07 μM); PC-3 (IC50>100 μM)","CTKSIPPICRFwKTW","audit"
+"23","DRAMP31974","","","","","Antimicrobial, Anticancer","Human red blood cells:  no hemolytic activity(as show in Fig.4)","HUVEC: IC50=44.64±0.03 μM","Tumor cells: MCF-7 (IC50=83.51±0.46 μM); HT-29 (IC50>100 μM); PC-3 (IC50>100 μM)","RRKRRR","audit"
+"24","DRAMP32811","","","","","Antimicrobial, Anticancer","Not available","Not available","Tumor cells: Hep-G2 (EC50>50µM)","KKIWQKIKRFFQKL","audit"
+"25","DRAMP33019","","","","","Antimicrobial, Anticancer","Human erythrocytes: 14 ± 1.4% Hemolysis=375 µM; IC50=14 ± 1.4 µM","Human non-malignant fibroblasts: IC50=7.5 ± 0.7 µM","Tumor cells: MDA-MB-231 (56 ± 0.06% Growth inhibition=40 μM; IC50=53.2 ± 13 μM); HeLa (IC50=35.0 ± 1 μM); A431 (IC50=49.5 ± 6 μM); PANC-1 (IC50=57.5 ± 6 μM); HepG2 (IC50>60 μM)","KLKKKFKKLQ","audit"
+"26","DRAMP33252","","","","","Antimicrobial, Anticancer","Not available","Not available","Tumor cells: U-937 (LD50>64 µM)","LILIKRK","audit"
+"27","DRAMP33723","","","","","Antimicrobial, Anticancer","Human erythrocytes: Not active up to 500 µg/ml","DLF lung fibroblasts: Not active up to 200 µg/ml","Tumor cells: A549 (IC50=56 μg/ml)","FKRIVQRIRDFLR","audit"
+"28","DRAMP37419","","","","","[Ref.36739680]At 100 μM, peptides 5F demonstrated some cell protection effects against DENV-1 (22.89%), DENV-2 (48.28%) and DENV-4(66.72%); Peptide 5F at 100 μM was observed to exhibit higher inhibiti","No hemolysis information or data found in the reference(s) presented in this entry","[Ref.36739680]did not exhibit any significant cytotoxic effects towards Vero cells up to 200 μM.(cell viability was found to range between 92.98 and 100% at 200 μM).","DENV","PFGDSYIVI","audit"
+"29","DRAMP37462","","","","","Antimrobial; Antiviral","No hemolysis information or data found in the reference(s) presented in this entry","[Ref:30225997]No toxicity was observed at the peptide concentration between 0.01 µM and 1mM.","[Ref:30225997] DENV:IC50 values of 0.18 µg/mL","Not reported","audit"
+"30","DRAMP37604","","","","","[Ref:16603508]:HSV:IC50=No significant inhibition","No hemolysis information or data found in the reference(s) presented in this entry","[Ref:16603508]No cytotoxic effect observed for any peptide at the tested concentrations. Cell viability remained similar to untreated cells.","HSV-1","HATCSLAFALATSVALATRNDLLLRWAAARDAQTILSKRDR","audit"
+"31","DRAMP21596","","","","","Non-antimicrobial","[Ref.26235946] <1% hemolysis against human red blood cells at 12.5 μM and <1% hemolysis at 25 μM.","No cytotoxicity information found in the reference","[Ref.26235946] Gram-positive bacteria: Bacillus subtilis ATCC 6633 (MIC > 200 μM), Staphylococcus aureus ATCC 6538p (MIC > 200 μM), Staphylococcus epidermis ATCC 12228 (MIC > 200 μM);##Gram-negative bacteria: Escherichia coli ATCC 25922 (MIC > 200 μM), Shigella dysentariae ATCC 9752 (MIC > 200 μM), Salmonella typhimurium ATCC 14028 (MIC > 200 μM), Klebsiella pneumonia ATCC 10031 (MIC > 200 μM), Pseudomonas aeruginosa ATCC 27853 (MIC > 200 μM).","KAAKAAKKAAKAAWK","enumeration_extra"

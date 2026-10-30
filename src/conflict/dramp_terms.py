@@ -367,3 +367,74 @@ def dramp_cytotoxicity_state(text: str | None) -> str:
             return "unlabelled"
 
     return "unlabelled"
+
+
+# ---------------------------------------------------------------------------
+# Cytotoxic: combining the Activity list with the Cytotoxicity column
+# ---------------------------------------------------------------------------
+# Pinned 2026-10-30 (config amp-discord-ref-2). An Activity-list term such as
+# "Cytotoxic" or "Anti Mammalian cells" counts as an assertion when the
+# dedicated column is silent, for consistency with every other axis, which
+# already takes its positives from the Activity list. The column wins whenever
+# it carries a reading. "Anticancer" is excluded: selective toxicity to tumour
+# cells is a therapeutic claim, not general mammalian-cell toxicity.
+
+CYTO_TERM_COUNTS = bool(_TH["cytotoxic_activity_term_counts"])
+CYTO_COLUMN_WINS = bool(_TH["cytotoxic_column_overrides_activity_term"])
+CYTO_TERMS = [t.lower() for t in _TH["cytotoxic_activity_terms"]]
+CYTO_TERMS_WEAK = [t.lower() for t in _TH.get("cytotoxic_activity_terms_weak") or []]
+CYTO_TERMS_EXCLUDED = [t.lower() for t in _TH["cytotoxic_activity_terms_excluded"]]
+
+
+def _norm_term(t: str) -> str:
+    return re.sub(r"[-\s]+", " ", t.strip().lower())
+
+
+def cytotoxic_activity_term(activity_text: str | None,
+                            include_weak: bool = True) -> str | None:
+    """The qualifying Activity term, or None. Excluded terms never qualify."""
+    terms = [_norm_term(t) for t in re.split(r"[,;]", str(activity_text or ""))
+             if t.strip()]
+    accepted = CYTO_TERMS + (CYTO_TERMS_WEAK if include_weak else [])
+    for t in terms:
+        if any(t.startswith(x) for x in CYTO_TERMS_EXCLUDED):
+            continue
+        for x in accepted:
+            if t.startswith(x):
+                return t
+    return None
+
+
+def dramp_cytotoxic_state(activity_text: str | None,
+                          cytotoxicity_text: str | None,
+                          include_weak: bool = True) -> str:
+    """Final cytotoxic label for a DRAMP record.
+
+    The column is read first. If it carries a reading it decides. If it is
+    silent, a qualifying Activity term makes the record positive.
+    """
+    column = dramp_cytotoxicity_state(cytotoxicity_text)
+    if column != "unlabelled" and CYTO_COLUMN_WINS:
+        return column
+    if CYTO_TERM_COUNTS and cytotoxic_activity_term(activity_text, include_weak):
+        return "positive"
+    return column
+
+
+# ---------------------------------------------------------------------------
+# Per-RECORD verdicts
+# ---------------------------------------------------------------------------
+# Validation is scored per record, so a verdict must be computed from the exact
+# text the labeller saw. An earlier scorer keyed verdicts by SEQUENCE and mapped
+# back to an id, which gave records that share a sequence (320 sequences, 960
+# records in DRAMP primary) another record's verdict.
+
+def record_states(activity: str | None, hemolytic: str | None,
+                  cytotoxicity: str | None) -> dict[str, str]:
+    """Parser verdict on all three axes for ONE DRAMP record."""
+    return {
+        "antibacterial": dramp_activity_states(activity).get("antibacterial",
+                                                             "unlabelled"),
+        "hemolytic": dramp_hemolysis_state(hemolytic),
+        "cytotoxic": dramp_cytotoxic_state(activity, cytotoxicity),
+    }

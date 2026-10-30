@@ -54,7 +54,7 @@ OUT = resolve_path("tables")
 # A divergence between them would silently move the headline number.
 from ..conflict.dramp_terms import (  # noqa: E402
     dramp_activity_states,
-    dramp_cytotoxicity_state,
+    dramp_cytotoxic_state,
     dramp_hemolysis_state,
 )
 from ..conflict.axes import (  # noqa: E402
@@ -116,7 +116,7 @@ def load_dramp() -> dict:
             if i_hem is not None:
                 states["hemolytic"] = dramp_hemolysis_state(row[i_hem])
             if i_cyt is not None:
-                states["cytotoxic"] = dramp_cytotoxicity_state(row[i_cyt])
+                states["cytotoxic"] = dramp_cytotoxic_state(activity_text, row[i_cyt])
 
             records[seq] = states
             if i_ste is not None and row[i_ste]:
