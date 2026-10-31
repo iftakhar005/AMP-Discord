@@ -1,0 +1,107 @@
+{
+  "provenance": {
+    "generated_at": "2026-10-31T02:49:40+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "0fbf0bc2bddbd6871fda5b385efacc5a4ce8173c",
+    "git_describe": "config/ref-2-18-g0fbf0bc",
+    "git_branch": "main",
+    "git_dirty": false
+  },
+  "counts": {
+    "dramp": {
+      "entries": 11763,
+      "axes": {
+        "antibacterial": {
+          "organism_level_measurement": 2670,
+          "label_only": 8313,
+          "carries_negative": 513
+        },
+        "hemolytic": {
+          "organism_level_measurement": 2219,
+          "carries_negative": 1503
+        },
+        "cytotoxic": {
+          "organism_level_measurement": 1562,
+          "carries_negative": 731,
+          "label_only": 89
+        }
+      }
+    },
+    "dbaasp": {
+      "entries": 25069,
+      "axes": {
+        "antibacterial": {
+          "organism_level_measurement": 22140,
+          "carries_negative": 9975
+        },
+        "hemolytic": {
+          "organism_level_measurement": 12445,
+          "carries_negative": 4279
+        },
+        "cytotoxic": {
+          "organism_level_measurement": 4772,
+          "carries_negative_approx": 800
+        }
+      }
+    },
+    "dbamp": {
+      "entries": 35600,
+      "axes": {
+        "antibacterial": {
+          "organism_listed_no_value": 1668,
+          "label_only": 4311,
+          "organism_level_measurement": 12853,
+          "carries_negative": 5056
+        },
+        "hemolytic": {
+          "label_only": 98,
+          "targets_erythrocyte_measurement_misfiled_antibacterial": 8
+        },
+        "cytotoxic": {
+          "label_only_toxicity_category": 128,
+          "targets_noncancer_mammalian_measurement_not_ingested": 308,
+          "targets_cancer_line_measurement_not_ingested": 1530
+        }
+      },
+      "entries_with_any_target_value": 13586
+    }
+  },
+  "source_provenance": {
+    "dramp|antibacterial": "curated label (Activity) + re-published literature values (Target_Organism); assignment rule undocumented",
+    "dramp|hemolytic": "curated free text re-publishing literature measurements",
+    "dramp|cytotoxic": "curated free text re-publishing literature measurements; Activity terms are labels",
+    "dbaasp|antibacterial": "curated measurement rows from literature",
+    "dbaasp|hemolytic": "curated measurement rows from literature",
+    "dbaasp|cytotoxic": "curated measurement rows from literature (non-erythrocyte cells); not ingested by ref-2",
+    "dbamp|antibacterial": "activity-FASTA labels + Targets values, 99.1% of shared-sequence values mirrored verbatim from DBAASP (re-published)",
+    "dbamp|hemolytic": "activity-FASTA label only; per-entry 'Experimental Evidence' flag on the web card (see dbamp_toxicity_provenance.json); HemoFinder is a separate predictor",
+    "dbamp|cytotoxic": "NO cytotoxicity field; Cytotoxin/Cytolytic FASTAs are toxicity-category labels, not endpoints"
+  },
+  "format_can_express_negative": {
+    "dramp|antibacterial": "yes: Activity negation (rare) and bounds in Target_Organism (not ingested)",
+    "dramp|hemolytic": "yes",
+    "dramp|cytotoxic": "yes",
+    "dbaasp|antibacterial": "yes",
+    "dbaasp|hemolytic": "yes",
+    "dbaasp|cytotoxic": "yes",
+    "dbamp|antibacterial": "yes, Targets bounds only; FASTA labels are positive-only",
+    "dbamp|hemolytic": "NO: positive-only FASTA label",
+    "dbamp|cytotoxic": "NO field"
+  },
+  "in_conflict_table_ref2": {
+    "dramp|antibacterial": "yes (label)",
+    "dramp|hemolytic": "yes",
+    "dramp|cytotoxic": "no (deferred)",
+    "dbaasp|antibacterial": "yes",
+    "dbaasp|hemolytic": "yes",
+    "dbaasp|cytotoxic": "no",
+    "dbamp|antibacterial": "yes",
+    "dbamp|hemolytic": "yes (label vs measurement; Type U only)",
+    "dbamp|cytotoxic": "ingested, emits 0 conflicts; remove at ref-3"
+  }
+}

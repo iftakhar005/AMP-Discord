@@ -1,0 +1,191 @@
+{
+  "provenance": {
+    "generated_at": "2026-10-31T02:50:36+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "0fbf0bc2bddbd6871fda5b385efacc5a4ce8173c",
+    "git_describe": "config/ref-2-18-g0fbf0bc",
+    "git_branch": "main",
+    "git_dirty": false
+  },
+  "source_documentation": {
+    "paper": "Yao et al., Nucleic Acids Res 2025, 53:D364 (PMID 39540425)",
+    "hemofinder": "machine-learning predictor of hemolytic activity and half-life",
+    "curated_hemolytic_count_reported": null,
+    "bulk_pepinfo_columns": [
+      "dbAMP_ID",
+      "Name",
+      "Source",
+      "Tax",
+      "Uniprot",
+      "PDB",
+      "Targets",
+      "Seq"
+    ],
+    "toxic_peptides_category_share": "0.33% of entries"
+  },
+  "by_file_experimental_evidence_flag": {
+    "dbAMP_Hemolytic.fasta": {
+      "NO": 98
+    },
+    "dbAMP_Cytotoxin.fasta": {
+      "NO": 115
+    },
+    "dbAMP_Cytolytic.fasta": {
+      "NO": 14
+    }
+  },
+  "cards_with_any_hemolysis_value": 18,
+  "hemolytic_fasta_by_provenance": {
+    "label only, no measurement anywhere in the record": 98
+  },
+  "erythrocyte_rows_in_targets": {
+    "rows": 20,
+    "entries": 8,
+    "ref2_axis": "antibacterial (misfiled)",
+    "examples": [
+      "RBCs Source of Human (MHC = >6.7x10-3 g/ml)",
+      "RBCs Source of Human (MHC = >6.4x10-3 g/ml)",
+      "RBCs Source of Human (100% hemolysis at >0.5mg/ml)",
+      "RBCs Source of Human (100% hemolysis at >0.5mg/ml)",
+      "RBCs Source of Human (100% hemolysis at >0.5mg/ml)"
+    ]
+  },
+  "control_measured_mic_entries_flag": {
+    "NO": 20
+  },
+  "flag_discriminates": false,
+  "conflict_cells": {
+    "U_undetermined|dbamp(+) vs dbaasp(-)|hemolytic|label only|flag=NO": 7,
+    "U_undetermined|dbamp(+) vs dramp(-)|hemolytic|label only|flag=NO": 1
+  },
+  "conflict_cell_rows": [
+    {
+      "kind": "U_undetermined",
+      "pair": "dbamp(+) vs dbaasp(-)",
+      "activity": "hemolytic",
+      "dbamp_ids": [
+        "dbAMP_02955"
+      ],
+      "flags": [
+        "NO"
+      ],
+      "evidence": [
+        "POS member of dbAMP_Hemolytic.fasta",
+        "NEG DBAASPR_360: 0% Hemolysis at 25 on Human erythrocytes",
+        "NEG DBAASPR_360: 50% Hemolysis at >81 on Human erythrocytes"
+      ]
+    },
+    {
+      "kind": "U_undetermined",
+      "pair": "dbamp(+) vs dbaasp(-)",
+      "activity": "hemolytic",
+      "dbamp_ids": [
+        "dbAMP_05516"
+      ],
+      "flags": [
+        "NO"
+      ],
+      "evidence": [
+        "POS member of dbAMP_Hemolytic.fasta",
+        "NEG DBAASPS_230: 0% Hemolysis at 250 on Human erythrocytes",
+        "NEG DBAASPS_230: 0% Hemolysis at 100 on Human erythrocytes"
+      ]
+    },
+    {
+      "kind": "U_undetermined",
+      "pair": "dbamp(+) vs dramp(-)",
+      "activity": "hemolytic",
+      "dbamp_ids": [
+        "dbAMP_10892"
+      ],
+      "flags": [
+        "NO"
+      ],
+      "evidence": [
+        "POS member of dbAMP_Hemolytic.fasta",
+        "NEG DRAMP00926: [Ref:16488428]10% hemolytic activity at 1.0μM and 35% hemoly"
+      ]
+    },
+    {
+      "kind": "U_undetermined",
+      "pair": "dbamp(+) vs dbaasp(-)",
+      "activity": "hemolytic",
+      "dbamp_ids": [
+        "dbAMP_22911"
+      ],
+      "flags": [
+        "NO"
+      ],
+      "evidence": [
+        "POS member of dbAMP_Hemolytic.fasta",
+        "NEG DBAASPS_5075: 50% Hemolysis at >2500 on Human erythrocytes"
+      ]
+    },
+    {
+      "kind": "U_undetermined",
+      "pair": "dbamp(+) vs dbaasp(-)",
+      "activity": "hemolytic",
+      "dbamp_ids": [
+        "dbAMP_22913"
+      ],
+      "flags": [
+        "NO"
+      ],
+      "evidence": [
+        "POS member of dbAMP_Hemolytic.fasta",
+        "NEG DBAASPS_5078: 50% Hemolysis at >2500 on Human erythrocytes"
+      ]
+    },
+    {
+      "kind": "U_undetermined",
+      "pair": "dbamp(+) vs dbaasp(-)",
+      "activity": "hemolytic",
+      "dbamp_ids": [
+        "dbAMP_02494"
+      ],
+      "flags": [
+        "NO"
+      ],
+      "evidence": [
+        "POS member of dbAMP_Hemolytic.fasta",
+        "NEG DBAASPR_568: 20% Hemolysis at >120 on Rabbit erythrocytes"
+      ]
+    },
+    {
+      "kind": "U_undetermined",
+      "pair": "dbamp(+) vs dbaasp(-)",
+      "activity": "hemolytic",
+      "dbamp_ids": [
+        "dbAMP_27311"
+      ],
+      "flags": [
+        "NO"
+      ],
+      "evidence": [
+        "POS member of dbAMP_Hemolytic.fasta",
+        "NEG DBAASPS_6046: 0% Hemolysis at 150 on Human erythrocytes"
+      ]
+    },
+    {
+      "kind": "U_undetermined",
+      "pair": "dbamp(+) vs dbaasp(-)",
+      "activity": "hemolytic",
+      "dbamp_ids": [
+        "dbAMP_23051"
+      ],
+      "flags": [
+        "NO"
+      ],
+      "evidence": [
+        "POS member of dbAMP_Hemolytic.fasta",
+        "NEG DBAASPS_5379: 0% Hemolysis at 25 on Human erythrocytes"
+      ]
+    }
+  ],
+  "ruling": "dbAMP toxicity memberships are positive-only labels with no organism, value or experimental flag; none is a measured endpoint. Removed from the conflict table at ref-3."
+}
