@@ -254,7 +254,7 @@ def main() -> None:
             print(f"    {'':<14} in table: {IN_TABLE[(db, a)]}; provenance: {PROVENANCE[(db, a)]}")
     with open(OUT / "coverage_table.json", "w", encoding="utf-8") as fh:
         json.dump(stamped({"counts": res,
-                           "provenance": {f"{d}|{a}": v for (d, a), v in PROVENANCE.items()},
+                           "source_provenance": {f"{d}|{a}": v for (d, a), v in PROVENANCE.items()},
                            "format_can_express_negative": {f"{d}|{a}": v for (d, a), v in FORMAT_NEGATIVE.items()},
                            "in_conflict_table_ref2": {f"{d}|{a}": v for (d, a), v in IN_TABLE.items()}}),
                   fh, indent=2, ensure_ascii=False)
