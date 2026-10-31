@@ -245,6 +245,9 @@ No composed figure is quoted until then.
 - **Clipped fields exist in the sources** (§12): 5 DRAMP and 2 dbAMP evidence fields end inside a measurement.
 - **Type A is not one kind of disagreement** (§14). Only 326 of 861 are evidence vs evidence. A further 200 arise from the typer attributing DRAMP's record-level label to organisms DRAMP itself records as inactive; how to report them is open.
 - **DRAMP's Activity assignment rule is undocumented** (§11). The mechanism stated here is our inference from the all-bound rates.
+- **dbAMP's 98 hemolytic labels have undetermined provenance** (§16). They support 8 Type U cells in ref-2 and are removed at ref-3.
+- **The cytotoxic axis is DRAMP + DBAASP** (§16). dbAMP has no cytotoxicity field, and its mammalian-cell values inside Targets are not ingested.
+- **Coverage differs by source and axis** (§15). Only 38% of dbAMP entries carry any measured target value; every count should be read against §15.
 - **The hemolytic and cytotoxic bounds are 0.886, from n = 30.** That rules out a large shared blind spot, not a small one. The hemolytic figure is contingent on DRAMP33019 (§6).
 - **κ measures consistency of applying our definitions, not their correctness** (§1). No result here validates the thresholds.
 - **One auditor.** There is no inter-human agreement figure.
@@ -263,6 +266,9 @@ ref-3 must land before submission.
 - The `Non-antimicrobial` ruling pinned in config with its justification.
 - The five DRAMP rule gaps (§4), validated on held-out records.
 - DRAMP33019 settled against the full text.
+- Remove `dbAMP_Hemolytic.fasta`, `dbAMP_Cytotoxin.fasta` and `dbAMP_Cytolytic.fasta` from the dbAMP activity map (§16): Type U −8, nothing else moves.
+- When the cytotoxic axis is emitted, ingest DBAASP non-erythrocyte rows and DRAMP's Cytotoxicity column only: a two-database axis.
+- Fix the mammalian-cell pattern to match the plural `RBCs`: 30 dbAMP erythrocyte segments currently filed as antibacterial (§16); 0 conflict cells move.
 
 ---
 
@@ -435,3 +441,62 @@ The typer is unchanged until that is decided.
 | no measurement for it, values for others | 25 |
 | no measurement for it, others all bound | 2 (counted in b1) |
 | no on-axis measurement | 92 |
+
+---
+
+## 15. Per-axis, per-database coverage (`src/validate/coverage_table.py`)
+
+Every count in the paper depends on what each database is able to say on each axis. A source that records a label but no measurement cannot contradict a measurement on the same footing. A source that cannot express a negative can only ever be the positive side. This table would have surfaced the cytotoxicity gap and the dbAMP hemolysis question at Phase 1. Counts are entries (records).
+
+| Source (entries) | Axis | Organism/cell-level measurement | Label only | Carries a negative | Format can express a negative | In ref-2 conflict table | Provenance |
+|---|---|---|---|---|---|---|---|
+| DRAMP primary (11,763) | antibacterial | 2,670 | 8,313 | 513 | yes: rare Activity negation; bounds in Target_Organism | yes, **as a label** (evidence not ingested) | curated label; re-published literature values; assignment rule undocumented (§11) |
+| | hemolytic | 2,219 | — | 1,503 | yes | yes | curated free text re-publishing literature measurements |
+| | cytotoxic | 1,562 | 89 | 731 | yes | no (deferred) | curated free text; Activity terms are labels |
+| DBAASP (25,069) | antibacterial | 22,140 | — | 9,975 | yes | yes | curated measurement rows from literature |
+| | hemolytic | 12,445 | — | 4,279 | yes | yes | curated measurement rows |
+| | cytotoxic | 4,772 | — | ~800 (`>X` doses) | yes | no (non-erythrocyte rows not ingested) | curated measurement rows |
+| dbAMP (35,600) | antibacterial | 12,853 | 4,311 FASTA-labelled with no measured bacterial target; 1,668 organism listed with no value | 5,056 | Targets bounds only; FASTA labels positive-only | yes | FASTA labels + Targets values; 99.1% of values on DBAASP-shared sequences mirrored verbatim (**re-published**) |
+| | hemolytic | 0 on the hemolytic axis; Targets holds 20 erythrocyte values on 8 entries, **misfiled as antibacterial** (§16) | **98** FASTA labels | 0 | **no** (labels are positive-only) | yes: 8 Type U cells | undetermined (§16) |
+| | cytotoxic | 0 ingested; Targets holds values on 308 entries (non-cancer mammalian cells) and 1,530 (cancer lines) | 128 toxicity-category labels | 0 | no field | ingested as labels, emits 0 cells | toxicity category, not an endpoint (§16) |
+
+**dbAMP is mostly label-only.** Only 13,586 of 35,600 cached entries (38%) carry any measured target value. 17,816 (50%) carry any Targets text, close to the paper's 18,408 AMP–target interactions; the rest carry an activity label and nothing else. This is load-bearing for category (c) in §14: a dbAMP label meeting a DBAASP measurement is usually a label with no evidence of its own, not a disagreement between measurements. The cached file holds 35,600 entries against the paper's 35,518, from the 06/2024 release.
+
+---
+
+## 16. dbAMP toxicity assertions: provenance, and the cytotoxic axis
+
+**What the pipeline ingests.** dbAMP's bulk download carries toxicity only as activity-FASTA membership:
+- `dbAMP_Hemolytic.fasta` (98 entries) is ingested as hemolytic;
+- `dbAMP_Cytotoxin.fasta` (115) and `dbAMP_Cytolytic.fasta` (14), 128 distinct entries, are ingested as "cytotoxic".
+
+Membership is a positive-only label: no organism, no cell type, no value, no negative. The bulk `pepinfo` table has no hemolysis, cytotoxicity or toxicity column at all (`dbAMP_ID, Name, Source, Tax, Uniprot, PDB, Targets, Seq`).
+
+**What dbAMP documents.** The dbAMP 3.0 descriptor (Yao et al., *Nucleic Acids Res* 2025, 53:D364, PMID 39540425):
+- describes **HemoFinder** as a machine-learning tool for *predicting* hemolytic activity and half-life, trained on an external set of 1,359 high- and 1,198 low-hemolytic peptides;
+- reports **no count of curated experimental hemolytic annotations**;
+- lists "toxic peptides" at **0.33%** of entries (≈117 of 35,518). That is close to the 115-entry Cytotoxin file, so the two plausibly correspond.
+
+**What the cached records show.**
+- *The card flag carries no provenance information.* Each web card has an "Experimental Evidence" field that the bulk download omits. It was read from every toxicity entry's card (224 distinct entries, `data/raw/dbamp/toxicity_cards.json`, fetched at one request per 400 ms on 2026-10-31). It was also read from a seeded control of 20 entries carrying measured MICs (seed 20261031) and from 3 entries with experimental PDB structures. Every card reads **NO**, including all 20 MIC-measured controls.
+- *The 98 hemolytic labels carry no measurement.* In the bulk data, none of the 98 `Hemolytic`-labelled records has a measured erythrocyte row. On the cards, `Hemolytic` appears only in the activity list. The one partial exception is dbAMP_15883, whose Targets reads `RBCs Source of Human (Hemolytic activity expressed as the initial rate (A/t, min-1) i.e. at above 100)`: a descriptive kinetic statement with no endpoint value. 18 toxicity cards match a potency pattern:
+  - 3 Cytotoxin entries, the staphylococcal hemolysins dbAMP_22977–22979, give HD50s against the red cells of five species;
+  - 10 give LC50s against *T. cruzi*, *E. coli* or cancer lines, not hemolysis;
+  - 4 read "HC50 is present" with no value;
+  - 1 is dbAMP_15883.
+- *dbAMP does hold some measured hemolysis, inside Targets, and ref-2 misfiles it.* dbAMP writes erythrocyte targets as `RBCs Source of Human (HD50 =3.32±0.12mM)`. The mammalian-cell pattern in `axes.py` matches `\brbc\b`, which the plural `RBCs` fails, so ref-2 files these rows under the default axis, **antibacterial**. Unlike DBAASP's path, dbAMP's path applies no bacterial-measure filter. There are 30 such segments (20 carrying a value) on 8 entries. They create 30 antibacterial assertions (15 measured positive, 13 listings, 2 negative) and **0** conflict cells. An earlier statement in this file that Targets holds no erythrocyte value was wrong; it relied on the same classifier.
+
+**Conclusion on provenance: undetermined, and not demonstrably measured.** The data cannot show the 98 hemolytic labels to be HemoFinder output. Nor can it show them to rest on a measurement: no value, no organism and no informative experimental flag exist for any of them. A label that cannot be traced to a measurement, contradicting a measurement, is not a cross-database label conflict. The same category error was ruled out for definitional vs extraction disagreement and for label granularity.
+
+**Conflict cells they support (ref-2).** The 98 hemolytic labels support **8 cells, all Type U**: 7 dbAMP(+) vs DBAASP(−) and 1 dbAMP(+) vs DRAMP(−). All 8 rest on label-only entries. They support no Type A or B.
+
+| dbAMP hemolytic assertion, by provenance | Entries | Conflict cells (ref-2) |
+|---|---|---|
+| FASTA label, no measurement in the record, flag NO | 98 | 8 (Type U) |
+| FASTA label backed by a measured erythrocyte row in the same record | 0 | 0 |
+| measured erythrocyte rows in Targets, misfiled as antibacterial | 8 entries, 30 segments | 0 |
+| HemoFinder predictions | none in the bulk data | 0 | The 128 "cytotoxic" labels support **0 cells**, because no other source emits a cytotoxic assertion in ref-2.
+
+**Ruling.** All dbAMP toxicity memberships are removed from the conflict table at ref-3. The effect on ref-2 counts is Type U 1,654 → 1,646 (hemolytic U 178 → 170); Type A and B are unchanged. ref-2 is frozen, so its tables still contain the 8 cells; this is stated wherever ref-2's U is quoted.
+
+**The cytotoxic axis is a two-database axis: DRAMP + DBAASP.** dbAMP has no cytotoxicity field. Its Cytotoxin and Cytolytic categories classify a peptide as toxic; they are not measured cytotoxicity endpoints, and they are removed at ref-3. dbAMP's Targets column does incidentally hold mammalian-cell values: 308 entries against non-cancer cells (e.g. `RAW 264.7 (10% Killing=128µM)`) and 1,530 against cancer lines. They sit in an unstructured column mixed with misfiled organisms, and they are not ingested. So "two-database" describes this study's ingestion, not an absence of any such data in dbAMP. In ref-2 the cytotoxic axis emits no conflicts at all: DRAMP's cytotoxic assertions are deferred, and DBAASP's non-erythrocyte rows are not ingested.

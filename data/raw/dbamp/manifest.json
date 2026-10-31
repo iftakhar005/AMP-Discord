@@ -131,12 +131,22 @@
         "__MACOSX/dbAMP2024/._dbAMP3_pepinfo.xlsx"
       ],
       "zip_uncompressed_bytes": 5284408
+    },
+    "toxicity_cards.json": {
+      "bytes": 17128,
+      "downloaded_at": "2026-10-31",
+      "kind": "json",
+      "role": "provenance_check",
+      "sha256": "d28cc6163f53209185db2906d33e191b091fcb389e0e906c84c5136dbc744faa",
+      "source_version": "web cards, ycclab.cuhk.edu.cn/dbAMP (live 2026-10-31)",
+      "url": "https://ycclab.cuhk.edu.cn/dbAMP/information.php?db=<id>",
+      "note": "Experimental Evidence field for the 224 toxicity-FASTA entries, a 20-entry MIC control (seed 20261031) and 3 PDB entries; sequential fetch, one request per 400 ms"
     }
   },
   "meta": {
     "base_url": "https://ycclab.cuhk.edu.cn/dbAMP",
     "homepage": "https://ycclab.cuhk.edu.cn/dbAMP/",
-    "licence": "see site LICENSE \u2014 to be confirmed before redistribution",
+    "licence": "see site LICENSE — to be confirmed before redistribution",
     "source": "dbAMP",
     "version_declared": "3.0 (release 06/2024)",
     "written_at": "2026-08-16T07:25:52+00:00"
