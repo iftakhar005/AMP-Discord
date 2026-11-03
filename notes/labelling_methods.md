@@ -254,7 +254,7 @@ No composed figure is quoted until then.
 - **One auditor.** There is no inter-human agreement figure.
 - **ref-2 token handling is wrong in identifiable places** (§7, §7b, §7c). The ref-2 headline of 861 is therefore not the reported figure. The corrected figure waits on the flip validation.
 - **dbAMP Targets granularity.** A segment such as `Gram-positive bacteria: A (MIC…), B (MIC…)` is parsed as one assertion carrying only its first measurement. Not yet measured.
-- **The fungus-as-bacterium organism misfiling** (2.94% of rows) is unfixed. The genus table is deferred until after scoring.
+- **The organism classifier was unvalidated in ref-2** (§17). An exhaustive audit against NCBI Taxonomy and Cellosaurus found fungi, viruses, nematodes, oomycetes, archaea, erythrocytes and assay prose filed as bacteria by default, and bacteria filed as virus or mammalian cells. ref-2 figures stand as published under ref-2. The fixed map changes Type A by +2 (861 → 863), withdraws the bare-term intra-record rate, and is applied at ref-3.
 
 ---
 
@@ -304,7 +304,7 @@ ref-3 must land before submission.
 |---|---|---|---|---|---|
 | general, antifungal | 1,852 | 937 | **49** | 2.6% | **5.2%** |
 | general, antibacterial, explicit term | 4,238 | 2,407 | **73** | 1.7% | **3.0%** |
-| general, antibacterial, bare `Antimicrobial` | 6,675 | 235 | **57** | 0.9% | **24.3%** |
+| general, antibacterial, bare `Antimicrobial` | 6,675 | ~~235~~ **8** | ~~57~~ **0** | — | **withdrawn (§17)** |
 | clinical, antibacterial | 48 | 6 | 1 | 2.1% | — |
 | clinical, antifungal | 9 | 0 | 0 | — | — |
 
@@ -325,7 +325,9 @@ For a third of the antifungal contradictions, the cross-database conflict alread
 
 *The assignment rule is undocumented.* Neither the DRAMP 3.0 descriptor (Shi et al., *Nucleic Acids Res* 2022, 50:D488, PMID 34390348) nor DRAMP 4.0 (Ma et al., *Nucleic Acids Res* 2025, 53:D403, PMID 39526377) states a rule for assigning the Activity field. Both describe the database as manually annotated. Neither says anything about organism classes that were tested and found inactive. The absence of a published assignment rule for the field that drives every downstream label is itself reportable.
 
-*Our inference, not DRAMP's documented practice.* The all-bound rate on measured claims is highest where the claim is least specific: 24.3% for bare `Antimicrobial`, 5.2% antifungal, 3.0% explicit antibacterial. From those rates and their ordering we infer that the Activity field may record what was *tested* rather than what was *found*, e.g. a fungal breadth check tagged `Antifungal` after finding nothing. That is an inference from our counts; DRAMP does not say it.
+*Our inference, not DRAMP's documented practice.* The all-bound rate on measured claims is 5.2% for antifungal and 3.0% for explicit antibacterial. From those rates we infer that the Activity field may record what was *tested* rather than what was *found*, e.g. a fungal breadth check tagged `Antifungal` after finding nothing. That is an inference from our counts; DRAMP does not say it.
+
+> **Withdrawn (2026-11-03):** a bare-`Antimicrobial` rate of 24.3% (57 of 235) and the "least specific claim, least supported" ordering it gave. Every one of the 57 "bacterial" measurements was an antiviral assay written as prose: HIV-1 integrase ("Inhibition of 3′-processing catalyzed by integrase") and hepatitis-B antigen assays. The ref-2 classifier defaulted these to bacteria. Under the fixed map, only 8 bare-term records carry a bacterial measurement, and none is all-bound (§17).
 
 *Two citable supports.*
 - DRAMP 3.0 states that its new entries include "some peptides with insignificant antimicrobial activity" (Results, *New entries*). Inactive peptides are admitted by design.
@@ -339,7 +341,7 @@ For a third of the antifungal contradictions, the cross-database conflict alread
 |---|---|---|
 | general, antifungal | 7/49 (14.3%) | 143/937 (15.3%) |
 | general, antibacterial, explicit | 2/73 (2.7%) | 286/2,407 (11.9%) |
-| general, bare `Antimicrobial` | 0/57 | 13/235 (5.5%) |
+| general, bare `Antimicrobial` | withdrawn, artefact (§17) | — |
 
 Most contradicted records cite a single reference whose own data shows no activity. The merge policy is a documented cause; it is not the observed one. **DRAMP33019 is not covered by it either.** That record has one reference (PMID 20708052), and the duplicated IC50 recurs in all 8 such records from that same paper, so it is a within-paper transcription pattern, not a merge.
 
@@ -521,7 +523,93 @@ Membership is a positive-only label: no organism, no cell type, no value, no neg
 
 ## 17. Figures through the organism / cell-type classifier: recomputed under the fixed map
 
-**Pending.** The exhaustive audit and the candidate ref-3 map are built (`classifier_audit.py`, `taxonomy_reference.py`, `organism_map.py`). The Cellosaurus stage of the reference was still running on 2026-11-03. `recompute_orgmap.py` re-derives every figure in this file that passes through the classifier, including the cytotoxic axis's zero-conflict result, and fills this section; see `progress.md`.
+**The audit: exhaustive, not sampled.** Every distinct target string the pipeline classifies was enumerated with the ref-2 verdict and the rule that produced it (`classifier_audit.py`, `outputs/tables/classifier_audit_strings.csv`):
+
+| Source | Distinct strings |
+|---|---|
+| DBAASP activity species | 8,240 |
+| DBAASP cells | 232 |
+| dbAMP Targets segments | 51,578 |
+| DRAMP Target_Organism entries | 4,760 |
+
+**The structural flaw.** ref-2's `target_axis()` never identifies a bacterium. "Antibacterial" is the default fall-through for anything no fungal, viral, parasitic or mammalian pattern matched: 6,504 DBAASP strings and 40,070 dbAMP segments reach it that way.
+
+**Independent reference.** Each string was resolved against NCBI Taxonomy and, for cell lines, Cellosaurus (`taxonomy_reference.py`; cached; no project pattern used):
+- genera directly;
+- abbreviated binomials expanded through the corpus's dominant full form (≥ 90%);
+- homonym genera at the binomial;
+- unresolved strings by core name;
+- cell lines by exact identifier.
+
+**Misfiles found** (occurrence-weighted, ref-2 verdict vs reference):
+- *Fungi as bacteria:* DBAASP 2,634 occurrences (*Botrytis*, *Alternaria*, *Rhizoctonia*, *Colletotrichum*, *Pichia*…) and dbAMP 2,234, including abbreviated `C. albicans`.
+- *Viruses as bacteria:* MERS-CoV, HCoV-229E/OC43/NL63, H1N1, H7, DENV-1–4, FIV, SIV, vaccinia.
+- *Bacteria as virus:* *Haemophilus influenzae* (151), which matches `influenza`.
+- *Microbes as mammalian cells:* *Aeromonas* **vero**nii and *Kluyveromyces* (klu-y-**vero**-myces); the `vero` pattern has no word boundary.
+- *Erythrocytes as bacteria:* dbAMP `RBCs Source of …`; the plural fails `\brbc\b` (§16).
+- *Others as bacteria:* nematodes (*Haemonchus*, *Trichostrongylus*), insects (*Galleria*, *Acheta*), oomycetes (*Phytophthora*, *Pythium*), protists (*Trichomonas*, *Eimeria*) and archaea (*Haloferax*, *Sulfolobus*).
+- *Antiviral assay prose as bacteria:* "inhibition of strand transfer catalyzed by integrase".
+
+DBAASP's 232 cell strings were read in full: the erythrocyte selection is correct (25/25, no misses).
+
+**The fixed map (ref-3 candidate, `src/conflict/organism_map.py` + `data/reference/organism_map_table.json`).** It replaces the whole function rather than patching instances. In order:
+1. erythrocyte, plural included;
+2. a "virus" word;
+3. the NCBI/Cellosaurus table: 1,009 keys; 18 homonym genera resolved at the binomial or, failing that, to their single microbial kingdom; 1,492 abbreviation expansions; 40 misspelt genera, each reviewed;
+4. 28 listed acronyms;
+5. a host-species prefix or cell word;
+6. the section header only if the organism itself did not resolve;
+7. otherwise **unknown**. Antibacterial now requires a positive match.
+
+Taxonomy outranks DRAMP's headers. DRAMP files `C. albicans` and `HeLa cells` under "Gram-positive bacteria:", and that is a curation finding, not a classification to inherit.
+
+**Agreement of the fixed map with the reference:**
+
+| Source | Agree (occurrences) | Disagree |
+|---|---|---|
+| DBAASP | 180,555 | 0 |
+| dbAMP | 97,020 | 285 |
+| DRAMP | 19,542 | 14 |
+
+The remaining disagreements are reference-side errors: the reference's own header strip split `E. coli O157:H7` at the colon, and "human parainfluenza virus" keys on *Homo*. Three map misses remain, `[ Refer Pubmed ID …: Mycoplasma pneumoniae ]`. Residual `unknown`: DBAASP 57, dbAMP 1,190, DRAMP 1,330 occurrences, mostly assay prose and non-organism notes.
+
+**Every figure in this file that passes through the classifier, recomputed** (`recompute_orgmap.py`; each producer run in a fresh process; ref-2 tables untouched; token fixes NOT applied, so this isolates the map):
+
+| Figure | ref-2 | Fixed map |
+|---|---|---|
+| Type A / B / U contradictions | 861 / 596 / 1,654 | **863 / 598 / 1,672** |
+| Type A / B / U sequences | 745 / 576 / 1,499 | 751 / 579 / 1,514 |
+| Sequences in ≥ 2 sources | 16,011 | 15,981 |
+| Type A rate | 4.653% | 4.699% |
+| Type A DRAMP(+) vs DBAASP(−) | 654 | 657 |
+| Type A same-paper | 488 | 490 |
+| dbAMP self-contradiction sequences | 1,720 | **1,749** |
+| Strict reading: Type A / Type B sequences | 856 / 297 | 862 / 301 |
+| Kinds (a) / (b) / (b1) / (c) / (u) | 326 / 292 / 94 / 234 / 9 | 326 / 293 / 95 / 235 / 9 |
+| Hard-case-only DRAMP(+) cells | 2 | 3 |
+| Intra-record antifungal all-bound / measured | 49 / 937 | 49 / 934 |
+| Intra-record explicit antibacterial all-bound | 73 | 73 |
+| Intra-record bare-term all-bound | 57 | **0** (artefact; §11) |
+| Type A own-evidence contradicted, antifungal / antibacterial | 41 / 53 | 42 / 53 |
+| Coverage: DRAMP / DBAASP / dbAMP antibacterial measured entries | 2,670 / 22,140 / 12,853 | **2,421** / 21,605 / 12,502 |
+| Coverage: dbAMP antibacterial label-only | 4,311 | 4,395 |
+| dbAMP non-cancer / cancer-line mammalian values | 308 / 1,530 | **385** / 1,534 |
+| dbAMP hemolytic Type U cells | 8 | 8 |
+| dbAMP bound gap: Type A with bounds read | 867 | 868 |
+| Misspellings corrected: Type A | 863 | 865 |
+| Hard-case populations S1 / S2 / S3 / S4 | 13 / 41 / 135 / 249 | 13 / 41 / 135 / 249 |
+| Cytotoxic-axis conflict cells | 0 | 0 |
+
+**What moves, and why.**
+- *The headline is robust to the classifier:* Type A goes 861 → 863. Misfiled targets mostly moved assertions between axes that do not conflict, or out of every axis.
+- *Not robust:* any figure that counted "bacterial measurements" by the default:
+  - DRAMP antibacterial measured entries (−249, chiefly antiviral assay prose);
+  - the bare-term intra-record rate (57 → 0);
+  - the dbAMP non-cancer mammalian count (+77, cell strings now recognised).
+- *The cytotoxic axis's zero-conflict result is unchanged.* It rests on ingestion (no cytotoxic assertion is emitted), not on the classifier.
+- *The DBAASP genus leak* reported earlier as "4,714 rows, 2.94%" is superseded by this audit's occurrence-weighted figures (fungi as bacteria: DBAASP 2,672 rows) and by the fixed map.
+
+These are the ref-3 candidate figures for the classifier alone. ref-3 composes them with the admitted token fixes (§7c) and the dbAMP toxicity removal (§16).
 
 ---
 

@@ -162,6 +162,14 @@ def patch() -> None:
         importlib.import_module(name).target_axis = organism_map.target_axis
 
 
+def run_one(modname: str) -> None:
+    """Run one producer under the candidate map, output redirected."""
+    patch()
+    mod = importlib.import_module(modname)
+    mod.OUT = OUT
+    mod.main()
+
+
 def main() -> None:
     strings = string_table()
     print("=" * 78)
@@ -172,13 +180,17 @@ def main() -> None:
     print(f"  unknown occurrences by source: {strings['unknown_occurrences']}")
     print(f"  candidate vs reference: {strings['candidate_vs_reference_occurrences']}")
 
-    patch()
+    # Each producer runs in a FRESH process. In one process they leak state:
+    # bare_antimicrobial_sensitivity leaves the bare-term rule switched off,
+    # which silently put every later producer on the strict reading.
+    import subprocess
+    import sys
     OUT.mkdir(parents=True, exist_ok=True)
     for modname, _ in PRODUCERS:
-        mod = importlib.import_module(modname)
-        mod.OUT = OUT
-        print(f"\n  running {modname} ...", flush=True)
-        mod.main()
+        print(f"\n  running {modname} (isolated) ...", flush=True)
+        subprocess.run([sys.executable, "-c",
+                        f"from src.validate.recompute_orgmap import run_one; run_one({modname!r})"],
+                       check=True, stdout=subprocess.DEVNULL)
 
     # Hard-case stratum populations (S3, S4 depend on the evidence kingdom).
     from .hard_case_sheet import load_primary, strata_for

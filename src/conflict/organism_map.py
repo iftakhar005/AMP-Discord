@@ -67,23 +67,48 @@ def _core(text: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
+# Host-species prefixes of cell and tissue strings ("Human keratinocytes",
+# "Murine macrophages"). Mammals -> mammalian; birds and fish -> other.
+MAMMAL_PREFIX = re.compile(
+    r"^(?:human|murine|mouse|mice|rat|hamster|porcine|pig|swine|bovine|calf|canine|dog|"
+    r"monkey|primate|rabbit|sheep|ovine|equine|horse|feline|cat|goat|caprine|guinea pig)\b",
+    re.I)
+NONMAMMAL_PREFIX = re.compile(r"^(?:chicken|avian|duck|fish|zebrafish|trout|salmon|frog)\b", re.I)
+CELL_WORD = re.compile(
+    r"\bcells?\b|cell line|fibroblast|keratinocyte|macrophage|lymphocyte|monocyte|"
+    r"hepatocyte|neutrophil|leukocyte|splenocyte|carcinoma|leuka?emia|lymphoma|melanoma|"
+    r"sarcoma|tumou?r", re.I)
+MICROBIAL = ("antibacterial", "antifungal", "antiviral", "antiparasitic")
+
+
+def _header_split(s: str) -> tuple[str, str]:
+    """A "Header: rest" prefix counts as a header ONLY if it matches the header
+    vocabulary. "Escherichia coli O157:H7" and "ΔmutS::kan" are not headers."""
+    m = _HDR.match(s)
+    if m and any(pat.search(m.group(1)) for pat, _ in HEADER_RULES):
+        return m.group(1), m.group(2)
+    return "", s
+
+
 def classify(text: str | None, header: str = "") -> tuple[str, str]:
     """(axis, rule) for one target string. axis is one of antibacterial,
-    antifungal, antiviral, antiparasitic, mammalian, other, unknown."""
+    antifungal, antiviral, antiparasitic, mammalian, other, unknown.
+
+    Order: erythrocyte; virus word; TAXONOMY (genus, homonym binomial,
+    abbreviation, token, core name, cell line); homonym genus with a single
+    microbial kingdom; misspelt genus; listed acronym; host-species prefix or
+    cell word; the section HEADER only if the organism itself did not resolve;
+    otherwise unknown. Taxonomy wins over the header: DRAMP files C. albicans
+    and HeLa cells under "Gram-positive bacteria:", and those are curation
+    findings, not classifications to inherit.
+    """
     s = str(text or "")
     if not s.strip():
         return "unknown", "empty"
-    m = _HDR.match(s)
-    if not header and m:
-        header, s = m.group(1), m.group(2)
-    for pat, axis in HEADER_RULES:
-        if header and pat.search(header):
-            return axis, f"header:{header.strip()[:30]}"
+    h2, s = _header_split(s)
+    header = header or h2
     if ERYTHROCYTE.search(s):
         return "mammalian", "erythrocyte"
-    # A name that says "virus" is a virus whatever its first word is:
-    # "Human immunodeficiency virus" keys on genus Homo, "Herpes simplex virus"
-    # on the animal genus Herpes. Bacteriophages are not on the antiviral axis.
     if VIRUS_WORD.search(s) and not re.search(r"phage", s, re.I):
         return "antiviral", "virus_word"
     t = table()
@@ -109,11 +134,22 @@ def classify(text: str | None, header: str = "") -> tuple[str, str]:
     for k in cands:
         if k in keys:
             return keys[k], k.split("|", 1)[0]
+    if mg and mg.group(1) in t.get("homonym_axes", {}):
+        micro = [a for a in t["homonym_axes"][mg.group(1)] if a in MICROBIAL]
+        if len(micro) == 1:
+            return micro[0], "homonym_single_microbial_kingdom"
     if mg and mg.group(1) in t["fuzzy_genera"]:
         return t["fuzzy_genera"][mg.group(1)], "fuzzy_genus"
     for acro, axis in t["acronyms"].items():
         if re.match(rf"^{re.escape(acro)}\b", c, re.I):
             return axis, f"acronym:{acro}"
+    if NONMAMMAL_PREFIX.match(c):
+        return "other", "nonmammal_host_prefix"
+    if MAMMAL_PREFIX.match(c) or CELL_WORD.search(c):
+        return "mammalian", "host_prefix_or_cell_word"
+    for pat, axis in HEADER_RULES:
+        if header and pat.search(header):
+            return axis, f"header_fallback:{header.strip()[:30]}"
     return "unknown", "unresolved"
 
 

@@ -86,13 +86,14 @@ def main() -> None:
         return sorted({axis_of_lineage(taxa[t]["lineage"], taxa[t]["name"], cell)
                        for t in ids if t in taxa})
 
-    keys, homonym_genera = {}, set()
+    keys, homonym_genera, homonym_axes = {}, set(), {}
     for k, ids in cache["search"].items():
         ax = axes_of(ids)
         if len(ax) == 1:
             keys[k] = ax[0]
         elif len(ax) > 1 and k.startswith("genus|"):
             homonym_genera.add(k.split("|", 1)[1])
+            homonym_axes[k.split("|", 1)[1]] = ax
     for tok, ids in cello.items():
         ax = axes_of(ids, cell=True)
         if len(ax) == 1:
@@ -131,6 +132,7 @@ def main() -> None:
     out = {"built_from": ["NCBI Taxonomy (E-utilities)", "Cellosaurus"],
            "keys": dict(sorted(keys.items())),
            "homonym_genera": sorted(homonym_genera),
+           "homonym_axes": dict(sorted(homonym_axes.items())),
            "expansions": dict(sorted(expansions.items())),
            "fuzzy_genera": dict(sorted(fuzzy.items())),
            "fuzzy_genera_matched_to": {w: difflib.get_close_matches(w, pool, n=1, cutoff=0.88)[0]

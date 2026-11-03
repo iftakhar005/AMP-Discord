@@ -34,8 +34,11 @@ Resume from here. Reference configuration: `amp-discord-ref-2` (tag `config/ref-
   - DRAMP organism reference file: not on the public pages, unresolved. Methods §18–21 written.
 - Unresolved: the bioRxiv standardisation paper's citation (study lead to supply); per-record attribution of the 43 web-vs-bulk differences; why DRAMP's log records 140 updated general entries while 1,097 were added.
 
+- Reference pass complete: residual homonyms DBAASP 72 / dbAMP 582 / DRAMP 162; unresolved 392 / 4,454 / 1,278 distinct strings (`classifier_audit_reference.csv`).
+- Candidate map built: `data/reference/organism_map_table.json`, with 1,009 keys, 18 homonym genera resolved at binomial level, 1,492 abbreviation expansions, 40 fuzzy genera (all reviewed correct) and 28 acronyms.
+
 ### Running
-- Reference pass, Cellosaurus stage (background, resumed after an exit-4 kill; the NCBI parts are fully cached). Cache: `data/raw/cellosaurus/cache.json`. Re-run `python -m src.validate.taxonomy_reference` to resume.
+- `python -m src.validate.recompute_orgmap` (background) → `outputs/tables/ref3_orgmap/` (`figures.json`, `strings.csv`, and one table per producer).
 
 ### Next
 1. When pass 2 finishes: `python -m src.validate.build_organism_map`, then `python -m src.validate.recompute_orgmap`.
