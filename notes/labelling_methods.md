@@ -245,7 +245,8 @@ No composed figure is quoted until then.
 - **Clipped fields exist in the sources** (§12): 5 DRAMP and 2 dbAMP evidence fields end inside a measurement.
 - **Type A is not one kind of disagreement** (§14). Only 326 of 861 are evidence vs evidence. A further 200 arise from the typer attributing DRAMP's record-level label to organisms DRAMP itself records as inactive; how to report them is open.
 - **DRAMP's Activity assignment rule is undocumented** (§11). The mechanism stated here is our inference from the all-bound rates.
-- **dbAMP's 98 hemolytic labels have undetermined provenance** (§16). They support 8 Type U cells in ref-2 and are removed at ref-3.
+- **dbAMP's 98 hemolytic labels have undetermined provenance** (§16). None traces to a measurement, and the card flag is uninformative. They support 8 Type U cells in ref-2 and are removed at ref-3 (Type U 1,654 → 1,646).
+- **Unused dbAMP mammalian-cell values** (§16): 308 non-cancer and 1,530 cancer-line entries in Targets (ref-2 classifier counts) are not ingested. Ingesting them would make the cytotoxic axis three-database; that is the stated extension.
 - **The cytotoxic axis is DRAMP + DBAASP** (§16). dbAMP has no cytotoxicity field, and its mammalian-cell values inside Targets are not ingested.
 - **Coverage differs by source and axis** (§15). Only 38% of dbAMP entries carry any measured target value; every count should be read against §15.
 - **The hemolytic and cytotoxic bounds are 0.886, from n = 30.** That rules out a large shared blind spot, not a small one. The hemolytic figure is contingent on DRAMP33019 (§6).
@@ -448,9 +449,11 @@ The typer is unchanged until that is decided.
 
 Every count in the paper depends on what each database is able to say on each axis. A source that records a label but no measurement cannot contradict a measurement on the same footing. A source that cannot express a negative can only ever be the positive side. This table would have surfaced the cytotoxicity gap and the dbAMP hemolysis question at Phase 1. Counts are entries (records).
 
+Snapshots: DRAMP Phase 1 2026-08-16 (re-pull 2026-11-03, §18); DBAASP v4.1.2 live pull 2026-08-27; dbAMP 3.0 built 2024-09-02, retrieved 2026-08-16.
+
 | Source (entries) | Axis | Organism/cell-level measurement | Label only | Carries a negative | Format can express a negative | In ref-2 conflict table | Provenance |
 |---|---|---|---|---|---|---|---|
-| DRAMP primary (11,763) | antibacterial | 2,670 | 8,313 | 513 | yes: rare Activity negation; bounds in Target_Organism | yes, **as a label** (evidence not ingested) | curated label; re-published literature values; assignment rule undocumented (§11) |
+| DRAMP primary (11,763) | antibacterial | 2,670 | 8,313 | 513 | yes: rare Activity negation; bounds in Target_Organism | yes, in two roles (see below) | curated label; re-published literature values; assignment rule undocumented (§11) |
 | | hemolytic | 2,219 | — | 1,503 | yes | yes | curated free text re-publishing literature measurements |
 | | cytotoxic | 1,562 | 89 | 731 | yes | no (deferred) | curated free text; Activity terms are labels |
 | DBAASP (25,069) | antibacterial | 22,140 | — | 9,975 | yes | yes | curated measurement rows from literature |
@@ -460,7 +463,20 @@ Every count in the paper depends on what each database is able to say on each ax
 | | hemolytic | 0 on the hemolytic axis; Targets holds 20 erythrocyte values on 8 entries, **misfiled as antibacterial** (§16) | **98** FASTA labels | 0 | **no** (labels are positive-only) | yes: 8 Type U cells | undetermined (§16) |
 | | cytotoxic | 0 ingested; Targets holds values on 308 entries (non-cancer mammalian cells) and 1,530 (cancer lines) | 128 toxicity-category labels | 0 | no field | ingested as labels, emits 0 cells | toxicity category, not an endpoint (§16) |
 
-**dbAMP is mostly label-only.** Only 13,586 of 35,600 cached entries (38%) carry any measured target value. 17,816 (50%) carry any Targets text, close to the paper's 18,408 AMP–target interactions; the rest carry an activity label and nothing else. This is load-bearing for category (c) in §14: a dbAMP label meeting a DBAASP measurement is usually a label with no evidence of its own, not a disagreement between measurements. The cached file holds 35,600 entries against the paper's 35,518, from the 06/2024 release.
+**DRAMP antibacterial plays two roles.** The *axis-level* assertion, that the record claims antibacterial activity, comes from the Activity label. The *organism-level* measurements are read separately from Target_Organism, by `dramp_evidence.py`, and they decide what kind of contradiction a cell is (§14). DRAMP's measurements are used. In 282 of the 326 category (a) cells, DRAMP is the measured positive side.
+
+**Reconciliation of §14, exact:**
+- DRAMP(+) cells: 702 − 94 (b1) − 200 (b2) − 117 (c, DRAMP) − 9 (u) = **282** in (a).
+- The rest of (a): 326 − 282 = **44** = 21 dbAMP(+) + 23 DBAASP(+).
+- Non-DRAMP Type A: 861 − 702 = **159** = 136 dbAMP(+) + 23 DBAASP(+).
+- dbAMP(+) splits as 21 (a) + 115 (c) = 136, so 159 − 115 = 44 = the non-DRAMP part of (a).
+- Every term is a count from `outputs/tables/headline_by_kind.json`.
+
+**dbAMP is mostly label-only.** Only 13,586 of 35,600 cached entries (38%) carry any measured target value. 17,816 (50%) carry any Targets text, close to the paper's 18,408 AMP–target interactions; the rest carry an activity label and nothing else. This is load-bearing for category (c) in §14: a dbAMP label meeting a DBAASP measurement is usually a label with no evidence of its own, not a disagreement between measurements. **The 35,600 vs 35,518 discrepancy, resolved.**
+- *Release and date.* The cached file is `download/3.0/dbAMP2024.zip`, downloaded 2026-08-16. Its zip members and the xlsx's internal created/modified timestamps all date it to **2024-09-02**. That is after the paper's "as of June 2024" count and before the paper was published (indexed 2024-11-16).
+- *What the 82 are.* The curated series is exactly the paper's 35,518: IDs `dbAMP_00001`–`dbAMP_35518`, with no gaps. The other 82 rows are a separate `dbAMP_G0001`–`dbAMP_G0082` series, named "Designed AMP No. N", 81 of them with Source "Newly-designed". Each shares only a number with a curated entry, never the ID string or the sequence.
+- *What they carry.* Their Targets are bare `Escherichia coli` listings with no value. They appear in no activity FASTA, none of their sequences occurs in DRAMP or DBAASP, and they produce **0** conflicts. `dbAMP3.fasta` holds 35,599 records; `dbAMP_G0082` is absent from it.
+- *At ref-3* the G-series is excluded as designed, not curated. Coverage counts then use 35,518 entries; no conflict count moves.
 
 ---
 
@@ -478,7 +494,7 @@ Membership is a positive-only label: no organism, no cell type, no value, no neg
 - lists "toxic peptides" at **0.33%** of entries (≈117 of 35,518). That is close to the 115-entry Cytotoxin file, so the two plausibly correspond.
 
 **What the cached records show.**
-- *The card flag carries no provenance information.* Each web card has an "Experimental Evidence" field that the bulk download omits. It was read from every toxicity entry's card (224 distinct entries, `data/raw/dbamp/toxicity_cards.json`, fetched at one request per 400 ms on 2026-10-31). It was also read from a seeded control of 20 entries carrying measured MICs (seed 20261031) and from 3 entries with experimental PDB structures. Every card reads **NO**, including all 20 MIC-measured controls.
+- *The card flag carries no provenance information.* Each web card has an "Experimental Evidence" field that the bulk download omits. It was read from every toxicity entry's card (224 distinct entries, `data/raw/dbamp/toxicity_cards.json`, fetched at one request per 400 ms on 2026-10-31). It was also read from a seeded control of 20 entries carrying measured MICs (seed 20261031) and from 3 entries with experimental PDB structures. Every card reads **NO**, including all 20 MIC-measured controls. **That is the basis of the ruling, and the reasoning is this.** An entry whose Targets field carries a measured MIC is, by any reading, experimental. A field that reads NO on all 20 such entries is not reporting the absence of experimental evidence; it does not discriminate at all. So the field is *uninformative*, not *negative*. Its NO on the hemolytic entries says nothing either way, and provenance has to rest on the record contents instead: none of the 98 hemolytic records holds a measurement.
 - *The 98 hemolytic labels carry no measurement.* In the bulk data, none of the 98 `Hemolytic`-labelled records has a measured erythrocyte row. On the cards, `Hemolytic` appears only in the activity list. The one partial exception is dbAMP_15883, whose Targets reads `RBCs Source of Human (Hemolytic activity expressed as the initial rate (A/t, min-1) i.e. at above 100)`: a descriptive kinetic statement with no endpoint value. 18 toxicity cards match a potency pattern:
   - 3 Cytotoxin entries, the staphylococcal hemolysins dbAMP_22977–22979, give HD50s against the red cells of five species;
   - 10 give LC50s against *T. cruzi*, *E. coli* or cancer lines, not hemolysis;
@@ -499,4 +515,111 @@ Membership is a positive-only label: no organism, no cell type, no value, no neg
 
 **Ruling.** All dbAMP toxicity memberships are removed from the conflict table at ref-3. The effect on ref-2 counts is Type U 1,654 → 1,646 (hemolytic U 178 → 170); Type A and B are unchanged. ref-2 is frozen, so its tables still contain the 8 cells; this is stated wherever ref-2's U is quoted.
 
-**The cytotoxic axis is a two-database axis: DRAMP + DBAASP.** dbAMP has no cytotoxicity field. Its Cytotoxin and Cytolytic categories classify a peptide as toxic; they are not measured cytotoxicity endpoints, and they are removed at ref-3. dbAMP's Targets column does incidentally hold mammalian-cell values: 308 entries against non-cancer cells (e.g. `RAW 264.7 (10% Killing=128µM)`) and 1,530 against cancer lines. They sit in an unstructured column mixed with misfiled organisms, and they are not ingested. So "two-database" describes this study's ingestion, not an absence of any such data in dbAMP. In ref-2 the cytotoxic axis emits no conflicts at all: DRAMP's cytotoxic assertions are deferred, and DBAASP's non-erythrocyte rows are not ingested.
+**The cytotoxic axis is a two-database axis: DRAMP + DBAASP.** dbAMP has no cytotoxicity field. Its Cytotoxin and Cytolytic categories classify a peptide as toxic; they are not measured cytotoxicity endpoints, and they are removed at ref-3. dbAMP's Targets column does incidentally hold mammalian-cell values: 308 entries against non-cancer cells (e.g. `RAW 264.7 (10% Killing=128µM)`) and 1,530 against cancer lines (ref-2 classifier counts; recomputed under the fixed map in §17). They are **not ingested, and that is a limitation, not a scoping choice to defend**: ingesting them would make the cytotoxic axis three-database. That is the stated extension. In ref-2 the cytotoxic axis emits no conflicts at all: DRAMP's cytotoxic assertions are deferred, and DBAASP's non-erythrocyte rows are not ingested.
+
+---
+
+## 17. Figures through the organism / cell-type classifier: recomputed under the fixed map
+
+**Pending.** The exhaustive audit and the candidate ref-3 map are built (`classifier_audit.py`, `taxonomy_reference.py`, `organism_map.py`). The Cellosaurus stage of the reference was still running on 2026-11-03. `recompute_orgmap.py` re-derives every figure in this file that passes through the classifier, including the cytotoxic axis's zero-conflict result, and fills this section; see `progress.md`.
+
+---
+
+## 18. Source snapshots, the DRAMP re-pull, and DRAMP 5.0
+
+**Snapshot dates (every figure in this file names its snapshot):**
+
+| Source | Release | Built / retrieved | Records |
+|---|---|---|---|
+| DBAASP | v4.1.2 (site asset version) | live pull completed 2026-08-27; **no historical snapshot exists** | 25,069 |
+| dbAMP | 3.0 | file built **2024-09-02**, retrieved 2026-08-16; the current release (there is no dbAMP 4.0) | 35,518 curated + 82 designed |
+| DRAMP, Phase 1 | 5.0 (homepage) | retrieved **2026-08-16** | general 11,687 / patent 18,715 / clinical 96 |
+| DRAMP, re-pull | 5.0 | retrieved **2026-11-03** 10:59 UTC (`data/raw/dramp_snapshots/2026-11-03/`) | general **12,784** / patent 18,715 / clinical 96 |
+
+All ref-2 figures use the Phase 1 DRAMP cache. Both DRAMP snapshots are kept.
+
+**Withdrawn framing.** No conflict is reported as a "propagation failure". Establishing that dbAMP failed to adopt a DBAASP correction would need DBAASP's 2024 state, and DBAASP was only ever pulled live. dbAMP is not behind: its 2024-09-02 build is its current release. §19 replaces that framing with a measurable partition.
+
+**The DRAMP re-pull, diffed against Phase 1** (`dramp_snapshot_diff.py`, `dramp_snapshot_conflicts.py`):
+- *General:* +1,097 IDs and 0 removed. Columns are unchanged except that `half_life` was dropped; there is no new structured-activity column. Fields changed on shared IDs: Target_Organism 422, Hemolytic_activity 48, Activity 42 (plus non-evidence fields).
+- *Patent:* 18,715 records, the same IDs; only Abstract (56) and Also_Publication_As (47) changed. *Clinical:* byte-identical.
+- *Conflict table, ref-2 typer unchanged, only DRAMP's directory swapped:*
+
+| | Phase 1 | Re-pull | Added | Removed | Changed kind |
+|---|---|---|---|---|---|
+| Type A | 861 | **860** | 0 | 1 | 0 |
+| Type B | 596 | **642** | 46 | 0 | 0 |
+| Type U | 1,654 | **1,676** | 23 | 1 | 0 |
+
+45 of the 46 new Type B cells are DRAMP(+) vs DBAASP(−) antibacterial. The 1,097 new records add no Type A contradiction.
+- *Unexplained:* DRAMP's update log records "updated 140 general data" (2026-10-19) between the two snapshots. 1,097 IDs were added. The log does not account for the rest; **unresolved**.
+
+**DRAMP 5.0.** Ma T, Huang Y, Liu H, *et al.* DRAMP 5.0: an update integrating sequence and structure in a novel FASTS format for AI-driven design of antimicrobial peptides. *Nucleic Acids Res*, advance article 2026-10-15, doi:10.1093/nar/gkag989, PMID 42876369.
+- *Verified by this study:* the abstract (via Europe PMC) gives 32,296 entries, 2,036 newly added. Our re-pull reproduces the general / patent / clinical counts exactly: 12,784 / 18,715 / 96. Patent entries are 18,715 / 32,296 = 57.9% of the stated total.
+- *Not verified by this study.* The full text is subscription-only and the publisher page is behind a bot check, which the pipeline does not pass. The following are recorded from the study lead's reading of the full text:
+  - updates approximately every 2–3 months;
+  - the original text-based activity annotations were parsed into structured records split by target-organism category;
+  - target-organism classification uses an externally maintained reference file covering bacteria, fungi and other microorganisms, extended during curation;
+  - no documentation of how original MIC units were converted to µM;
+  - no evaluation of patent-entry quality;
+  - Figure 1, a cross-database overlap analysis retrieved 26 August 2026: sequence-level only, excluding sequences over 100 residues and predicted AMPs.
+
+**Limitations of DRAMP's documentation, as they bear on this study:**
+- *The Activity-field assignment rule is undocumented across DRAMP 3.0, 4.0 and 5.0.* 3.0 and 4.0 are verified here from their full texts (§11); 5.0 is per the study lead's reading. That span is reportable: the field that drives every downstream DRAMP label has no published rule across three releases.
+- *Unit conversion is undocumented.* How original MIC units were converted to µM is not documented in 5.0 (study lead's reading). This bears on our threshold comparisons across µg/ml and µM sources: the 4 µM / 4 µg/ml negative floor is applied per unit, never by conversion.
+- *Patent quality is not evaluated* despite patents being about 58% of entries. That supports this study's separate patent stratum (primary = general + clinical).
+- *Sequence overlap is not label agreement.* DRAMP 5.0's Figure 1 compares databases at sequence level, excluding long and predicted peptides. This study compares *labels on shared sequences*: two databases can hold the same sequence and still disagree about what it does, which a sequence-overlap analysis cannot show. The bioRxiv standardisation paper is cited alongside it (reference to be supplied by the study lead; **unresolved**).
+
+---
+
+## 19. Timing, measured: does the evidence predate the oldest snapshot? (`evidence_dating.py`)
+
+Every PMID on either side of a contradiction is dated from NCBI PubMed (esummary pubdate), one authority for all three sources. The cut-off is the oldest snapshot, dbAMP's 2024-09-02 build. A contradiction is *pre-snapshot* if every PMID on both sides was published before 2024-09.
+- *Type A* is dated by the PMIDs of the matched positive/negative pair.
+- *Types B and U* carry no per-pair provenance in the typer, so the union of each side's assertion PMIDs is used; this is the looser measure.
+- A side without a PMID (dbAMP assertions carry none in the bulk data) is *undatable*.
+
+| ref-2, Phase 1 DRAMP | Pre-snapshot | Post-snapshot | Undatable |
+|---|---|---|---|
+| Type A | **644** | **0** | 217 |
+| Type B (looser) | 531 | 1 | 64 |
+| Type U (looser) | 376 | 0 | 1,278 |
+
+**Every datable Type A contradiction, all 644, rests on evidence published before the oldest snapshot. None post-dates it.** These are immune to the snapshot-age objection: the evidence on both sides was available to every source for years. The 217 undatable are the same 217 Type A cells recorded earlier as having at least one uncited side (`typed_conflicts.json`, `provenance_type_a`), reached independently. On the re-pulled DRAMP the figures are 644 / 0 / 216.
+
+---
+
+## 20. The (b2) cells and DRAMP's structured records — reported before any ruling
+
+**Which format the parser consumes.** The bulk `general_amps.xlsx` `Activity` and `Target_Organism` free text, the same columns in both snapshots.
+
+**Where the structured records are.** DRAMP's update log, 2026-02-28: "The Target Organism section has been redesigned from a text-based format to a structured table format". That is the **web record**. The bulk xlsx still ships the text. The per-activity downloads added 2026-04-08 (e.g. `Antibacterial_amps.xlsx`, 28,702 rows) carry `DRAMP_ID, Sequence, Name, Source, Activity, Pubmed_ID, Dataset, Length` and nothing organism-level. **No per-organism active/inactive label is published anywhere.** The web table is organism | measurement, the same content as the text.
+
+**Web table vs our parse, every record behind a (b2) cell** (191 records, 1,375 web rows, fetched politely; `b2_web_check.py`):
+- *148 / 191 identical* as multisets of (organism, value-or-bound).
+- *43 differ, with errors on both sides.* DRAMP's own text-to-table conversion merges organisms into one row (DRAMP01257: one row reads "*Enterococcus faecalis* (MIC>19 µM);Gram-negative bacteria: *Pseudomonas aeruginosa*" with *P. aeruginosa*'s MIC). Our parser takes a strain token (`C623`, DRAMP02357) and a header fragment (DRAMP02086) as organisms.
+- Per-record attribution of the 43 is **unresolved**.
+
+**What DRAMP's own data says about each (b2) cell** (`b2_resolution.py`). The Activity list does carry one structured level, the Gram class (`Anti-Gram+`, `Anti-Gram-`), and Target_Organism groups organisms under Gram headers.
+
+| (b2), 200 cells | Count | Reading |
+|---|---|---|
+| Gram-class claim supported elsewhere | **128** | The record names the matched organism's Gram class, and another organism in that class has a value. The class claim is satisfied. DRAMP's own measurement for the matched organism is a bound, *agreeing* with the other database. Resolvable from DRAMP's own data: there is no DRAMP organism-level claim of activity against this organism. |
+| Gram-class claim contradicted | **38** | The record claims `Anti-Gram+`/`-` and **every** DRAMP measurement in that class is a bound. A class-level intra-record contradiction, the same mechanism as (b1) one level down (e.g. DRAMP00336: `Anti-Gram+`, every Gram-positive MIC >80 µM). Not an artefact. |
+| no class named | **34** | An axis-level label only (`Antibacterial`, or antifungal). Resolvable as for the 128. |
+
+**Proposed, not implemented.** The b2 removal is not implemented. The proposal is:
+- *resolve* the 162 cells (128 + 34) from DRAMP's own per-organism measurement, rather than delete them as a granularity artefact;
+- *reclassify* the 38 as class-level label-vs-own-evidence contradictions alongside (b1).
+
+This awaits the study lead's ruling.
+
+---
+
+## 21. DRAMP's organism reference file — not obtainable from DRAMP's public pages
+
+The study lead's reading of DRAMP 5.0 is that target-organism classification uses an externally maintained reference file. It is not linked from DRAMP's Downloads page (checked 2026-11-03: datasets, FASTS, activity and subclass files, software links), and not mentioned on its Help, Readme or Update pages. The paper's full text, which might name it, is not accessible to the pipeline (§18). **Unresolved.** If the file is obtained, it is compared against the NCBI-built map for DRAMP's own strings: agreements validate the map, and disagreements are findings about DRAMP's classification.
+
+Either way:
+- the NCBI/Cellosaurus resolution is kept for DBAASP and dbAMP;
+- the default inversion is kept: antibacterial requires a positive match, and everything unmatched goes to `unknown`, not to antibacterial.

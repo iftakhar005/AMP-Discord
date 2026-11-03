@@ -1,0 +1,47 @@
+# progress.md — AMP-Discord
+
+Resume from here. Reference configuration: `amp-discord-ref-2` (tag `config/ref-2`, frozen). Methods record: `notes/labelling_methods.md`. Dead ends: `dead_ends.md`.
+
+## Current task (started 2026-11-03): exhaustive organism / cell-type classifier audit
+
+**Why:** four unvalidated patterns were found one at a time: `MIC=>` bounds, the error-bar-before-`%` read, the DBAASP non-bacterial genus leak (4,714 rows), and `\brbc\b` vs `RBCs`. The classifier is a pure function of the target string, so every distinct string gets a verdict in a reviewable table, with no sampling. The whole map is fixed at ref-3, not patched instance by instance.
+
+**Baseline (ref-2, before any change; source `outputs/tables/*.json` at commit a385af4):**
+- Type A 861 / B 596 / U 1,654 contradictions (`typed_conflicts.json`)
+- Type A by kind: (a) 326, (b1) 94, (b2) 200, (c) 232, (u) 9 (`headline_by_kind.json`)
+- dbAMP self-contradiction 1,720 sequences (`dbamp_self_contradiction.json`)
+- dbAMP mammalian Targets values: 308 non-cancer + 1,530 cancer-line entries (`coverage_table.json`)
+- dbAMP erythrocyte rows misfiled as antibacterial: 30 segments / 8 entries with a value (`dbamp_toxicity_provenance.json`)
+- cytotoxic axis: 0 conflict cells
+
+### Done
+- dbAMP cache discrepancy resolved: 35,600 rows = 35,518 curated (IDs 1–35,518, no gaps) + 82 `dbAMP_G` "Newly-designed" rows. The file was built 2024-09-02 (zip member and xlsx timestamps): after the paper's June 2024 snapshot, before publication. The G rows are bare E. coli listings with 0 overlap with DRAMP/DBAASP and 0 conflicts. `dbAMP3.fasta` holds 35,599 records; `dbAMP_G0082` is absent from it.
+
+- Methods-note edits applied (uncommitted): DRAMP antibacterial two roles; §14 reconciliation, verified term by term against `headline_by_kind.json`; Experimental Evidence reasoning; 1,838 as a limitation; cache resolution.
+- Step 1 done: `src/validate/classifier_audit.py` → `outputs/tables/classifier_audit_strings.csv`. Distinct strings: DBAASP species 8,240, DBAASP cells 232, dbAMP segments 51,578, DRAMP entries 4,760. "antibacterial" is never positively identified: 6,504 DBAASP and 40,070 dbAMP strings reach it only by the default fall-through.
+- DBAASP cell strings (232) reviewed in full: erythrocyte selection is correct (25/25, no misses).
+- Reference pass 1 done: `src/validate/taxonomy_reference.py` (NCBI) → `classifier_audit_reference.csv`. Disagreements found: fungi→antibacterial (DBAASP 2,634 occurrences, dbAMP 2,234 incl. "C. albicans"), viruses→antibacterial (MERS-CoV, HCoV, H1N1, DENV), Haemophilus→antiviral ("influenza"), Aeromonas veronii and Kluyveromyces→mammalian ("vero" lacks a word boundary), nematodes/insects/oomycetes/archaea→antibacterial.
+- Candidate map written: `src/conflict/organism_map.py` (not imported by ref-2) and `src/validate/build_organism_map.py` → `data/reference/organism_map_table.json`.
+- Recompute module written: `src/validate/recompute_orgmap.py` → `outputs/tables/ref3_orgmap/` (ref-2 tables are not touched).
+
+- 2026-11-03 instruction round (DRAMP snapshot, b2, timing, DRAMP 5.0). Done:
+  - DRAMP re-pulled → `data/raw/dramp_snapshots/2026-11-03/` (10:59 UTC). General 12,784 / patent 18,715 / clinical 96. Phase 1 cache kept.
+  - Record diff: general +1,097 IDs, 0 removed (`outputs/tables/dramp_snapshot_diff.json`).
+  - Conflict diff: A 861→860, B 596→642, U 1,654→1,676 (`dramp_snapshot_conflicts.json`).
+  - Evidence dating: Type A 644 pre-2024-09 / 0 post / 217 undatable (`evidence_dating.json`; re-pull `evidence_dating_2026-11-03.json`).
+  - b2: 128 Gram-class claim supported, 38 contradicted, 34 no class named (`b2_resolution.json`). Ruling NOT implemented; awaits the study lead.
+  - Web tables vs bulk parse for all 191 b2 records: 148 identical, 43 differ, with errors on both sides (`b2_web_check.json`).
+  - DRAMP organism reference file: not on the public pages, unresolved. Methods §18–21 written.
+- Unresolved: the bioRxiv standardisation paper's citation (study lead to supply); per-record attribution of the 43 web-vs-bulk differences; why DRAMP's log records 140 updated general entries while 1,097 were added.
+
+### Running
+- Reference pass, Cellosaurus stage (background, resumed after an exit-4 kill; the NCBI parts are fully cached). Cache: `data/raw/cellosaurus/cache.json`. Re-run `python -m src.validate.taxonomy_reference` to resume.
+
+### Next
+1. When pass 2 finishes: `python -m src.validate.build_organism_map`, then `python -m src.validate.recompute_orgmap`.
+2. Review candidate verdict changes and the residual `unknown` table; re-audit until no unexplained disagreement remains.
+3. Methods §17: every classifier-dependent figure, ref-2 vs candidate.
+4. Commit (as the user only).
+
+### Blocked
+- (none)
