@@ -1,0 +1,70 @@
+{
+  "provenance": {
+    "generated_at": "2026-11-03T11:15:10+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "57789f6b92291a8695cf6f59816c9ace4ed4b71b",
+    "git_describe": "config/ref-2-20-g57789f6",
+    "git_branch": "main",
+    "git_dirty": false
+  },
+  "cutoff": "published before 2024-09 (dbAMP build 2024-09-02, the oldest snapshot)",
+  "dramp_snapshot": "phase1-2026-08-16",
+  "dating_authority": "NCBI PubMed esummary pubdate",
+  "type_a_basis": "PMIDs of the matched positive/negative pair",
+  "type_b_u_basis": "union of PMIDs over each side's assertions (looser)",
+  "by_kind": {
+    "U_undetermined": {
+      "undatable": 1278,
+      "pre_snapshot": 376
+    },
+    "A_same_organism": {
+      "pre_snapshot": 644,
+      "undatable": 217
+    },
+    "B_different_organism": {
+      "pre_snapshot": 531,
+      "undatable": 64,
+      "post_snapshot": 1
+    }
+  },
+  "by_kind_partition_pair": {
+    "U_undetermined|undatable": {
+      "dbamp(+) vs dbaasp(-)": 1025,
+      "dramp(+) vs dbaasp(-)": 128,
+      "dbaasp(+) vs dramp(-)": 63,
+      "dramp(+) vs dbamp(-)": 39,
+      "dbamp(+) vs dramp(-)": 7,
+      "dbaasp(+) vs dbamp(-)": 16
+    },
+    "A_same_organism|pre_snapshot": {
+      "dramp(+) vs dbaasp(-)": 644
+    },
+    "B_different_organism|pre_snapshot": {
+      "dramp(+) vs dbaasp(-)": 531
+    },
+    "B_different_organism|undatable": {
+      "dbamp(+) vs dbaasp(-)": 27,
+      "dramp(+) vs dbamp(-)": 19,
+      "dbaasp(+) vs dbamp(-)": 15,
+      "dramp(+) vs dbaasp(-)": 3
+    },
+    "A_same_organism|undatable": {
+      "dramp(+) vs dbamp(-)": 48,
+      "dramp(+) vs dbaasp(-)": 10,
+      "dbamp(+) vs dbaasp(-)": 136,
+      "dbaasp(+) vs dbamp(-)": 23
+    },
+    "U_undetermined|pre_snapshot": {
+      "dramp(+) vs dbaasp(-)": 376
+    },
+    "B_different_organism|post_snapshot": {
+      "dramp(+) vs dbaasp(-)": 1
+    }
+  },
+  "pmids_dated": 1647
+}

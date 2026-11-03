@@ -1,0 +1,342 @@
+{
+  "provenance": {
+    "generated_at": "2026-11-03T11:16:16+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "57789f6b92291a8695cf6f59816c9ace4ed4b71b",
+    "git_describe": "config/ref-2-20-g57789f6",
+    "git_branch": "main",
+    "git_dirty": false
+  },
+  "b2_cells": 200,
+  "by_class": {
+    "class_claim_contradicted": 38,
+    "class_not_named": 34,
+    "class_claim_supported": 128
+  },
+  "examples": {
+    "class_claim_contradicted": [
+      {
+        "dramp_ids": [
+          "DRAMP00336"
+        ],
+        "axis": "antibacterial",
+        "organism": "staphylococcus aureus",
+        "negative_db": "dbaasp"
+      },
+      {
+        "dramp_ids": [
+          "DRAMP00337"
+        ],
+        "axis": "antibacterial",
+        "organism": "staphylococcus aureus",
+        "negative_db": "dbaasp"
+      },
+      {
+        "dramp_ids": [
+          "DRAMP00338"
+        ],
+        "axis": "antibacterial",
+        "organism": "staphylococcus aureus",
+        "negative_db": "dbaasp"
+      },
+      {
+        "dramp_ids": [
+          "DRAMP01189"
+        ],
+        "axis": "antibacterial",
+        "organism": "staphylococcus aureus",
+        "negative_db": "dbaasp"
+      },
+      {
+        "dramp_ids": [
+          "DRAMP01194"
+        ],
+        "axis": "antibacterial",
+        "organism": "staphylococcus aureus",
+        "negative_db": "dbaasp"
+      }
+    ],
+    "class_not_named": [
+      {
+        "dramp_ids": [
+          "DRAMP00437"
+        ],
+        "axis": "antifungal",
+        "organism": "fusarium oxysporum",
+        "negative_db": "dbaasp"
+      },
+      {
+        "dramp_ids": [
+          "DRAMP01018"
+        ],
+        "axis": "antifungal",
+        "organism": "candida albicans",
+        "negative_db": "dbaasp"
+      },
+      {
+        "dramp_ids": [
+          "DRAMP01627"
+        ],
+        "axis": "antifungal",
+        "organism": "aspergillus niger",
+        "negative_db": "dbaasp"
+      },
+      {
+        "dramp_ids": [
+          "DRAMP01768"
+        ],
+        "axis": "antibacterial",
+        "organism": "escherichia coli",
+        "negative_db": "dbaasp"
+      },
+      {
+        "dramp_ids": [
+          "DRAMP02293"
+        ],
+        "axis": "antifungal",
+        "organism": "saccharomyces cerevisiae",
+        "negative_db": "dbaasp"
+      }
+    ],
+    "class_claim_supported": [
+      {
+        "dramp_ids": [
+          "DRAMP00774"
+        ],
+        "axis": "antibacterial",
+        "organism": "staphylococcus epidermidis",
+        "negative_db": "dbaasp"
+      },
+      {
+        "dramp_ids": [
+          "DRAMP01195"
+        ],
+        "axis": "antibacterial",
+        "organism": "escherichia coli",
+        "negative_db": "dbaasp"
+      },
+      {
+        "dramp_ids": [
+          "DRAMP01200"
+        ],
+        "axis": "antibacterial",
+        "organism": "escherichia coli",
+        "negative_db": "dbaasp"
+      },
+      {
+        "dramp_ids": [
+          "DRAMP01249"
+        ],
+        "axis": "antibacterial",
+        "organism": "proteus mirabilis",
+        "negative_db": "dbaasp"
+      },
+      {
+        "dramp_ids": [
+          "DRAMP01257"
+        ],
+        "axis": "antibacterial",
+        "organism": "enterococcus faecalis",
+        "negative_db": "dbaasp"
+      }
+    ]
+  },
+  "dramp_ids_for_web_check": [
+    "DRAMP00336",
+    "DRAMP00337",
+    "DRAMP00338",
+    "DRAMP00387",
+    "DRAMP00419",
+    "DRAMP00437",
+    "DRAMP00746",
+    "DRAMP00774",
+    "DRAMP01018",
+    "DRAMP01189",
+    "DRAMP01194",
+    "DRAMP01195",
+    "DRAMP01200",
+    "DRAMP01244",
+    "DRAMP01245",
+    "DRAMP01249",
+    "DRAMP01257",
+    "DRAMP01259",
+    "DRAMP01371",
+    "DRAMP01391",
+    "DRAMP01444",
+    "DRAMP01445",
+    "DRAMP01520",
+    "DRAMP01627",
+    "DRAMP01755",
+    "DRAMP01764",
+    "DRAMP01765",
+    "DRAMP01766",
+    "DRAMP01768",
+    "DRAMP01815",
+    "DRAMP01817",
+    "DRAMP01840",
+    "DRAMP01909",
+    "DRAMP01910",
+    "DRAMP01911",
+    "DRAMP01922",
+    "DRAMP01950",
+    "DRAMP01957",
+    "DRAMP02032",
+    "DRAMP02033",
+    "DRAMP02034",
+    "DRAMP02035",
+    "DRAMP02084",
+    "DRAMP02086",
+    "DRAMP02131",
+    "DRAMP02133",
+    "DRAMP02219",
+    "DRAMP02242",
+    "DRAMP02252",
+    "DRAMP02293",
+    "DRAMP02300",
+    "DRAMP02318",
+    "DRAMP02320",
+    "DRAMP02321",
+    "DRAMP02331",
+    "DRAMP02337",
+    "DRAMP02354",
+    "DRAMP02357",
+    "DRAMP02358",
+    "DRAMP02366",
+    "DRAMP02368",
+    "DRAMP02376",
+    "DRAMP02377",
+    "DRAMP02378",
+    "DRAMP02446",
+    "DRAMP02574",
+    "DRAMP02591",
+    "DRAMP02774",
+    "DRAMP02779",
+    "DRAMP02813",
+    "DRAMP02931",
+    "DRAMP02932",
+    "DRAMP03039",
+    "DRAMP03041",
+    "DRAMP03075",
+    "DRAMP03095",
+    "DRAMP03104",
+    "DRAMP03116",
+    "DRAMP03186",
+    "DRAMP03226",
+    "DRAMP03230",
+    "DRAMP03231",
+    "DRAMP03232",
+    "DRAMP03236",
+    "DRAMP03320",
+    "DRAMP03406",
+    "DRAMP03471",
+    "DRAMP03507",
+    "DRAMP03512",
+    "DRAMP03702",
+    "DRAMP03723",
+    "DRAMP03748",
+    "DRAMP03753",
+    "DRAMP03754",
+    "DRAMP03825",
+    "DRAMP03925",
+    "DRAMP03947",
+    "DRAMP03948",
+    "DRAMP03999",
+    "DRAMP04024",
+    "DRAMP04048",
+    "DRAMP04050",
+    "DRAMP04051",
+    "DRAMP04052",
+    "DRAMP04053",
+    "DRAMP04065",
+    "DRAMP04068",
+    "DRAMP04075",
+    "DRAMP04079",
+    "DRAMP04080",
+    "DRAMP04081",
+    "DRAMP04279",
+    "DRAMP04372",
+    "DRAMP04373",
+    "DRAMP04390",
+    "DRAMP04663",
+    "DRAMP18497",
+    "DRAMP18499",
+    "DRAMP18500",
+    "DRAMP18501",
+    "DRAMP18502",
+    "DRAMP18503",
+    "DRAMP20766",
+    "DRAMP20910",
+    "DRAMP20912",
+    "DRAMP20913",
+    "DRAMP20914",
+    "DRAMP20915",
+    "DRAMP20916",
+    "DRAMP20918",
+    "DRAMP20920",
+    "DRAMP20922",
+    "DRAMP20923",
+    "DRAMP20924",
+    "DRAMP20926",
+    "DRAMP20927",
+    "DRAMP20928",
+    "DRAMP20929",
+    "DRAMP21005",
+    "DRAMP21006",
+    "DRAMP21052",
+    "DRAMP21069",
+    "DRAMP21070",
+    "DRAMP21073",
+    "DRAMP21074",
+    "DRAMP21076",
+    "DRAMP21077",
+    "DRAMP21079",
+    "DRAMP21080",
+    "DRAMP21089",
+    "DRAMP21092",
+    "DRAMP21101",
+    "DRAMP21102",
+    "DRAMP21103",
+    "DRAMP21113",
+    "DRAMP21115",
+    "DRAMP21155",
+    "DRAMP21158",
+    "DRAMP21179",
+    "DRAMP21182",
+    "DRAMP21222",
+    "DRAMP21241",
+    "DRAMP21251",
+    "DRAMP21252",
+    "DRAMP21261",
+    "DRAMP21310",
+    "DRAMP21328",
+    "DRAMP21334",
+    "DRAMP21362",
+    "DRAMP21390",
+    "DRAMP21407",
+    "DRAMP21410",
+    "DRAMP21414",
+    "DRAMP21416",
+    "DRAMP21627",
+    "DRAMP21643",
+    "DRAMP21646",
+    "DRAMP21647",
+    "DRAMP21648",
+    "DRAMP29029",
+    "DRAMP29084",
+    "DRAMP29085",
+    "DRAMP29095",
+    "DRAMP29102",
+    "DRAMP29121",
+    "DRAMP29141",
+    "DRAMP38962",
+    "DRAMP38963",
+    "DRAMP38993",
+    "DRAMP39072",
+    "DRAMP39073"
+  ]
+}

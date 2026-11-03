@@ -1,0 +1,179 @@
+{
+  "provenance": {
+    "generated_at": "2026-11-03T11:13:39+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "57789f6b92291a8695cf6f59816c9ace4ed4b71b",
+    "git_describe": "config/ref-2-20-g57789f6",
+    "git_branch": "main",
+    "git_dirty": false
+  },
+  "phase1": "data/raw/dramp/ (2026-08-16)",
+  "snapshot": "data/raw/dramp_snapshots/2026-11-03/",
+  "files": {
+    "general_amps.xlsx": {
+      "records_phase1": 11686,
+      "records_snapshot": 12783,
+      "columns_added": [],
+      "columns_removed": [
+        "half_life"
+      ],
+      "ids_added": 1097,
+      "ids_removed": 0,
+      "ids_added_range": [
+        "DRAMP29953",
+        "DRAMP35883"
+      ],
+      "ids_removed_list": [],
+      "fields_changed_on_shared_ids": {
+        "Other_Modifications": 5248,
+        "PDB_ID": 2666,
+        "Swiss_Prot_Entry": 1132,
+        "Target_Organism": 422,
+        "Gene": 142,
+        "Title": 109,
+        "Author": 93,
+        "Family": 74,
+        "Reference": 73,
+        "Hemolytic_activity": 48,
+        "Activity": 42,
+        "Source": 37,
+        "Pubmed_ID": 36,
+        "Cytotoxicity": 34,
+        "Protein_existence": 32,
+        "C-terminal_Modification": 25,
+        "Binding_Traget": 24,
+        "N-terminal_Modification": 18,
+        "Structure": 11,
+        "Sequence": 3,
+        "Name": 2,
+        "Sequence_Length": 2,
+        "Linear/Cyclic/Branched": 2,
+        "Comments": 1
+      },
+      "example_ids_changed": {
+        "Sequence": [
+          "DRAMP39080",
+          "DRAMP02515",
+          "DRAMP04572"
+        ],
+        "Activity": [
+          "DRAMP37530",
+          "DRAMP39080",
+          "DRAMP37437",
+          "DRAMP37616",
+          "DRAMP37436",
+          "DRAMP37516",
+          "DRAMP37438",
+          "DRAMP37613",
+          "DRAMP37538",
+          "DRAMP37541",
+          "DRAMP37500",
+          "DRAMP37502",
+          "DRAMP37435",
+          "DRAMP37558",
+          "DRAMP37625"
+        ],
+        "Target_Organism": [
+          "DRAMP37930",
+          "DRAMP37987",
+          "DRAMP39115",
+          "DRAMP37515",
+          "DRAMP37755",
+          "DRAMP37378",
+          "DRAMP37530",
+          "DRAMP37732",
+          "DRAMP37390",
+          "DRAMP38012",
+          "DRAMP39058",
+          "DRAMP39080",
+          "DRAMP37783",
+          "DRAMP37554",
+          "DRAMP37757"
+        ],
+        "Hemolytic_activity": [
+          "DRAMP39115",
+          "DRAMP39389",
+          "DRAMP39085",
+          "DRAMP39079",
+          "DRAMP39076",
+          "DRAMP39074",
+          "DRAMP39385",
+          "DRAMP39075",
+          "DRAMP39229",
+          "DRAMP39091",
+          "DRAMP39077",
+          "DRAMP39118",
+          "DRAMP39073",
+          "DRAMP39060",
+          "DRAMP39354"
+        ],
+        "Cytotoxicity": [
+          "DRAMP39115",
+          "DRAMP39058",
+          "DRAMP39079",
+          "DRAMP39074",
+          "DRAMP39385",
+          "DRAMP39075",
+          "DRAMP39229",
+          "DRAMP39091",
+          "DRAMP39077",
+          "DRAMP39118",
+          "DRAMP39073",
+          "DRAMP39056",
+          "DRAMP39354",
+          "DRAMP38986",
+          "DRAMP39384"
+        ],
+        "Pubmed_ID": [
+          "DRAMP39080",
+          "DRAMP39389",
+          "DRAMP39085",
+          "DRAMP04664",
+          "DRAMP39079",
+          "DRAMP39385",
+          "DRAMP39091",
+          "DRAMP39077",
+          "DRAMP39118",
+          "DRAMP02926",
+          "DRAMP39354",
+          "DRAMP39068",
+          "DRAMP39384",
+          "DRAMP37622",
+          "DRAMP39387"
+        ]
+      }
+    },
+    "clinical_amps.xlsx": {
+      "records_phase1": 96,
+      "records_snapshot": 96,
+      "columns_added": [],
+      "columns_removed": [],
+      "ids_added": 0,
+      "ids_removed": 0,
+      "ids_added_range": null,
+      "ids_removed_list": [],
+      "fields_changed_on_shared_ids": {},
+      "example_ids_changed": {}
+    },
+    "patent_amps.xlsx": {
+      "records_phase1": 18715,
+      "records_snapshot": 18715,
+      "columns_added": [],
+      "columns_removed": [],
+      "ids_added": 0,
+      "ids_removed": 0,
+      "ids_added_range": null,
+      "ids_removed_list": [],
+      "fields_changed_on_shared_ids": {
+        "Abstract": 56,
+        "Also_Publication_As": 47
+      },
+      "example_ids_changed": {}
+    }
+  }
+}

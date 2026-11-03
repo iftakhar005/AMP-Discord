@@ -1,0 +1,52 @@
+{
+  "provenance": {
+    "generated_at": "2026-11-03T11:14:39+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "57789f6b92291a8695cf6f59816c9ace4ed4b71b",
+    "git_describe": "config/ref-2-20-g57789f6",
+    "git_branch": "main",
+    "git_dirty": false
+  },
+  "phase1": "data/raw/dramp/ (2026-08-16)",
+  "snapshot": "data/raw/dramp_snapshots/2026-11-03/",
+  "typer": "ref-2, unchanged; only DRAMP's directory swapped",
+  "by_kind": {
+    "phase1": {
+      "U_undetermined": 1654,
+      "A_same_organism": 861,
+      "B_different_organism": 596
+    },
+    "snapshot": {
+      "U_undetermined": 1676,
+      "A_same_organism": 860,
+      "B_different_organism": 642
+    }
+  },
+  "added": {
+    "B_different_organism": 46,
+    "U_undetermined": 23
+  },
+  "removed": {
+    "A_same_organism": 1,
+    "U_undetermined": 1
+  },
+  "changed": {},
+  "added_cells": {
+    "B_different_organism|dramp(+) vs dbaasp(-)|antibacterial": 45,
+    "U_undetermined|dbaasp(+) vs dramp(-)|hemolytic": 9,
+    "U_undetermined|dramp(+) vs dbamp(-)|antibacterial": 6,
+    "U_undetermined|dramp(+) vs dbaasp(-)|antibacterial": 3,
+    "U_undetermined|dramp(+) vs dbaasp(-)|hemolytic": 4,
+    "U_undetermined|dramp(+) vs dbaasp(-)|antiviral": 1,
+    "B_different_organism|dramp(+) vs dbamp(-)|antibacterial": 1
+  },
+  "removed_cells": {
+    "A_same_organism|dramp(+) vs dbamp(-)|antibacterial": 1,
+    "U_undetermined|dbaasp(+) vs dramp(-)|hemolytic": 1
+  }
+}

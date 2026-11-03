@@ -1,0 +1,319 @@
+{
+  "provenance": {
+    "generated_at": "2026-11-03T11:16:26+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "57789f6b92291a8695cf6f59816c9ace4ed4b71b",
+    "git_describe": "config/ref-2-20-g57789f6",
+    "git_branch": "main",
+    "git_dirty": false
+  },
+  "records": 191,
+  "comparison": {
+    "phase1": {
+      "by_class": {
+        "identical": 148,
+        "bulk_only": 7,
+        "both_differ": 15,
+        "web_only": 21
+      },
+      "examples": {
+        "DRAMP00746": {
+          "web_minus_bulk": [],
+          "bulk_minus_web": [
+            [
+              "hela cells",
+              "bound"
+            ]
+          ]
+        },
+        "DRAMP01257": {
+          "web_minus_bulk": [
+            [
+              "enterococcus faecalis",
+              "value"
+            ]
+          ],
+          "bulk_minus_web": [
+            [
+              "enterococcus faecalis",
+              "bound"
+            ],
+            [
+              "pseudomonas aeruginosa",
+              "value"
+            ]
+          ]
+        },
+        "DRAMP02086": {
+          "web_minus_bulk": [
+            [
+              "candida albicans(mic=100μm).[ref.21295070]",
+              "bound"
+            ]
+          ],
+          "bulk_minus_web": [
+            [
+              "candida albicans",
+              "value"
+            ],
+            [
+              "gram-negative bacterium:",
+              "bound"
+            ]
+          ]
+        },
+        "DRAMP02320": {
+          "web_minus_bulk": [],
+          "bulk_minus_web": [
+            [
+              "bacillus subtilis",
+              "value"
+            ],
+            [
+              "staphylococcus aureus",
+              "value"
+            ]
+          ]
+        },
+        "DRAMP02321": {
+          "web_minus_bulk": [],
+          "bulk_minus_web": [
+            [
+              "bacillus subtilis",
+              "value"
+            ],
+            [
+              "staphylococcus aureus",
+              "value"
+            ]
+          ]
+        },
+        "DRAMP02354": {
+          "web_minus_bulk": [
+            [
+              "staphylococcus epidermidis",
+              "bound"
+            ],
+            [
+              "staphylococcus aureus",
+              "bound"
+            ]
+          ],
+          "bulk_minus_web": []
+        },
+        "DRAMP02357": {
+          "web_minus_bulk": [
+            [
+              "staphylococcus aureus",
+              "value"
+            ]
+          ],
+          "bulk_minus_web": [
+            [
+              "c623",
+              "value"
+            ]
+          ]
+        },
+        "DRAMP02358": {
+          "web_minus_bulk": [
+            [
+              "staphylococcus aureus",
+              "value"
+            ]
+          ],
+          "bulk_minus_web": [
+            [
+              "c623",
+              "value"
+            ]
+          ]
+        },
+        "DRAMP02366": {
+          "web_minus_bulk": [
+            [
+              "staphylococcus aureus",
+              "bound"
+            ]
+          ],
+          "bulk_minus_web": [
+            [
+              "c623",
+              "bound"
+            ]
+          ]
+        },
+        "DRAMP02368": {
+          "web_minus_bulk": [
+            [
+              "staphylococcus aureus",
+              "bound"
+            ]
+          ],
+          "bulk_minus_web": [
+            [
+              "c623",
+              "bound"
+            ]
+          ]
+        }
+      }
+    },
+    "snapshot": {
+      "by_class": {
+        "identical": 148,
+        "bulk_only": 8,
+        "both_differ": 14,
+        "web_only": 21
+      },
+      "examples": {
+        "DRAMP00746": {
+          "web_minus_bulk": [],
+          "bulk_minus_web": [
+            [
+              "hela cells",
+              "bound"
+            ]
+          ]
+        },
+        "DRAMP01257": {
+          "web_minus_bulk": [
+            [
+              "enterococcus faecalis",
+              "value"
+            ]
+          ],
+          "bulk_minus_web": [
+            [
+              "enterococcus faecalis",
+              "bound"
+            ],
+            [
+              "pseudomonas aeruginosa",
+              "value"
+            ]
+          ]
+        },
+        "DRAMP02086": {
+          "web_minus_bulk": [
+            [
+              "candida albicans(mic=100μm).[ref.21295070]",
+              "bound"
+            ]
+          ],
+          "bulk_minus_web": [
+            [
+              "candida albicans",
+              "value"
+            ],
+            [
+              "gram-negative bacterium:",
+              "bound"
+            ]
+          ]
+        },
+        "DRAMP02320": {
+          "web_minus_bulk": [],
+          "bulk_minus_web": [
+            [
+              "bacillus subtilis",
+              "value"
+            ],
+            [
+              "staphylococcus aureus",
+              "value"
+            ]
+          ]
+        },
+        "DRAMP02321": {
+          "web_minus_bulk": [],
+          "bulk_minus_web": [
+            [
+              "bacillus subtilis",
+              "value"
+            ],
+            [
+              "staphylococcus aureus",
+              "value"
+            ]
+          ]
+        },
+        "DRAMP02354": {
+          "web_minus_bulk": [
+            [
+              "staphylococcus epidermidis",
+              "bound"
+            ],
+            [
+              "staphylococcus aureus",
+              "bound"
+            ]
+          ],
+          "bulk_minus_web": []
+        },
+        "DRAMP02357": {
+          "web_minus_bulk": [
+            [
+              "staphylococcus aureus",
+              "value"
+            ]
+          ],
+          "bulk_minus_web": [
+            [
+              "c623",
+              "value"
+            ]
+          ]
+        },
+        "DRAMP02358": {
+          "web_minus_bulk": [
+            [
+              "staphylococcus aureus",
+              "value"
+            ]
+          ],
+          "bulk_minus_web": [
+            [
+              "c623",
+              "value"
+            ]
+          ]
+        },
+        "DRAMP02366": {
+          "web_minus_bulk": [
+            [
+              "staphylococcus aureus",
+              "bound"
+            ]
+          ],
+          "bulk_minus_web": [
+            [
+              "c623",
+              "bound"
+            ]
+          ]
+        },
+        "DRAMP02368": {
+          "web_minus_bulk": [
+            [
+              "staphylococcus aureus",
+              "bound"
+            ]
+          ],
+          "bulk_minus_web": [
+            [
+              "c623",
+              "bound"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "unit": "(normalised organism, measurement kind) multiset"
+}
