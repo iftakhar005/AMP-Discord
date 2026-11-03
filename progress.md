@@ -40,8 +40,10 @@ Resume from here. Reference configuration: `amp-discord-ref-2` (tag `config/ref-
 - Recompute done (commit cf0505e). The fixed map gives Type A 861→863, B 596→598, U 1,654→1,672. The bare-term intra-record 57/235 is an artefact (HIV-1 integrase prose defaulted to bacteria) and is withdrawn from §11. Fixed-map agreement with the reference: DBAASP 0 disagreements; dbAMP 285 and DRAMP 14, all reference-side except 3 occurrences. Methods §17 written.
 - Map bugs found and fixed along the way: serotype colons split as headers (`O157:H7` → `H7` → a human cell line), header-first kingdom, homonyms dropped to unknown, missing host-species prefixes. See dead_ends.md.
 
+- Classifier audit, reference and fixed-map recompute outputs committed with clean stamps (c6f7ace, generated at 74afe2c).
+
 ### Running
-- Clean-stamp regeneration of `classifier_audit*`, `classifier_audit_reference*` and `ref3_orgmap/` from commit cf0505e (background); commit the outputs when done.
+- (none)
 
 ### Next
 1. When pass 2 finishes: `python -m src.validate.build_organism_map`, then `python -m src.validate.recompute_orgmap`.
@@ -49,5 +51,9 @@ Resume from here. Reference configuration: `amp-discord-ref-2` (tag `config/ref-
 3. Methods §17: every classifier-dependent figure, ref-2 vs candidate.
 4. Commit (as the user only).
 
-### Blocked
-- (none)
+### Blocked (on the study lead)
+- b2 ruling: resolve 162, reclassify 38 (§20).
+- bioRxiv standardisation paper citation (§18).
+- Oomycete ruling: currently axis 'other'.
+- Token-fix flip validation: model-run labels for `logs/flip_validation_sheet.csv`.
+- Hard-case sheet: human labels for `logs/hard_case_sheet.csv`.
