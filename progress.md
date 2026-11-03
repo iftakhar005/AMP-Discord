@@ -37,8 +37,11 @@ Resume from here. Reference configuration: `amp-discord-ref-2` (tag `config/ref-
 - Reference pass complete: residual homonyms DBAASP 72 / dbAMP 582 / DRAMP 162; unresolved 392 / 4,454 / 1,278 distinct strings (`classifier_audit_reference.csv`).
 - Candidate map built: `data/reference/organism_map_table.json`, with 1,009 keys, 18 homonym genera resolved at binomial level, 1,492 abbreviation expansions, 40 fuzzy genera (all reviewed correct) and 28 acronyms.
 
+- Recompute done (commit cf0505e). The fixed map gives Type A 861→863, B 596→598, U 1,654→1,672. The bare-term intra-record 57/235 is an artefact (HIV-1 integrase prose defaulted to bacteria) and is withdrawn from §11. Fixed-map agreement with the reference: DBAASP 0 disagreements; dbAMP 285 and DRAMP 14, all reference-side except 3 occurrences. Methods §17 written.
+- Map bugs found and fixed along the way: serotype colons split as headers (`O157:H7` → `H7` → a human cell line), header-first kingdom, homonyms dropped to unknown, missing host-species prefixes. See dead_ends.md.
+
 ### Running
-- `python -m src.validate.recompute_orgmap` (background) → `outputs/tables/ref3_orgmap/` (`figures.json`, `strings.csv`, and one table per producer).
+- Clean-stamp regeneration of `classifier_audit*`, `classifier_audit_reference*` and `ref3_orgmap/` from commit cf0505e (background); commit the outputs when done.
 
 ### Next
 1. When pass 2 finishes: `python -m src.validate.build_organism_map`, then `python -m src.validate.recompute_orgmap`.
