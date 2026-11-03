@@ -1,0 +1,101 @@
+{
+  "provenance": {
+    "generated_at": "2026-11-03T11:47:51+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "74afe2cfdd4bdb7d5b2a25a00c500053a4c61b80",
+    "git_describe": "config/ref-2-23-g74afe2c",
+    "git_branch": "main",
+    "git_dirty": false
+  },
+  "rule": "dramp_activity_terms.bare_antimicrobial_is_antibacterial",
+  "framing": {
+    "neither_reading_is_default": true,
+    "broad": "what happens when practitioners pool these databases as the field actually does",
+    "strict": "did DRAMP assert antibacterial activity",
+    "note": "the strict reading is narrower, not truer; Type B is the figure sensitive to the choice and it is a claim about pooled datasets"
+  },
+  "bare_term_records": {
+    "dramp_sequences_with_bare_term_only": 6233,
+    "sampled_type_a_examples_affected": "2/12"
+  },
+  "broad_reading_true": {
+    "rule_enabled": true,
+    "sequences_in_2plus_sources": 15981,
+    "by_kind": {
+      "U_undetermined": 1672,
+      "A_same_organism": 863,
+      "B_different_organism": 598
+    },
+    "distinct_sequences_by_kind": {
+      "U_undetermined": 1514,
+      "A_same_organism": 751,
+      "B_different_organism": 579
+    },
+    "rates_pct_of_shared": {
+      "A_same_organism": 4.699330454915212,
+      "B_different_organism": 3.62305237469495,
+      "U_undetermined": 9.473750078217885
+    },
+    "type_a_total": 863,
+    "type_a_by_pair": {
+      "dramp(+) vs dbaasp(-)": 657,
+      "dbamp(+) vs dbaasp(-)": 142,
+      "dramp(+) vs dbamp(-)": 42,
+      "dbaasp(+) vs dbamp(-)": 22
+    },
+    "type_a_same_paper": 490,
+    "type_a_both_cited": 647,
+    "type_a_by_activity": {
+      "antibacterial": 605,
+      "antifungal": 190,
+      "antiviral": 53,
+      "antiparasitic": 15
+    }
+  },
+  "strict_reading_false": {
+    "rule_enabled": false,
+    "sequences_in_2plus_sources": 15663,
+    "by_kind": {
+      "U_undetermined": 1472,
+      "A_same_organism": 862,
+      "B_different_organism": 314
+    },
+    "distinct_sequences_by_kind": {
+      "U_undetermined": 1326,
+      "A_same_organism": 750,
+      "B_different_organism": 301
+    },
+    "rates_pct_of_shared": {
+      "A_same_organism": 4.788354721317755,
+      "B_different_organism": 1.921726361488859,
+      "U_undetermined": 8.465811147289791
+    },
+    "type_a_total": 862,
+    "type_a_by_pair": {
+      "dramp(+) vs dbaasp(-)": 656,
+      "dbamp(+) vs dbaasp(-)": 142,
+      "dramp(+) vs dbamp(-)": 42,
+      "dbaasp(+) vs dbamp(-)": 22
+    },
+    "type_a_same_paper": 489,
+    "type_a_both_cited": 646,
+    "type_a_by_activity": {
+      "antibacterial": 604,
+      "antifungal": 190,
+      "antiviral": 53,
+      "antiparasitic": 15
+    }
+  },
+  "asked_cell": {
+    "broad": 657,
+    "strict": 656,
+    "dependent_on_bare_term": 1,
+    "pct_of_cell": 0.15220700152207
+  },
+  "config_on_disk_unchanged": true
+}

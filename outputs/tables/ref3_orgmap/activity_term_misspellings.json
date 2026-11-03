@@ -1,0 +1,440 @@
+{
+  "provenance": {
+    "generated_at": "2026-11-03T11:52:11+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "74afe2cfdd4bdb7d5b2a25a00c500053a4c61b80",
+    "git_describe": "config/ref-2-23-g74afe2c",
+    "git_branch": "main",
+    "git_dirty": false
+  },
+  "question": "does the parser miss misspelled DRAMP activity terms, and does it matter",
+  "distinct_from": "the bare-Antimicrobial definitional question",
+  "reviewed_misspellings": {
+    "antimrobial": "antimicrobial",
+    "anitibacterial": "antibacterial",
+    "antbacterial": "antibacterial",
+    "antubacterial": "antibacterial",
+    "anitigram": "anti-gram",
+    "anitifungal": "antifungal",
+    "antifunga": "antifungal",
+    "not avaialble": "not available"
+  },
+  "reviewed_not_misspellings": [
+    "anti-cancer",
+    "antibacterial，anti-gram+，anti-gram-",
+    "antibacterial，anti-gram-",
+    "cytotoxicity",
+    "non-antibacterial",
+    "non-antimicrobial"
+  ],
+  "candidates": {
+    "near_spellings": {
+      "antbacterial": {
+        "records": 4,
+        "nearest_parser_term": "antibacterial"
+      },
+      "anitifungal": {
+        "records": 36,
+        "nearest_parser_term": "antifungal"
+      },
+      "antubacterial": {
+        "records": 1,
+        "nearest_parser_term": "antibacterial"
+      },
+      "anitibacterial": {
+        "records": 78,
+        "nearest_parser_term": "antibacterial"
+      },
+      "anitigram": {
+        "records": 28,
+        "nearest_parser_term": "anti-gram-"
+      },
+      "antifunga": {
+        "records": 13,
+        "nearest_parser_term": "antifungal"
+      }
+    },
+    "unreviewed": []
+  },
+  "verdict_changes": {
+    "counts": {
+      "primary": {
+        "records": 11763,
+        "records_with_misspelled_term": 409,
+        "token:antbacterial": 4,
+        "records_with_uncaught_misspelling": 41,
+        "token:anitifungal": 36,
+        "broad:antifungal:absent->positive": 36,
+        "token:antimrobial": 362,
+        "token:not avaialble": 6,
+        "token:antubacterial": 1,
+        "broad:antibacterial:unlabelled->positive": 1,
+        "strict:antibacterial:unlabelled->positive": 5,
+        "strict:antifungal:absent->positive": 36
+      },
+      "patent": {
+        "records": 18715,
+        "records_with_misspelled_term": 907,
+        "token:anitigram": 28,
+        "token:anitibacterial": 78,
+        "records_with_uncaught_misspelling": 78,
+        "token:antifunga": 13,
+        "broad:antifungal:absent->positive": 13,
+        "token:antimrobial": 829,
+        "strict:antibacterial:unlabelled->positive": 78,
+        "strict:antifungal:absent->positive": 13
+      }
+    },
+    "ids": {
+      "primary:broad:antifungal:absent->positive": [
+        "DRAMP18509",
+        "DRAMP18566",
+        "DRAMP18567",
+        "DRAMP18568",
+        "DRAMP18574",
+        "DRAMP18575",
+        "DRAMP18583",
+        "DRAMP18584",
+        "DRAMP18585",
+        "DRAMP18586",
+        "DRAMP18587",
+        "DRAMP18588",
+        "DRAMP18589",
+        "DRAMP18590",
+        "DRAMP18591",
+        "DRAMP18592",
+        "DRAMP18593",
+        "DRAMP18594",
+        "DRAMP18595",
+        "DRAMP18613",
+        "DRAMP18614",
+        "DRAMP18615",
+        "DRAMP18616",
+        "DRAMP18617",
+        "DRAMP18618",
+        "DRAMP18619",
+        "DRAMP18621",
+        "DRAMP18622",
+        "DRAMP18623",
+        "DRAMP18658",
+        "DRAMP18660",
+        "DRAMP18661",
+        "DRAMP18662",
+        "DRAMP18663",
+        "DRAMP18664",
+        "DRAMP18666"
+      ],
+      "primary:broad:antibacterial:unlabelled->positive": [
+        "DRAMP29330"
+      ],
+      "patent:broad:antifungal:absent->positive": [
+        "DRAMP19252",
+        "DRAMP19253",
+        "DRAMP19254",
+        "DRAMP19255",
+        "DRAMP19256",
+        "DRAMP19257",
+        "DRAMP19258",
+        "DRAMP19259",
+        "DRAMP19260",
+        "DRAMP19261",
+        "DRAMP19262",
+        "DRAMP19263",
+        "DRAMP19264"
+      ],
+      "primary:strict:antibacterial:unlabelled->positive": [
+        "DRAMP00060",
+        "DRAMP00245",
+        "DRAMP00246",
+        "DRAMP00247",
+        "DRAMP29330"
+      ],
+      "primary:strict:antifungal:absent->positive": [
+        "DRAMP18509",
+        "DRAMP18566",
+        "DRAMP18567",
+        "DRAMP18568",
+        "DRAMP18574",
+        "DRAMP18575",
+        "DRAMP18583",
+        "DRAMP18584",
+        "DRAMP18585",
+        "DRAMP18586",
+        "DRAMP18587",
+        "DRAMP18588",
+        "DRAMP18589",
+        "DRAMP18590",
+        "DRAMP18591",
+        "DRAMP18592",
+        "DRAMP18593",
+        "DRAMP18594",
+        "DRAMP18595",
+        "DRAMP18613",
+        "DRAMP18614",
+        "DRAMP18615",
+        "DRAMP18616",
+        "DRAMP18617",
+        "DRAMP18618",
+        "DRAMP18619",
+        "DRAMP18621",
+        "DRAMP18622",
+        "DRAMP18623",
+        "DRAMP18658",
+        "DRAMP18660",
+        "DRAMP18661",
+        "DRAMP18662",
+        "DRAMP18663",
+        "DRAMP18664",
+        "DRAMP18666"
+      ],
+      "patent:strict:antifungal:absent->positive": [
+        "DRAMP19252",
+        "DRAMP19253",
+        "DRAMP19254",
+        "DRAMP19255",
+        "DRAMP19256",
+        "DRAMP19257",
+        "DRAMP19258",
+        "DRAMP19259",
+        "DRAMP19260",
+        "DRAMP19261",
+        "DRAMP19262",
+        "DRAMP19263",
+        "DRAMP19264"
+      ]
+    }
+  },
+  "conflict_tables": {
+    "broad_as_spelled": {
+      "by_kind": {
+        "U_undetermined": 1672,
+        "A_same_organism": 863,
+        "B_different_organism": 598
+      },
+      "distinct_sequences_by_kind": {
+        "U_undetermined": 1514,
+        "A_same_organism": 751,
+        "B_different_organism": 579
+      },
+      "by_kind_pair_activity": {
+        "U_undetermined|dbamp(+) vs dbaasp(-)|antibacterial": 389,
+        "U_undetermined|dbamp(+) vs dbaasp(-)|antiviral": 228,
+        "A_same_organism|dramp(+) vs dbaasp(-)|antibacterial": 521,
+        "B_different_organism|dramp(+) vs dbaasp(-)|antibacterial": 495,
+        "A_same_organism|dramp(+) vs dbaasp(-)|antifungal": 127,
+        "U_undetermined|dbamp(+) vs dbaasp(-)|antifungal": 419,
+        "B_different_organism|dbamp(+) vs dbaasp(-)|antibacterial": 18,
+        "B_different_organism|dramp(+) vs dbamp(-)|antibacterial": 18,
+        "B_different_organism|dramp(+) vs dbaasp(-)|antifungal": 35,
+        "U_undetermined|dramp(+) vs dbaasp(-)|hemolytic": 107,
+        "U_undetermined|dbaasp(+) vs dramp(-)|hemolytic": 63,
+        "U_undetermined|dbamp(+) vs dbaasp(-)|antiparasitic": 25,
+        "B_different_organism|dramp(+) vs dbaasp(-)|antiparasitic": 1,
+        "B_different_organism|dbaasp(+) vs dbamp(-)|antibacterial": 12,
+        "A_same_organism|dbamp(+) vs dbaasp(-)|antiviral": 53,
+        "U_undetermined|dramp(+) vs dbaasp(-)|antibacterial": 310,
+        "A_same_organism|dramp(+) vs dbamp(-)|antibacterial": 37,
+        "U_undetermined|dbamp(+) vs dbaasp(-)|hemolytic": 7,
+        "A_same_organism|dbamp(+) vs dbaasp(-)|antibacterial": 25,
+        "A_same_organism|dbaasp(+) vs dbamp(-)|antibacterial": 22,
+        "A_same_organism|dramp(+) vs dbamp(-)|antifungal": 5,
+        "U_undetermined|dramp(+) vs dbaasp(-)|antifungal": 15,
+        "A_same_organism|dbamp(+) vs dbaasp(-)|antifungal": 58,
+        "U_undetermined|dbamp(+) vs dramp(-)|hemolytic": 1,
+        "B_different_organism|dbamp(+) vs dbaasp(-)|antifungal": 11,
+        "U_undetermined|dramp(+) vs dbamp(-)|antibacterial": 18,
+        "U_undetermined|dramp(+) vs dbaasp(-)|antiparasitic": 2,
+        "U_undetermined|dramp(+) vs dbaasp(-)|antiviral": 64,
+        "U_undetermined|dbamp(+) vs dramp(-)|antibacterial": 6,
+        "U_undetermined|dramp(+) vs dbamp(-)|antiviral": 3,
+        "A_same_organism|dramp(+) vs dbaasp(-)|antiparasitic": 9,
+        "B_different_organism|dramp(+) vs dbaasp(-)|antiviral": 4,
+        "B_different_organism|dbamp(+) vs dbaasp(-)|antiviral": 2,
+        "U_undetermined|dbaasp(+) vs dbamp(-)|antiviral": 2,
+        "U_undetermined|dbaasp(+) vs dbamp(-)|antibacterial": 12,
+        "U_undetermined|dbaasp(+) vs dbamp(-)|antifungal": 1,
+        "A_same_organism|dbamp(+) vs dbaasp(-)|antiparasitic": 6,
+        "B_different_organism|dbamp(+) vs dbaasp(-)|antiparasitic": 1,
+        "B_different_organism|dbaasp(+) vs dbamp(-)|antifungal": 1
+      }
+    },
+    "broad_corrected": {
+      "by_kind": {
+        "U_undetermined": 1672,
+        "A_same_organism": 865,
+        "B_different_organism": 598
+      },
+      "distinct_sequences_by_kind": {
+        "U_undetermined": 1514,
+        "A_same_organism": 753,
+        "B_different_organism": 579
+      },
+      "by_kind_pair_activity": {
+        "U_undetermined|dbamp(+) vs dbaasp(-)|antibacterial": 389,
+        "U_undetermined|dbamp(+) vs dbaasp(-)|antiviral": 228,
+        "A_same_organism|dramp(+) vs dbaasp(-)|antibacterial": 521,
+        "B_different_organism|dramp(+) vs dbaasp(-)|antibacterial": 495,
+        "A_same_organism|dramp(+) vs dbaasp(-)|antifungal": 129,
+        "U_undetermined|dbamp(+) vs dbaasp(-)|antifungal": 419,
+        "B_different_organism|dbamp(+) vs dbaasp(-)|antibacterial": 18,
+        "B_different_organism|dramp(+) vs dbamp(-)|antibacterial": 18,
+        "B_different_organism|dramp(+) vs dbaasp(-)|antifungal": 35,
+        "U_undetermined|dramp(+) vs dbaasp(-)|hemolytic": 107,
+        "U_undetermined|dbaasp(+) vs dramp(-)|hemolytic": 63,
+        "U_undetermined|dbamp(+) vs dbaasp(-)|antiparasitic": 25,
+        "B_different_organism|dramp(+) vs dbaasp(-)|antiparasitic": 1,
+        "B_different_organism|dbaasp(+) vs dbamp(-)|antibacterial": 12,
+        "A_same_organism|dbamp(+) vs dbaasp(-)|antiviral": 53,
+        "U_undetermined|dramp(+) vs dbaasp(-)|antibacterial": 310,
+        "A_same_organism|dramp(+) vs dbamp(-)|antibacterial": 37,
+        "U_undetermined|dbamp(+) vs dbaasp(-)|hemolytic": 7,
+        "A_same_organism|dbamp(+) vs dbaasp(-)|antibacterial": 25,
+        "A_same_organism|dbaasp(+) vs dbamp(-)|antibacterial": 22,
+        "A_same_organism|dramp(+) vs dbamp(-)|antifungal": 5,
+        "U_undetermined|dramp(+) vs dbaasp(-)|antifungal": 15,
+        "A_same_organism|dbamp(+) vs dbaasp(-)|antifungal": 58,
+        "U_undetermined|dbamp(+) vs dramp(-)|hemolytic": 1,
+        "B_different_organism|dbamp(+) vs dbaasp(-)|antifungal": 11,
+        "U_undetermined|dramp(+) vs dbamp(-)|antibacterial": 18,
+        "U_undetermined|dramp(+) vs dbaasp(-)|antiparasitic": 2,
+        "U_undetermined|dramp(+) vs dbaasp(-)|antiviral": 64,
+        "U_undetermined|dbamp(+) vs dramp(-)|antibacterial": 6,
+        "U_undetermined|dramp(+) vs dbamp(-)|antiviral": 3,
+        "A_same_organism|dramp(+) vs dbaasp(-)|antiparasitic": 9,
+        "B_different_organism|dramp(+) vs dbaasp(-)|antiviral": 4,
+        "B_different_organism|dbamp(+) vs dbaasp(-)|antiviral": 2,
+        "U_undetermined|dbaasp(+) vs dbamp(-)|antiviral": 2,
+        "U_undetermined|dbaasp(+) vs dbamp(-)|antibacterial": 12,
+        "U_undetermined|dbaasp(+) vs dbamp(-)|antifungal": 1,
+        "A_same_organism|dbamp(+) vs dbaasp(-)|antiparasitic": 6,
+        "B_different_organism|dbamp(+) vs dbaasp(-)|antiparasitic": 1,
+        "B_different_organism|dbaasp(+) vs dbamp(-)|antifungal": 1
+      }
+    },
+    "strict_as_spelled": {
+      "by_kind": {
+        "U_undetermined": 1472,
+        "A_same_organism": 862,
+        "B_different_organism": 314
+      },
+      "distinct_sequences_by_kind": {
+        "U_undetermined": 1326,
+        "A_same_organism": 750,
+        "B_different_organism": 301
+      },
+      "by_kind_pair_activity": {
+        "U_undetermined|dbamp(+) vs dbaasp(-)|antibacterial": 389,
+        "U_undetermined|dbamp(+) vs dbaasp(-)|antiviral": 228,
+        "A_same_organism|dramp(+) vs dbaasp(-)|antibacterial": 520,
+        "B_different_organism|dramp(+) vs dbaasp(-)|antibacterial": 215,
+        "A_same_organism|dramp(+) vs dbaasp(-)|antifungal": 127,
+        "U_undetermined|dbamp(+) vs dbaasp(-)|antifungal": 419,
+        "B_different_organism|dbamp(+) vs dbaasp(-)|antibacterial": 18,
+        "B_different_organism|dramp(+) vs dbamp(-)|antibacterial": 14,
+        "B_different_organism|dramp(+) vs dbaasp(-)|antifungal": 35,
+        "U_undetermined|dramp(+) vs dbaasp(-)|hemolytic": 107,
+        "U_undetermined|dbaasp(+) vs dramp(-)|hemolytic": 63,
+        "U_undetermined|dbamp(+) vs dbaasp(-)|antiparasitic": 25,
+        "B_different_organism|dramp(+) vs dbaasp(-)|antiparasitic": 1,
+        "B_different_organism|dbaasp(+) vs dbamp(-)|antibacterial": 12,
+        "A_same_organism|dbamp(+) vs dbaasp(-)|antiviral": 53,
+        "U_undetermined|dramp(+) vs dbaasp(-)|antibacterial": 119,
+        "A_same_organism|dramp(+) vs dbamp(-)|antibacterial": 37,
+        "U_undetermined|dbamp(+) vs dbaasp(-)|hemolytic": 7,
+        "A_same_organism|dbamp(+) vs dbaasp(-)|antibacterial": 25,
+        "A_same_organism|dbaasp(+) vs dbamp(-)|antibacterial": 22,
+        "A_same_organism|dramp(+) vs dbamp(-)|antifungal": 5,
+        "U_undetermined|dramp(+) vs dbaasp(-)|antifungal": 15,
+        "A_same_organism|dbamp(+) vs dbaasp(-)|antifungal": 58,
+        "U_undetermined|dbamp(+) vs dramp(-)|hemolytic": 1,
+        "B_different_organism|dbamp(+) vs dbaasp(-)|antifungal": 11,
+        "U_undetermined|dramp(+) vs dbamp(-)|antibacterial": 9,
+        "U_undetermined|dramp(+) vs dbaasp(-)|antiparasitic": 2,
+        "U_undetermined|dramp(+) vs dbaasp(-)|antiviral": 64,
+        "U_undetermined|dbamp(+) vs dramp(-)|antibacterial": 6,
+        "U_undetermined|dramp(+) vs dbamp(-)|antiviral": 3,
+        "A_same_organism|dramp(+) vs dbaasp(-)|antiparasitic": 9,
+        "B_different_organism|dramp(+) vs dbaasp(-)|antiviral": 4,
+        "B_different_organism|dbamp(+) vs dbaasp(-)|antiviral": 2,
+        "U_undetermined|dbaasp(+) vs dbamp(-)|antiviral": 2,
+        "U_undetermined|dbaasp(+) vs dbamp(-)|antibacterial": 12,
+        "U_undetermined|dbaasp(+) vs dbamp(-)|antifungal": 1,
+        "A_same_organism|dbamp(+) vs dbaasp(-)|antiparasitic": 6,
+        "B_different_organism|dbamp(+) vs dbaasp(-)|antiparasitic": 1,
+        "B_different_organism|dbaasp(+) vs dbamp(-)|antifungal": 1
+      }
+    },
+    "strict_corrected": {
+      "by_kind": {
+        "U_undetermined": 1472,
+        "A_same_organism": 864,
+        "B_different_organism": 314
+      },
+      "distinct_sequences_by_kind": {
+        "U_undetermined": 1326,
+        "A_same_organism": 752,
+        "B_different_organism": 301
+      },
+      "by_kind_pair_activity": {
+        "U_undetermined|dbamp(+) vs dbaasp(-)|antibacterial": 389,
+        "U_undetermined|dbamp(+) vs dbaasp(-)|antiviral": 228,
+        "A_same_organism|dramp(+) vs dbaasp(-)|antibacterial": 520,
+        "B_different_organism|dramp(+) vs dbaasp(-)|antibacterial": 215,
+        "A_same_organism|dramp(+) vs dbaasp(-)|antifungal": 129,
+        "U_undetermined|dbamp(+) vs dbaasp(-)|antifungal": 419,
+        "B_different_organism|dbamp(+) vs dbaasp(-)|antibacterial": 18,
+        "B_different_organism|dramp(+) vs dbamp(-)|antibacterial": 14,
+        "B_different_organism|dramp(+) vs dbaasp(-)|antifungal": 35,
+        "U_undetermined|dramp(+) vs dbaasp(-)|hemolytic": 107,
+        "U_undetermined|dbaasp(+) vs dramp(-)|hemolytic": 63,
+        "U_undetermined|dbamp(+) vs dbaasp(-)|antiparasitic": 25,
+        "B_different_organism|dramp(+) vs dbaasp(-)|antiparasitic": 1,
+        "B_different_organism|dbaasp(+) vs dbamp(-)|antibacterial": 12,
+        "A_same_organism|dbamp(+) vs dbaasp(-)|antiviral": 53,
+        "U_undetermined|dramp(+) vs dbaasp(-)|antibacterial": 119,
+        "A_same_organism|dramp(+) vs dbamp(-)|antibacterial": 37,
+        "U_undetermined|dbamp(+) vs dbaasp(-)|hemolytic": 7,
+        "A_same_organism|dbamp(+) vs dbaasp(-)|antibacterial": 25,
+        "A_same_organism|dbaasp(+) vs dbamp(-)|antibacterial": 22,
+        "A_same_organism|dramp(+) vs dbamp(-)|antifungal": 5,
+        "U_undetermined|dramp(+) vs dbaasp(-)|antifungal": 15,
+        "A_same_organism|dbamp(+) vs dbaasp(-)|antifungal": 58,
+        "U_undetermined|dbamp(+) vs dramp(-)|hemolytic": 1,
+        "B_different_organism|dbamp(+) vs dbaasp(-)|antifungal": 11,
+        "U_undetermined|dramp(+) vs dbamp(-)|antibacterial": 9,
+        "U_undetermined|dramp(+) vs dbaasp(-)|antiparasitic": 2,
+        "U_undetermined|dramp(+) vs dbaasp(-)|antiviral": 64,
+        "U_undetermined|dbamp(+) vs dramp(-)|antibacterial": 6,
+        "U_undetermined|dramp(+) vs dbamp(-)|antiviral": 3,
+        "A_same_organism|dramp(+) vs dbaasp(-)|antiparasitic": 9,
+        "B_different_organism|dramp(+) vs dbaasp(-)|antiviral": 4,
+        "B_different_organism|dbamp(+) vs dbaasp(-)|antiviral": 2,
+        "U_undetermined|dbaasp(+) vs dbamp(-)|antiviral": 2,
+        "U_undetermined|dbaasp(+) vs dbamp(-)|antibacterial": 12,
+        "U_undetermined|dbaasp(+) vs dbamp(-)|antifungal": 1,
+        "A_same_organism|dbamp(+) vs dbaasp(-)|antiparasitic": 6,
+        "B_different_organism|dbamp(+) vs dbaasp(-)|antiparasitic": 1,
+        "B_different_organism|dbaasp(+) vs dbamp(-)|antifungal": 1
+      }
+    }
+  },
+  "conflict_delta_corrected_minus_as_spelled": {
+    "broad": {
+      "A_same_organism|dramp(+) vs dbaasp(-)|antifungal": 2
+    },
+    "strict": {
+      "A_same_organism|dramp(+) vs dbaasp(-)|antifungal": 2
+    }
+  },
+  "conflicts_resting_on_dramp_negative": {
+    "U_undetermined|dbaasp(+) vs dramp(-)|hemolytic": 63,
+    "U_undetermined|dbamp(+) vs dramp(-)|hemolytic": 1,
+    "U_undetermined|dbamp(+) vs dramp(-)|antibacterial": 6
+  },
+  "parser_and_config_unchanged": true
+}

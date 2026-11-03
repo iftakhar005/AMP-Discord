@@ -1,0 +1,185 @@
+{
+  "provenance": {
+    "generated_at": "2026-11-03T11:49:06+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "74afe2cfdd4bdb7d5b2a25a00c500053a4c61b80",
+    "git_describe": "config/ref-2-23-g74afe2c",
+    "git_branch": "main",
+    "git_dirty": false
+  },
+  "configuration_of_cells": "ref-2",
+  "type_a_total": 863,
+  "kinds": {
+    "a": "(a) evidence vs evidence",
+    "b": "(b) label vs its own evidence",
+    "c": "(c) label, no on-axis evidence",
+    "u": "(u) unassessed axis"
+  },
+  "by_kind_organism_level": {
+    "a": 326,
+    "c": 235,
+    "b": 293,
+    "u": 9
+  },
+  "by_kind_axis_level": {
+    "a": 549,
+    "b": 95,
+    "c": 210,
+    "u": 9
+  },
+  "by_cell": {
+    "dramp(+) vs dbaasp(-)|antibacterial": {
+      "org:a": 229,
+      "axis:a": 407,
+      "org:c": 87,
+      "org:b": 205,
+      "axis:b": 50,
+      "axis:c": 64
+    },
+    "dramp(+) vs dbaasp(-)|antifungal": {
+      "org:a": 39,
+      "axis:a": 68,
+      "org:b": 69,
+      "axis:b": 42,
+      "org:c": 19,
+      "axis:c": 17
+    },
+    "dbamp(+) vs dbaasp(-)|antiviral": {
+      "org:c": 53,
+      "axis:c": 53
+    },
+    "dramp(+) vs dbamp(-)|antibacterial": {
+      "org:b": 16,
+      "axis:a": 27,
+      "org:a": 14,
+      "axis:b": 3,
+      "org:c": 7,
+      "axis:c": 7
+    },
+    "dbamp(+) vs dbaasp(-)|antibacterial": {
+      "org:a": 19,
+      "axis:a": 19,
+      "org:c": 6,
+      "axis:c": 6
+    },
+    "dbaasp(+) vs dbamp(-)|antibacterial": {
+      "org:a": 22,
+      "axis:a": 22
+    },
+    "dramp(+) vs dbamp(-)|antifungal": {
+      "org:b": 3,
+      "axis:a": 3,
+      "org:c": 2,
+      "axis:c": 2
+    },
+    "dbamp(+) vs dbaasp(-)|antifungal": {
+      "org:a": 3,
+      "axis:a": 3,
+      "org:c": 55,
+      "axis:c": 55
+    },
+    "dramp(+) vs dbaasp(-)|antiparasitic": {
+      "org:u": 9,
+      "axis:u": 9
+    },
+    "dbamp(+) vs dbaasp(-)|antiparasitic": {
+      "org:c": 6,
+      "axis:c": 6
+    }
+  },
+  "dramp_positive_cells": 699,
+  "hard_case_share": {
+    "easy_case_only": 686,
+    "touches_a_hard_case_record": 1,
+    "rests_only_on_hard_case_records": 3,
+    "axis_not_in_hard_case_frame": 9
+  },
+  "dramp_cells_organism_x_axis": {
+    "org=a axis=a": 282,
+    "org=c axis=a": 22,
+    "org=b axis=a": 201,
+    "org=b axis=b": 92,
+    "org=c axis=c": 90,
+    "org=c axis=b": 3
+  },
+  "examples_b_organism_level": [
+    {
+      "sequence": "IPCGESCVWIPCITAIAGCSCKNKVCYT",
+      "axis": "antibacterial",
+      "organism": "staphylococcus aureus",
+      "dramp_ids": [
+        "DRAMP00336"
+      ],
+      "negative_db": "dbaasp"
+    },
+    {
+      "sequence": "AIPCGESCVWIPCISTVIGCSCSNKVCYR",
+      "axis": "antibacterial",
+      "organism": "staphylococcus aureus",
+      "dramp_ids": [
+        "DRAMP00337"
+      ],
+      "negative_db": "dbaasp"
+    },
+    {
+      "sequence": "IPCGESCVWIPCISGMFGCSCKDKVCYS",
+      "axis": "antibacterial",
+      "organism": "staphylococcus aureus",
+      "dramp_ids": [
+        "DRAMP00338"
+      ],
+      "negative_db": "dbaasp"
+    },
+    {
+      "sequence": "KTCENLSGTFKGPCIPDGNCNKHCRNNEHLLSGRCRDDFR",
+      "axis": "antifungal",
+      "organism": "fusarium oxysporum",
+      "dramp_ids": [
+        "DRAMP00437"
+      ],
+      "negative_db": "dbaasp"
+    },
+    {
+      "sequence": "GTRCGETCFVLPCWSAKFGCYCQKGFCYRN",
+      "axis": "antibacterial",
+      "organism": "staphylococcus epidermidis",
+      "dramp_ids": [
+        "DRAMP00774"
+      ],
+      "negative_db": "dbaasp"
+    },
+    {
+      "sequence": "SIPCGESCVFIPCTVTALLGCSCKSKVCYKN",
+      "axis": "antifungal",
+      "organism": "candida albicans",
+      "dramp_ids": [
+        "DRAMP01018"
+      ],
+      "negative_db": "dbaasp"
+    },
+    {
+      "sequence": "ATNIPFKVHFRCKAAFC",
+      "axis": "antibacterial",
+      "organism": "staphylococcus aureus",
+      "dramp_ids": [
+        "DRAMP01189"
+      ],
+      "negative_db": "dbaasp"
+    },
+    {
+      "sequence": "TSRCIFYRRKKCS",
+      "axis": "antibacterial",
+      "organism": "staphylococcus aureus",
+      "dramp_ids": [
+        "DRAMP01194"
+      ],
+      "negative_db": "dbaasp"
+    }
+  ],
+  "note": "(b) contradictions are the databases agreeing on the measurement and differing only on a label; they are not inter-laboratory measurement disagreement"
+}

@@ -1,0 +1,637 @@
+{
+  "provenance": {
+    "generated_at": "2026-11-03T11:46:42+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "74afe2cfdd4bdb7d5b2a25a00c500053a4c61b80",
+    "git_describe": "config/ref-2-23-g74afe2c",
+    "git_branch": "main",
+    "git_dirty": false
+  },
+  "sequences_claimed_active": 19597,
+  "strict_self_contradictions": 1944,
+  "strict_distinct_sequences": 1749,
+  "strict_pct_of_claimed": 8.924835433994998,
+  "strict_by_activity": {
+    "antibacterial": 1353,
+    "antifungal": 565,
+    "antiviral": 10,
+    "antiparasitic": 16
+  },
+  "mixed_pairs": 3889,
+  "mixed_distinct_sequences": 3651,
+  "examples_strict": [
+    {
+      "sequence": "GWFKTYKDWPVIISNVPGVI",
+      "activity": "antibacterial",
+      "n_negative_measurements": 6,
+      "n_positive_measurements": 0,
+      "evidence": [
+        "dbAMP_19837: Pseudomonas aeruginosa PAO1 (MIC=>128µM)",
+        "dbAMP_19837: Pseudomonas aeruginosa PAO1 (MBC=>128µM)",
+        "dbAMP_19837: Escherichia coli BL21 (MIC=>128µM)"
+      ]
+    },
+    {
+      "sequence": "AAKIILNPKFR",
+      "activity": "antibacterial",
+      "n_negative_measurements": 13,
+      "n_positive_measurements": 0,
+      "evidence": [
+        "dbAMP_18508: Escherichia coli ATCC 25922 (MIC=>128µM)",
+        "dbAMP_18508: Escherichia coli UB1005 (MIC=>128µM)",
+        "dbAMP_18508: Salmonella enterica subsp. enterica serovar Typhimurium ATCC 14028 (MIC=>128µM)"
+      ]
+    },
+    {
+      "sequence": "VFQFLGKIIHHVGNFVAGFSHVF",
+      "activity": "antibacterial",
+      "n_negative_measurements": 2,
+      "n_positive_measurements": 0,
+      "evidence": [
+        "dbAMP_16629: Escherichia coli MG1655 (MIC=>128µM)",
+        "dbAMP_16629: Escherichia coli MG1655 (MIC=>128µM)"
+      ]
+    },
+    {
+      "sequence": "lAfIkRk",
+      "activity": "antibacterial",
+      "n_negative_measurements": 3,
+      "n_positive_measurements": 0,
+      "evidence": [
+        "dbAMP_31847: Staphylococcus aureus NCTC 8530 (MIC=>100µM)",
+        "dbAMP_31847: Escherichia coli MG1655 (MIC=>100µM)",
+        "dbAMP_31847: Staphylococcus aureus ATCC 33592 (MIC=>100µM)"
+      ]
+    },
+    {
+      "sequence": "KTVPVVLKASIKVSSAGFGF",
+      "activity": "antibacterial",
+      "n_negative_measurements": 2,
+      "n_positive_measurements": 0,
+      "evidence": [
+        "dbAMP_22369: Escherichia coli (MIC=>256µg/ml)",
+        "dbAMP_22369: Bacillus cereus (MIC=>256µg/ml)"
+      ]
+    },
+    {
+      "sequence": "RWWWWWR",
+      "activity": "antibacterial",
+      "n_negative_measurements": 2,
+      "n_positive_measurements": 0,
+      "evidence": [
+        "dbAMP_33251: S. aureus (MIC = >400 microM)",
+        "dbAMP_33251: P. aeruginosa (MIC = >400 microM)"
+      ]
+    },
+    {
+      "sequence": "FYQRNIRKVR",
+      "activity": "antibacterial",
+      "n_negative_measurements": 1,
+      "n_positive_measurements": 0,
+      "evidence": [
+        "dbAMP_20967: Pseudomonas aeruginosa Ps4 (MIC=>250µg/ml)"
+      ]
+    },
+    {
+      "sequence": "RRWNWWWNWRR",
+      "activity": "antibacterial",
+      "n_negative_measurements": 12,
+      "n_positive_measurements": 0,
+      "evidence": [
+        "dbAMP_20283: Escherichia coli ATCC 25922 (MIC=>64µM)",
+        "dbAMP_20283: Escherichia coli UB1005 (MIC=>64µM)",
+        "dbAMP_20283: Pseudomonas aeruginosa ATCC 27853 (MIC=>64µM)"
+      ]
+    },
+    {
+      "sequence": "KKSAGWVIPIGTLVK",
+      "activity": "antibacterial",
+      "n_negative_measurements": 5,
+      "n_positive_measurements": 0,
+      "evidence": [
+        "dbAMP_16383: Escherichia coli ATCC 25922 (MIC=>125µM)",
+        "dbAMP_16383: Escherichia coli O157:H7 (MIC=>125µM)",
+        "dbAMP_16383: Vibrio cholerae (MIC=>125µM)"
+      ]
+    },
+    {
+      "sequence": "PIRRPPIRPPFYPPFRPPIRP",
+      "activity": "antibacterial",
+      "n_negative_measurements": 16,
+      "n_positive_measurements": 0,
+      "evidence": [
+        "dbAMP_18031: Escherichia coli BW25113 (MIC=>64µM)",
+        "dbAMP_18031: Escherichia coli BW25113 (MBC=>64µM)",
+        "dbAMP_18031: Escherichia coli BW25113 del-sbmA (MIC=>64µM)"
+      ]
+    },
+    {
+      "sequence": "DTIPCGESCVWIPCISSILGCSCKDKVCYHN",
+      "activity": "antibacterial",
+      "n_negative_measurements": 1,
+      "n_positive_measurements": 0,
+      "evidence": [
+        "dbAMP_25001: Escherichia coli ATCC 700926 (MIC=>100µM)"
+      ]
+    },
+    {
+      "sequence": "GLKEVLHSTKKFAKGFITGLTGQ",
+      "activity": "antibacterial",
+      "n_negative_measurements": 2,
+      "n_positive_measurements": 0,
+      "evidence": [
+        "dbAMP_21485: Escherichia coli (MIC=>160µM)",
+        "dbAMP_21485: Staphylococcus aureus (MIC=>160µM)"
+      ]
+    },
+    {
+      "sequence": "LPVVFKIASKVVPSVISKIT",
+      "activity": "antibacterial",
+      "n_negative_measurements": 2,
+      "n_positive_measurements": 0,
+      "evidence": [
+        "dbAMP_22370: Escherichia coli (MIC=>256µg/ml)",
+        "dbAMP_22370: Bacillus cereus (MIC=>256µg/ml)"
+      ]
+    },
+    {
+      "sequence": "SPFVDRPRRPIQHNGPKPRIITNPPFNPNARPAW",
+      "activity": "antibacterial",
+      "n_negative_measurements": 2,
+      "n_positive_measurements": 0,
+      "evidence": [
+        "dbAMP_24559: Escherichia coli D31 (MIC=>100µM)",
+        "dbAMP_24559: Micrococcus luteus DSM 20030 (MIC=>100µM)"
+      ]
+    },
+    {
+      "sequence": "NNEAQCEQAGGICSKDHCFHLHTRAFGHCQRGDPCCRTDYD",
+      "activity": "antibacterial",
+      "n_negative_measurements": 10,
+      "n_positive_measurements": 0,
+      "evidence": [
+        "dbAMP_21966: Escherichia coli NCTC 9001 (LC50=>27µM)",
+        "dbAMP_21966: Escherichia coli NCTC 9001 (LC=>27µM)",
+        "dbAMP_21966: Salmonella typhimurium NCTC 12023 (LC50=>27µM)"
+      ]
+    },
+    {
+      "sequence": "VVVAAAKKK",
+      "activity": "antibacterial",
+      "n_negative_measurements": 9,
+      "n_positive_measurements": 0,
+      "evidence": [
+        "dbAMP_20276: Staphylococcus aureus JE2 (MIC=>32µg/ml)",
+        "dbAMP_20276: Staphylococcus aureus LAC (MIC=>32µg/ml)",
+        "dbAMP_20276: Staphylococcus aureus ATCC 43300 (MIC=>32µg/ml)"
+      ]
+    },
+    {
+      "sequence": "CKSIPGRCG",
+      "activity": "antibacterial",
+      "n_negative_measurements": 1,
+      "n_positive_measurements": 0,
+      "evidence": [
+        "dbAMP_21626: Micrococcus luteus ATCC 4698 (MIC=>75µM)"
+      ]
+    },
+    {
+      "sequence": "GVLKRIKTLV",
+      "activity": "antibacterial",
+      "n_negative_measurements": 1,
+      "n_positive_measurements": 0,
+      "evidence": [
+        "dbAMP_24760: Escherichia coli ATCC 25922 (MIC=>200µM)"
+      ]
+    },
+    {
+      "sequence": "GLLSTFKNLATNVAGTVIDTLKCKVTGGCRT",
+      "activity": "antibacterial",
+      "n_negative_measurements": 2,
+      "n_positive_measurements": 0,
+      "evidence": [
+        "dbAMP_03652: Escherichia coli ATCC 25726 (MIC=>80µM)",
+        "dbAMP_03652: Staphylococcus aureus ATCC 25923 (MIC=>80µM)"
+      ]
+    },
+    {
+      "sequence": "PKVVGLSIVVVKAKVSSALG",
+      "activity": "antibacterial",
+      "n_negative_measurements": 2,
+      "n_positive_measurements": 0,
+      "evidence": [
+        "dbAMP_22356: Escherichia coli (MIC=>256µg/ml)",
+        "dbAMP_22356: Bacillus cereus (MIC=>256µg/ml)"
+      ]
+    },
+    {
+      "sequence": "QAAKKMSNKEKAAKRWIAMR",
+      "activity": "antibacterial",
+      "n_negative_measurements": 6,
+      "n_positive_measurements": 0,
+      "evidence": [
+        "dbAMP_19843: Pseudomonas aeruginosa PAO1 (MIC=>128µM)",
+        "dbAMP_19843: Pseudomonas aeruginosa PAO1 (MBC=>128µM)",
+        "dbAMP_19843: Escherichia coli BL21 (MIC=>128µM)"
+      ]
+    },
+    {
+      "sequence": "LTRTLRKLLRRMR",
+      "activity": "antibacterial",
+      "n_negative_measurements": 1,
+      "n_positive_measurements": 0,
+      "evidence": [
+        "dbAMP_32098: S. mutans UA159 (MIC = >116.8 microM) (MBC = >116.8 microM)"
+      ]
+    },
+    {
+      "sequence": "RPDKPRPYSPDPRPPRPVR",
+      "activity": "antibacterial",
+      "n_negative_measurements": 2,
+      "n_positive_measurements": 0,
+      "evidence": [
+        "dbAMP_34374: E. coli_BW25113 (MIC= >128 microg/ml)",
+        "dbAMP_34374: S. aureus_DSM 6247 (MIC= >128 microg/ml)"
+      ]
+    },
+    {
+      "sequence": "DSEGWKVQPNINRDQDGNTAGSVRVQKQLGNHEVHAGASRVFSGPNRGGPSYNVGATFNW",
+      "activity": "antibacterial",
+      "n_negative_measurements": 17,
+      "n_positive_measurements": 0,
+      "evidence": [
+        "dbAMP_17528: Escherichia coli ATCC 25922 (MIC=>256µg/ml)",
+        "dbAMP_17528: Escherichia coli RKI 131/08 (MIC=>1024µg/ml)",
+        "dbAMP_17528: Escherichia coli RKI 6A-6 (MIC=>1024µg/ml)"
+      ]
+    },
+    {
+      "sequence": "EKCLRWQWAMRKYGG",
+      "activity": "antibacterial",
+      "n_negative_measurements": 2,
+      "n_positive_measurements": 0,
+      "evidence": [
+        "dbAMP_32117: Escherichia coli ATCC 25922 (MIC = >500 microM)",
+        "dbAMP_32117: Staphylococcus aureus ATCC 25923 (MIC = >500 microM)"
+      ]
+    },
+    {
+      "sequence": "RPDKPRPYSPFPRPPRPVR",
+      "activity": "antibacterial",
+      "n_negative_measurements": 2,
+      "n_positive_measurements": 0,
+      "evidence": [
+        "dbAMP_34377: E. coli_BW25113 (MIC= >128 microg/ml)",
+        "dbAMP_34377: S. aureus_DSM 6247 (MIC= >128 microg/ml)"
+      ]
+    },
+    {
+      "sequence": "LLIRAAKKFIKK",
+      "activity": "antibacterial",
+      "n_negative_measurements": 7,
+      "n_positive_measurements": 0,
+      "evidence": [
+        "dbAMP_23780: Clavibacter michiganensis subsp. michiganensis DSM 46294 (MIC=>40µg/ml)",
+        "dbAMP_23780: Pectobacterium carotovorum subsp. carotovorum DSM 30168 (MIC=>40µg/ml)",
+        "dbAMP_23780: Xanthomonas vesicatoria DSM 50861 (MIC=>40µg/ml)"
+      ]
+    },
+    {
+      "sequence": "RRFWHR",
+      "activity": "antibacterial",
+      "n_negative_measurements": 7,
+      "n_positive_measurements": 0,
+      "evidence": [
+        "dbAMP_25038: Staphylococcus aureus AS1.72 (MIC=>100µM)",
+        "dbAMP_25038: Bacillus cereus AS1.126 (MIC=>100µM)",
+        "dbAMP_25038: Lactococcus lactis AS1.1690 (MIC=>100µM)"
+      ]
+    },
+    {
+      "sequence": "LSKYGGECSVEHNTCTYLKGGKDHIVSCPSAANLRCKTERHHCEYDEHHKTVDCQTPV",
+      "activity": "antibacterial",
+      "n_negative_measurements": 2,
+      "n_positive_measurements": 0,
+      "evidence": [
+        "dbAMP_23668: Escherichia coli KCTC 1682 (MIC=>50µM)",
+        "dbAMP_23668: Bacillus subtilis KCTC 1918 (MIC=>50µM)"
+      ]
+    },
+    {
+      "sequence": "GIIAGIIIKIAK",
+      "activity": "antibacterial",
+      "n_negative_measurements": 2,
+      "n_positive_measurements": 0,
+      "evidence": [
+        "dbAMP_19099: Escherichia coli ATCC 25922 (MIC=>128µM)",
+        "dbAMP_19099: Bacillus subtilis ATCC 23857 (MIC=>128µM)"
+      ]
+    },
+    {
+      "sequence": "WWKDWWERW",
+      "activity": "antibacterial",
+      "n_negative_measurements": 9,
+      "n_positive_measurements": 0,
+      "evidence": [
+        "dbAMP_21738: Streptococcus mutans UA159 (MIC=>500µg/ml)",
+        "dbAMP_21738: Streptococcus sobrinus ATCC 33478 (MIC=>500µg/ml)",
+        "dbAMP_21738: Streptococcus sanguinis NY101 (MIC=>500µg/ml)"
+      ]
+    },
+    {
+      "sequence": "LIGIIDGVKERKKRRR",
+      "activity": "antibacterial",
+      "n_negative_measurements": 14,
+      "n_positive_measurements": 0,
+      "evidence": [
+        "dbAMP_20874: Streptococcus agalactiae CICC 10465 (MIC=>64µM)",
+        "dbAMP_20874: Streptococcus agalactiae (MIC=>64µM)",
+        "dbAMP_20874: Streptococcus thermophilus YM-C (MIC=>64µM)"
+      ]
+    },
+    {
+      "sequence": "RILKELKNLFK",
+      "activity": "antibacterial",
+      "n_negative_measurements": 1,
+      "n_positive_measurements": 0,
+      "evidence": [
+        "dbAMP_22184: Streptococcus mutans (MIC=>250µg/ml)"
+      ]
+    },
+    {
+      "sequence": "PYLPRPGRRPRFPPPFP",
+      "activity": "antibacterial",
+      "n_negative_measurements": 1,
+      "n_positive_measurements": 0,
+      "evidence": [
+        "dbAMP_17069: Escherichia coli BW25113 (MIC=>64µM)"
+      ]
+    },
+    {
+      "sequence": "DTTPCGESCVWIPCVSSIVGCSCQNKVCYQN",
+      "activity": "antibacterial",
+      "n_negative_measurements": 1,
+      "n_positive_measurements": 0,
+      "evidence": [
+        "dbAMP_25000: Escherichia coli ATCC 700926 (MIC=>100µM)"
+      ]
+    },
+    {
+      "sequence": "SRSEIVHQRLF",
+      "activity": "antibacterial",
+      "n_negative_measurements": 2,
+      "n_positive_measurements": 0,
+      "evidence": [
+        "dbAMP_19572: Staphylococcus aureus (MIC=>400µg/ml)",
+        "dbAMP_19572: Escherichia coli (MIC=>400µg/ml)"
+      ]
+    },
+    {
+      "sequence": "PKVTITIQGSARF",
+      "activity": "antibacterial",
+      "n_negative_measurements": 7,
+      "n_positive_measurements": 0,
+      "evidence": [
+        "dbAMP_23289: Escherichia coli ATCC 25922 (MIC=>32µM)",
+        "dbAMP_23289: Salmonella enterica subsp. enterica serovar Enteritidis ATCC 13076 (MIC=>32µM)",
+        "dbAMP_23289: Klebsiella pneumoniae ATCC 13883 (MIC=>32µM)"
+      ]
+    },
+    {
+      "sequence": "KTVGKLALKHWL",
+      "activity": "antibacterial",
+      "n_negative_measurements": 4,
+      "n_positive_measurements": 0,
+      "evidence": [
+        "dbAMP_18285: Staphylococcus aureus ATCC 25923 (MIC=>15µM)",
+        "dbAMP_18285: Escherichia coli MG1655 (MIC=>15µM)",
+        "dbAMP_18285: Pseudomonas aeruginosa ATCC 10145 (MIC=>15µM)"
+      ]
+    },
+    {
+      "sequence": "WGEAFSAGVHRLANGGNG",
+      "activity": "antibacterial",
+      "n_negative_measurements": 20,
+      "n_positive_measurements": 0,
+      "evidence": [
+        "dbAMP_16137: Escherichia coli O157:H7 CICC 21530 (MIC=>71.15µM)",
+        "dbAMP_16137: Escherichia coli ATCC 25922 (MIC=>71.15µM)",
+        "dbAMP_16137: Escherichia coli ATCC 35150 (MIC=>71.15µM)"
+      ]
+    },
+    {
+      "sequence": "ITSISLCTPGCKTGALMGCNMKTATCHCSRHHSK",
+      "activity": "antibacterial",
+      "n_negative_measurements": 5,
+      "n_positive_measurements": 0,
+      "evidence": [
+        "dbAMP_33388: L. monocytogenes NRRL B33104 (MIC = >200 microg/mL)",
+        "dbAMP_33388: L. monocytogenes NRRL B33513 (MIC = >200 microg/mL)",
+        "dbAMP_33388: L. monocytogenes NRRL B33420 (MIC = >200 microg/mL)"
+      ]
+    }
+  ],
+  "examples_mixed": [
+    {
+      "sequence": "ISRLAGLLRKGGEKIGEKLKKIGQKIKNFFQKLVPQPE",
+      "activity": "antibacterial",
+      "n_negative_measurements": 2,
+      "n_positive_measurements": 20,
+      "evidence": [
+        "dbAMP_04880: Proteus vulgaris ATCC 13315 (MIC=>64µM)",
+        "dbAMP_04880: Staphylococcus aureus (MIC=>64µM)"
+      ]
+    },
+    {
+      "sequence": "RWKFLKKIEKVGRKVRDGVIKAGPAVGVVGQATSIYK",
+      "activity": "antibacterial",
+      "n_negative_measurements": 1,
+      "n_positive_measurements": 4,
+      "evidence": [
+        "dbAMP_15921: Staphylococcus aureus ATCC 29213 (MIC=>100µg/ml)"
+      ]
+    },
+    {
+      "sequence": "KKLFKKILKYX",
+      "activity": "antibacterial",
+      "n_negative_measurements": 2,
+      "n_positive_measurements": 2,
+      "evidence": [
+        "dbAMP_27140: Staphylococcus aureus DSM 1104 (MIC=>160µM)",
+        "dbAMP_27140: Staphylococcus epidermidis DSM 1798 (MIC=>=160µM)"
+      ]
+    },
+    {
+      "sequence": "GSGSGSGSLKKIFKKPMVIGVTIPF",
+      "activity": "antibacterial",
+      "n_negative_measurements": 1,
+      "n_positive_measurements": 9,
+      "evidence": [
+        "dbAMP_17349: Staphylococcus aureus ATCC 25923 (MBC=>128µg/ml)"
+      ]
+    },
+    {
+      "sequence": "GKWMSKLKHILK",
+      "activity": "antibacterial",
+      "n_negative_measurements": 2,
+      "n_positive_measurements": 2,
+      "evidence": [
+        "dbAMP_22021: Staphylococcus aureus (MIC=>100µM)",
+        "dbAMP_22021: Pseudomonas aeruginosa (MIC=>100µM)"
+      ]
+    },
+    {
+      "sequence": "GASXDXHPFVGTYWFGISNXPSGHGYRKKXASFFGV",
+      "activity": "antibacterial",
+      "n_negative_measurements": 2,
+      "n_positive_measurements": 3,
+      "evidence": [
+        "dbAMP_32866: Staphylococcus aureus KCTC1621 (MIC = >50 microg/ml)",
+        "dbAMP_32866: Pseudomonas aeruginosa KCTC2004 (MIC = >250 microg/ml)"
+      ]
+    },
+    {
+      "sequence": "XXXAXLX",
+      "activity": "antibacterial",
+      "n_negative_measurements": 2,
+      "n_positive_measurements": 11,
+      "evidence": [
+        "dbAMP_21345: Escherichia coli ATCC 25922 (MIC=>10µM)",
+        "dbAMP_21345: Staphylococcus aureus ATCC 29213 (MIC=>10µM)"
+      ]
+    },
+    {
+      "sequence": "KFKKFKKFK",
+      "activity": "antibacterial",
+      "n_negative_measurements": 1,
+      "n_positive_measurements": 1,
+      "evidence": [
+        "dbAMP_18709: Staphylococcus aureus ATCC 6538 (MBC=>500µg/ml)"
+      ]
+    },
+    {
+      "sequence": "RWRRRR",
+      "activity": "antibacterial",
+      "n_negative_measurements": 1,
+      "n_positive_measurements": 1,
+      "evidence": [
+        "dbAMP_33202: P. aeruginosa (MIC = >400 microM)"
+      ]
+    },
+    {
+      "sequence": "FKRIHQRIKDFLR",
+      "activity": "antibacterial",
+      "n_negative_measurements": 1,
+      "n_positive_measurements": 1,
+      "evidence": [
+        "dbAMP_16207: Staphylococcus aureus ATCC 29213 (MIC=>40µM)"
+      ]
+    },
+    {
+      "sequence": "RVIEVVQGACRAIRHIPRRIRQGLERIL",
+      "activity": "antibacterial",
+      "n_negative_measurements": 1,
+      "n_positive_measurements": 10,
+      "evidence": [
+        "dbAMP_10830: Enterococcus faecalis (MBC=>=64µM)"
+      ]
+    },
+    {
+      "sequence": "WIQPKTKVIPYVRYL",
+      "activity": "antibacterial",
+      "n_negative_measurements": 12,
+      "n_positive_measurements": 4,
+      "evidence": [
+        "dbAMP_24178: Escherichia coli UB1005 (MIC=>128µM)",
+        "dbAMP_24178: Salmonella enterica subsp. enterica serovar Typhimurium C77-31 (MIC=>128µM)",
+        "dbAMP_24178: Salmonella enterica subsp. enterica serovar Typhimurium ATCC 14028 (MIC=>128µM)"
+      ]
+    },
+    {
+      "sequence": "WWWWRRR",
+      "activity": "antibacterial",
+      "n_negative_measurements": 1,
+      "n_positive_measurements": 1,
+      "evidence": [
+        "dbAMP_33356: P. aeruginosa (MIC = >400 microM)"
+      ]
+    },
+    {
+      "sequence": "GCASRCKAKCAGRRCKGWASASFRGRCYCKCFRC",
+      "activity": "antibacterial",
+      "n_negative_measurements": 2,
+      "n_positive_measurements": 10,
+      "evidence": [
+        "dbAMP_02441: Escherichia coli 1106 (MIC=>10µM)",
+        "dbAMP_02441: Salmonella typhimurium (MIC=>10µM)"
+      ]
+    },
+    {
+      "sequence": "FLSLIPKAISAISALANHF",
+      "activity": "antibacterial",
+      "n_negative_measurements": 2,
+      "n_positive_measurements": 10,
+      "evidence": [
+        "dbAMP_18071: Pseudomonas aeruginosa ATCC 27853 (MIC=>512µM)",
+        "dbAMP_18071: Pseudomonas aeruginosa ATCC 27853 (MBC=>512µM)"
+      ]
+    },
+    {
+      "sequence": "IRPIIRPIIRPIIRPI",
+      "activity": "antibacterial",
+      "n_negative_measurements": 10,
+      "n_positive_measurements": 20,
+      "evidence": [
+        "dbAMP_18148: Pseudomonas aeruginosa ATCC 27853 (MIC=>64µM)",
+        "dbAMP_18148: Pseudomonas aeruginosa ATCC 27853 (MBC=>64µM)",
+        "dbAMP_18148: Pseudomonas aeruginosa PAO1 (MIC=>64µM)"
+      ]
+    },
+    {
+      "sequence": "KKAKAFAKAWAKAFKAA",
+      "activity": "antibacterial",
+      "n_negative_measurements": 1,
+      "n_positive_measurements": 3,
+      "evidence": [
+        "dbAMP_16266: Pseudomonas aeruginosa PA330 (MIC=>50µM)"
+      ]
+    },
+    {
+      "sequence": "GLPVCGETCVGGTCNTPGCSCSWPVCTRN",
+      "activity": "antibacterial",
+      "n_negative_measurements": 2,
+      "n_positive_measurements": 7,
+      "evidence": [
+        "dbAMP_03741: Escherichia coli ATCC 25922 (MIC=>160µM)",
+        "dbAMP_03741: Staphylococcus aureus ATCC 29213 (MIC=>160µM)"
+      ]
+    },
+    {
+      "sequence": "TGFLVNV",
+      "activity": "antibacterial",
+      "n_negative_measurements": 3,
+      "n_positive_measurements": 1,
+      "evidence": [
+        "dbAMP_32060: E. coli ATCC 25992 (MIC=>256 microg/mL)",
+        "dbAMP_32060: MRSA ATCC 43300 (MIC=>256 microg/mL)",
+        "dbAMP_32060: E. faecalis ATCC 29121 (MIC=>256 microg/mL)"
+      ]
+    },
+    {
+      "sequence": "NIKISGKWKAQKRFLK",
+      "activity": "antibacterial",
+      "n_negative_measurements": 3,
+      "n_positive_measurements": 1,
+      "evidence": [
+        "dbAMP_19370: Staphylococcus aureus ATCC 15752 (MIC=>32µM)",
+        "dbAMP_19370: Escherichia coli KCTC 2223 (MIC=>32µM)",
+        "dbAMP_19370: Escherichia coli KCTC 2223 (MIC=>32µM)"
+      ]
+    }
+  ]
+}

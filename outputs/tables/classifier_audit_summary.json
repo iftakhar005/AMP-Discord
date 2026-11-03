@@ -1,0 +1,126 @@
+{
+  "provenance": {
+    "generated_at": "2026-11-03T11:45:57+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "74afe2cfdd4bdb7d5b2a25a00c500053a4c61b80",
+    "git_describe": "config/ref-2-23-g74afe2c",
+    "git_branch": "main",
+    "git_dirty": false
+  },
+  "distinct_strings": {
+    "dbaasp_species": 8240,
+    "dbaasp_cell": 232,
+    "dbamp_segment": 51578,
+    "dramp_entry": 4760
+  },
+  "by_source_verdict_rule": {
+    "dbaasp_species": {
+      "antibacterial|DEFAULT->antibacterial": 6504,
+      "antifungal|FUNGAL": 1115,
+      "mammalian|MAMMALIAN_CELL": 297,
+      "antiviral|VIRAL": 250,
+      "antiparasitic|PARASITIC": 73,
+      "unknown|empty": 1
+    },
+    "dbaasp_cell": {
+      "erythrocyte|MAMMALIAN_CELL": 25,
+      "other_cell|MAMMALIAN_CELL": 189,
+      "other_cell|DEFAULT->antibacterial": 18
+    },
+    "dbamp_segment": {
+      "antibacterial|DEFAULT->antibacterial": 40070,
+      "antifungal|FUNGAL": 5504,
+      "antiviral|VIRAL": 2279,
+      "mammalian|MAMMALIAN_CELL": 3379,
+      "antiparasitic|PARASITIC": 346
+    },
+    "dramp_entry": {
+      "antibacterial|header": 2452,
+      "other|header": 601,
+      "antibacterial|name": 682,
+      "antifungal|header": 486,
+      "antifungal|name": 50,
+      "other|name": 489
+    }
+  },
+  "dbamp_names_with_unstable_verdict": {
+    "Escherichia coli": [
+      "antibacterial",
+      "mammalian"
+    ],
+    "Staphylococcus aureus ATCC 25923": [
+      "antibacterial",
+      "mammalian"
+    ],
+    "Pseudomonas aeruginosa ATCC 27853": [
+      "antibacterial",
+      "mammalian"
+    ],
+    "Enterococcus faecalis": [
+      "antibacterial",
+      "mammalian"
+    ],
+    "Escherichia coli ATCC 25922": [
+      "antibacterial",
+      "mammalian"
+    ],
+    "Salmonella enterica subsp. enterica serovar Typhimurium ATCC 14028": [
+      "antibacterial",
+      "mammalian"
+    ],
+    "Staphylococcus aureus ATCC 29213": [
+      "antibacterial",
+      "mammalian"
+    ],
+    "Escherichia coli DH5alpha": [
+      "antibacterial",
+      "mammalian"
+    ],
+    "Escherichia coli ML-35": [
+      "antibacterial",
+      "mammalian"
+    ],
+    "Salmonella typhimurium": [
+      "antibacterial",
+      "mammalian"
+    ],
+    "Mycobacterium tuberculosis": [
+      "antibacterial",
+      "mammalian"
+    ],
+    "Pseudomonas aeruginosa ATCC 15692": [
+      "antibacterial",
+      "mammalian"
+    ],
+    "Human prostate cancer DU145": [
+      "antibacterial",
+      "mammalian"
+    ],
+    "Escherichia coli ATCC 27325": [
+      "antibacterial",
+      "mammalian"
+    ],
+    "Human gastric cancer BGC-823": [
+      "antibacterial",
+      "mammalian"
+    ],
+    "Listeria monocytogenes 10403s": [
+      "antibacterial",
+      "mammalian"
+    ],
+    "Caenorhabditis elegans": [
+      "antibacterial",
+      "mammalian"
+    ],
+    "Staphylococcus aureus 113": [
+      "antibacterial",
+      "mammalian"
+    ]
+  },
+  "dbamp_names_with_unstable_verdict_count": 18
+}
