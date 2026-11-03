@@ -47,6 +47,7 @@ PRODUCERS = [
     ("src.validate.dbamp_toxicity_provenance", "dbamp_toxicity_provenance.json"),
     ("src.validate.dbamp_bound_parsing", "dbamp_bound_parsing.json"),
     ("src.validate.activity_term_misspellings", "activity_term_misspellings.json"),
+    ("src.validate.silent_resolution", "silent_resolution.json"),
 ]
 
 # (label, file, path into the JSON). Every figure in notes/labelling_methods.md
@@ -106,6 +107,12 @@ FIGURES = [
      ["bounds_read", "by_kind", "A_same_organism"]),
     ("misspellings corrected: Type A (863)", "activity_term_misspellings.json",
      ["conflict_tables", "broad_corrected", "by_kind", "A_same_organism"]),
+    ("positive wins: false positive by all evidence", "silent_resolution.json",
+     ["rule1_positive_wins", "all_classes", "all_measurements_negative"]),
+    ("bounds as measurements: pure-bound DBAASP pairs", "silent_resolution.json",
+     ["rule2_bounds_as_measurements", "by_class", "all_bounds"]),
+    ("bounds as measurements: Type A negative side is a bound", "silent_resolution.json",
+     ["rule2_bounds_as_measurements", "type_a_negative_side_is_bound"]),
 ]
 
 

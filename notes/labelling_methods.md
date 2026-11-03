@@ -5,6 +5,40 @@
 
 ---
 
+## 0. Motivation — two silent resolutions (draft for the introduction; leads ahead of any count)
+
+Two benchmarks built on our sources within months of each other each silently resolve the conflicts this study measures, and neither quantifies them.
+
+**ESCAPE** (Ojeda S, Velasquez R, Aparicio N, *et al.*, "A Standardized Benchmark for Multilabel Antimicrobial Peptide Classification", arXiv:2511.04814, 2025) integrates 27 repositories, including dbAMP 3.0, DRAMP 4.0 and DBAASP v3.
+- It consolidates "duplicate sequences across repositories and integrate[s] their corresponding functional annotations into a unified multilabel vector".
+- Its negatives come from external non-AMP sources, not from the databases' own measured inactivity.
+- So a sequence that any source labels active on a class enters as **positive** on that class: *positive wins*.
+
+**QMAP** (Lavertu A, Corbeil J, Germain M, *Scientific Reports* 16:25387, 2026, doi:10.1038/s41598-026-56004-8) uses DBAASP v3 only.
+- "Undefined lower and upper bounds were represented as 0 and ∞".
+- "All definite bounds were treated as measurements"; values outside [Q1 − 1.5·IQR, Q3 + 1.5·IQR] are removed and the rest averaged per peptide–species pair.
+- So a measured `MIC >64` enters as a measured MIC of 64: *inactivity as potency*.
+- The paper does not document how the 0 / ∞ placeholders behave under averaging.
+
+**The argument.** Merging a positive and a negative under positive-wins yields a positive. If the negative was right, that is a false positive, and every such case is invisible in the merged benchmark. Treating a bound as a measurement does the same to the measurement itself: "no inhibition up to 64" becomes "inhibits at 64".
+
+**Measured harm, on our data, under each rule** (`silent_resolution.py`; ref-2 classifier, with the fixed map in brackets):
+- **Positive wins.** 2,734 (2,755) sequence × class pairs carry a strict cross-database conflict, and all would enter as positive.
+  - In **670 (677), 24.5%, every available measurement across all three sources is negative**: false positives by all the evidence there is.
+  - 2,061 (2,075) are contested, with measured positives and negatives both; 3 have no measurement.
+  - The false-positive share is highest where labels are weakest: antifungal 312 / 608 (308 / 639), antiviral 171 / 294 (176 / 310).
+- **Bounds as measurements plus mean.** Of 76,548 (75,496) DBAASP peptide–species MIC pairs:
+  - **16,291 (16,053), 21.3%, are pure `>X` bounds**: measured inactivity that would enter as a finite MIC;
+  - **3,401 (3,398)** mix a measured value with a bound that contradicts it (X ≥ value) and would be averaged into one number;
+  - 82 (81) mix them consistently (X < value).
+
+  And **789 of the 861 Type A contradictions (784 of 863) have a bound as their negative side**: the rule would turn the inactive side of nearly every contradiction into a potency.
+- **Are the collapsed cases near-threshold?** Partly, not systematically. Among the 3,401 contradictory pairs, the bound is a median **8×** the value: 961 (28%) within 2-fold, 1,474 (43%) within 4-fold, and 1,447 (43%) more than 8-fold apart. Both near-threshold disagreements and gross ones are collapsed.
+
+These estimates apply each benchmark's *documented rule* to our snapshots. They are not counts of errors in the released benchmarks, which used DBAASP v3 and DRAMP 4.0 and their own filters.
+
+---
+
 ## 1. Two separate claims: agreement measures consistency, the audit measures validity
 
 These are kept apart in the paper. The before/after agreement figures must not be read as evidence that the definitions are right.
@@ -711,3 +745,58 @@ The study lead's reading of DRAMP 5.0 is that target-organism classification use
 Either way:
 - the NCBI/Cellosaurus resolution is kept for DBAASP and dbAMP;
 - the default inversion is kept: antibacterial requires a positive match, and everything unmatched goes to `unknown`, not to antibacterial.
+
+---
+
+## 22. Prior art: QMAP and ESCAPE (verified against their full texts, 2026-11-03)
+
+**QMAP** (Lavertu *et al.*, *Sci Rep* 16:25387, 2026; open access).
+- *Single database.* It draws MIC and HC50 from DBAASP v3 only.
+- *No overlap with our core claims.* Its text contains no "conflict", "disagree", "contradict" or "discord"; "inconsistent" refers only to datasets and evaluation protocols. It reports no inter-database disagreement and does not check whether an activity label matches the record's own measured values. **Both of this study's core claims are unoccupied.**
+- *Bound rule (cited as downstream harm of the bound-parsing finding, §7b/§7c).* "Undefined lower and upper bounds were represented as 0 and ∞"; "all definite bounds were treated as measurements"; IQR outlier removal; mean per peptide–species pair. Measured inactivity therefore enters a published benchmark as potency. That is the defect class of our dbAMP `MIC=>` gap, in production.
+- *Undocumented.* How the 0 / ∞ placeholders behave under averaging is not stated. Averaging discordant duplicates collapses them silently (16,291 pure-bound and 3,401 contradictory pairs on our DBAASP snapshot, §0).
+- *Precedent for our taxonomy approach.* It determines bacterial species "using the ete4 package with NCBITaxa". That is a citable precedent for the default inversion in §17: a bacterium requires a positive taxonomic match, with no fallback to antibacterial.
+
+**ESCAPE** (Ojeda *et al.*, arXiv:2511.04814, 2025).
+- 27 repositories, including dbAMP 3.0, DRAMP 4.0 and DBAASP v3.
+- Duplicate sequences are merged "into a unified multilabel vector"; negatives are external non-AMP sequences.
+- "Inconsistent annotations" is named as a problem but not quantified.
+
+**What neither does**, and this study does:
+- measure label-level disagreement between databases on the same sequence and organism;
+- type it (A/B/U; kinds a/b/c, §14);
+- date it (§19);
+- check labels against their own source's measurements (§11).
+
+---
+
+## 23. Hemolysis definition vs QMAP's (`hemolysis_vs_qmap.py`)
+
+**Correction to the premise.** Our DBAASP hemolysis rule is **not** restricted to human erythrocytes. It accepts erythrocyte rows of **any species** (25 cell strings, all verified as red cells, §17), including fish, chicken and lizard. Per row: a `>X` dose or a "not active" note is negative; 0% lysis is negative; ≥ 50% lysis at a numeric dose is positive; anything between gives no verdict.
+
+**QMAP's rule.** HC50 measurements on *mammalian* erythrocytes only. A human-erythrocyte value is used directly where it exists; otherwise the other mammalian values are IQR-filtered and averaged. In DBAASP an HC50 row is the `50% Hemolysis` reading (4,043 rows). Mapped onto our threshold: any numeric HC50 is positive, and all `>X` bounds is negative.
+
+**Where the definitions differ (DBAASP sequences with erythrocyte data: 10,432):**
+
+| Difference | Sequences |
+|---|---|
+| Same verdict under both | 6,984 |
+| Our verdict rests **only on non-HC50 rows** (0%, sub-50% or ≥ 50% readings at a stated dose), which QMAP ignores | **3,237** |
+| Human and other-mammal rows disagree; QMAP takes the human value | 47 |
+| Our verdict rests only on non-mammalian red cells | 20 |
+
+Cross-tabulation, ours vs QMAP's:
+- 1,888 positive / positive;
+- 1,171 negative / negative;
+- **2,477 negative / no verdict**, our negatives from 0% or `>X` dose readings;
+- **687 positive / no verdict**, our positives from ≥ 50% lysis at a dose not recorded as HC50;
+- 231 where ours is mixed;
+- 53 where only QMAP has a verdict.
+
+**Effect on our conflict table.** Of the 177 hemolytic contradictions with DBAASP on one side (all Type U), QMAP's rule would keep **46**, remove **98** (no HC50 row) and flip the DBAASP side of **33**.
+
+**Reading.** Species scope (20) and human priority (47) are minor. The divergence is the *measurement type*. We read every lysis-at-dose row as evidence; QMAP reads only the 50% endpoint. Both are defensible:
+- the 50% endpoint is the standard potency measure;
+- a 0% reading at a high dose is direct evidence of no lysis that QMAP's rule discards.
+
+This is a stated divergence, not a validation of either. The hemolytic Type U count is sensitive to it.

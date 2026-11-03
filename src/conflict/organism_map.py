@@ -61,6 +61,7 @@ def table() -> dict:
 
 def _core(text: str) -> str:
     s = re.sub(r"\[Ref[^\]]*\]", "", text)
+    s = re.sub(r"^\s*\[[^\]]{1,40}\]\s*:?\s*", "", s)   # "[No NaCl]: ..."
     s = re.sub(r"\([^()]*\)?", " ", s).strip()
     s = re.sub(r"^(?:MIC|IC50|MBC|LC50|EC50)\s+against\s+", "", s, flags=re.I)
     s = re.sub(r"^(?:and|or)\s+", "", s)
@@ -107,7 +108,7 @@ def classify(text: str | None, header: str = "") -> tuple[str, str]:
         return "unknown", "empty"
     h2, s = _header_split(s)
     header = header or h2
-    if ERYTHROCYTE.search(s):
+    if ERYTHROCYTE.search(s) and not re.search(r"infected", s, re.I):
         return "mammalian", "erythrocyte"
     if VIRUS_WORD.search(s) and not re.search(r"phage", s, re.I):
         return "antiviral", "virus_word"
@@ -122,9 +123,13 @@ def classify(text: str | None, header: str = "") -> tuple[str, str]:
         cands.append(f"binomial|{mb.group(1)}")
     if mg:
         cands.append(f"genus|{mg.group(1)}")
+    expanded = None
     if ma:
         g = t["expansions"].get(f"{ma.group(1)}. {ma.group(2)}")
         if g:
+            expanded = g
+            if g in t["homonym_genera"]:
+                cands.append(f"binomial|{g} {ma.group(2)}")
             cands.append(f"genus|{g}")
     words = re.split(r"\s+", re.sub(r"[,;].*", "", c).strip()) if c else []
     if words and words[0]:
@@ -134,8 +139,9 @@ def classify(text: str | None, header: str = "") -> tuple[str, str]:
     for k in cands:
         if k in keys:
             return keys[k], k.split("|", 1)[0]
-    if mg and mg.group(1) in t.get("homonym_axes", {}):
-        micro = [a for a in t["homonym_axes"][mg.group(1)] if a in MICROBIAL]
+    hg = mg.group(1) if mg else expanded
+    if hg and hg in t.get("homonym_axes", {}):
+        micro = [a for a in t["homonym_axes"][hg] if a in MICROBIAL]
         if len(micro) == 1:
             return micro[0], "homonym_single_microbial_kingdom"
     if mg and mg.group(1) in t["fuzzy_genera"]:
