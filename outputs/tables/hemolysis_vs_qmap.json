@@ -1,0 +1,42 @@
+{
+  "provenance": {
+    "generated_at": "2026-11-09T16:35:21+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "f25dc58e1ee1419b3245f088e64cab0ec7b6238e",
+    "git_describe": "config/ref-2-27-gf25dc58",
+    "git_branch": "main",
+    "git_dirty": false
+  },
+  "sequences": 10432,
+  "same_verdict": 6984,
+  "cross_tab": {
+    "ours=both|qmap=positive": 153,
+    "ours=positive|qmap=positive": 1888,
+    "ours=negative|qmap=none": 2477,
+    "ours=none|qmap=none": 3925,
+    "ours=negative|qmap=negative": 1171,
+    "ours=both|qmap=negative": 9,
+    "ours=positive|qmap=none": 687,
+    "ours=both|qmap=none": 69,
+    "ours=none|qmap=negative": 30,
+    "ours=none|qmap=positive": 23
+  },
+  "definition_differences": {
+    "human_vs_other_mammal": 47,
+    "non_hc50_only": 3237,
+    "non_mammalian_only": 20
+  },
+  "conflict_cells_dbaasp_side": {
+    "U_undetermined|dbaasp side negative|flips": 28,
+    "U_undetermined|dbaasp side positive|survives": 39,
+    "U_undetermined|dbaasp side positive|removed": 19,
+    "U_undetermined|dbaasp side negative|removed": 79,
+    "U_undetermined|dbaasp side negative|survives": 7,
+    "U_undetermined|dbaasp side positive|flips": 5
+  }
+}

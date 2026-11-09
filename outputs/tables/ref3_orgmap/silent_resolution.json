@@ -1,0 +1,58 @@
+{
+  "provenance": {
+    "generated_at": "2026-11-09T16:42:42+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "f25dc58e1ee1419b3245f088e64cab0ec7b6238e",
+    "git_describe": "config/ref-2-27-gf25dc58",
+    "git_branch": "main",
+    "git_dirty": false
+  },
+  "rule1_positive_wins": {
+    "antibacterial": {
+      "contested": 1589,
+      "all_measurements_negative": 170,
+      "no_measurement": 3
+    },
+    "all_classes": {
+      "contested": 2075,
+      "all_measurements_negative": 673,
+      "no_measurement": 3
+    },
+    "antifungal": {
+      "contested": 331,
+      "all_measurements_negative": 304
+    },
+    "antiviral": {
+      "all_measurements_negative": 176,
+      "contested": 134
+    },
+    "antiparasitic": {
+      "contested": 21,
+      "all_measurements_negative": 23
+    }
+  },
+  "rule2_bounds_as_measurements": {
+    "dbaasp_mic_species_pairs": 75496,
+    "by_class": {
+      "mixed_contradictory": 3398,
+      "no_bound": 55964,
+      "all_bounds": 16053,
+      "mixed_consistent": 81
+    },
+    "contradictory_fold_bound_over_value": {
+      "n": 3398,
+      "median": 8.0,
+      "within_2_fold": 958,
+      "within_4_fold": 1469,
+      "over_8_fold": 1451
+    },
+    "type_a_cells": 863,
+    "type_a_negative_side_is_bound": 784
+  },
+  "sources": "ref-2 classifier, Phase 1 DRAMP"
+}

@@ -1,14 +1,14 @@
 {
   "provenance": {
-    "generated_at": "2026-11-03T11:52:18+00:00",
+    "generated_at": "2026-11-09T16:42:50+00:00",
     "config_id": "amp-discord-ref-2",
     "config_frozen_on": "2026-10-30",
     "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_dirty": false,
     "config_uncommitted": false,
-    "git_commit": "74afe2cfdd4bdb7d5b2a25a00c500053a4c61b80",
-    "git_describe": "config/ref-2-23-g74afe2c",
+    "git_commit": "f25dc58e1ee1419b3245f088e64cab0ec7b6238e",
+    "git_describe": "config/ref-2-27-gf25dc58",
     "git_branch": "main",
     "git_dirty": false
   },
@@ -25,8 +25,8 @@
       "dbaasp_species|mammalian->antibacterial": 54,
       "dbaasp_species|mammalian->antifungal": 18,
       "dbaasp_species|antifungal->antibacterial": 1,
-      "dbamp_segment|antibacterial->antifungal": 2285,
-      "dbamp_segment|antibacterial->unknown": 1160,
+      "dbamp_segment|antibacterial->antifungal": 2309,
+      "dbamp_segment|antibacterial->unknown": 893,
       "dbamp_segment|antibacterial->mammalian": 389,
       "dbamp_segment|antiviral->mammalian": 37,
       "dbamp_segment|antibacterial->antiviral": 254,
@@ -34,9 +34,9 @@
       "dbamp_segment|antiviral->antibacterial": 42,
       "dbamp_segment|antibacterial->other": 188,
       "dbamp_segment|antibacterial->antiparasitic": 116,
-      "dbamp_segment|antifungal->unknown": 23,
+      "dbamp_segment|antifungal->unknown": 22,
       "dbamp_segment|mammalian->antibacterial": 83,
-      "dbamp_segment|antifungal->antibacterial": 8,
+      "dbamp_segment|antifungal->antibacterial": 9,
       "dbamp_segment|mammalian->other": 30,
       "dbamp_segment|antiparasitic->antibacterial": 2,
       "dbamp_segment|mammalian->antifungal": 10,
@@ -46,12 +46,12 @@
       "dbamp_segment|antifungal->antiviral": 1,
       "dbamp_segment|mammalian->antiviral": 3,
       "dbamp_segment|antiparasitic->unknown": 1,
-      "dramp_entry|other->mammalian": 4930,
+      "dramp_entry|other->mammalian": 4919,
       "dramp_entry|other->antiviral": 2055,
-      "dramp_entry|antibacterial->unknown": 1052,
+      "dramp_entry|antibacterial->unknown": 1022,
       "dramp_entry|other->unknown": 265,
-      "dramp_entry|other->antiparasitic": 647,
-      "dramp_entry|antibacterial->antifungal": 270,
+      "dramp_entry|other->antiparasitic": 658,
+      "dramp_entry|antibacterial->antifungal": 280,
       "dramp_entry|antibacterial->other": 84,
       "dramp_entry|antibacterial->antiviral": 94,
       "dramp_entry|antifungal->antibacterial": 24,
@@ -63,11 +63,11 @@
       "dramp_entry|other->antibacterial": 9,
       "dramp_entry|antifungal->antiparasitic": 3
     },
-    "unchanged_occurrences": 306006,
+    "unchanged_occurrences": 306269,
     "candidate_vs_reference_occurrences": {
       "dbaasp_species|agree": 180555,
-      "dbamp_segment|agree": 97020,
-      "dbamp_segment|disagree": 285,
+      "dbamp_segment|agree": 97021,
+      "dbamp_segment|disagree": 284,
       "dramp_entry|agree": 19542,
       "dramp_entry|disagree": 14
     },
@@ -95,10 +95,6 @@
         ]
       ],
       "dbamp_segment": [
-        [
-          "Bacillus",
-          234
-        ],
         [
           "Gram",
           81
@@ -130,10 +126,6 @@
         [
           "methicillin-resistant",
           25
-        ],
-        [
-          "Cryptococcus",
-          23
         ],
         [
           "",
@@ -196,10 +188,6 @@
           8
         ],
         [
-          "Proteus",
-          8
-        ],
-        [
           "S. sangui",
           7
         ],
@@ -228,10 +216,6 @@
           6
         ],
         [
-          "Escherichia",
-          6
-        ],
-        [
           "NZ9000NsrFP",
           6
         ],
@@ -248,12 +232,28 @@
           5
         ],
         [
+          "Bacillus",
+          5
+        ],
+        [
+          "Escherichia",
+          5
+        ],
+        [
           "M. sexta",
           5
         ],
         [
           "B. globigii",
           5
+        ],
+        [
+          "Yeasts",
+          4
+        ],
+        [
+          "Cryptococus",
+          4
         ]
       ],
       "dramp_entry": [
@@ -310,10 +310,6 @@
           12
         ],
         [
-          "[Swiss_Prot",
-          10
-        ],
-        [
           "33591",
           8
         ],
@@ -322,11 +318,11 @@
           8
         ],
         [
-          "Cryptococcus",
+          "LC99.9",
           8
         ],
         [
-          "LC99.9",
+          "[Swiss_Prot",
           8
         ],
         [
@@ -350,10 +346,6 @@
           6
         ],
         [
-          "[100",
-          6
-        ],
-        [
           "Peptides",
           6
         ],
@@ -364,14 +356,6 @@
         [
           "IAV",
           5
-        ],
-        [
-          "Bacillus",
-          5
-        ],
-        [
-          "[No",
-          4
         ],
         [
           "SMF-",
@@ -416,13 +400,29 @@
         [
           "Defensin",
           2
+        ],
+        [
+          "A. domestica",
+          2
+        ],
+        [
+          "Multi",
+          2
+        ],
+        [
+          "whereas",
+          2
+        ],
+        [
+          "mirabamides",
+          2
         ]
       ]
     },
     "unknown_occurrences": {
       "dbaasp_species": 57,
-      "dbamp_segment": 1190,
-      "dramp_entry": 1330
+      "dbamp_segment": 922,
+      "dramp_entry": 1300
     }
   },
   "figures": [
@@ -442,7 +442,7 @@
       "figure": "Type U contradictions",
       "file": "typed_conflicts.json",
       "ref2": 1654,
-      "candidate": 1672
+      "candidate": 1668
     },
     {
       "figure": "Type A sequences",
@@ -460,7 +460,7 @@
       "figure": "Type U sequences",
       "file": "typed_conflicts.json",
       "ref2": 1499,
-      "candidate": 1514
+      "candidate": 1510
     },
     {
       "figure": "sequences in >=2 sources",
@@ -490,7 +490,7 @@
       "figure": "dbAMP self-contradiction sequences (1,720)",
       "file": "dbamp_self_contradiction.json",
       "ref2": 1720,
-      "candidate": 1749
+      "candidate": 1748
     },
     {
       "figure": "strict reading: Type A",
@@ -592,13 +592,13 @@
       "figure": "coverage: dbAMP antibacterial measured entries",
       "file": "coverage_table.json",
       "ref2": 12853,
-      "candidate": 12502
+      "candidate": 12510
     },
     {
       "figure": "coverage: dbAMP antibacterial label-only",
       "file": "coverage_table.json",
       "ref2": 4311,
-      "candidate": 4395
+      "candidate": 4387
     },
     {
       "figure": "coverage: dbAMP non-cancer mammalian values (308)",
@@ -629,6 +629,24 @@
       "file": "activity_term_misspellings.json",
       "ref2": 863,
       "candidate": 865
+    },
+    {
+      "figure": "positive wins: false positive by all evidence",
+      "file": "silent_resolution.json",
+      "ref2": 670,
+      "candidate": 673
+    },
+    {
+      "figure": "bounds as measurements: pure-bound DBAASP pairs",
+      "file": "silent_resolution.json",
+      "ref2": 16291,
+      "candidate": 16053
+    },
+    {
+      "figure": "bounds as measurements: Type A negative side is a bound",
+      "file": "silent_resolution.json",
+      "ref2": 789,
+      "candidate": 784
     },
     {
       "figure": "hard-case population S1_negated_or_scoped",

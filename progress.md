@@ -48,8 +48,10 @@ Resume from here. Reference configuration: `amp-discord-ref-2` (tag `config/ref-
   - Hemolysis vs QMAP: `hemolysis_vs_qmap.json`. 3,237 sequences rest only on non-HC50 rows; of 177 hemolytic DBAASP-side cells, 46 kept / 98 removed / 33 flipped.
   - Methods §0, §22 and §23 written. ete4 not installable; ete3 used.
 
+- ete validation done: 290,239 occurrences agree, 305 disagree (254 validator artefacts, 46 conservative map misses, 5 oddities). Final outputs stamped clean at f25dc58.
+
 ### Running
-- ete3 NCBITaxa taxdump download and build (background), then `python -m src.validate.ete_validation`.
+- (none)
 
 ### Next
 1. When pass 2 finishes: `python -m src.validate.build_organism_map`, then `python -m src.validate.recompute_orgmap`.

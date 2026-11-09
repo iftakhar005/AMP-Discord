@@ -1,14 +1,14 @@
 {
   "provenance": {
-    "generated_at": "2026-11-03T11:49:29+00:00",
+    "generated_at": "2026-11-09T16:38:54+00:00",
     "config_id": "amp-discord-ref-2",
     "config_frozen_on": "2026-10-30",
     "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_dirty": false,
     "config_uncommitted": false,
-    "git_commit": "74afe2cfdd4bdb7d5b2a25a00c500053a4c61b80",
-    "git_describe": "config/ref-2-23-g74afe2c",
+    "git_commit": "f25dc58e1ee1419b3245f088e64cab0ec7b6238e",
+    "git_describe": "config/ref-2-27-gf25dc58",
     "git_branch": "main",
     "git_dirty": false
   },
@@ -53,10 +53,10 @@
       "entries": 35600,
       "axes": {
         "antibacterial": {
-          "organism_listed_no_value": 1233,
-          "label_only": 4395,
-          "organism_level_measurement": 12502,
-          "carries_negative": 4923
+          "organism_listed_no_value": 1229,
+          "label_only": 4387,
+          "organism_level_measurement": 12510,
+          "carries_negative": 4927
         },
         "hemolytic": {
           "label_only": 98,

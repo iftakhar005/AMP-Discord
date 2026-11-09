@@ -1,14 +1,14 @@
 {
   "provenance": {
-    "generated_at": "2026-11-03T11:52:11+00:00",
+    "generated_at": "2026-11-09T16:41:43+00:00",
     "config_id": "amp-discord-ref-2",
     "config_frozen_on": "2026-10-30",
     "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_dirty": false,
     "config_uncommitted": false,
-    "git_commit": "74afe2cfdd4bdb7d5b2a25a00c500053a4c61b80",
-    "git_describe": "config/ref-2-23-g74afe2c",
+    "git_commit": "f25dc58e1ee1419b3245f088e64cab0ec7b6238e",
+    "git_describe": "config/ref-2-27-gf25dc58",
     "git_branch": "main",
     "git_dirty": false
   },
@@ -212,12 +212,12 @@
   "conflict_tables": {
     "broad_as_spelled": {
       "by_kind": {
-        "U_undetermined": 1672,
+        "U_undetermined": 1668,
         "A_same_organism": 863,
         "B_different_organism": 598
       },
       "distinct_sequences_by_kind": {
-        "U_undetermined": 1514,
+        "U_undetermined": 1510,
         "A_same_organism": 751,
         "B_different_organism": 579
       },
@@ -227,7 +227,7 @@
         "A_same_organism|dramp(+) vs dbaasp(-)|antibacterial": 521,
         "B_different_organism|dramp(+) vs dbaasp(-)|antibacterial": 495,
         "A_same_organism|dramp(+) vs dbaasp(-)|antifungal": 127,
-        "U_undetermined|dbamp(+) vs dbaasp(-)|antifungal": 419,
+        "U_undetermined|dbamp(+) vs dbaasp(-)|antifungal": 415,
         "B_different_organism|dbamp(+) vs dbaasp(-)|antibacterial": 18,
         "B_different_organism|dramp(+) vs dbamp(-)|antibacterial": 18,
         "B_different_organism|dramp(+) vs dbaasp(-)|antifungal": 35,
@@ -265,12 +265,12 @@
     },
     "broad_corrected": {
       "by_kind": {
-        "U_undetermined": 1672,
+        "U_undetermined": 1668,
         "A_same_organism": 865,
         "B_different_organism": 598
       },
       "distinct_sequences_by_kind": {
-        "U_undetermined": 1514,
+        "U_undetermined": 1510,
         "A_same_organism": 753,
         "B_different_organism": 579
       },
@@ -280,7 +280,7 @@
         "A_same_organism|dramp(+) vs dbaasp(-)|antibacterial": 521,
         "B_different_organism|dramp(+) vs dbaasp(-)|antibacterial": 495,
         "A_same_organism|dramp(+) vs dbaasp(-)|antifungal": 129,
-        "U_undetermined|dbamp(+) vs dbaasp(-)|antifungal": 419,
+        "U_undetermined|dbamp(+) vs dbaasp(-)|antifungal": 415,
         "B_different_organism|dbamp(+) vs dbaasp(-)|antibacterial": 18,
         "B_different_organism|dramp(+) vs dbamp(-)|antibacterial": 18,
         "B_different_organism|dramp(+) vs dbaasp(-)|antifungal": 35,
@@ -318,12 +318,12 @@
     },
     "strict_as_spelled": {
       "by_kind": {
-        "U_undetermined": 1472,
+        "U_undetermined": 1468,
         "A_same_organism": 862,
         "B_different_organism": 314
       },
       "distinct_sequences_by_kind": {
-        "U_undetermined": 1326,
+        "U_undetermined": 1322,
         "A_same_organism": 750,
         "B_different_organism": 301
       },
@@ -333,7 +333,7 @@
         "A_same_organism|dramp(+) vs dbaasp(-)|antibacterial": 520,
         "B_different_organism|dramp(+) vs dbaasp(-)|antibacterial": 215,
         "A_same_organism|dramp(+) vs dbaasp(-)|antifungal": 127,
-        "U_undetermined|dbamp(+) vs dbaasp(-)|antifungal": 419,
+        "U_undetermined|dbamp(+) vs dbaasp(-)|antifungal": 415,
         "B_different_organism|dbamp(+) vs dbaasp(-)|antibacterial": 18,
         "B_different_organism|dramp(+) vs dbamp(-)|antibacterial": 14,
         "B_different_organism|dramp(+) vs dbaasp(-)|antifungal": 35,
@@ -371,12 +371,12 @@
     },
     "strict_corrected": {
       "by_kind": {
-        "U_undetermined": 1472,
+        "U_undetermined": 1468,
         "A_same_organism": 864,
         "B_different_organism": 314
       },
       "distinct_sequences_by_kind": {
-        "U_undetermined": 1326,
+        "U_undetermined": 1322,
         "A_same_organism": 752,
         "B_different_organism": 301
       },
@@ -386,7 +386,7 @@
         "A_same_organism|dramp(+) vs dbaasp(-)|antibacterial": 520,
         "B_different_organism|dramp(+) vs dbaasp(-)|antibacterial": 215,
         "A_same_organism|dramp(+) vs dbaasp(-)|antifungal": 129,
-        "U_undetermined|dbamp(+) vs dbaasp(-)|antifungal": 419,
+        "U_undetermined|dbamp(+) vs dbaasp(-)|antifungal": 415,
         "B_different_organism|dbamp(+) vs dbaasp(-)|antibacterial": 18,
         "B_different_organism|dramp(+) vs dbamp(-)|antibacterial": 14,
         "B_different_organism|dramp(+) vs dbaasp(-)|antifungal": 35,

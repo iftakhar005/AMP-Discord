@@ -1,14 +1,14 @@
 {
   "provenance": {
-    "generated_at": "2026-11-03T11:47:51+00:00",
+    "generated_at": "2026-11-09T16:37:13+00:00",
     "config_id": "amp-discord-ref-2",
     "config_frozen_on": "2026-10-30",
     "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_dirty": false,
     "config_uncommitted": false,
-    "git_commit": "74afe2cfdd4bdb7d5b2a25a00c500053a4c61b80",
-    "git_describe": "config/ref-2-23-g74afe2c",
+    "git_commit": "f25dc58e1ee1419b3245f088e64cab0ec7b6238e",
+    "git_describe": "config/ref-2-27-gf25dc58",
     "git_branch": "main",
     "git_dirty": false
   },
@@ -27,19 +27,19 @@
     "rule_enabled": true,
     "sequences_in_2plus_sources": 15981,
     "by_kind": {
-      "U_undetermined": 1672,
+      "U_undetermined": 1668,
       "A_same_organism": 863,
       "B_different_organism": 598
     },
     "distinct_sequences_by_kind": {
-      "U_undetermined": 1514,
+      "U_undetermined": 1510,
       "A_same_organism": 751,
       "B_different_organism": 579
     },
     "rates_pct_of_shared": {
       "A_same_organism": 4.699330454915212,
       "B_different_organism": 3.62305237469495,
-      "U_undetermined": 9.473750078217885
+      "U_undetermined": 9.448720355422063
     },
     "type_a_total": 863,
     "type_a_by_pair": {
@@ -61,19 +61,19 @@
     "rule_enabled": false,
     "sequences_in_2plus_sources": 15663,
     "by_kind": {
-      "U_undetermined": 1472,
+      "U_undetermined": 1468,
       "A_same_organism": 862,
       "B_different_organism": 314
     },
     "distinct_sequences_by_kind": {
-      "U_undetermined": 1326,
+      "U_undetermined": 1322,
       "A_same_organism": 750,
       "B_different_organism": 301
     },
     "rates_pct_of_shared": {
       "A_same_organism": 4.788354721317755,
       "B_different_organism": 1.921726361488859,
-      "U_undetermined": 8.465811147289791
+      "U_undetermined": 8.440273255442763
     },
     "type_a_total": 862,
     "type_a_by_pair": {

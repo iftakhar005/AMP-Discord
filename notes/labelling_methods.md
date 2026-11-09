@@ -23,10 +23,10 @@ Two benchmarks built on our sources within months of each other each silently re
 **The argument.** Merging a positive and a negative under positive-wins yields a positive. If the negative was right, that is a false positive, and every such case is invisible in the merged benchmark. Treating a bound as a measurement does the same to the measurement itself: "no inhibition up to 64" becomes "inhibits at 64".
 
 **Measured harm, on our data, under each rule** (`silent_resolution.py`; ref-2 classifier, with the fixed map in brackets):
-- **Positive wins.** 2,734 (2,755) sequence × class pairs carry a strict cross-database conflict, and all would enter as positive.
-  - In **670 (677), 24.5%, every available measurement across all three sources is negative**: false positives by all the evidence there is.
+- **Positive wins.** 2,734 (2,751) sequence × class pairs carry a strict cross-database conflict, and all would enter as positive.
+  - In **670 (673), 24.5%, every available measurement across all three sources is negative**: false positives by all the evidence there is.
   - 2,061 (2,075) are contested, with measured positives and negatives both; 3 have no measurement.
-  - The false-positive share is highest where labels are weakest: antifungal 312 / 608 (308 / 639), antiviral 171 / 294 (176 / 310).
+  - The false-positive share is highest where labels are weakest: antifungal 312 / 608 (304 / 635), antiviral 171 / 294 (176 / 310).
 - **Bounds as measurements plus mean.** Of 76,548 (75,496) DBAASP peptide–species MIC pairs:
   - **16,291 (16,053), 21.3%, are pure `>X` bounds**: measured inactivity that would enter as a finite MIC;
   - **3,401 (3,398)** mix a measured value with a bound that contradicts it (X ≥ value) and would be averaged into one number;
@@ -602,22 +602,37 @@ Taxonomy outranks DRAMP's headers. DRAMP files `C. albicans` and `HeLa cells` un
 | Source | Agree (occurrences) | Disagree |
 |---|---|---|
 | DBAASP | 180,555 | 0 |
-| dbAMP | 97,020 | 285 |
+| dbAMP | 97,021 | 284 |
 | DRAMP | 19,542 | 14 |
 
-The remaining disagreements are reference-side errors: the reference's own header strip split `E. coli O157:H7` at the colon, and "human parainfluenza virus" keys on *Homo*. Three map misses remain, `[ Refer Pubmed ID …: Mycoplasma pneumoniae ]`. Residual `unknown`: DBAASP 57, dbAMP 1,190, DRAMP 1,330 occurrences, mostly assay prose and non-organism notes.
+The remaining disagreements are reference-side errors: the reference's own header strip split `E. coli O157:H7` at the colon, and "human parainfluenza virus" keys on *Homo*. Residual `unknown`: DBAASP 57, dbAMP 922, DRAMP 1,300 occurrences, mostly assay prose and non-organism notes.
+
+**Validation against ete NCBITaxa** (`ete_validation.py`, `outputs/tables/ref3_orgmap/ete_validation.json`). QMAP determines bacterial species "using the ete4 package with NCBITaxa", which is a citable precedent for this map's default inversion: a positive taxonomic match is required, and nothing falls back to antibacterial. ete4 does not build on this platform (no Windows wheel; Cython compile error), so ete3's `NCBITaxa`, the same taxdump name resolution, was used (taxdump retrieved 2026-11-03, hash in `data/raw/ncbi/manifest.json`). The map was validated rather than replaced: ete resolves only Latin names, and cannot place the cell lines, virus acronyms and assay strings the map also has to handle.
+
+| Source | Agree (occurrences) | Disagree | ete cannot resolve the name |
+|---|---|---|---|
+| DBAASP | 178,656 | 2 | 14,479 |
+| dbAMP | 94,944 | 255 | 10,170 |
+| DRAMP | 16,639 | 48 | 9,529 |
+
+**Residue, all 305 disagreeing occurrences** (290,239 agree):
+- 254 are validator artefacts: "Herpes simplex virus" and "Avian … virus" are read by the validator as the animal genus *Herpes* or *Avian*; the map's antiviral verdict is correct.
+- 46 are map misses, all conservative: the map says `unknown` and never a wrong kingdom. They are strings with an unrecognised prefix (`[Swiss_Prot Entry P84927]Gram-positive bacteria: …`, `Type strains: …`) and one unlisted fungus (*Gibberella*).
+- 5 are single-occurrence oddities, such as one string naming a bacterium and a virus together.
+
+The validation found three real map bugs in its first pass (abbreviated homonym genera, `P. falciparum`-infected RBC, bracketed prefixes), all fixed before the figures above.
 
 **Every figure in this file that passes through the classifier, recomputed** (`recompute_orgmap.py`; each producer run in a fresh process; ref-2 tables untouched; token fixes NOT applied, so this isolates the map):
 
 | Figure | ref-2 | Fixed map |
 |---|---|---|
-| Type A / B / U contradictions | 861 / 596 / 1,654 | **863 / 598 / 1,672** |
-| Type A / B / U sequences | 745 / 576 / 1,499 | 751 / 579 / 1,514 |
+| Type A / B / U contradictions | 861 / 596 / 1,654 | **863 / 598 / 1,668** |
+| Type A / B / U sequences | 745 / 576 / 1,499 | 751 / 579 / 1,510 |
 | Sequences in ≥ 2 sources | 16,011 | 15,981 |
 | Type A rate | 4.653% | 4.699% |
 | Type A DRAMP(+) vs DBAASP(−) | 654 | 657 |
 | Type A same-paper | 488 | 490 |
-| dbAMP self-contradiction sequences | 1,720 | **1,749** |
+| dbAMP self-contradiction sequences | 1,720 | **1,748** |
 | Strict reading: Type A / Type B sequences | 856 / 297 | 862 / 301 |
 | Kinds (a) / (b) / (b1) / (c) / (u) | 326 / 292 / 94 / 234 / 9 | 326 / 293 / 95 / 235 / 9 |
 | Hard-case-only DRAMP(+) cells | 2 | 3 |
@@ -625,12 +640,14 @@ The remaining disagreements are reference-side errors: the reference's own heade
 | Intra-record explicit antibacterial all-bound | 73 | 73 |
 | Intra-record bare-term all-bound | 57 | **0** (artefact; §11) |
 | Type A own-evidence contradicted, antifungal / antibacterial | 41 / 53 | 42 / 53 |
-| Coverage: DRAMP / DBAASP / dbAMP antibacterial measured entries | 2,670 / 22,140 / 12,853 | **2,421** / 21,605 / 12,502 |
-| Coverage: dbAMP antibacterial label-only | 4,311 | 4,395 |
+| Coverage: DRAMP / DBAASP / dbAMP antibacterial measured entries | 2,670 / 22,140 / 12,853 | **2,421** / 21,605 / 12,510 |
+| Coverage: dbAMP antibacterial label-only | 4,311 | 4,387 |
 | dbAMP non-cancer / cancer-line mammalian values | 308 / 1,530 | **385** / 1,534 |
 | dbAMP hemolytic Type U cells | 8 | 8 |
 | dbAMP bound gap: Type A with bounds read | 867 | 868 |
 | Misspellings corrected: Type A | 863 | 865 |
+| Positive wins: false positives by all evidence (§0) | 670 | 673 |
+| Bounds as measurements: pure-bound DBAASP pairs / Type A with a bound negative (§0) | 16,291 / 789 | 16,053 / 784 |
 | Hard-case populations S1 / S2 / S3 / S4 | 13 / 41 / 135 / 249 | 13 / 41 / 135 / 249 |
 | Cytotoxic-axis conflict cells | 0 | 0 |
 
