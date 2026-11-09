@@ -1,0 +1,97 @@
+{
+  "provenance": {
+    "generated_at": "2026-11-09T17:37:21+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "1505e1a0d316e3e9a20d951abfbf2f61a209487e",
+    "git_describe": "config/ref-2-31-g1505e1a",
+    "git_branch": "main",
+    "git_dirty": false
+  },
+  "header_overrides_totals": {
+    "dbamp_segment": {
+      "occurrences": 11,
+      "strings": 7
+    },
+    "dramp_entry": {
+      "occurrences": 264,
+      "strings": 84
+    }
+  },
+  "header_overrides_matrix": {
+    "dbamp_segment": {
+      "antifungal -> oomycete": 8,
+      "antibacterial -> mammalian": 1,
+      "antibacterial -> other": 1,
+      "antifungal -> other": 1
+    },
+    "dramp_entry": {
+      "antiviral -> mammalian": 116,
+      "antibacterial -> other": 23,
+      "mammalian -> other": 13,
+      "antibacterial -> antifungal": 16,
+      "antifungal -> antibacterial": 25,
+      "antifungal -> oomycete": 22,
+      "antibacterial -> mammalian": 17,
+      "antiparasitic -> antifungal": 12,
+      "antifungal -> other": 5,
+      "mammalian -> antifungal": 5,
+      "antiparasitic -> antibacterial": 4,
+      "antifungal -> antiparasitic": 3,
+      "antiviral -> antibacterial": 3
+    }
+  },
+  "dbaasp_record_groups": {
+    "antibacterial": {
+      "rows": 157003,
+      "no_record_group_covers_it": 70
+    },
+    "antifungal": {
+      "rows": 20673,
+      "no_record_group_covers_it": 269
+    },
+    "mammalian": {
+      "rows": 10173,
+      "no_record_group_covers_it": 21
+    },
+    "antiviral": {
+      "rows": 3936,
+      "no_record_group_covers_it": 26
+    },
+    "antiparasitic": {
+      "rows": 894,
+      "no_record_group_covers_it": 11
+    },
+    "other": {
+      "rows": 226,
+      "no_record_group_covers_it": 69
+    },
+    "oomycete": {
+      "rows": 156,
+      "no_record_group_covers_it": 156,
+      "record_grouped_as_Fungus": 156
+    }
+  },
+  "oomycete_census": {
+    "dbaasp_species": {
+      "strings": 26,
+      "occurrences": 156
+    },
+    "dbamp_segment": {
+      "strings": 77,
+      "occurrences": 97,
+      "filed_under:antifungal": 8,
+      "filed_under:no_header": 89
+    },
+    "dramp_entry": {
+      "strings": 17,
+      "occurrences": 64,
+      "filed_under:no_header": 42,
+      "filed_under:antifungal": 22
+    }
+  }
+}

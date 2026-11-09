@@ -1,38 +1,38 @@
 {
   "provenance": {
-    "generated_at": "2026-11-09T16:35:57+00:00",
+    "generated_at": "2026-11-09T17:25:57+00:00",
     "config_id": "amp-discord-ref-2",
     "config_frozen_on": "2026-10-30",
     "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_dirty": false,
     "config_uncommitted": false,
-    "git_commit": "f25dc58e1ee1419b3245f088e64cab0ec7b6238e",
-    "git_describe": "config/ref-2-27-gf25dc58",
+    "git_commit": "1505e1a0d316e3e9a20d951abfbf2f61a209487e",
+    "git_describe": "config/ref-2-31-g1505e1a",
     "git_branch": "main",
     "git_dirty": false
   },
   "sequences_total": 44523,
   "sequences_in_2plus_sources": 15981,
-  "typed_conflicts_total": 3129,
+  "typed_conflicts_total": 3128,
   "by_kind": {
-    "U_undetermined": 1668,
+    "U_undetermined": 1667,
     "A_same_organism": 863,
     "B_different_organism": 598
   },
   "distinct_sequences_by_kind": {
-    "U_undetermined": 1510,
+    "U_undetermined": 1509,
     "A_same_organism": 751,
     "B_different_organism": 579
   },
   "rates_pct_of_shared": {
     "A_same_organism": 4.699330454915212,
     "B_different_organism": 3.62305237469495,
-    "U_undetermined": 9.448720355422063
+    "U_undetermined": 9.44246292472311
   },
   "by_kind_activity": {
     "U_undetermined": {
-      "antibacterial": 735,
+      "antibacterial": 734,
       "antiviral": 297,
       "antifungal": 431,
       "hemolytic": 178,
@@ -53,7 +53,7 @@
   },
   "by_kind_db_pair": {
     "U_undetermined": {
-      "dbamp(+) vs dbaasp(-)": 1064,
+      "dbamp(+) vs dbaasp(-)": 1063,
       "dramp(+) vs dbaasp(-)": 498,
       "dbaasp(+) vs dramp(-)": 63,
       "dbamp(+) vs dramp(-)": 7,
@@ -1360,20 +1360,6 @@
       },
       {
         "sequence": "GAWKNFWSSLRKGFYDGEAGRAIRR",
-        "activity": "antiviral",
-        "positive_db": "dbamp",
-        "negative_db": "dbaasp",
-        "matched_organism": "",
-        "positive_organisms": [],
-        "negative_organisms": [],
-        "evidence": [
-          "POS member of dbAMP_Antiviral.fasta",
-          "POS dbAMP_02440: Targets = HIV-1 IIIB (IC50 REP=>34.1µM)",
-          "NEG DBAASPR_2299: IC50 REP >34.1 µM vs HIV-1 IIIB"
-        ]
-      },
-      {
-        "sequence": "GAWKNFWSSLRKGFYDGEAGRAIRR",
         "activity": "antibacterial",
         "positive_db": "dbamp",
         "negative_db": "dbaasp",
@@ -1393,6 +1379,20 @@
           "POS member of dbAMP_AntiGram_p.fasta",
           "NEG DBAASPR_3493: MIC >=0.40 µM vs Lacticaseibacillus casei subsp. casei NCDO 161",
           "NEG DBAASPR_3493: MIC >=0.40 µM vs Lacticaseibacillus casei NCDO 2713"
+        ]
+      },
+      {
+        "sequence": "GAWKNFWSSLRKGFYDGEAGRAIRR",
+        "activity": "antiviral",
+        "positive_db": "dbamp",
+        "negative_db": "dbaasp",
+        "matched_organism": "",
+        "positive_organisms": [],
+        "negative_organisms": [],
+        "evidence": [
+          "POS member of dbAMP_Antiviral.fasta",
+          "POS dbAMP_02440: Targets = HIV-1 IIIB (IC50 REP=>34.1µM)",
+          "NEG DBAASPR_2299: IC50 REP >34.1 µM vs HIV-1 IIIB"
         ]
       },
       {

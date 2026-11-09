@@ -1,0 +1,241 @@
+source,string,occurrences,first_token,final_verdict,rule
+dbaasp_species,Jurkat cancer cells,58,Jurkat,mammalian,host_prefix_or_cell_word
+dbaasp_species,Jurkat T-cell leukemia,52,Jurkat,mammalian,host_prefix_or_cell_word
+dbaasp_species,Mink enteritis virus (MeV),36,Mink,antiviral,virus_word
+dbaasp_species,Jurkat cells E6-1,35,Jurkat,mammalian,host_prefix_or_cell_word
+dbaasp_species,Mouse skin melanoma B16-F10,34,Mouse,mammalian,host_prefix_or_cell_word
+dbaasp_species,Mouse breast cancer 4T1,34,Mouse,mammalian,host_prefix_or_cell_word
+dbaasp_species,Mouse lymphoma A20,28,Mouse,mammalian,host_prefix_or_cell_word
+dbaasp_species,Mouse lymphoma cells P388,28,Mouse,mammalian,host_prefix_or_cell_word
+dbaasp_species,Mouse skin melanoma B16,27,Mouse,mammalian,host_prefix_or_cell_word
+dbaasp_species,Rat pheochromocytoma PC12,25,Rat,mammalian,host_prefix_or_cell_word
+dbaasp_species,Rat hepatocellular carcinoma H-4-II-E,15,Rat,mammalian,host_prefix_or_cell_word
+dbaasp_species,Mouse fibrosarcoma L929,15,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,M13 phage,13,M13,antiviral,core4
+dbaasp_species,Mouse lymphocytic leukemia L1210,11,Mouse,mammalian,host_prefix_or_cell_word
+dbaasp_species,Mouse lymphoma L5178Y,11,Mouse,mammalian,host_prefix_or_cell_word
+dbaasp_species,Frog Virus 3,8,Frog,antiviral,virus_word
+dbaasp_species,Rat leukemia cells RBL-2H3,8,Rat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat T-cell leukemia (IC50=>=65µM),8,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment, MIC = 16 microgram/ml,7,MIC,unknown,unresolved
+dbamp_segment, MIC = 8 microgram/ml,6,MIC,unknown,unresolved
+dramp_entry,BSF T. brucei,6,BSF,antiparasitic,taxonomy_scan
+dbaasp_species,Mouse Hepatoma Hepa1-6,5,Mouse,mammalian,host_prefix_or_cell_word
+dramp_entry,Rat cardiomyocytes,5,Rat,mammalian,host_prefix_or_cell_word
+dbaasp_species,Mouse myeloma P3-X63-Ag8.653,4,Mouse,mammalian,host_prefix_or_cell_word
+dbaasp_species,Mouse neuroblastoma cells N2a,4,Mouse,mammalian,host_prefix_or_cell_word
+dbaasp_species,Mouse Myeloid Leukemia C1498,4,Mouse,mammalian,host_prefix_or_cell_word
+dbaasp_species,Mouse myeloma NS-1 cells,4,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat cells E6-1 (IC50=<100µM),4,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,MIC for Escherichia coli (MTCC 723) = >100 microgram/ml,4,MIC,antibacterial,taxonomy_scan
+dramp_entry,HeLa cervical carcinoma,4,HeLa,mammalian,host_prefix_or_cell_word
+dramp_entry,MCF-7 breast carcinoma,4,MCF-7,mammalian,host_prefix_or_cell_word
+dbaasp_species,Mouse T-lymphoma cells EL4,3,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse breast cancer 4T1 (LC50=>80µM),3,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat cells E6-1 (IC50=>100µM),3,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat cancer cells (IC50=23µM),3,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat cancer cells (IC50=>40µM),3,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse skin melanoma B16 (IC50=>83.6µM),3,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,MIC and MBC against S. epidermidis,3,MIC,antibacterial,taxonomy_scan
+dramp_entry,A375 melanoma,3,A375,mammalian,host_prefix_or_cell_word
+dbaasp_species,Mouse Myeloid Leukemia M1,2,Mouse,mammalian,host_prefix_or_cell_word
+dbaasp_species,Jurkat LTR-GFP Cells (JLTRG),2,Jurkat,mammalian,host_prefix_or_cell_word
+dbaasp_species,Mouse B-cell lymphoma BJAB,2,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse skin melanoma B16 (IC50=12.5µM),2,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Frog Virus 3 (90% Inhibition=500µM),2,Frog,antiviral,virus_word
+dbamp_segment,Jurkat cells E6-1 (IC50=4.0µM),2,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Rat leukemia cells RBL-2H3 (EC50=>100µM),2,Rat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat cancer cells (IC50=>70µM),2,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mink enteritis virus,2,Mink,antiviral,virus_word
+dbamp_segment,Non-cancer cell lines: Vero (IC50=2.79±0.05 nM) and Madin-Darby canine kidney cells (IC50=3.92±0.01 nM).,2,Vero,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse lymphocytic leukemia L1210 (IC50=2-4µg/ml),2,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat T-cell leukemia (IC50=15.1µM),2,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat cancer cells (IC50=20µM),2,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat cancer cells (IC50=15µM),2,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat T-cell leukemia (IC50=12.0µM),2,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat T-cell leukemia (IC50=9.6µM),2,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,MIC and MBC against A. flavus,2,MIC,antifungal,taxonomy_scan
+dbamp_segment, MIC = 1 microgram/ml,2,MIC,unknown,unresolved
+dbamp_segment, MIC = 2 microgram/ml,2,MIC,unknown,unresolved
+dbamp_segment, MIC =  0.25 microgram/ml,2,MIC,unknown,unresolved
+dbamp_segment, MIC = 4 microgram/ml,2,MIC,unknown,unresolved
+dramp_entry,PC-12,2,PC-12,antifungal,token
+dramp_entry,HeLa WT,2,HeLa,mammalian,header_fallback:Tumor cells
+dbaasp_species,Mouse erythroleukemia MEL,1,Mouse,mammalian,host_prefix_or_cell_word
+dbaasp_species,Mouse cancer cells YAC-1,1,Mouse,mammalian,host_prefix_or_cell_word
+dbaasp_species,Mouse skin melanoma B16-F0,1,Mouse,mammalian,host_prefix_or_cell_word
+dbaasp_species,Mouse skin melanoma B16-BL6,1,Mouse,mammalian,host_prefix_or_cell_word
+dbaasp_species,Mouse B myeloma J558L,1,Mouse,mammalian,host_prefix_or_cell_word
+dbaasp_species,Mouse fibrosarcoma MC57G,1,Mouse,mammalian,host_prefix_or_cell_word
+dbaasp_species,Rat transformed fibroblasts E1A-3Y1,1,Rat,mammalian,host_prefix_or_cell_word
+dbaasp_species,Rat transformed fibroblasts HR-3Y1,1,Rat,mammalian,host_prefix_or_cell_word
+dbaasp_species,Rat transformed fibroblasts Ad12-3Y1,1,Rat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse T-lymphoma cells EL4 (LC50=14µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mink enteritis virus (MeV) (IC50 REP=3.125µM),1,Mink,antiviral,virus_word
+dbamp_segment,Mouse skin melanoma B16-F10 (IC50=8.69µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Frog Virus 3 (IC50 I=12µM),1,Frog,antiviral,virus_word
+dbamp_segment,Mouse skin melanoma B16-F10 (IC50=6.56µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse lymphocytic leukemia L1210 (IC50=8.33µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse lymphocytic leukemia L1210 (IC50=0.22µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Frog Virus 3 (IC50 I=13µM),1,Frog,antiviral,virus_word
+dbamp_segment,Frog Virus 3 (IC50 I=16µM),1,Frog,antiviral,virus_word
+dbamp_segment,Mouse breast cancer 4T1 (LC50=65µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat cancer cells (LC50=14µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse skin melanoma B16-F10 (IC50=25.7µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Frog virus 3,1,Frog,antiviral,virus_word
+dbamp_segment,Mouse cancer cells YAC-1 (LC90=50µg/ml),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse lymphocytic leukemia L1210 (IC50=15.91±0.05µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse lymphocytic leukemia L1210 (IC50=6.18±0.53µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Rat leukemia cells RBL-2H3 (EC50=13.31µM),1,Rat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse breast cancer 4T1 (LC50=80µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat cells E6-1 (IC50=16µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat cancer cells (IC50=32.19µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse lymphocytic leukemia L1210 (IC50=40µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat cells E6-1 (IC50=>12.5µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse lymphocytic leukemia L1210 (40% Cytotoxicity=50.0µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse lymphocytic leukemia L1210 (20% Cytotoxicity=6.25µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse Myeloid Leukemia M1 (49% Cytotoxicity=50.0µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse Myeloid Leukemia M1 (32% Cytotoxicity=6.25µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat cells E6-1 (IC50=20.0µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat cells E6-1 (IC50=7.0µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat cancer cells (LD50=2.11µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse breast cancer 4T1 (LC50=20µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse lymphocytic leukemia L1210 (IC50=3.6µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse Myeloid Leukemia C1498 (79.5% Cytotoxicity=50µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat T-cell leukemia (50% Cytotoxicity=50µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat cells E6-1 (IC50=9.0µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat cells E6-1 (IC50=12.5µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat cells E6-1 (IC50=11.0µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat cells E6-1 (IC50=17.0µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat cells E6-1 (IC50=23.0µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat cells E6-1 (IC50=6.0µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat cells E6-1 (IC50=14.0µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat cells E6-1 (IC50=32.0µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat cells E6-1 (IC50=26.0µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat cells E6-1 (IC50=74.0µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat cells E6-1 (IC50=31.0µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat cells E6-1 (IC50=81.0µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat cells E6-1 (IC50=21.0µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat cells E6-1 (IC50=54.0µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,H6 does not display any microbicidal activity against all the microorganisms tested.,1,H6,unknown,unresolved
+dbamp_segment,Mouse skin melanoma B16 (IC50=5.2±0.04µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse skin melanoma B16 (IC50=7.8±0.03µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat T-cell leukemia (IC50=12.5µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat T-cell leukemia (IC50=24.6µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse skin melanoma B16 (IC50=9µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat cancer cells (LC50=60µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat cancer cells (LC50=8µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat T-cell leukemia (IC50=10.0µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat T-cell leukemia (IC50=14.5µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat T-cell leukemia (IC50=27.6µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse lymphoma A20 (IC50=37.3±1.5µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse lymphoma A20 (IC50=12.3±1.5µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse lymphoma A20 (IC50=8.3±1.2µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse lymphoma A20 (IC50=12.0±0µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse lymphoma A20 (IC50=6.7±1.2µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse lymphoma A20 (IC50=16.0±3.0µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse lymphoma A20 (IC50=13.5±0.9µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse lymphoma A20 (IC50=20.3±2.9µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse lymphoma A20 (IC50=247±13µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat cancer cells (IC50=7.3±1.7µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat cancer cells (IC50=7.9±0.8µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse skin melanoma B16-F10 (IC50=4.82±1.01µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Rat pheochromocytoma PC12 (IC50=6.32±0.97µM),1,Rat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse skin melanoma B16 (60.72% Killing=100µg/ml),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse skin melanoma B16 (38.41% Killing=100µg/ml),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse skin melanoma B16 (IC50=3.9±0.02µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse skin melanoma B16 (45% Killing=80µg/ml),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse breast cancer 4T1 (IC50=50µg/ml),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat cancer cells (IC50=25µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat T-cell leukemia (IC50=16.8µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat T-cell leukemia (IC50=19.3µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat T-cell leukemia (IC50=11.4µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat T-cell leukemia (IC50=32.2µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat T-cell leukemia (IC50=25.6µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat T-cell leukemia (IC50=35.4µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat T-cell leukemia (IC50=36.5µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat T-cell leukemia (IC50=48.2µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat T-cell leukemia (IC50=22.8µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse skin melanoma B16-F10 (IC50=12.8µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse skin melanoma B16-F10 (IC50=10.5µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse skin melanoma B16-F10 (55.9% Killing=200µg/ml),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse skin melanoma B16-F10 (33.1% Killing=200µg/ml),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat T-cell leukemia (IC50=12.3µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse skin melanoma B16 (IC50=62.6±0.07µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat cancer cells (IC50=19µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat cancer cells (IC50=29µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat cancer cells (IC50=16µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat cancer cells (IC50=11µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat cells E6-1 (IC50=20µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat cells E6-1 (IC50=66µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat cells E6-1 (IC50=78µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat cancer cells (LC90=20µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat cancer cells (20% Cell death=20µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat cancer cells (LC50=20µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat T-cell leukemia (IC50=9.5µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat T-cell leukemia (IC50=16.2µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat T-cell leukemia (IC50=6.8µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat cancer cells (IC50=47µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat cancer cells (IC50=50µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat cancer cells (IC50=46µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat cells E6-1 (IC50=2.4±0.3µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse skin melanoma B16 (IC50=63.5±0.15µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat T-cell leukemia (IC50=16.1µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat T-cell leukemia (IC50=10.7µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse skin melanoma B16 (IC50=120.44µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse neuroblastoma cells N2a (65.6% Killing=20µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat cancer cells (LD50=5.39µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Jurkat cancer cells (LD50=8.79µM),1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse skin melanoma B16 (IC50=11.5±0.40µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse lymphoma A20 (IC50=13.0±1.0µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse lymphoma A20 (IC50=9.3±1.2µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse lymphoma A20 (IC50=67.7±13.2µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Rat leukemia cells RBL-2H3 (EC50=7.53µM),1,Rat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse skin melanoma B16 (IC50=3.51µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse skin melanoma B16 (IC50=5.61µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse skin melanoma B16 (IC50=4.4±0.12µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse skin melanoma B16 (IC50=4.6±0.07µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse skin melanoma B16 (IC50=3.62µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse skin melanoma B16-F0 (IC50=14.04µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse skin melanoma B16-BL6 (IC50=14.25µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,MIC and MFC against Bacillus sp. ,1,MIC,antibacterial,taxonomy_scan
+dbamp_segment,MIC and MFC Bacillus sp. ,1,MIC,antibacterial,taxonomy_scan
+dbamp_segment, Hela-S3 and PANC-2,1,Hela-S3,unknown,unresolved
+dbamp_segment, Hela-S3 and PANC-6,1,Hela-S3,unknown,unresolved
+dbamp_segment,MIC in micromolar (Bacillus Subtilis (ATCC6633): 2.5-5,1,MIC,antibacterial,taxonomy_scan
+dbamp_segment, 2.5 at 100 mM NaCl),1,2.5,unknown,unresolved
+dbamp_segment,MIC E.Coli (ATCC 25922: 0.5 microgram/ml,1,MIC,unknown,unresolved
+dbamp_segment, MIC = 32 microgram/ml,1,MIC,unknown,unresolved
+dbamp_segment,MIC [MIC at 4% BSA] for S. aureus ATCC 29213 = 8 [256],1,MIC,antibacterial,taxonomy_scan
+dbamp_segment,MIC [MIC at 4% BSA] for S. aureus ATCC 29213 = 16 [>128],1,MIC,antibacterial,taxonomy_scan
+dbamp_segment,MIC [MIC at 4% BSA] for S. aureus ATCC 29213 = 64 [>512],1,MIC,antibacterial,taxonomy_scan
+dbamp_segment,MIC for Escherichia coli BL21 AI = 8 microgram/ml,1,MIC,antibacterial,taxonomy_scan
+dbamp_segment,Rat hepatocellular carcinoma H-4-II-E (EC50=>100Unknown Unit),1,Rat,mammalian,host_prefix_or_cell_word
+dbamp_segment, Jurkat T-cell leukemia[IC50 = 16.8 microM],1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse lymphoma L5178Y (ED50=3.61µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse lymphoma L5178Y (ED50=4.14µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Rat pheochromocytoma PC12 (ED50=>8µM),1,Rat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse lymphoma L5178Y (ED50=2.92µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse lymphoma L5178Y (ED50=>9µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment,Rat pheochromocytoma PC12 (ED50=>9µM),1,Rat,mammalian,host_prefix_or_cell_word
+dbamp_segment,Mouse lymphoma L5178Y (ED50=3.03µM),1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment, Mouse lymphoma L5178Y[IC50 = 5.71 microM],1,Mouse,mammalian,host_prefix_or_cell_word
+dbamp_segment, Rat pheochromocytoma PC12[IC50 = 9.55 microM],1,Rat,mammalian,host_prefix_or_cell_word
+dbamp_segment, Jurkat cancer cells[EC50 >50 microM],1,Jurkat,mammalian,host_prefix_or_cell_word
+dbamp_segment,MS-1 (methicillin-susceptible S. aureus)(MIC=2 microg/ml),1,MS-1,antibacterial,taxonomy_scan
+dbamp_segment,MS-1 (methicillin-susceptible S. aureus)(MIC=8 microg/ml),1,MS-1,antibacterial,taxonomy_scan
+dbamp_segment, MIC 48hours = 120microg/ml),1,MIC,unknown,unresolved
+dbamp_segment, MIC 48hours = 15microg/ml ),1,MIC,unknown,unresolved
+dbamp_segment, MIC 48hours = >120microg/ml) ,1,MIC,unknown,unresolved
+dbamp_segment, MIC 48hours = 15microg/ml),1,MIC,unknown,unresolved
+dramp_entry,L100 Staphylococcus aureus ATCC6538P,1,L100,antibacterial,taxonomy_scan
+dramp_entry,L44 Streptococcus pneumoniae,1,L44,antibacterial,taxonomy_scan
+dramp_entry,EL4 T-lymphoma cells,1,EL4,mammalian,host_prefix_or_cell_word
+dramp_entry,50,1,50,antibacterial,header_fallback:Gram-negative bacteria
+dramp_entry,022,1,022,antibacterial,header_fallback:Gram-negative bacteria
+dramp_entry,715,1,715,antibacterial,header_fallback:Gram-negative bacteria
+dramp_entry,100 mM NaCl: Escherichia coli DH5a,1,100,antibacterial,taxonomy_scan
+dramp_entry,HD6 only blocked SARS-CoV-2 infection at the highest concentration tested,1,HD6,antiviral,virus_word
+dramp_entry,8 mutations,1,8,unknown,unresolved
+dramp_entry,30 µg/ml in Vero cells,1,30,mammalian,host_prefix_or_cell_word
+dramp_entry,PC-12,1,PC-12,antifungal,token

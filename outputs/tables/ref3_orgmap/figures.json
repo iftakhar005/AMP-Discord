@@ -1,14 +1,14 @@
 {
   "provenance": {
-    "generated_at": "2026-11-09T16:42:50+00:00",
+    "generated_at": "2026-11-09T17:37:29+00:00",
     "config_id": "amp-discord-ref-2",
     "config_frozen_on": "2026-10-30",
     "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_dirty": false,
     "config_uncommitted": false,
-    "git_commit": "f25dc58e1ee1419b3245f088e64cab0ec7b6238e",
-    "git_describe": "config/ref-2-27-gf25dc58",
+    "git_commit": "1505e1a0d316e3e9a20d951abfbf2f61a209487e",
+    "git_describe": "config/ref-2-31-g1505e1a",
     "git_branch": "main",
     "git_dirty": false
   },
@@ -18,58 +18,61 @@
       "dbaasp_species|antibacterial->mammalian": 695,
       "dbaasp_species|antibacterial->antiviral": 373,
       "dbaasp_species|antibacterial->antiparasitic": 178,
-      "dbaasp_species|antibacterial->other": 333,
+      "dbaasp_species|antibacterial->oomycete": 156,
+      "dbaasp_species|antibacterial->other": 177,
       "dbaasp_species|antiviral->antibacterial": 109,
       "dbaasp_species|mammalian->other": 49,
       "dbaasp_species|antibacterial->unknown": 56,
       "dbaasp_species|mammalian->antibacterial": 54,
       "dbaasp_species|mammalian->antifungal": 18,
       "dbaasp_species|antifungal->antibacterial": 1,
-      "dbamp_segment|antibacterial->antifungal": 2309,
-      "dbamp_segment|antibacterial->unknown": 893,
-      "dbamp_segment|antibacterial->mammalian": 389,
-      "dbamp_segment|antiviral->mammalian": 37,
+      "dbamp_segment|antibacterial->antifungal": 2327,
+      "dbamp_segment|antibacterial->unknown": 643,
+      "dbamp_segment|antibacterial->mammalian": 342,
+      "dbamp_segment|antiviral->mammalian": 36,
       "dbamp_segment|antibacterial->antiviral": 254,
       "dbamp_segment|antiviral->other": 16,
-      "dbamp_segment|antiviral->antibacterial": 42,
-      "dbamp_segment|antibacterial->other": 188,
+      "dbamp_segment|antiviral->antibacterial": 43,
+      "dbamp_segment|antibacterial->oomycete": 95,
       "dbamp_segment|antibacterial->antiparasitic": 116,
-      "dbamp_segment|antifungal->unknown": 22,
-      "dbamp_segment|mammalian->antibacterial": 83,
+      "dbamp_segment|antifungal->unknown": 6,
+      "dbamp_segment|antibacterial->other": 93,
+      "dbamp_segment|mammalian->antibacterial": 88,
       "dbamp_segment|antifungal->antibacterial": 9,
       "dbamp_segment|mammalian->other": 30,
       "dbamp_segment|antiparasitic->antibacterial": 2,
       "dbamp_segment|mammalian->antifungal": 10,
-      "dbamp_segment|antifungal->other": 2,
+      "dbamp_segment|antifungal->oomycete": 2,
       "dbamp_segment|mammalian->antiparasitic": 1,
       "dbamp_segment|antiviral->unknown": 6,
       "dbamp_segment|antifungal->antiviral": 1,
       "dbamp_segment|mammalian->antiviral": 3,
-      "dbamp_segment|antiparasitic->unknown": 1,
-      "dramp_entry|other->mammalian": 4919,
+      "dbamp_segment|mammalian->unknown": 2,
+      "dramp_entry|other->mammalian": 4917,
       "dramp_entry|other->antiviral": 2055,
-      "dramp_entry|antibacterial->unknown": 1022,
-      "dramp_entry|other->unknown": 265,
-      "dramp_entry|other->antiparasitic": 658,
-      "dramp_entry|antibacterial->antifungal": 280,
-      "dramp_entry|antibacterial->other": 84,
+      "dramp_entry|antibacterial->unknown": 943,
+      "dramp_entry|other->unknown": 242,
+      "dramp_entry|other->antiparasitic": 664,
+      "dramp_entry|antibacterial->antifungal": 287,
+      "dramp_entry|antibacterial->oomycete": 42,
       "dramp_entry|antibacterial->antiviral": 94,
-      "dramp_entry|antifungal->antibacterial": 24,
-      "dramp_entry|antifungal->other": 28,
-      "dramp_entry|antibacterial->mammalian": 26,
+      "dramp_entry|antibacterial->other": 42,
+      "dramp_entry|antifungal->antibacterial": 25,
+      "dramp_entry|antifungal->oomycete": 22,
+      "dramp_entry|antibacterial->mammalian": 21,
       "dramp_entry|other->antifungal": 17,
-      "dramp_entry|antifungal->unknown": 13,
+      "dramp_entry|antifungal->other": 5,
       "dramp_entry|antibacterial->antiparasitic": 4,
-      "dramp_entry|other->antibacterial": 9,
+      "dramp_entry|other->antibacterial": 34,
       "dramp_entry|antifungal->antiparasitic": 3
     },
-    "unchanged_occurrences": 306269,
+    "unchanged_occurrences": 306642,
     "candidate_vs_reference_occurrences": {
       "dbaasp_species|agree": 180555,
-      "dbamp_segment|agree": 97021,
-      "dbamp_segment|disagree": 284,
-      "dramp_entry|agree": 19542,
-      "dramp_entry|disagree": 14
+      "dbamp_segment|agree": 96997,
+      "dbamp_segment|disagree": 308,
+      "dramp_entry|agree": 19535,
+      "dramp_entry|disagree": 21
     },
     "unknown_top": {
       "dbaasp_species": [
@@ -100,20 +103,8 @@
           81
         ],
         [
-          "Antibiotic",
-          62
-        ],
-        [
-          "Active",
-          61
-        ],
-        [
           "Vaccinia",
           53
-        ],
-        [
-          "carbapenem-resistant",
-          45
         ],
         [
           "LC",
@@ -124,27 +115,19 @@
           28
         ],
         [
-          "methicillin-resistant",
-          25
+          "MIC",
+          27
         ],
         [
           "",
           22
         ],
         [
-          "[Swiss_Prot",
-          19
-        ],
-        [
-          "Methicillin",
-          18
-        ],
-        [
           "MBC=",
           16
         ],
         [
-          "Carbapenem",
+          "[Swiss_Prot",
           15
         ],
         [
@@ -180,11 +163,19 @@
           9
         ],
         [
+          "Antibiotic",
+          8
+        ],
+        [
           "Not",
           8
         ],
         [
           "Pancreatic",
+          8
+        ],
+        [
+          "Active",
           8
         ],
         [
@@ -204,18 +195,6 @@
           6
         ],
         [
-          "[MIC",
-          6
-        ],
-        [
-          "Staphylococcus",
-          6
-        ],
-        [
-          "Candida",
-          6
-        ],
-        [
           "NZ9000NsrFP",
           6
         ],
@@ -229,14 +208,6 @@
         ],
         [
           "G. boninense",
-          5
-        ],
-        [
-          "Bacillus",
-          5
-        ],
-        [
-          "Escherichia",
           5
         ],
         [
@@ -254,6 +225,38 @@
         [
           "Cryptococus",
           4
+        ],
+        [
+          "HC50",
+          4
+        ],
+        [
+          "C. kusei",
+          4
+        ],
+        [
+          "A. chevalieri",
+          4
+        ],
+        [
+          "F. lateritium",
+          4
+        ],
+        [
+          "_P.",
+          4
+        ],
+        [
+          "Bacillary",
+          4
+        ],
+        [
+          "M. lysodeikticus",
+          4
+        ],
+        [
+          "broad-spectrum",
+          3
         ]
       ],
       "dramp_entry": [
@@ -270,15 +273,11 @@
           46
         ],
         [
-          "Active",
-          45
+          "A/California/07/2009",
+          33
         ],
         [
           "Gram",
-          39
-        ],
-        [
-          "A/California/07/2009",
           33
         ],
         [
@@ -302,12 +301,12 @@
           15
         ],
         [
-          "In",
-          14
-        ],
-        [
           "The",
           12
+        ],
+        [
+          "Active",
+          9
         ],
         [
           "33591",
@@ -319,10 +318,6 @@
         ],
         [
           "LC99.9",
-          8
-        ],
-        [
-          "[Swiss_Prot",
           8
         ],
         [
@@ -339,10 +334,6 @@
         ],
         [
           "0.0001",
-          6
-        ],
-        [
-          "yeast",
           6
         ],
         [
@@ -386,18 +377,6 @@
           3
         ],
         [
-          "98%",
-          3
-        ],
-        [
-          "[ATCC",
-          2
-        ],
-        [
-          "[Wild",
-          2
-        ],
-        [
           "Defensin",
           2
         ],
@@ -416,13 +395,37 @@
         [
           "mirabamides",
           2
+        ],
+        [
+          "A/Aichi/2/68",
+          2
+        ],
+        [
+          "0.0004",
+          2
+        ],
+        [
+          "0.0068",
+          2
+        ],
+        [
+          "0.0002",
+          2
+        ],
+        [
+          "0.7131",
+          2
+        ],
+        [
+          "DENV2",
+          2
         ]
       ]
     },
     "unknown_occurrences": {
       "dbaasp_species": 57,
-      "dbamp_segment": 922,
-      "dramp_entry": 1300
+      "dbamp_segment": 657,
+      "dramp_entry": 1185
     }
   },
   "figures": [
@@ -442,7 +445,7 @@
       "figure": "Type U contradictions",
       "file": "typed_conflicts.json",
       "ref2": 1654,
-      "candidate": 1668
+      "candidate": 1667
     },
     {
       "figure": "Type A sequences",
@@ -460,7 +463,7 @@
       "figure": "Type U sequences",
       "file": "typed_conflicts.json",
       "ref2": 1499,
-      "candidate": 1510
+      "candidate": 1509
     },
     {
       "figure": "sequences in >=2 sources",
@@ -508,25 +511,25 @@
       "figure": "kind (a) evidence vs evidence",
       "file": "headline_by_kind.json",
       "ref2": 326,
-      "candidate": 326
+      "candidate": 328
     },
     {
       "figure": "kind (b) label vs own evidence, organism level",
       "file": "headline_by_kind.json",
       "ref2": 292,
-      "candidate": 293
+      "candidate": 298
     },
     {
       "figure": "kind (b1) axis level",
       "file": "headline_by_kind.json",
       "ref2": 94,
-      "candidate": 95
+      "candidate": 96
     },
     {
       "figure": "kind (c)",
       "file": "headline_by_kind.json",
       "ref2": 234,
-      "candidate": 235
+      "candidate": 228
     },
     {
       "figure": "kind (u)",
@@ -538,25 +541,25 @@
       "figure": "hard-case: DRAMP(+) cells on hard-case records only",
       "file": "headline_by_kind.json",
       "ref2": 2,
-      "candidate": 3
+      "candidate": 1
     },
     {
       "figure": "intra-record: antifungal all-bound (49)",
       "file": "intra_record_contradiction.json",
       "ref2": 49,
-      "candidate": 49
+      "candidate": 50
     },
     {
       "figure": "intra-record: antifungal measured claims (937)",
       "file": "intra_record_contradiction.json",
       "ref2": 937,
-      "candidate": 934
+      "candidate": 940
     },
     {
       "figure": "intra-record: antibacterial explicit all-bound (73)",
       "file": "intra_record_contradiction.json",
       "ref2": 73,
-      "candidate": 73
+      "candidate": 69
     },
     {
       "figure": "intra-record: bare-term all-bound (57)",
@@ -568,7 +571,7 @@
       "figure": "Type A overlap: antifungal own-evidence contradicted (41)",
       "file": "intra_record_contradiction.json",
       "ref2": 41,
-      "candidate": 42
+      "candidate": 43
     },
     {
       "figure": "Type A overlap: antibacterial own-evidence contradicted (53)",
@@ -580,7 +583,7 @@
       "figure": "coverage: DRAMP antibacterial measured entries",
       "file": "coverage_table.json",
       "ref2": 2670,
-      "candidate": 2421
+      "candidate": 2427
     },
     {
       "figure": "coverage: DBAASP antibacterial measured entries",
@@ -592,25 +595,25 @@
       "figure": "coverage: dbAMP antibacterial measured entries",
       "file": "coverage_table.json",
       "ref2": 12853,
-      "candidate": 12510
+      "candidate": 12519
     },
     {
       "figure": "coverage: dbAMP antibacterial label-only",
       "file": "coverage_table.json",
       "ref2": 4311,
-      "candidate": 4387
+      "candidate": 4378
     },
     {
       "figure": "coverage: dbAMP non-cancer mammalian values (308)",
       "file": "coverage_table.json",
       "ref2": 308,
-      "candidate": 385
+      "candidate": 382
     },
     {
       "figure": "coverage: dbAMP cancer-line values (1,530)",
       "file": "coverage_table.json",
       "ref2": 1530,
-      "candidate": 1534
+      "candidate": 1533
     },
     {
       "figure": "dbAMP hemolytic Type U cells (8)",
@@ -631,10 +634,34 @@
       "candidate": 865
     },
     {
+      "figure": "Type A: bounds as negative",
+      "file": "type_a_sensitivity.json",
+      "ref2": 861,
+      "candidate": 863
+    },
+    {
+      "figure": "Type A: bounds as negative, b2 removed",
+      "file": "type_a_sensitivity.json",
+      "ref2": 661,
+      "candidate": 659
+    },
+    {
+      "figure": "Type A: non-bound negative required",
+      "file": "type_a_sensitivity.json",
+      "ref2": 73,
+      "candidate": 79
+    },
+    {
+      "figure": "Type A: non-bound negative required, b2 removed",
+      "file": "type_a_sensitivity.json",
+      "ref2": 72,
+      "candidate": 79
+    },
+    {
       "figure": "positive wins: false positive by all evidence",
       "file": "silent_resolution.json",
       "ref2": 670,
-      "candidate": 673
+      "candidate": 676
     },
     {
       "figure": "bounds as measurements: pure-bound DBAASP pairs",

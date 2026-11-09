@@ -1,14 +1,14 @@
 {
   "provenance": {
-    "generated_at": "2026-11-09T16:38:30+00:00",
+    "generated_at": "2026-11-09T17:28:26+00:00",
     "config_id": "amp-discord-ref-2",
     "config_frozen_on": "2026-10-30",
     "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_dirty": false,
     "config_uncommitted": false,
-    "git_commit": "f25dc58e1ee1419b3245f088e64cab0ec7b6238e",
-    "git_describe": "config/ref-2-27-gf25dc58",
+    "git_commit": "1505e1a0d316e3e9a20d951abfbf2f61a209487e",
+    "git_describe": "config/ref-2-31-g1505e1a",
     "git_branch": "main",
     "git_dirty": false
   },
@@ -21,33 +21,33 @@
     "u": "(u) unassessed axis"
   },
   "by_kind_organism_level": {
-    "a": 326,
-    "c": 235,
-    "b": 293,
+    "a": 328,
+    "c": 228,
+    "b": 298,
     "u": 9
   },
   "by_kind_axis_level": {
-    "a": 549,
-    "b": 95,
-    "c": 210,
+    "a": 550,
+    "b": 96,
+    "c": 208,
     "u": 9
   },
   "by_cell": {
     "dramp(+) vs dbaasp(-)|antibacterial": {
-      "org:a": 229,
+      "org:a": 230,
       "axis:a": 407,
-      "org:c": 87,
-      "org:b": 205,
+      "org:c": 81,
+      "org:b": 210,
       "axis:b": 50,
       "axis:c": 64
     },
     "dramp(+) vs dbaasp(-)|antifungal": {
-      "org:a": 39,
-      "axis:a": 68,
+      "org:a": 40,
+      "axis:a": 69,
       "org:b": 69,
-      "axis:b": 42,
-      "org:c": 19,
-      "axis:c": 17
+      "axis:b": 43,
+      "org:c": 18,
+      "axis:c": 15
     },
     "dbamp(+) vs dbaasp(-)|antiviral": {
       "org:c": 53,
@@ -94,18 +94,18 @@
   },
   "dramp_positive_cells": 699,
   "hard_case_share": {
-    "easy_case_only": 686,
+    "easy_case_only": 688,
     "touches_a_hard_case_record": 1,
-    "rests_only_on_hard_case_records": 3,
+    "rests_only_on_hard_case_records": 1,
     "axis_not_in_hard_case_frame": 9
   },
   "dramp_cells_organism_x_axis": {
-    "org=a axis=a": 282,
-    "org=c axis=a": 22,
-    "org=b axis=a": 201,
-    "org=b axis=b": 92,
-    "org=c axis=c": 90,
-    "org=c axis=b": 3
+    "org=a axis=a": 284,
+    "org=c axis=a": 18,
+    "org=b axis=a": 204,
+    "org=b axis=b": 94,
+    "org=c axis=b": 2,
+    "org=c axis=c": 88
   },
   "examples_b_organism_level": [
     {

@@ -1,0 +1,92 @@
+source,header,string,occurrences,header_axis,map_axis,rule
+dbamp_segment,Fungi,Fungi: Phytophthora infestans.,5,antifungal,oomycete,genus
+dbamp_segment,Fungi,Fungi: Phytophthora infestans (IC50=6 µM).,1,antifungal,oomycete,genus
+dbamp_segment,Gram-positive bacteria,"Gram-positive bacteria: Myotis flavus strain ATCC 400, Micrococcus luteus strain CECT241, C. soprogenes strain NCTC533, Listeria monocytogen",1,antibacterial,mammalian,genus
+dbamp_segment,Gram-positive bacteria,"Gram-positive bacteria: Piscicola, Clostridia butyricum, Enterococcus faecium, Enterococcus faecalis, Lactobacillus curvatus, Lactobacillus ",1,antibacterial,other,genus
+dbamp_segment,Fungi,"Fungi: Phytophthora infestans, Ascochyta lycopersici (IC50=109 µg/ml), Verticillium dahliae, Gibberella zeae, Alternaria nicotianae, Fusariu",1,antifungal,oomycete,genus
+dbamp_segment,Fungi,"Fungi: Phytophthora infestans, Ascochyta lycopersici (IC50=155 µg/ml), Verticillium dahliae, Gibberella zeae, Alternaria nicotianae, Fusariu",1,antifungal,oomycete,genus
+dbamp_segment,Fungi,Fungi: Hordeum sativum and F. culmorum.,1,antifungal,other,genus
+dramp_entry,Virus,cells,22,antiviral,mammalian,host_prefix_or_cell_word
+dramp_entry,Gram-negative bacteria,Primula vulgaris,11,antibacterial,other,genus
+dramp_entry,Tumor cells,Colon cancer group,11,mammalian,other,genus
+dramp_entry,Gram-positive bacteria,C.albicans ATCC 90028,10,antibacterial,antifungal,genus
+dramp_entry,Virus,infection in Huh-7 cells,10,antiviral,mammalian,host_prefix_or_cell_word
+dramp_entry,Virus,infection in 293T/ACE2 cells,10,antiviral,mammalian,host_prefix_or_cell_word
+dramp_entry,Virus,infection in Caco-2 cells,10,antiviral,mammalian,host_prefix_or_cell_word
+dramp_entry,Virus,inhibition of cell-cell fusion,10,antiviral,mammalian,host_prefix_or_cell_word
+dramp_entry,Virus,infection in CD4+ T cells,7,antiviral,mammalian,host_prefix_or_cell_word
+dramp_entry,Virus,activity in Huh-7 cells,6,antiviral,mammalian,host_prefix_or_cell_word
+dramp_entry,Dengue virus serotype 2,activity in Huh-7 cells,6,antiviral,mammalian,host_prefix_or_cell_word
+dramp_entry,West Nile virus,activity in Huh-7 cells,6,antiviral,mammalian,host_prefix_or_cell_word
+dramp_entry,Fungi,Salmonella typhimurium,5,antifungal,antibacterial,genus
+dramp_entry,Fungi,Proteus mirabilis,5,antifungal,antibacterial,binomial
+dramp_entry,Fungi,Phytophthora infestans,5,antifungal,oomycete,genus
+dramp_entry,Gram-positive bacteria,Rat cardiomyocytes,5,antibacterial,mammalian,host_prefix_or_cell_word
+dramp_entry,Gram-positive bacteria,HEK293 cells,5,antibacterial,mammalian,cell
+dramp_entry,Gram-positive bacteria,HeLa cells,5,antibacterial,mammalian,cell
+dramp_entry,Gram-negative bacteria,bacteria pyocyaneum ATCC 27853,5,antibacterial,other,token
+dramp_entry,protozoon,T. b. rhodesiense,5,antiparasitic,antifungal,token
+dramp_entry,Fungi,Serratia marcescens,4,antifungal,antibacterial,binomial
+dramp_entry,Virus,inhibition of replication in Calu-3 cells,4,antiviral,mammalian,host_prefix_or_cell_word
+dramp_entry,Virus,inhibition of pseudovirus infections in 293T/ACE2 cells,4,antiviral,mammalian,host_prefix_or_cell_word
+dramp_entry,Virus,inhibition of pseudovirus infections in Huh-7 cells,4,antiviral,mammalian,host_prefix_or_cell_word
+dramp_entry,Fungi,Phytophthora nicotianae spores,3,antifungal,oomycete,genus
+dramp_entry,Fungi,Pseudomonas solanacearum,3,antifungal,antibacterial,genus
+dramp_entry,Fungi,Clavibacter michiganensis subsp. Sepedonicus,3,antifungal,antibacterial,genus
+dramp_entry,Yeast,Canidia albican,3,antifungal,other,genus
+dramp_entry,protozoon,；T. cruzi Amastigotes,3,antiparasitic,antifungal,token
+dramp_entry,protozoon,T. b. brucei,3,antiparasitic,antifungal,token
+dramp_entry,Gram-positive bacteria,Leptostylus viridescens NCDO 1655,2,antibacterial,other,genus
+dramp_entry,Virus,inhibition of HIV transfer by dendritic cells to T cells,2,antiviral,mammalian,host_prefix_or_cell_word
+dramp_entry,Cancer cell lines,BIU-87,2,mammalian,other,cell
+dramp_entry,Fungi,Phytophthora capsici,2,antifungal,oomycete,genus
+dramp_entry,Gram-positive bacteria,Myotis flavus ATCC 10240,2,antibacterial,mammalian,genus
+dramp_entry,Cancer cell lines,PC-12,2,mammalian,antifungal,token
+dramp_entry,Fungi,Pythium debaryanum,2,antifungal,oomycete,genus
+dramp_entry,Fungi,Phytophthora cryptogea,2,antifungal,oomycete,genus
+dramp_entry,Fungi,Pythium ultimum,2,antifungal,oomycete,genus
+dramp_entry,Fungi,Pythium debaryanum VKMF-1505,2,antifungal,oomycete,genus
+dramp_entry,inhibition of multiple HCoV Pseudovirus,inhibition of authentic HCoV-OC43 infection in RD cells,2,antiviral,mammalian,host_prefix_or_cell_word
+dramp_entry,Human parainﬂuenza virus 3,Inhibition of infection in LLC-MK2 cells,2,antiviral,mammalian,host_prefix_or_cell_word
+dramp_entry,Human Influenza A Virus H1N1,Inhibition of infection In MDCK cells,2,antiviral,mammalian,host_prefix_or_cell_word
+dramp_entry,Human Influenza A Virus H7N9,Inhibition of infection In MDCK cells,2,antiviral,mammalian,host_prefix_or_cell_word
+dramp_entry,protozoon,Gram-negative bacteria: Escherichia coli DH5α,2,antiparasitic,antibacterial,genus
+dramp_entry,protozoon,Gram-negative bacteria:E. coli,2,antiparasitic,antibacterial,genus
+dramp_entry,Tumor cells,D122,2,mammalian,antifungal,token
+dramp_entry,Gram-negative bacterium,95% inhibition Neisseria cinerea 15461,1,antibacterial,antifungal,token
+dramp_entry,Fungi,Gram-negative bacterium: Escherichia coli,1,antifungal,antibacterial,genus
+dramp_entry,Gram-negative bacteria,Yeast: Candida albicans ATCC2002,1,antibacterial,antifungal,genus
+dramp_entry,Fungi,Citrobacter freundii ATCC 8090,1,antifungal,antibacterial,genus
+dramp_entry,Fungi,L. major promastigotes,1,antifungal,antiparasitic,genus
+dramp_entry,Gram-positive bacteria,Aspergillus fumigatus,1,antibacterial,antifungal,genus
+dramp_entry,Gram-negative bacteria,Fungi: Cryptococcus neoformans,1,antibacterial,antifungal,binomial
+dramp_entry,Gram-positive bacterium,Yeast: C. albicans NCPF 1467,1,antibacterial,antifungal,genus
+dramp_entry,Gram-positive bacteria,all Carnobacterium species,1,antibacterial,other,token
+dramp_entry,Fungi,pathogens Rhizobium meliloti,1,antifungal,antibacterial,taxonomy_scan
+dramp_entry,Fungi,P. ultimum,1,antifungal,oomycete,genus
+dramp_entry,Virus,Human T-lymphoblast,1,antiviral,mammalian,host_prefix_or_cell_word
+dramp_entry,Yeast,Gram-negative bacterium: Escherichia coli,1,antifungal,antibacterial,genus
+dramp_entry,Gram-positive bacteria,Prototheca wickerhamii,1,antibacterial,other,genus
+dramp_entry,fungi,Phytophthora capsici,1,antifungal,oomycete,genus
+dramp_entry,Fungi,Pemphigus betae,1,antifungal,other,genus
+dramp_entry,Gram-negative bacteria,Phoma valerianella,1,antibacterial,antifungal,genus
+dramp_entry,Fungi,P. syringae pv.mori S6804,1,antifungal,antibacterial,genus
+dramp_entry,Fungi,Toxoplasma gondii tachyzoites,1,antifungal,antiparasitic,genus
+dramp_entry,Virus,showed inhibition against SARS-CoV-2.Gram-negative bacteria: Escherichia coli ATCC 8739,1,antiviral,antibacterial,genus
+dramp_entry,Virus,E. coli ATCC 25922,1,antiviral,antibacterial,genus
+dramp_entry,Virus,Enterobacter aerogenes ATCC 13048,1,antiviral,antibacterial,genus
+dramp_entry,Fungi,Paeonia anomala MAFF113717,1,antifungal,other,genus
+dramp_entry,Fungus,Phytophthora infestans,1,antifungal,oomycete,genus
+dramp_entry,Fungus,Pythium ultimum,1,antifungal,oomycete,genus
+dramp_entry,Gram-negative bacteria,other non-enteric bacilli,1,antibacterial,other,token
+dramp_entry,Enterobacteriaceae,other enteric bacilli,1,antibacterial,other,token
+dramp_entry,Fungi,Arcyria cinerea,1,antifungal,antiparasitic,genus
+dramp_entry,Virus,Inhibition of HBeAg secretion in HepG2.2.15 cells,1,antiviral,mammalian,host_prefix_or_cell_word
+dramp_entry,Virus,inhibition of replication In hACE2-HEK293T cells,1,antiviral,mammalian,host_prefix_or_cell_word
+dramp_entry,Virus,inhibition of replication In pneumocyte-like cells,1,antiviral,mammalian,host_prefix_or_cell_word
+dramp_entry,protozoon,T. b. brucei procyclic forms,1,antiparasitic,antifungal,token
+dramp_entry,Gram-negative bacteria,bed bug symbiont,1,antibacterial,other,core2
+dramp_entry,WT MERS-CoV pseudovirus,inhibition of pseudovirus infection in calu-3 cells,1,antiviral,mammalian,host_prefix_or_cell_word
+dramp_entry,Q1020H-MERS-CoV pseudovirus,inhibition of pseudovirus infection in calu-3 cells,1,antiviral,mammalian,host_prefix_or_cell_word
+dramp_entry,Q1020R-MERS-CoV pseudovirus,inhibition of pseudovirus infection in calu-3 cells,1,antiviral,mammalian,host_prefix_or_cell_word
+dramp_entry,Tumor cells,PC-12,1,mammalian,antifungal,token

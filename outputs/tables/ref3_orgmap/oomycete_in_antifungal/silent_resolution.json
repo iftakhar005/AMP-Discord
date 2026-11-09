@@ -1,0 +1,359 @@
+{
+  "provenance": {
+    "generated_at": "2026-11-09T17:36:19+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "1505e1a0d316e3e9a20d951abfbf2f61a209487e",
+    "git_describe": "config/ref-2-31-g1505e1a",
+    "git_branch": "main",
+    "git_dirty": false
+  },
+  "rule1_positive_wins": {
+    "antibacterial": {
+      "contested": 1588,
+      "all_measurements_negative": 170,
+      "no_measurement": 3
+    },
+    "all_classes": {
+      "contested": 2073,
+      "all_measurements_negative": 675,
+      "no_measurement": 3
+    },
+    "antifungal": {
+      "contested": 330,
+      "all_measurements_negative": 306
+    },
+    "antiviral": {
+      "all_measurements_negative": 176,
+      "contested": 134
+    },
+    "antiparasitic": {
+      "all_measurements_negative": 23,
+      "contested": 21
+    }
+  },
+  "rule1_all_positives_in_union": {
+    "antibacterial": {
+      "positives_in_union": 27630,
+      "all_measurements_positive": 10942,
+      "with_measurement": 18302,
+      "no_measurement": 9328,
+      "contested": 6055,
+      "all_measurements_negative": 1305
+    },
+    "all_classes": {
+      "positives_in_union": 39806,
+      "all_measurements_positive": 16501,
+      "with_measurement": 26063,
+      "no_measurement": 13743,
+      "contested": 7248,
+      "all_measurements_negative": 2314
+    },
+    "antifungal": {
+      "positives_in_union": 7466,
+      "no_measurement": 1574,
+      "all_measurements_positive": 4095,
+      "with_measurement": 5892,
+      "all_measurements_negative": 792,
+      "contested": 1005
+    },
+    "antiviral": {
+      "positives_in_union": 3858,
+      "all_measurements_positive": 1094,
+      "with_measurement": 1432,
+      "all_measurements_negative": 183,
+      "no_measurement": 2426,
+      "contested": 155
+    },
+    "antiparasitic": {
+      "positives_in_union": 852,
+      "no_measurement": 415,
+      "contested": 33,
+      "with_measurement": 437,
+      "all_measurements_positive": 370,
+      "all_measurements_negative": 34
+    }
+  },
+  "cross_axis_asymmetry": {
+    "conflicted_pairs": {
+      "non_bacterial": "505/990",
+      "antibacterial": "170/1761",
+      "p1": 0.51010101010101,
+      "p2": 0.09653605905735378,
+      "risk_ratio": 5.284046345811051,
+      "z": 24.19472751457075
+    },
+    "conflicted_pairs_requiring_non_bound_negative": {
+      "non_bacterial": "281/990",
+      "antibacterial": "0/1761",
+      "p1": 0.28383838383838383,
+      "p2": 0.0,
+      "risk_ratio": null,
+      "z": 23.594569579773356
+    },
+    "per_class": {
+      "antibacterial": {
+        "all_negative": 170,
+        "n": 1761
+      },
+      "antifungal": {
+        "all_negative": 306,
+        "n": 636
+      },
+      "antiviral": {
+        "all_negative": 176,
+        "n": 310
+      },
+      "antiparasitic": {
+        "all_negative": 23,
+        "n": 44
+      }
+    },
+    "sequences_in_both_groups": 248,
+    "all_positives_in_union": {
+      "non_bacterial": "1009/12176",
+      "antibacterial": "1305/27630",
+      "p1": 0.08286793692509856,
+      "p2": 0.04723127035830619,
+      "risk_ratio": 1.7545142507589833,
+      "z": 14.001131147643113
+    },
+    "risk_ratio_95ci_sequence_bootstrap": [
+      4.554486879567343,
+      6.2115737498103645
+    ],
+    "by_measurement_depth": {
+      "1": {
+        "non_bacterial": "269/269",
+        "antibacterial": "6/6"
+      },
+      "2": {
+        "non_bacterial": "116/163",
+        "antibacterial": "7/18"
+      },
+      "3-5": {
+        "non_bacterial": "84/227",
+        "antibacterial": "54/148"
+      },
+      "6-10": {
+        "non_bacterial": "35/139",
+        "antibacterial": "62/319"
+      },
+      ">10": {
+        "non_bacterial": "1/192",
+        "antibacterial": "41/1267"
+      }
+    },
+    "mantel_haenszel_risk_ratio_by_depth": 1.0974346481282864,
+    "sensitivity_note_rows_removed_on_all_classes": {
+      "conflicted_pairs": {
+        "non_bacterial": "228/533",
+        "antibacterial": "170/1761",
+        "p1": 0.4277673545966229,
+        "p2": 0.09653605905735378,
+        "risk_ratio": 4.431166537909723,
+        "z": 17.693373687582962
+      },
+      "conflicted_pairs_requiring_non_bound_negative": {
+        "non_bacterial": "1/533",
+        "antibacterial": "0/1761",
+        "p1": 0.001876172607879925,
+        "p2": 0.0,
+        "risk_ratio": null,
+        "z": 1.8180706376272018
+      },
+      "per_class": {
+        "antibacterial": {
+          "all_negative": 170,
+          "n": 1761
+        },
+        "antifungal": {
+          "all_negative": 77,
+          "n": 274
+        },
+        "antiviral": {
+          "all_negative": 144,
+          "n": 242
+        },
+        "antiparasitic": {
+          "all_negative": 7,
+          "n": 17
+        }
+      },
+      "sequences_in_both_groups": 221,
+      "all_positives_in_union": {
+        "non_bacterial": "735/12176",
+        "antibacterial": "1305/27630",
+        "p1": 0.060364651773981606,
+        "p2": 0.04723127035830619,
+        "risk_ratio": 1.2780653858353348,
+        "z": 5.475553295843997
+      },
+      "risk_ratio_95ci_sequence_bootstrap": [
+        3.7583628110015064,
+        5.26642175053809
+      ],
+      "by_measurement_depth": {
+        "1": {
+          "non_bacterial": "102/102",
+          "antibacterial": "6/6"
+        },
+        "2": {
+          "non_bacterial": "53/87",
+          "antibacterial": "7/18"
+        },
+        "3-5": {
+          "non_bacterial": "54/136",
+          "antibacterial": "54/148"
+        },
+        "6-10": {
+          "non_bacterial": "19/94",
+          "antibacterial": "62/319"
+        },
+        ">10": {
+          "non_bacterial": "0/114",
+          "antibacterial": "41/1267"
+        }
+      },
+      "mantel_haenszel_risk_ratio_by_depth": 1.0501090773547137
+    },
+    "sensitivity_note_rows_added_on_antibacterial": {
+      "conflicted_pairs": {
+        "non_bacterial": "505/990",
+        "antibacterial": "470/2560",
+        "p1": 0.51010101010101,
+        "p2": 0.18359375,
+        "risk_ratio": 2.778422523103374,
+        "z": 19.54581007639836
+      },
+      "conflicted_pairs_requiring_non_bound_negative": {
+        "non_bacterial": "281/990",
+        "antibacterial": "308/2560",
+        "p1": 0.28383838383838383,
+        "p2": 0.1203125,
+        "risk_ratio": 2.3591761773579956,
+        "z": 11.745226884018853
+      },
+      "per_class": {
+        "antibacterial": {
+          "all_negative": 470,
+          "n": 2560
+        },
+        "antifungal": {
+          "all_negative": 306,
+          "n": 636
+        },
+        "antiviral": {
+          "all_negative": 176,
+          "n": 310
+        },
+        "antiparasitic": {
+          "all_negative": 23,
+          "n": 44
+        }
+      },
+      "sequences_in_both_groups": 522,
+      "all_positives_in_union": {
+        "non_bacterial": "1009/12176",
+        "antibacterial": "1587/27630",
+        "p1": 0.08286793692509856,
+        "p2": 0.05743756786102063,
+        "risk_ratio": 1.442748013384041,
+        "z": 9.468638050155318
+      },
+      "risk_ratio_95ci_sequence_bootstrap": [
+        2.5124973518579305,
+        3.0560126246357373
+      ],
+      "by_measurement_depth": {
+        "1": {
+          "non_bacterial": "269/269",
+          "antibacterial": "25/25"
+        },
+        "2": {
+          "non_bacterial": "116/163",
+          "antibacterial": "81/93"
+        },
+        "3-5": {
+          "non_bacterial": "84/227",
+          "antibacterial": "166/369"
+        },
+        "6-10": {
+          "non_bacterial": "35/139",
+          "antibacterial": "129/478"
+        },
+        ">10": {
+          "non_bacterial": "1/192",
+          "antibacterial": "69/1592"
+        }
+      },
+      "mantel_haenszel_risk_ratio_by_depth": 0.8327300828503242
+    }
+  },
+  "rule2_bounds_as_measurements": {
+    "dbaasp_mic_species_pairs": 75496,
+    "by_class": {
+      "mixed_contradictory": 3398,
+      "no_bound": 55964,
+      "all_bounds": 16053,
+      "mixed_consistent": 81
+    },
+    "contradictory_fold_bound_over_value": {
+      "n": 3398,
+      "median": 8.0,
+      "within_2_fold": 958,
+      "within_4_fold": 1469,
+      "over_4_fold": 1929,
+      "over_8_fold": 1451
+    },
+    "fold_sensitivity": {
+      "closest_contradicting_pair": {
+        "n": 3398,
+        "median": 2.0,
+        "within_2_fold": 1949,
+        "within_4_fold": 2462,
+        "over_4_fold": 936,
+        "over_8_fold": 569
+      },
+      "same_strain_string_widest": {
+        "n": 2457,
+        "median": 8.0,
+        "within_2_fold": 540,
+        "within_4_fold": 913,
+        "over_4_fold": 1544,
+        "over_8_fold": 1135
+      },
+      "same_strain_string_closest": {
+        "n": 2457,
+        "median": 2.0,
+        "within_2_fold": 1289,
+        "within_4_fold": 1677,
+        "over_4_fold": 780,
+        "over_8_fold": 469
+      },
+      "same_paper_widest": {
+        "n": 3177,
+        "median": 8.0,
+        "within_2_fold": 955,
+        "within_4_fold": 1441,
+        "over_4_fold": 1736,
+        "over_8_fold": 1298
+      },
+      "same_paper_closest": {
+        "n": 3177,
+        "median": 2.0,
+        "within_2_fold": 1820,
+        "within_4_fold": 2308,
+        "over_4_fold": 869,
+        "over_8_fold": 522
+      }
+    },
+    "type_a_cells": 863,
+    "type_a_negative_side_is_bound": 784
+  },
+  "sources": "ref-2 classifier, Phase 1 DRAMP"
+}

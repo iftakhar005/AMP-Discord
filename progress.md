@@ -32,7 +32,7 @@ Resume from here. Reference configuration: `amp-discord-ref-2` (tag `config/ref-
   - b2: 128 Gram-class claim supported, 38 contradicted, 34 no class named (`b2_resolution.json`). Ruling NOT implemented; awaits the study lead.
   - Web tables vs bulk parse for all 191 b2 records: 148 identical, 43 differ, with errors on both sides (`b2_web_check.json`).
   - DRAMP organism reference file: not on the public pages, unresolved. Methods §18–21 written.
-- Unresolved: the bioRxiv standardisation paper's citation (study lead to supply); per-record attribution of the 43 web-vs-bulk differences; why DRAMP's log records 140 updated general entries while 1,097 were added.
+- Unresolved: per-record attribution of the 43 web-vs-bulk differences; why DRAMP's log records 140 updated general entries while 1,097 were added.
 
 - Reference pass complete: residual homonyms DBAASP 72 / dbAMP 582 / DRAMP 162; unresolved 392 / 4,454 / 1,278 distinct strings (`classifier_audit_reference.csv`).
 - Candidate map built: `data/reference/organism_map_table.json`, with 1,009 keys, 18 homonym genera resolved at binomial level, 1,492 abbreviation expansions, 40 fuzzy genera (all reviewed correct) and 28 acronyms.
@@ -51,17 +51,24 @@ Resume from here. Reference configuration: `amp-discord-ref-2` (tag `config/ref-
 - ete validation done: 290,239 occurrences agree, 305 disagree (254 validator artefacts, 46 map `unknown`, 5 others including 2 wrong-axis map errors). Final outputs stamped clean at f25dc58, committed d03508c.
 - `cell`-rule leak found: at least 15 strings / 21 occurrences naming a microbe are read as mammalian because an assay prefix matches Cellosaurus (§17). Not fixed; goes into ref-3. Effect on the figures unresolved.
 
+- 2026-11-09 ruling round, outputs clean at 1505e1a:
+  - b2: the positive at organism level is our copy of the record-level label, so all removed. Type A 863 → 659 (fixed map), 861 → 661 (ref-2).
+  - Oomycetes are their own class: 120 strings / 317 occurrences. Antifungal axis insensitive (§24). Source-grouping overrides counted (§24).
+  - bioRxiv dependency dropped.
+  - Cell rule: taxonomy first, whole field, validated directly against Cellosaurus: 211/211 names (§25).
+  - Bound dependency: 784/863 (90.8%), 580/659 after b2; 79 without numeric bounds, of which 78 are prose ceilings (§0).
+  - Asymmetry: 506/989 vs 170/1,761, RR 5.30, z 24.26; depth-adjusted MH RR 1.11 (§0).
+  - Magnitude replaces the old threshold wording. Gap definition changes the conclusion (widest: median 8-fold; closest: median 2-fold).
+
 ### Running
 - (none)
 
 ### Next
-1. ref-3 composition: fixed map plus the `cell`-rule fix and `Polystictus`, admitted token fixes, dbAMP toxicity removal, G-series exclusion, misspellings, rulings, config errata.
-2. Report the corrected count, ref-2 superseded with delta, and the span across defensible parsing configurations.
-3. Open checks: DRAMP33019 full text; DRAMP organism reference file; the 43 web-vs-bulk differences; DRAMP log 140 vs 1,097.
+1. Decide ref-3 treatment of NA "Not active" rows on antibacterial (§26): 659 vs 895.
+2. ref-3 composition: fixed map, admitted token fixes, dbAMP toxicity removal, G-series exclusion, misspellings, b2 removal, rulings, config errata.
+3. Report the corrected count, ref-2 superseded with delta, and the span across defensible parsing configurations.
+4. Open checks: DRAMP33019 full text; DRAMP organism reference file; the 43 web-vs-bulk differences; DRAMP log 140 vs 1,097.
 
 ### Blocked (on the study lead)
-- b2 ruling: resolve 162, reclassify 38 (§20).
-- bioRxiv standardisation paper citation (§18).
-- Oomycete ruling: currently axis 'other'.
 - Token-fix flip validation: model-run labels for `logs/flip_validation_sheet.csv`.
 - Hard-case sheet: human labels for `logs/hard_case_sheet.csv`.

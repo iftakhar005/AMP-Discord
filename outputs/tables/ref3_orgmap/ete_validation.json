@@ -1,14 +1,14 @@
 {
   "provenance": {
-    "generated_at": "2026-11-09T16:42:54+00:00",
+    "generated_at": "2026-11-09T17:37:12+00:00",
     "config_id": "amp-discord-ref-2",
     "config_frozen_on": "2026-10-30",
     "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_dirty": false,
     "config_uncommitted": false,
-    "git_commit": "f25dc58e1ee1419b3245f088e64cab0ec7b6238e",
-    "git_describe": "config/ref-2-27-gf25dc58",
+    "git_commit": "1505e1a0d316e3e9a20d951abfbf2f61a209487e",
+    "git_describe": "config/ref-2-31-g1505e1a",
     "git_branch": "main",
     "git_dirty": false
   },
@@ -20,22 +20,22 @@
     "dbaasp_species|ete_unresolved": 608,
     "dbaasp_species|disagree": 2,
     "dbamp_segment|ete_unresolved": 6832,
-    "dbamp_segment|agree": 44695,
-    "dbamp_segment|disagree": 51,
-    "dramp_entry|agree": 3063,
+    "dbamp_segment|agree": 44723,
+    "dbamp_segment|disagree": 23,
+    "dramp_entry|agree": 3074,
     "dramp_entry|ete_unresolved": 1681,
-    "dramp_entry|disagree": 16
+    "dramp_entry|disagree": 5
   },
   "by_source_occurrences": {
     "dbaasp_species|agree": 178656,
     "dbaasp_species|ete_unresolved": 14479,
     "dbaasp_species|disagree": 2,
     "dbamp_segment|ete_unresolved": 10170,
-    "dbamp_segment|agree": 94944,
-    "dbamp_segment|disagree": 255,
-    "dramp_entry|agree": 16639,
+    "dbamp_segment|agree": 94975,
+    "dbamp_segment|disagree": 224,
+    "dramp_entry|agree": 16650,
     "dramp_entry|ete_unresolved": 9529,
-    "dramp_entry|disagree": 48
+    "dramp_entry|disagree": 37
   },
   "residue": [
     {
@@ -81,25 +81,11 @@
       "occurrences": 4
     },
     {
-      "source": "dbamp_segment",
-      "map": "unknown",
-      "ete": "antibacterial",
-      "string": " [ Refer Pubmed ID 35073323: Mycoplasma pneumoniae ]",
-      "occurrences": 3
-    },
-    {
       "source": "dramp_entry",
       "map": "antiviral",
       "ete": "other",
       "string": "Herpes simplex virus 2",
       "occurrences": 3
-    },
-    {
-      "source": "dbamp_segment",
-      "map": "unknown",
-      "ete": "antibacterial",
-      "string": "Lchalpha+Lchbeta: Bacillus megaterium VKM41 (IC50=0.12 uM), ",
-      "occurrences": 2
     },
     {
       "source": "dbamp_segment",
@@ -138,20 +124,6 @@
     },
     {
       "source": "dbamp_segment",
-      "map": "unknown",
-      "ete": "antibacterial",
-      "string": "[Swiss_Prot Entry P84927]Gram-positive bacteria: Staphylococ",
-      "occurrences": 1
-    },
-    {
-      "source": "dbamp_segment",
-      "map": "unknown",
-      "ete": "antifungal",
-      "string": "Fuungi: Botrytis cinerea, Mycosphaerella arachidicola, Fusar",
-      "occurrences": 1
-    },
-    {
-      "source": "dbamp_segment",
       "map": "antiviral",
       "ete": "antibacterial",
       "string": "Bacillus, herpes simplex virus.",
@@ -167,134 +139,8 @@
     {
       "source": "dbamp_segment",
       "map": "unknown",
-      "ete": "antibacterial",
-      "string": "Type strains: Staphylococcus aureus ATCC25923 (MIC=62.5 µg/m",
-      "occurrences": 1
-    },
-    {
-      "source": "dbamp_segment",
-      "map": "unknown",
-      "ete": "antibacterial",
-      "string": "Clinical strains: Salmonella typhoid (MIC=62.5 µg/ml), Salmo",
-      "occurrences": 1
-    },
-    {
-      "source": "dbamp_segment",
-      "map": "unknown",
-      "ete": "antifungal",
-      "string": "[Swiss_Prot Entry Q58T58]Yeast: Candida albicans",
-      "occurrences": 1
-    },
-    {
-      "source": "dbamp_segment",
-      "map": "unknown",
-      "ete": "antifungal",
-      "string": "[Swiss_Prot Entry Q58T45]Yeast: Candida albicans",
-      "occurrences": 1
-    },
-    {
-      "source": "dbamp_segment",
-      "map": "unknown",
-      "ete": "antibacterial",
-      "string": "[Swiss_Prot Entry P84923]Gram-positive bacteria: Staphylococ",
-      "occurrences": 1
-    },
-    {
-      "source": "dbamp_segment",
-      "map": "unknown",
-      "ete": "antibacterial",
-      "string": "[Swiss_Prot Entry P84925]Gram-positive bacteria: Staphylococ",
-      "occurrences": 1
-    },
-    {
-      "source": "dbamp_segment",
-      "map": "unknown",
-      "ete": "antibacterial",
-      "string": "[Swiss_Prot Entry P84921]Gram-positive bacteria: Staphylococ",
-      "occurrences": 1
-    },
-    {
-      "source": "dbamp_segment",
-      "map": "unknown",
-      "ete": "antibacterial",
-      "string": "[Swiss_Prot Entry P83866]Gram-negative bacterium: Escherichi",
-      "occurrences": 1
-    },
-    {
-      "source": "dbamp_segment",
-      "map": "unknown",
-      "ete": "antibacterial",
-      "string": "[Swiss_Prot Entry P83867]Gram-negative bacterium: Escherichi",
-      "occurrences": 1
-    },
-    {
-      "source": "dbamp_segment",
-      "map": "unknown",
-      "ete": "antibacterial",
-      "string": "[Swiss_Prot Entry P83951]Gram-negative bacterium: Escherichi",
-      "occurrences": 1
-    },
-    {
-      "source": "dbamp_segment",
-      "map": "unknown",
-      "ete": "antifungal",
-      "string": "[Swiss_Prot Entry Q58T95]Yeast: Candida albicans",
-      "occurrences": 1
-    },
-    {
-      "source": "dbamp_segment",
-      "map": "unknown",
-      "ete": "antifungal",
-      "string": "[Swiss_Prot Entry Q58T59]Yeast: Candida albicans",
-      "occurrences": 1
-    },
-    {
-      "source": "dbamp_segment",
-      "map": "unknown",
-      "ete": "antifungal",
-      "string": "[Swiss_Prot Entry Q58T93]Yeast: Candida albicans",
-      "occurrences": 1
-    },
-    {
-      "source": "dbamp_segment",
-      "map": "unknown",
       "ete": "other",
       "string": "Archaea: Sulfolobus solfataricus (Inhibition Zone=7mm)",
-      "occurrences": 1
-    },
-    {
-      "source": "dbamp_segment",
-      "map": "unknown",
-      "ete": "antibacterial",
-      "string": "MICs between 1 and 12.5 mg/L: E. faecalis OGX-1, L. monocyto",
-      "occurrences": 1
-    },
-    {
-      "source": "dbamp_segment",
-      "map": "unknown",
-      "ete": "antibacterial",
-      "string": "MICs between 25 and 100 mg/L: Escherichia coli ATCC 8739, Ps",
-      "occurrences": 1
-    },
-    {
-      "source": "dbamp_segment",
-      "map": "unknown",
-      "ete": "antibacterial",
-      "string": "MICs over 100mg/L: B. subtilis ATCC 6633,Fusobacterium nucle",
-      "occurrences": 1
-    },
-    {
-      "source": "dbamp_segment",
-      "map": "unknown",
-      "ete": "antifungal",
-      "string": "At low salt condition: Fusarium graminearum (IC50=2.5 ppm).",
-      "occurrences": 1
-    },
-    {
-      "source": "dbamp_segment",
-      "map": "unknown",
-      "ete": "antifungal",
-      "string": "At high salt condition: Fusarium graminearum (IC50=10 ppm).",
       "occurrences": 1
     },
     {
@@ -313,27 +159,6 @@
     },
     {
       "source": "dbamp_segment",
-      "map": "unknown",
-      "ete": "antibacterial",
-      "string": "[Swiss_Prot Entry P84928]Gram-positive bacteria: Staphylococ",
-      "occurrences": 1
-    },
-    {
-      "source": "dbamp_segment",
-      "map": "unknown",
-      "ete": "antibacterial",
-      "string": "Only Lchalpha: Bacillus megaterium VKM41 (IC50=1.8 uM), Baci",
-      "occurrences": 1
-    },
-    {
-      "source": "dbamp_segment",
-      "map": "unknown",
-      "ete": "antibacterial",
-      "string": "Only Lchbeta: Bacillus megaterium VKM41 (IC50=2 uM), Bacillu",
-      "occurrences": 1
-    },
-    {
-      "source": "dbamp_segment",
       "map": "antiviral",
       "ete": "antibacterial",
       "string": "Escherichia coli, Staphylococcus aureus, Streptococcus pyoge",
@@ -344,27 +169,6 @@
       "map": "antiviral",
       "ete": "other",
       "string": "Avian myeloblastosis virus",
-      "occurrences": 1
-    },
-    {
-      "source": "dbamp_segment",
-      "map": "unknown",
-      "ete": "antifungal",
-      "string": "Yeasy: Candida albicans (MIC=64 µg/ml).",
-      "occurrences": 1
-    },
-    {
-      "source": "dbamp_segment",
-      "map": "unknown",
-      "ete": "antibacterial",
-      "string": "Clinical isolates:Escherichia coli(MIC=4.7μg/ml);K. pneumoni",
-      "occurrences": 1
-    },
-    {
-      "source": "dbamp_segment",
-      "map": "unknown",
-      "ete": "antibacterial",
-      "string": "[Mastoparan analogue 6 (L form) and 7 (D form): A. baumannii",
       "occurrences": 1
     },
     {
@@ -428,83 +232,6 @@
       "map": "antiviral",
       "ete": "other",
       "string": " Herpes simplex virus",
-      "occurrences": 1
-    },
-    {
-      "source": "dramp_entry",
-      "map": "unknown",
-      "ete": "antibacterial",
-      "string": "[Swiss_Prot Entry C0HJB9]Gram-negative bacteria: Escherichia",
-      "occurrences": 1
-    },
-    {
-      "source": "dramp_entry",
-      "map": "unknown",
-      "ete": "antibacterial",
-      "string": "[Swiss_Prot Entry C0HJB7]Gram-negative bacteria: Escherichia",
-      "occurrences": 1
-    },
-    {
-      "source": "dramp_entry",
-      "map": "unknown",
-      "ete": "antibacterial",
-      "string": "[Swiss_Prot Entry C0HJB8]Gram-negative bacteria: Escherichia",
-      "occurrences": 1
-    },
-    {
-      "source": "dramp_entry",
-      "map": "unknown",
-      "ete": "antibacterial",
-      "string": "[Swiss_Prot Entry B3VZU0]Gram-positive bacterium: Staphyloco",
-      "occurrences": 1
-    },
-    {
-      "source": "dramp_entry",
-      "map": "mammalian",
-      "ete": "antibacterial",
-      "string": "100 mM NaCl: Escherichia coli DH5a",
-      "occurrences": 1
-    },
-    {
-      "source": "dramp_entry",
-      "map": "unknown",
-      "ete": "antibacterial",
-      "string": "In 5% TSB in SPB: Escherichia coli",
-      "occurrences": 1
-    },
-    {
-      "source": "dramp_entry",
-      "map": "unknown",
-      "ete": "antifungal",
-      "string": "In 5% SAB in SPB: Candida albicans",
-      "occurrences": 1
-    },
-    {
-      "source": "dramp_entry",
-      "map": "unknown",
-      "ete": "antibacterial",
-      "string": "[Swiss_Prot Entry B3VZU4]Gram-positive bacterium: Staphyloco",
-      "occurrences": 1
-    },
-    {
-      "source": "dramp_entry",
-      "map": "unknown",
-      "ete": "antibacterial",
-      "string": "[Swiss_Prot Entry P0C5W6]Gram-positive bacterium: Staphyloco",
-      "occurrences": 1
-    },
-    {
-      "source": "dramp_entry",
-      "map": "unknown",
-      "ete": "antibacterial",
-      "string": "[Swiss_Prot Entry P0C5W7]Gram-positive bacterium: Staphyloco",
-      "occurrences": 1
-    },
-    {
-      "source": "dramp_entry",
-      "map": "other",
-      "ete": "antifungal",
-      "string": "Polystictus versicolor ITCC 13",
       "occurrences": 1
     },
     {

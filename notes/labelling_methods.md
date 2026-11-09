@@ -22,18 +22,51 @@ Two benchmarks built on our sources within months of each other each silently re
 
 **The argument.** Merging a positive and a negative under positive-wins yields a positive. If the negative was right, that is a false positive, and every such case is invisible in the merged benchmark. Treating a bound as a measurement does the same to the measurement itself: "no inhibition up to 64" becomes "inhibits at 64".
 
-**Measured harm, on our data, under each rule** (`silent_resolution.py`; ref-2 classifier, with the fixed map in brackets):
-- **Positive wins.** 2,734 (2,751) sequence × class pairs carry a strict cross-database conflict, and all would enter as positive.
-  - In **670 (673), 24.5%, every available measurement across all three sources is negative**: false positives by all the evidence there is.
-  - 2,061 (2,075) are contested, with measured positives and negatives both; 3 have no measurement.
-  - The false-positive share is highest where labels are weakest: antifungal 312 / 608 (304 / 635), antiviral 171 / 294 (176 / 310).
+**Scope of every inactivity claim in this study (abstract-level).** A negative here means *no inhibition up to the highest concentration tested*, not absolute inactivity. 91% of the headline rests on this reading, so it is stated with the headline and not left to an appendix. Treating a definite bound as a data point has published precedent: QMAP treats "all definite bounds" as measurements. Our use differs in direction: a bound is kept as a statement of inactivity within range and is never read as a potency.
+
+| Type A (fixed map) | Before (b2) removal | After (b2) removal (§20) |
+|---|---|---|
+| Bounds as negative | 863 | **659** |
+| of which the negative side is a numeric bound | 784 (90.8%) | 580 (88.0%) |
+| Numeric bound not accepted as a negative | **79** | **79** |
+| Prose ceilings ("Not active up to 100 µM") also not accepted | 1 | 1 |
+
+The 79 are not free of the dependency. All 79 are DBAASP rows with concentration `NA` and a note, and 78 of them state a numeric ceiling in that note: a bound written as prose. Only one Type A cell has a negative with no stated tested ceiling. The whole contradiction count therefore rests on inactivity within a tested range (`type_a_sensitivity.py`).
+
+**Lead finding: the cross-axis asymmetry, measured on our snapshots.** Among sequence × class pairs with a cross-database conflict, the share whose every measurement is negative:
+
+| Class | All negative / conflicted pairs | Share |
+|---|---|---|
+| Non-bacterial, pooled | **506 / 989** | **51.2%** |
+| antiviral | 176 / 310 | 56.8% |
+| antiparasitic | 23 / 44 | 52.3% |
+| antifungal | 307 / 635 | 48.3% |
+| Antibacterial | **170 / 1,761** | **9.7%** |
+
+Risk ratio **5.30**, two-proportion z = **24.26**; 95% CI of the ratio 4.57–6.24 by bootstrap over sequences (247 sequences contribute to both groups, so pairs are not independent).
+
+*What the ratio does and does not show.* Two things sit behind it and have to be stated with it.
+- *Measurement depth accounts for nearly all of it.* A conflicted pair with one measurement is all-negative by construction, since the conflict needs a negative. 269 of the 989 non-bacterial pairs (27.2%) have one measurement, against 6 of 1,761 antibacterial pairs (0.3%); 190 (19.2%) against 1,267 (71.9%) have more than ten. Stratified by depth, the Mantel–Haenszel risk ratio is **1.11**. So the asymmetry is real as a description of what a merged benchmark ingests, and its substance is **evidence depth**. At equal depth, non-bacterial labels are not contradicted more often.
+- *A ref-2 filter inflates it.* NA-concentration "Not active" rows are kept on every class except antibacterial (§26). Removing them everywhere gives 229/532 (43.0%) vs 170/1,761, RR 4.46, z = 17.80. Adding them on antibacterial gives 506/989 vs 470/2,560 (18.4%), RR 2.79, z = 19.62. The depth-adjusted ratios are 1.06 and 0.84.
+
+*The denominator is conflicted pairs, not all positives.* Over every positive in the union, the all-negative share is 1,010 / 12,176 (8.3%) non-bacterial against 1,305 / 27,630 (4.7%) antibacterial (RR 1.76, z = 14.03).
+
+**Consequence for ESCAPE.** Ojeda *et al.* report a 35.7% relative AP gain on the antiparasitic class (Table 2: 37.6 ± 2.87 vs 27.7 ± 1.33 for the second-best method). On our snapshots that is the class with the thinnest evidence: of 852 antiparasitic positives in the union, 415 (48.7%) have no measurement at all, and 34 (4.0%) have only negative measurements. Of the 44 with a cross-database conflict, 23 (52.3%) have only negative measurements. **Inference, labelled as such:** that positive-wins applies is our reading of their multilabel merge. The paper describes merging complementary annotations and states no rule for conflicts. It used DRAMP 4.0 and DBAASP v3 and its own filters, and these figures do not show that its gain is an artefact. The asymmetry above is measured on our snapshots and does not depend on that reading.
+
+**Measured harm under each documented rule** (`silent_resolution.py`; ref-2 classifier, with the fixed map in brackets):
+- **Positive wins.** 2,734 (2,750) sequence × class pairs carry a strict cross-database conflict, and all would enter as positive.
+  - In **670 (676), 24.5% (24.6%), every available measurement across all three sources is negative**.
+  - 2,061 (2,071) are contested, with measured positives and negatives both; 3 have no measurement.
 - **Bounds as measurements plus mean.** Of 76,548 (75,496) DBAASP peptide–species MIC pairs:
   - **16,291 (16,053), 21.3%, are pure `>X` bounds**: measured inactivity that would enter as a finite MIC;
   - **3,401 (3,398)** mix a measured value with a bound that contradicts it (X ≥ value) and would be averaged into one number;
   - 82 (81) mix them consistently (X < value).
 
-  And **789 of the 861 Type A contradictions (784 of 863) have a bound as their negative side**: the rule would turn the inactive side of nearly every contradiction into a potency.
-- **Are the collapsed cases near-threshold?** Partly, not systematically. Among the 3,401 contradictory pairs, the bound is a median **8×** the value: 961 (28%) within 2-fold, 1,474 (43%) within 4-fold, and 1,447 (43%) more than 8-fold apart. Both near-threshold disagreements and gross ones are collapsed.
+**Magnitude of the bound-vs-measurement contradictions (fixed map, 3,398 pairs).** The gap is the pair's largest bound over its smallest value: **28.2% (958) are within 2-fold, the median is 8-fold, and 42.7% (1,451) exceed 8-fold**; 56.8% (1,929) exceed 4-fold.
+
+Ordinary MIC reproducibility, about one doubling dilution either way, allows up to 4-fold between two determinations. By this definition assay variability cannot explain the majority of pairs. That conclusion depends on the definition. A pair with many rows has a wider extreme range, so the same test on each pair's *closest* contradicting bound and value gives a median of 2-fold, with 57.4% (1,949) within 2-fold, 27.5% (936) over 4-fold and 16.7% (569) over 8-fold. The distribution is the same within one exact strain string (2,457 pairs: median 8-fold by widest gap, 2-fold by closest). 3,177 of the pairs arise within one cited article, so strain and medium differences within a study are not excluded as the cause.
+
+Silent averaging is indefensible on either definition. The mean of a value and a `>X` bound is a number that neither row reports, and it erases gaps of this size without trace.
 
 These estimates apply each benchmark's *documented rule* to our snapshots. They are not counts of errors in the released benchmarks, which used DBAASP v3 and DRAMP 4.0 and their own filters.
 
@@ -589,76 +622,83 @@ DBAASP's 232 cell strings were read in full: the erythrocyte selection is correc
 **The fixed map (ref-3 candidate, `src/conflict/organism_map.py` + `data/reference/organism_map_table.json`).** It replaces the whole function rather than patching instances. In order:
 1. erythrocyte, plural included;
 2. a "virus" word;
-3. the NCBI/Cellosaurus table: 1,009 keys; 18 homonym genera resolved at the binomial or, failing that, to their single microbial kingdom; 1,492 abbreviation expansions; 40 misspelt genera, each reviewed;
+3. the NCBI table: 18 homonym genera resolved at the binomial or, failing that, to their single microbial kingdom; 1,492 abbreviation expansions; 40 misspelt genera, each reviewed;
 4. 28 listed acronyms;
-5. a host-species prefix or cell word;
-6. the section header only if the organism itself did not resolve;
-7. otherwise **unknown**. Antibacterial now requires a positive match.
+5. a microbial binomial or abbreviated binomial anywhere in the string (a string naming more than one kingdom is not placed);
+6. only then the cell line, on the **whole field** (§25);
+7. a host-species prefix or cell word;
+8. the section header only if the organism itself did not resolve;
+9. otherwise **unknown**. Antibacterial now requires a positive match.
 
-Taxonomy outranks DRAMP's headers. DRAMP files `C. albicans` and `HeLa cells` under "Gram-positive bacteria:", and that is a curation finding, not a classification to inherit.
+The table holds 1,021 keys. Oomycetes are their own class (§24).
+
+Taxonomy outranks DRAMP's headers. DRAMP files `C. albicans` and `HeLa cells` under "Gram-positive bacteria:", and that is a curation finding, not a classification to inherit. ref-2's DRAMP evidence parser was header-first, which contradicted this, so the fixed-map recompute now gives it the map's precedence. Every override is counted in §24.
 
 **Agreement of the fixed map with the reference:**
 
 | Source | Agree (occurrences) | Disagree |
 |---|---|---|
 | DBAASP | 180,555 | 0 |
-| dbAMP | 97,021 | 284 |
-| DRAMP | 19,542 | 14 |
+| dbAMP | 96,997 | 308 |
+| DRAMP | 19,535 | 21 |
 
-The remaining disagreements are reference-side errors: the reference's own header strip split `E. coli O157:H7` at the colon, and "human parainfluenza virus" keys on *Homo*. Residual `unknown`: DBAASP 57, dbAMP 922, DRAMP 1,300 occurrences, mostly assay prose and non-organism notes.
+The dbAMP disagreement rose from 284 because the reference carries the same first-token error the precedence fix removed: 268 dbAMP occurrences are strings the reference calls a mammalian cell line and the map now places as bacteria (`MIC for Escherichia coli …`). The rest include the reference's own header strip splitting `E. coli O157:H7` at the colon. Residual `unknown`: DBAASP 57, dbAMP 657, DRAMP 1,185 occurrences, mostly assay prose and non-organism notes.
 
 **Validation against ete NCBITaxa** (`ete_validation.py`, `outputs/tables/ref3_orgmap/ete_validation.json`). QMAP determines bacterial species "using the ete4 package with NCBITaxa", which is a citable precedent for this map's default inversion: a positive taxonomic match is required, and nothing falls back to antibacterial. ete4 does not build on this platform (no Windows wheel; Cython compile error), so ete3's `NCBITaxa`, the same taxdump name resolution, was used (taxdump retrieved 2026-11-03, hash in `data/raw/ncbi/manifest.json`). The map was validated rather than replaced: ete resolves only Latin names, and cannot place the cell lines, virus acronyms and assay strings the map also has to handle.
 
 | Source | Agree (occurrences) | Disagree | ete cannot resolve the name |
 |---|---|---|---|
 | DBAASP | 178,656 | 2 | 14,479 |
-| dbAMP | 94,944 | 255 | 10,170 |
-| DRAMP | 16,639 | 48 | 9,529 |
+| dbAMP | 94,975 | 224 | 10,170 |
+| DRAMP | 16,650 | 37 | 9,529 |
 
-**Residue, all 305 disagreeing occurrences** (290,239 agree):
+**Residue, all 263 disagreeing occurrences** (290,281 agree):
 - 254 (21 strings) are validator artefacts: the first word of "Herpes simplex virus" and "Avian … virus" resolves in NCBI to a metazoan name (*Herpes*, taxid 3065876; "avian", the common name of taxid 8782). The map's antiviral verdict is correct.
-- 46 are map misses, all conservative: the map says `unknown` and never a wrong kingdom. They are strings with an unrecognised prefix (`[Swiss_Prot Entry P84927]Gram-positive bacteria: …`, `Type strains: …`) and one unlisted fungus (*Gibberella*).
-- 5 single occurrences remain, and they are not all harmless. Two are **wrong-axis map errors**: `100 mM NaCl: Escherichia coli DH5a` → mammalian, and the fungus `Polystictus versicolor ITCC 13` → other (NCBI's genus *Polystictus* is metazoan; the binomial is a fungus). Two are multi-organism lists containing a virus, which the map assigns to antiviral (`Bacillus, herpes simplex virus.`). One is on the reference side (`Morganella morgannii`, a misspelled name under a homonym genus; the map's antibacterial verdict comes from the Gram-negative header).
+- 6 are the map saying `unknown`: *Gibberella saubinetii* (4) and `Archaea: Sulfolobus solfataricus …` (2). Conservative.
+- 2 are multi-organism lists containing a virus, which the map assigns to antiviral (`Bacillus, herpes simplex virus.`).
+- 1 is on the reference side (`Morganella morgannii`, a misspelled name under a homonym genus; the map's antibacterial verdict comes from the Gram-negative header).
 
-**`cell`-rule leak, found while checking that residue.** The `cell|` lookup fires on an assay or condition prefix that happens to be a Cellosaurus name (`MIC for Escherichia coli …`, `MIC and MBC against A. flavus`, `MS-1 (methicillin-susceptible S. aureus)`, `L100 Staphylococcus aureus …`), so the string becomes mammalian. Most of these strings never reach ete, because the prefixed name does not resolve, so the agreement counts above do not bound this error. Of the 3,955 `cell`-rule occurrences (479 strings), at least 15 strings / 21 occurrences name a microbe: 12 / 18 found with the map's own genus and abbreviation tables, and 3 / 3 more naming the homonym genus *Bacillus*. This is a lower bound, since other homonym genera were not enumerated. **Not fixed in this round**, so the figures above still contain it; whether any occurrence touches a conflict cell is unresolved. The fix (a microbial name in the string outranks a `cell|` match) goes into the ref-3 composition, and the recompute there gives the effect.
+**ete agreement cannot validate the cell rule.** The strings the rule fired on wrongly never resolve in ete, so they land in "ete cannot resolve the name" and can never appear as disagreement. The rule has its own validation (§25).
 
-The validation found three real map bugs in its first pass (abbreviated homonym genera, `P. falciparum`-infected RBC, bracketed prefixes), all fixed before the figures above.
+The validation found three real map bugs in its first pass (abbreviated homonym genera, `P. falciparum`-infected RBC, bracketed prefixes), and two wrong-axis errors in a later pass (`100 mM NaCl: Escherichia coli DH5a` → mammalian; the fungus `Polystictus versicolor` → other). All are fixed in the figures below.
 
 **Every figure in this file that passes through the classifier, recomputed** (`recompute_orgmap.py`; each producer run in a fresh process; ref-2 tables untouched; token fixes NOT applied, so this isolates the map):
 
 | Figure | ref-2 | Fixed map |
 |---|---|---|
-| Type A / B / U contradictions | 861 / 596 / 1,654 | **863 / 598 / 1,668** |
-| Type A / B / U sequences | 745 / 576 / 1,499 | 751 / 579 / 1,510 |
+| Type A / B / U contradictions | 861 / 596 / 1,654 | **863 / 598 / 1,667** |
+| Type A / B / U sequences | 745 / 576 / 1,499 | 751 / 579 / 1,509 |
 | Sequences in ≥ 2 sources | 16,011 | 15,981 |
 | Type A rate | 4.653% | 4.699% |
 | Type A DRAMP(+) vs DBAASP(−) | 654 | 657 |
 | Type A same-paper | 488 | 490 |
 | dbAMP self-contradiction sequences | 1,720 | **1,748** |
 | Strict reading: Type A / Type B sequences | 856 / 297 | 862 / 301 |
-| Kinds (a) / (b) / (b1) / (c) / (u) | 326 / 292 / 94 / 234 / 9 | 326 / 293 / 95 / 235 / 9 |
-| Hard-case-only DRAMP(+) cells | 2 | 3 |
-| Intra-record antifungal all-bound / measured | 49 / 937 | 49 / 934 |
-| Intra-record explicit antibacterial all-bound | 73 | 73 |
+| Kinds (a) / (b) / (b1) / (c) / (u) | 326 / 292 / 94 / 234 / 9 | 328 / 298 / 96 / 228 / 9 |
+| Hard-case-only DRAMP(+) cells | 2 | 1 |
+| Intra-record antifungal all-bound / measured | 49 / 937 | 50 / 940 |
+| Intra-record explicit antibacterial all-bound | 73 | 69 |
 | Intra-record bare-term all-bound | 57 | **0** (artefact; §11) |
-| Type A own-evidence contradicted, antifungal / antibacterial | 41 / 53 | 42 / 53 |
-| Coverage: DRAMP / DBAASP / dbAMP antibacterial measured entries | 2,670 / 22,140 / 12,853 | **2,421** / 21,605 / 12,510 |
-| Coverage: dbAMP antibacterial label-only | 4,311 | 4,387 |
-| dbAMP non-cancer / cancer-line mammalian values | 308 / 1,530 | **385** / 1,534 |
+| Type A own-evidence contradicted, antifungal / antibacterial | 41 / 53 | 43 / 53 |
+| Coverage: DRAMP / DBAASP / dbAMP antibacterial measured entries | 2,670 / 22,140 / 12,853 | **2,427** / 21,605 / 12,519 |
+| Coverage: dbAMP antibacterial label-only | 4,311 | 4,378 |
+| dbAMP non-cancer / cancer-line mammalian values | 308 / 1,530 | **382** / 1,533 |
 | dbAMP hemolytic Type U cells | 8 | 8 |
 | dbAMP bound gap: Type A with bounds read | 867 | 868 |
 | Misspellings corrected: Type A | 863 | 865 |
-| Positive wins: false positives by all evidence (§0) | 670 | 673 |
+| Positive wins: all measurements negative (§0) | 670 | 676 |
 | Bounds as measurements: pure-bound DBAASP pairs / Type A with a bound negative (§0) | 16,291 / 789 | 16,053 / 784 |
+| Type A after (b2) removal (§20) | 661 | **659** |
+| Type A requiring a non-bound negative (§0) | 73 | 79 |
 | Hard-case populations S1 / S2 / S3 / S4 | 13 / 41 / 135 / 249 | 13 / 41 / 135 / 249 |
 | Cytotoxic-axis conflict cells | 0 | 0 |
 
 **What moves, and why.**
 - *The headline is robust to the classifier:* Type A goes 861 → 863. Misfiled targets mostly moved assertions between axes that do not conflict, or out of every axis.
 - *Not robust:* any figure that counted "bacterial measurements" by the default:
-  - DRAMP antibacterial measured entries (−249, chiefly antiviral assay prose);
+  - DRAMP antibacterial measured entries (−243, chiefly antiviral assay prose);
   - the bare-term intra-record rate (57 → 0);
-  - the dbAMP non-cancer mammalian count (+77, cell strings now recognised).
+  - the dbAMP non-cancer mammalian count (+74, cell strings now recognised).
 - *The cytotoxic axis's zero-conflict result is unchanged.* It rests on ingestion (no cytotoxic assertion is emitted), not on the classifier.
 - *The DBAASP genus leak* reported earlier as "4,714 rows, 2.94%" is superseded by this audit's occurrence-weighted figures (fungi as bacteria: DBAASP 2,672 rows) and by the fixed map.
 
@@ -709,7 +749,7 @@ All ref-2 figures use the Phase 1 DRAMP cache. Both DRAMP snapshots are kept.
 - *The Activity-field assignment rule is undocumented across DRAMP 3.0, 4.0 and 5.0.* 3.0 and 4.0 are verified here from their full texts (§11); 5.0 is per the study lead's reading. That span is reportable: the field that drives every downstream DRAMP label has no published rule across three releases.
 - *Unit conversion is undocumented.* How original MIC units were converted to µM is not documented in 5.0 (study lead's reading). This bears on our threshold comparisons across µg/ml and µM sources: the 4 µM / 4 µg/ml negative floor is applied per unit, never by conversion.
 - *Patent quality is not evaluated* despite patents being about 58% of entries. That supports this study's separate patent stratum (primary = general + clinical).
-- *Sequence overlap is not label agreement.* DRAMP 5.0's Figure 1 compares databases at sequence level, excluding long and predicted peptides. This study compares *labels on shared sequences*: two databases can hold the same sequence and still disagree about what it does, which a sequence-overlap analysis cannot show. The bioRxiv standardisation paper is cited alongside it (reference to be supplied by the study lead; **unresolved**).
+- *Sequence overlap is not label agreement.* DRAMP 5.0's Figure 1 compares databases at sequence level, excluding long and predicted peptides. This study compares *labels on shared sequences*: two databases can hold the same sequence and still disagree about what it does, which a sequence-overlap analysis cannot show.
 
 ---
 
@@ -749,11 +789,13 @@ Every PMID on either side of a contradiction is dated from NCBI PubMed (esummary
 | Gram-class claim contradicted | **38** | The record claims `Anti-Gram+`/`-` and **every** DRAMP measurement in that class is a bound. A class-level intra-record contradiction, the same mechanism as (b1) one level down (e.g. DRAMP00336: `Anti-Gram+`, every Gram-positive MIC >80 µM). Not an artefact. |
 | no class named | **34** | An axis-level label only (`Antibacterial`, or antifungal). Resolvable as for the 128. |
 
-**Proposed, not implemented.** The b2 removal is not implemented. The proposal is:
-- *resolve* the 162 cells (128 + 34) from DRAMP's own per-organism measurement, rather than delete them as a granularity artefact;
-- *reclassify* the 38 as class-level label-vs-own-evidence contradictions alongside (b1).
+**Ruling (study lead, conditional on the data source), executed: all (b2) cells are removed.**
 
-This awaits the study lead's ruling.
+*Data source of the organism-level attachment.* `typed_conflicts.assertions_dramp()` copies the record-level `Activity` state onto every organism parsed from `Target_Organism`. DRAMP's published per-organism content is organism | measurement, and no per-organism active/inactive label exists in any DRAMP file (above). In a (b2) cell, DRAMP's only per-organism statement for the matched organism is a bound, and the label is supported by other organisms. The positive at that organism is therefore this pipeline's inference about what a record-level label covers, so the ruling's second branch applies.
+
+*Effect.* 200 cells at ref-2 and 204 under the fixed map leave Type A: 861 → 661 and 863 → **659** (`type_a_sensitivity.py`; removed cells listed in `b2_removed_cells.csv`). The 38 class-level observations above stay in this section as a description of DRAMP's records and are not counted as conflicts or reclassified.
+
+*Other kinds.* The same copying creates every DRAMP positive at organism level. (a) survives because DRAMP records an on-axis value for that organism. (b1) survives because the contradiction is at the level of the label itself. (c), 228 cells, survives because DRAMP names the organism as a target, but no value supports it there, so it is the weakest of the three.
 
 ---
 
@@ -780,6 +822,8 @@ Either way:
 - 27 repositories, including dbAMP 3.0, DRAMP 4.0 and DBAASP v3.
 - Duplicate sequences are merged "into a unified multilabel vector"; negatives are external non-AMP sequences.
 - "Inconsistent annotations" is named as a problem but not quantified.
+- No rule for conflicting annotations is stated; the example given is a union of positive labels. Handling of DBAASP inactive annotations and MIC thresholds was not found in the text read (HTML v1; end of Appendix A.3 and Appendices B and C not checked).
+- Section 5.1 reports a 35.7% relative AP gain on antiparasitic over the second-best method (Table 2: 37.6 ± 2.87 vs 27.7 ± 1.33). Over all classes the mAP gain is 2.56%. On antibacterial, antiviral and antifungal the model is behind the best other method.
 
 **What neither does**, and this study does:
 - measure label-level disagreement between databases on the same sequence and organism;
@@ -819,3 +863,98 @@ Cross-tabulation, ours vs QMAP's:
 - a 0% reading at a high dose is direct evidence of no lysis that QMAP's rule discards.
 
 This is a stated divergence, not a validation of either. The hemolytic Type U count is sensitive to it.
+
+---
+
+## 24. Oomycetes, and every override of a source's own grouping (`source_grouping_overrides.py`)
+
+**Ruling.** Oomycetes are their own class (`oomycete`), not `other`: fungus-like, but not Fungi. Folding them into `other` would lose data silently and hide that sources file them with fungi. DRAMP01028, 01029 and 01030 list *Phytophthora cryptogea* inside their "Fungi" section (checked against the records).
+
+**Census: 120 strings, 317 occurrences.**
+
+| Source | Strings | Occurrences | Filed with fungi by the source |
+|---|---|---|---|
+| DBAASP | 26 | 156 | 156 (record `targetGroups` contains `Fungus`) |
+| dbAMP | 77 | 97 | 8 under a fungal header; 89 have no header |
+| DRAMP | 17 | 64 | 22 under a fungal header; 42 have no header |
+
+**Antifungal axis, oomycetes excluded (primary) and included (stated sensitivity):**
+
+| Figure | Excluded | Included |
+|---|---|---|
+| Type A / after (b2) removal | 190 / 161 | 190 / 161 |
+| Type B | 47 | 48 |
+| Type U | 431 | 431 |
+| Conflicted pairs, all measurements negative | 307 / 635 | 306 / 636 |
+| Positives in the union, all measurements negative | 793 / 7,466 | 792 / 7,466 |
+| Intra-record: all-bound / measured claims | 50 / 940 | 50 / 944 |
+
+The axis is insensitive to the choice. No conflict cell falls on the `oomycete` axis itself, because no source labels a peptide anti-oomycete.
+
+**Every case where the map overrides a source's grouping** (full list in `outputs/tables/ref3_orgmap/source_grouping_overrides.csv`):
+
+*Section headers:* DRAMP 84 strings / 264 occurrences; dbAMP 7 / 11.
+
+| Header says → map says (occurrences) | DRAMP | dbAMP |
+|---|---|---|
+| antiviral → mammalian | 116 | |
+| antifungal → antibacterial | 25 | |
+| antibacterial → other | 23 | 1 |
+| antifungal → oomycete | 22 | 8 |
+| antibacterial → mammalian | 17 | 1 |
+| antibacterial → antifungal | 16 | |
+| mammalian → other | 13 | |
+| antiparasitic → antifungal | 12 | |
+| antifungal → other | 5 | 1 |
+| mammalian → antifungal | 5 | |
+| antiparasitic → antibacterial | 4 | |
+| antifungal → antiparasitic | 3 | |
+| antiviral → antibacterial | 3 | |
+
+*DBAASP record-level `targetGroups`*, rows where none of the record's groups covers the map's axis: 622 of 193,061. By axis: antibacterial 70 / 157,003; antifungal 269 / 20,673; mammalian 21 / 10,173; antiviral 26 / 3,936; antiparasitic 11 / 894; other 69 / 226; oomycete 156 / 156.
+
+---
+
+## 25. The cell rule: precedence, whole-field constraint, direct validation (`cell_rule_validation.py`)
+
+**The defect class.** This was the fifth substring-versus-whole-field error: `rbc` / `RBCs`, `vero` / *Aeromonas veronii*, `influenza` / *Haemophilus influenzae*, the bound tokens, and the Cellosaurus first-token lookup (`MIC for Escherichia coli …` → the line named `MIC`). The fix is rule precedence, with no new patterns: taxonomy runs first, including a scan for a microbial name anywhere in the string, and the cell rule sees only what taxonomy could not place. It must then match the whole field. The first-token keys included `MIC`, `EC50`, `Frog`, `Mink`, `Rat` and bare numbers.
+
+**Effect on verdicts** (433 strings / 799 occurrences changed, every one reviewed):
+
+| Candidate before → after | Strings | Occurrences |
+|---|---|---|
+| unknown → antibacterial | 224 | 359 |
+| other → oomycete | 120 | 317 |
+| unknown → antifungal | 44 | 52 |
+| mammalian → unknown | 17 | 32 |
+| mammalian → antibacterial | 23 | 28 |
+| other → antiparasitic (`BSF T. brucei`) | 1 | 6 |
+| mammalian → antifungal | 1 | 2 |
+| antifungal → antibacterial | 1 | 1 |
+| other → antifungal (*Polystictus versicolor*, listed override) | 1 | 1 |
+| unknown → antiparasitic | 1 | 1 |
+
+**Validation against Cellosaurus directly.** ete agreement cannot validate this rule (§17).
+- *Strings reaching the rule:* 255 strings / 3,289 occurrences, using 211 distinct names.
+- *Whole-name check:* all 211 are a whole identifier or synonym of a Cellosaurus line (205 character for character; 6 differ only in case or hyphenation). The line's species gives the axis the map assigned for all 211. No problems.
+- *The constraint itself:* 240 strings / 755 occurrences begin with a known token but fail the whole-field test. Each is listed with its final verdict in `cell_rule_rejected.csv`: 623 occurrences still mammalian through a cell word (`Mouse lymphoma A20`), 67 antiviral (`Mink enteritis virus`), 22 antibacterial, 6 antiparasitic, 5 antifungal, 32 unknown.
+- *Fixed controls:* 13 strings that must not reach the rule and 6 that must; none failed.
+- *Added from the check:* 12 multi-word names that Cellosaurus lists whole (`MRC-5 SV2`, `HeLa S3`, `Hep 3B`, …).
+
+**Limit.** A whole-name match shows that Cellosaurus has a line of that name, not that the curator meant it. Very short names (`HA`, `MEC`, `LS`) pass on the match alone. Their effect is confined to the mammalian and `other` axes, neither of which is an antimicrobial conflict axis.
+
+---
+
+## 26. NA-concentration "Not active" rows: a ref-2 filter that treats classes differently (open for ref-3)
+
+DBAASP often states inactivity with no concentration: `NA` plus a note such as "Not active up to 100 µM". The row has no measure group. ref-2's `assertions_dbaasp` applies `measure not in BACTERIAL_MEASURES` to antibacterial rows only, so these rows are dropped on antibacterial and kept on every other class. **5,217 antibacterial rows are dropped this way** (fixed map; counted per sequence copy).
+
+| Fixed map, (b2) removed | ref-2 filter | Rows included on antibacterial |
+|---|---|---|
+| Type A | 659 | 895 |
+| of which antibacterial | 430 | 666 |
+| Numeric bound not accepted as a negative | 79 | 320 |
+| Prose ceilings also not accepted | 1 | 9 |
+
+The filter was written to exclude non-MIC measures. Dropping these rows looks like a side effect, but it moves the headline by 236 cells. Not changed here; it is a ref-3 decision and part of the span across defensible configurations. Effect on the asymmetry: §0.
+

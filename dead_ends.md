@@ -19,3 +19,7 @@ What was tried, why it failed. Do not repeat these.
 - **Comparing ete lineages without dropping the leading `root` node** (2026-11-09). `axis_of_lineage` expects the lineage to begin at the superkingdom; with `root` first, every comparison was off. Strip it.
 - **Running ete3's first `NCBITaxa()` from the repo root** (2026-11-03). It writes `taxdump.tar.gz` into the working directory, which dirtied every stamp until the file was moved to `data/raw/ncbi/`.
 - **Treating ete agreement as a bound on map error** (2026-11-09). ete resolves clean Latin names only. Strings carrying an assay prefix go to `ete_unresolved`, which is where the `cell`-rule leak sat (`MIC for Escherichia coli …` → mammalian). Check each map rule against the strings it fires on, as well as against the reference.
+- **Reading "negative with no numeric bound" as free of a tested ceiling** (2026-11-09). 78 of the 79 such Type A cells are DBAASP notes like "Not active up to 100 µM": bounds in prose. Check the note before calling a negative non-bound.
+- **Comparing all-negative shares across classes without stratifying by measurement count** (2026-11-09). A conflicted pair with one measurement is all-negative by construction. Crude RR 5.30 falls to 1.11 by depth.
+- **Taking a fold gap from one definition only** (2026-11-09). Largest bound over smallest value grows with the number of rows. Report the closest contradicting pair beside it.
+

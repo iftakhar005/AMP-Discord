@@ -1,14 +1,14 @@
 {
   "provenance": {
-    "generated_at": "2026-11-09T16:41:43+00:00",
+    "generated_at": "2026-11-09T17:31:26+00:00",
     "config_id": "amp-discord-ref-2",
     "config_frozen_on": "2026-10-30",
     "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_dirty": false,
     "config_uncommitted": false,
-    "git_commit": "f25dc58e1ee1419b3245f088e64cab0ec7b6238e",
-    "git_describe": "config/ref-2-27-gf25dc58",
+    "git_commit": "1505e1a0d316e3e9a20d951abfbf2f61a209487e",
+    "git_describe": "config/ref-2-31-g1505e1a",
     "git_branch": "main",
     "git_dirty": false
   },
@@ -212,17 +212,17 @@
   "conflict_tables": {
     "broad_as_spelled": {
       "by_kind": {
-        "U_undetermined": 1668,
+        "U_undetermined": 1667,
         "A_same_organism": 863,
         "B_different_organism": 598
       },
       "distinct_sequences_by_kind": {
-        "U_undetermined": 1510,
+        "U_undetermined": 1509,
         "A_same_organism": 751,
         "B_different_organism": 579
       },
       "by_kind_pair_activity": {
-        "U_undetermined|dbamp(+) vs dbaasp(-)|antibacterial": 389,
+        "U_undetermined|dbamp(+) vs dbaasp(-)|antibacterial": 388,
         "U_undetermined|dbamp(+) vs dbaasp(-)|antiviral": 228,
         "A_same_organism|dramp(+) vs dbaasp(-)|antibacterial": 521,
         "B_different_organism|dramp(+) vs dbaasp(-)|antibacterial": 495,
@@ -265,17 +265,17 @@
     },
     "broad_corrected": {
       "by_kind": {
-        "U_undetermined": 1668,
+        "U_undetermined": 1667,
         "A_same_organism": 865,
         "B_different_organism": 598
       },
       "distinct_sequences_by_kind": {
-        "U_undetermined": 1510,
+        "U_undetermined": 1509,
         "A_same_organism": 753,
         "B_different_organism": 579
       },
       "by_kind_pair_activity": {
-        "U_undetermined|dbamp(+) vs dbaasp(-)|antibacterial": 389,
+        "U_undetermined|dbamp(+) vs dbaasp(-)|antibacterial": 388,
         "U_undetermined|dbamp(+) vs dbaasp(-)|antiviral": 228,
         "A_same_organism|dramp(+) vs dbaasp(-)|antibacterial": 521,
         "B_different_organism|dramp(+) vs dbaasp(-)|antibacterial": 495,
@@ -318,17 +318,17 @@
     },
     "strict_as_spelled": {
       "by_kind": {
-        "U_undetermined": 1468,
+        "U_undetermined": 1467,
         "A_same_organism": 862,
         "B_different_organism": 314
       },
       "distinct_sequences_by_kind": {
-        "U_undetermined": 1322,
+        "U_undetermined": 1321,
         "A_same_organism": 750,
         "B_different_organism": 301
       },
       "by_kind_pair_activity": {
-        "U_undetermined|dbamp(+) vs dbaasp(-)|antibacterial": 389,
+        "U_undetermined|dbamp(+) vs dbaasp(-)|antibacterial": 388,
         "U_undetermined|dbamp(+) vs dbaasp(-)|antiviral": 228,
         "A_same_organism|dramp(+) vs dbaasp(-)|antibacterial": 520,
         "B_different_organism|dramp(+) vs dbaasp(-)|antibacterial": 215,
@@ -371,17 +371,17 @@
     },
     "strict_corrected": {
       "by_kind": {
-        "U_undetermined": 1468,
+        "U_undetermined": 1467,
         "A_same_organism": 864,
         "B_different_organism": 314
       },
       "distinct_sequences_by_kind": {
-        "U_undetermined": 1322,
+        "U_undetermined": 1321,
         "A_same_organism": 752,
         "B_different_organism": 301
       },
       "by_kind_pair_activity": {
-        "U_undetermined|dbamp(+) vs dbaasp(-)|antibacterial": 389,
+        "U_undetermined|dbamp(+) vs dbaasp(-)|antibacterial": 388,
         "U_undetermined|dbamp(+) vs dbaasp(-)|antiviral": 228,
         "A_same_organism|dramp(+) vs dbaasp(-)|antibacterial": 520,
         "B_different_organism|dramp(+) vs dbaasp(-)|antibacterial": 215,

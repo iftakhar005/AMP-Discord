@@ -1,0 +1,2230 @@
+{
+  "provenance": {
+    "generated_at": "2026-11-09T17:37:23+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "1505e1a0d316e3e9a20d951abfbf2f61a209487e",
+    "git_describe": "config/ref-2-31-g1505e1a",
+    "git_branch": "main",
+    "git_dirty": false
+  },
+  "reaching_rule": {
+    "strings": 255,
+    "occurrences": 3289
+  },
+  "distinct_names": 211,
+  "names_confirmed": 211,
+  "names_confirmed_exact": 205,
+  "problems": [],
+  "rejected_by_whole_field": {
+    "strings": 240,
+    "occurrences": 755,
+    "final_verdict_occurrences": {
+      "mammalian": 623,
+      "antiviral": 67,
+      "unknown": 32,
+      "antibacterial": 22,
+      "antifungal": 5,
+      "antiparasitic": 6
+    }
+  },
+  "controls": {
+    "must_not_reach_rule": {
+      "MIC for Escherichia coli (MTCC 723) = >100 microgram/ml": [
+        "antibacterial",
+        "taxonomy_scan"
+      ],
+      "MIC and MBC against S. epidermidis": [
+        "antibacterial",
+        "taxonomy_scan"
+      ],
+      "MIC and MBC against A. flavus": [
+        "antifungal",
+        "taxonomy_scan"
+      ],
+      "MIC [MIC at 4% BSA] for S. aureus ATCC 29213 = 8 [256]": [
+        "antibacterial",
+        "taxonomy_scan"
+      ],
+      "MIC and MFC against Bacillus sp.": [
+        "antibacterial",
+        "taxonomy_scan"
+      ],
+      "MS-1 (methicillin-susceptible S. aureus)(MIC=2 microg/ml)": [
+        "antibacterial",
+        "taxonomy_scan"
+      ],
+      "L100 Staphylococcus aureus ATCC6538P": [
+        "antibacterial",
+        "taxonomy_scan"
+      ],
+      "L44 Streptococcus pneumoniae": [
+        "antibacterial",
+        "taxonomy_scan"
+      ],
+      "100 mM NaCl: Escherichia coli DH5a": [
+        "antibacterial",
+        "taxonomy_scan"
+      ],
+      "MIC = 16 microgram/ml": [
+        "unknown",
+        "unresolved"
+      ],
+      "EC50 = 3 uM": [
+        "unknown",
+        "unresolved"
+      ],
+      "64": [
+        "unknown",
+        "unresolved"
+      ],
+      "H6 does not display any microbicidal activity against all the microorganisms tested.": [
+        "unknown",
+        "unresolved"
+      ]
+    },
+    "must_reach_rule": {
+      "HeLa": [
+        "mammalian",
+        "cell"
+      ],
+      "HeLa cells": [
+        "mammalian",
+        "cell"
+      ],
+      "A549 cells": [
+        "mammalian",
+        "cell"
+      ],
+      "Vero": [
+        "mammalian",
+        "cell"
+      ],
+      "MT-4 cells": [
+        "mammalian",
+        "cell"
+      ],
+      "HeLa, A549": [
+        "mammalian",
+        "cell"
+      ]
+    }
+  },
+  "controls_failed": [],
+  "names": {
+    "1205Lu": {
+      "occurrences": 18,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_5239",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "22Rv1": {
+      "occurrences": 2,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_1045",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "3LL": {
+      "occurrences": 2,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_5653",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "4T1": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0125",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "A-375": {
+      "occurrences": 11,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0132",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "A172": {
+      "occurrences": 2,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0131",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "A20": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_1940",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "A2058": {
+      "occurrences": 12,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_1059",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "A375": {
+      "occurrences": 2,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0132",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "A431": {
+      "occurrences": 18,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0037",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "A498": {
+      "occurrences": 3,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_1056",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "A549": {
+      "occurrences": 278,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0023",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "ACHN": {
+      "occurrences": 12,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_1067",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "AGS": {
+      "occurrences": 2,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0139",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "Ab11": {
+      "occurrences": 2,
+      "cellosaurus_lines": 1,
+      "exact_character_match": false,
+      "accession": "CVCL_X985",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "Ab3": {
+      "occurrences": 2,
+      "cellosaurus_lines": 1,
+      "exact_character_match": false,
+      "accession": "CVCL_F0W4",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "B16": {
+      "occurrences": 11,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_F936",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "B16-F1": {
+      "occurrences": 2,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0158",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "B16-F10": {
+      "occurrences": 22,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0159",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "BCaP-37": {
+      "occurrences": 4,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0164",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "BEL-7402": {
+      "occurrences": 14,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_5492",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "BGC-823": {
+      "occurrences": 30,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_3360",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "BIU-87": {
+      "occurrences": 2,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_6881",
+      "species_axes": [
+        "other"
+      ],
+      "map_axis": "other"
+    },
+    "Bcap-37": {
+      "occurrences": 6,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0164",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "BxPC-3": {
+      "occurrences": 13,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0186",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "Bxpc-3": {
+      "occurrences": 8,
+      "cellosaurus_lines": 1,
+      "exact_character_match": false,
+      "accession": "CVCL_0186",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "C26": {
+      "occurrences": 16,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0507",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "C4-2B": {
+      "occurrences": 5,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_4784",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "C666-1": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_7949",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "C8166": {
+      "occurrences": 5,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_1099",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "CAPAN-1": {
+      "occurrences": 6,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0237",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "CHP-100": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_7166",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "CL-1": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_L321",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "CL1": {
+      "occurrences": 1,
+      "cellosaurus_lines": 2,
+      "exact_character_match": true,
+      "accession": "CVCL_3871",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "CT26": {
+      "occurrences": 7,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_7254",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "CaCo-2": {
+      "occurrences": 6,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0025",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "Caco-2": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0025",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "Calu-3": {
+      "occurrences": 3,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0609",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "Capan-2": {
+      "occurrences": 5,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0026",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "DKs-8": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_9802",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "DLD-1": {
+      "occurrences": 7,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0248",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "DU145": {
+      "occurrences": 7,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0105",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "Daudi": {
+      "occurrences": 3,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0008",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "E42/02": {
+      "occurrences": 4,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_A3AV",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "EC109": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_6898",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "EJ": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_UI82",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "G-361": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_1220",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "H-Meso-1": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_5759",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "H1299": {
+      "occurrences": 9,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0060",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "H157": {
+      "occurrences": 4,
+      "cellosaurus_lines": 2,
+      "exact_character_match": true,
+      "accession": "CVCL_0463",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "H1993": {
+      "occurrences": 9,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_1512",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "H2009": {
+      "occurrences": 9,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_1514",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "H358": {
+      "occurrences": 9,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_1559",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "H460": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0459",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "H7": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_E9X6",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "H838": {
+      "occurrences": 2,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_1594",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "HA": {
+      "occurrences": 11,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_E2WQ",
+      "species_axes": [
+        "other"
+      ],
+      "map_axis": "other"
+    },
+    "HBL": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_J075",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "HCT116": {
+      "occurrences": 6,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0291",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "HEK293": {
+      "occurrences": 5,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0045",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "HEK293T": {
+      "occurrences": 4,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0063",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "HEp-2": {
+      "occurrences": 3,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_1906",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "HFF-1": {
+      "occurrences": 10,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_3285",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "HL-60": {
+      "occurrences": 35,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0002",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "HL-7702": {
+      "occurrences": 4,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_6926",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "HMEC-1": {
+      "occurrences": 3,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0307",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "HO-8910": {
+      "occurrences": 4,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_6868",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "HPAC": {
+      "occurrences": 8,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_3517",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "HROC107": {
+      "occurrences": 3,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_1D11",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "HROC113": {
+      "occurrences": 3,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_S852",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "HROC18": {
+      "occurrences": 3,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0B45",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "HROC24": {
+      "occurrences": 6,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_S853",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "HROC32": {
+      "occurrences": 6,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_1D06",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "HROC40": {
+      "occurrences": 6,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_1G01",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "HROC60": {
+      "occurrences": 6,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_1G05",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "HS": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_W404",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "HSC-4": {
+      "occurrences": 2,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_1289",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "HT-144": {
+      "occurrences": 9,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0318",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "HT-29": {
+      "occurrences": 102,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0320",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "HeLa": {
+      "occurrences": 376,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0030",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "HeLa S3": {
+      "occurrences": 2,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0058",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "Hela-S3": {
+      "occurrences": 2,
+      "cellosaurus_lines": 1,
+      "exact_character_match": false,
+      "accession": "CVCL_0058",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "Hep 3B": {
+      "occurrences": 6,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0326",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "Hep-G2": {
+      "occurrences": 66,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0027",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "HepG2": {
+      "occurrences": 151,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0027",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "HuT 102": {
+      "occurrences": 10,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_3526",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "Huh-7": {
+      "occurrences": 6,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0336",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "Huh7.5.1": {
+      "occurrences": 3,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_E049",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "IMR-5": {
+      "occurrences": 9,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_1306",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "J774A.1": {
+      "occurrences": 4,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0358",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "Jurkat": {
+      "occurrences": 98,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0065",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "Jurkat E6.1": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0367",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "K-562": {
+      "occurrences": 17,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0004",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "K562": {
+      "occurrences": 169,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0004",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "K562/ADM": {
+      "occurrences": 82,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_3827",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "K562/Adr": {
+      "occurrences": 11,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_3827",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "KB": {
+      "occurrences": 3,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0372",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "KG-1a": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_1824",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "KM20L2": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_D889",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "KMM-1": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_2981",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "KMS-5": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_A446",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "Kelly": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_2092",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "LK-2": {
+      "occurrences": 4,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_1377",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "LNCaP": {
+      "occurrences": 12,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0395",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "LNCaP C4-2": {
+      "occurrences": 25,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_4782",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "LS": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_2105",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "MCA 205": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_VR90",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "MCF-7": {
+      "occurrences": 315,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0031",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "MCF-7/Taxol": {
+      "occurrences": 72,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_M355",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "MDA-MB-231": {
+      "occurrences": 156,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0062",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "MDA-MB-361": {
+      "occurrences": 22,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0620",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "MDA-MB-435S": {
+      "occurrences": 21,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0622",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "MDA-MB-435s": {
+      "occurrences": 3,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0622",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "MDA-MB-436": {
+      "occurrences": 3,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0623",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "MDA-MB-468": {
+      "occurrences": 6,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0419",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "MDA361": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0620",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "MEC": {
+      "occurrences": 4,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_B270",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "MEC-1": {
+      "occurrences": 44,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_1870",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "MGC-803": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_5334",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "MLA": {
+      "occurrences": 3,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_C8NF",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "MM170": {
+      "occurrences": 3,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_2603",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "MM96L": {
+      "occurrences": 37,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_D853",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "MRC-5 SV2": {
+      "occurrences": 28,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_2627",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "MT-1": {
+      "occurrences": 25,
+      "cellosaurus_lines": 1,
+      "exact_character_match": false,
+      "accession": "CVCL_2501",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "MT-4": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_2632",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "MV4-11": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0064",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "Molt-4": {
+      "occurrences": 4,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0013",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "N2a": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0470",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "NB4": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0005",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "NB69": {
+      "occurrences": 9,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_1448",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "NCI-H125": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_3968",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "NCI-H128": {
+      "occurrences": 8,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_1460",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "NCI-H1299": {
+      "occurrences": 7,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0060",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "NCI-H146": {
+      "occurrences": 8,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_1473",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "NCI-H157": {
+      "occurrences": 15,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0463",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "NCI-H23": {
+      "occurrences": 10,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_1547",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "NCI-H446": {
+      "occurrences": 4,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_1562",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "NCI-H460": {
+      "occurrences": 11,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0459",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "NCI-H520": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_1566",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "NCI-H526": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_1569",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "NCI-H630": {
+      "occurrences": 3,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_1572",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "NCI-H661": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_1577",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "NCI-H678": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_A580",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "NCI-H69": {
+      "occurrences": 11,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_1579",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "NCI-H69AR": {
+      "occurrences": 3,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_3513",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "NCI-H735": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_1585",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "NCI-H82": {
+      "occurrences": 2,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_1591",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "NCI-H838": {
+      "occurrences": 2,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_1594",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "NCI-H841": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_1595",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "NCI-H889": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_1598",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "NGP": {
+      "occurrences": 9,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_2141",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "NUGC-3": {
+      "occurrences": 9,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_1612",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "OCI-AML-2": {
+      "occurrences": 5,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_1619",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "OCI-AML3": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_1844",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "OCI-Ly1": {
+      "occurrences": 6,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_1879",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "OPM-2": {
+      "occurrences": 3,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_1625",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "OVCAR-3": {
+      "occurrences": 6,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0465",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "P388": {
+      "occurrences": 12,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_7222",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "PANC-1": {
+      "occurrences": 22,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0480",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "PANC-3": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_3921",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "PC-12": {
+      "occurrences": 2,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_S979",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "PC-3": {
+      "occurrences": 81,
+      "cellosaurus_lines": 3,
+      "exact_character_match": true,
+      "accession": "CVCL_0035",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "RAW264.7": {
+      "occurrences": 4,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0493",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "RD": {
+      "occurrences": 6,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_1649",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "RPMI-8226/Dox40": {
+      "occurrences": 3,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_J431",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "RPMI-8226/LR-5": {
+      "occurrences": 3,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_J434",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "RPMI-8226/s": {
+      "occurrences": 4,
+      "cellosaurus_lines": 1,
+      "exact_character_match": false,
+      "accession": "CVCL_0014",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "RPMI-8402": {
+      "occurrences": 3,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_1667",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "Raji": {
+      "occurrences": 4,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0511",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "Ramos": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0597",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "SACC-83": {
+      "occurrences": 2,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_H589",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "SAS-H1": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_R859",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "SF295": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_1690",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "SGC-7901": {
+      "occurrences": 7,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0520",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "SH-SY5Y": {
+      "occurrences": 4,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0019",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "SK-BR-3": {
+      "occurrences": 7,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0033",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "SK-HEP-1": {
+      "occurrences": 9,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0525",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "SK-MEL-2": {
+      "occurrences": 3,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0069",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "SK-MEL-25": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_6028",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "SK-MEL-28": {
+      "occurrences": 2,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0526",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "SK-MEL-5": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0527",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "SK-OV-3": {
+      "occurrences": 4,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0532",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "SMMC-7721": {
+      "occurrences": 22,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0534",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "SNU-1": {
+      "occurrences": 4,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0099",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "SNU-601": {
+      "occurrences": 11,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0101",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "SNU-638": {
+      "occurrences": 5,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0102",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "SNU449": {
+      "occurrences": 2,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0454",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "SU-DHL-4": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0539",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "SW1116": {
+      "occurrences": 10,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0544",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "SW480": {
+      "occurrences": 56,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0546",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "SW620": {
+      "occurrences": 7,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0547",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "SiHa": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0032",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "T-47D": {
+      "occurrences": 6,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0553",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "T24": {
+      "occurrences": 8,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0554",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "TC-1": {
+      "occurrences": 1,
+      "cellosaurus_lines": 2,
+      "exact_character_match": true,
+      "accession": "CVCL_G561",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "THP-1": {
+      "occurrences": 44,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0006",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "U-251MG": {
+      "occurrences": 14,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0021",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "U-373MG": {
+      "occurrences": 3,
+      "cellosaurus_lines": 2,
+      "exact_character_match": true,
+      "accession": "CVCL_2219",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "U-373MG ATCC": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_2219",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "U-87MG ATCC": {
+      "occurrences": 3,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0022",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "U-937": {
+      "occurrences": 81,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0007",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "U-937 GTB": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_U631",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "U-937/GTB": {
+      "occurrences": 3,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_U631",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "U251MG": {
+      "occurrences": 5,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0021",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "U266B1": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0566",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "U2OS": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0042",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "U87": {
+      "occurrences": 1,
+      "cellosaurus_lines": 2,
+      "exact_character_match": true,
+      "accession": "CVCL_0022",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "Vero": {
+      "occurrences": 2,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0059",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "WM164": {
+      "occurrences": 10,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_7928",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "YAC-1": {
+      "occurrences": 1,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_2244",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    },
+    "ZR-75-1": {
+      "occurrences": 5,
+      "cellosaurus_lines": 1,
+      "exact_character_match": true,
+      "accession": "CVCL_0588",
+      "species_axes": [
+        "mammalian"
+      ],
+      "map_axis": "mammalian"
+    }
+  }
+}
