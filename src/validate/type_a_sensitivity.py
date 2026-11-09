@@ -17,6 +17,14 @@ of a (b2) cell, where DRAMP's own entry for that organism is a bound and the
 label is supported by other organisms, is this pipeline's inference about what
 a record-level label covers. All (b2) cells are removed.
 
+NOTE ROWS. A DBAASP row can state inactivity with no concentration: NA plus a
+note such as "Not active up to 100 uM". Two consequences are measured here.
+(1) That note is a bound written as prose, so "non-bound negative" is reported
+with and without those rows. (2) ref-2 keeps these rows on every class except
+antibacterial, where the measure filter drops them because the row has no
+measure group. Each reading is also reported with the rows included on
+antibacterial.
+
     .venv\\Scripts\\python.exe -m src.validate.type_a_sensitivity
 """
 
@@ -24,6 +32,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 from collections import Counter, defaultdict
 from dataclasses import replace
 
@@ -36,6 +45,68 @@ from .hard_case_sheet import load_primary
 from .headline_split import org_match
 
 OUT = resolve_path("tables")
+RAW = resolve_path("raw")
+
+
+def dbaasp_note_rows() -> tuple[dict, set]:
+    """(antibacterial negative rows that ref-2's measure filter drops, by
+    sequence; (accession, species) of rows whose negative is a note stating a
+    numeric ceiling)."""
+    extra, ceilings = defaultdict(list), set()
+    with open(RAW / "dbaasp" / "peptides_detail.jsonl", encoding="utf-8") as fh:
+        for line in fh:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                rec = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            seqs = [str(rec["sequence"]).strip()] if rec.get("sequence") else []
+            seqs += [str(m["sequence"]).strip() for m in rec.get("monomers") or []
+                     if m.get("sequence")]
+            acc = rec.get("dbaaspId") or rec.get("id")
+            for a in rec.get("targetActivities") or []:
+                sp = (a.get("targetSpecies") or {}).get("name")
+                unit = (a.get("unit") or {}).get("name")
+                conc, note = a.get("concentration"), str(a.get("note") or "")
+                if tc.activity_state(conc, note, unit) != "negative":
+                    continue
+                if re.search(r"\d", note):
+                    ceilings.add((str(acc), sp))
+                measure = (a.get("activityMeasureGroup") or {}).get("name")
+                if measure is None and tc.target_axis(sp) == "antibacterial":
+                    row = tc.Assertion("dbaasp", "antibacterial", "negative", tc.normalise(sp),
+                                       f"{acc}: ? {conc} {unit or ''} vs {sp}", grade="measurement",
+                                       measurement=tc.measurement_key("?", conc))
+                    for s in seqs:
+                        if s:
+                            extra[s].append(row)
+    return extra, ceilings
+
+
+def with_rows(sources, extra) -> dict:
+    out = dict(sources)
+    merged = {seq: list(rows) for seq, rows in sources["dbaasp"].items()}
+    for seq, rows in extra.items():
+        merged.setdefault(seq, []).extend(rows)
+    out["dbaasp"] = merged
+    return out
+
+
+def is_ceiling_note(a, ceilings) -> bool:
+    if a.state != "negative" or a.db != "dbaasp" or a.measurement:
+        return False
+    head, _, tail = a.evidence.partition(": ")
+    return (head, tail.partition(" vs ")[2]) in ceilings
+
+
+def without_ceilings(sources, ceilings) -> dict:
+    return {db: {seq: [replace(a, state="bound_excluded")
+                       if is_bound_negative(a) or is_ceiling_note(a, ceilings) else a
+                       for a in rows]
+                 for seq, rows in per.items()}
+            for db, per in sources.items()}
 
 
 def distinct_type_a(sources) -> list:
@@ -99,6 +170,12 @@ def main() -> None:
                "dbaasp": tc.assertions_dbaasp()}
     r1, removed = report(distinct_type_a(sources))
     r2, _ = report(distinct_type_a(without_bound_negatives(sources)))
+    extra, ceilings = dbaasp_note_rows()
+    r3, _ = report(distinct_type_a(without_ceilings(sources, ceilings)))
+    widened = with_rows(sources, extra)
+    r1w, _ = report(distinct_type_a(widened))
+    r2w, _ = report(distinct_type_a(without_bound_negatives(widened)))
+    r3w, _ = report(distinct_type_a(without_ceilings(widened, ceilings)))
 
     with open(OUT / "b2_removed_cells.csv", "w", encoding="utf-8", newline="") as fh:
         w = csv.writer(fh)
@@ -107,10 +184,17 @@ def main() -> None:
             w.writerow([c.activity, c.matched_organism, c.negative_db, ";".join(ids)])
     print("bounds as negative        :", r1)
     print("non-bound negative needed :", r2)
+    print("no stated ceiling needed  :", r3)
+    print("with antibacterial notes  :", r1w, r2w, r3w)
     with open(OUT / "type_a_sensitivity.json", "w", encoding="utf-8") as fh:
         json.dump(stamped({
             "bounds_as_negative": r1,
             "non_bound_negative_required": r2,
+            "no_stated_ceiling_required": r3,
+            "antibacterial_note_rows_dropped_by_ref2_filter": sum(len(v) for v in extra.values()),
+            "with_antibacterial_note_rows": {
+                "bounds_as_negative": r1w, "non_bound_negative_required": r2w,
+                "no_stated_ceiling_required": r3w},
             "claim_scope": "inactivity within the tested concentration range",
             "b2_source_of_organism_level_attachment": (
                 "typed_conflicts.assertions_dramp copies the record-level Activity state "

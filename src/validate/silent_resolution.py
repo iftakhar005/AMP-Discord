@@ -279,6 +279,24 @@ def main() -> None:
     r1, pair_rows = rule1(sources, distinct)
     r2 = rule2(distinct)
     asym = asymmetry(pair_rows, r1)
+
+    def rerun(srcs) -> dict:
+        d = {}
+        for x in tc.type_conflicts(srcs):
+            d.setdefault((x.sequence, x.activity, x.matched_organism, x.negative_measurement), x)
+        r, rows = rule1(srcs, list(d.values()))
+        return asymmetry(rows, r)
+
+    # ref-2 keeps NA-concentration "Not active" rows on every class except
+    # antibacterial. Treat them the same way on all classes, in both directions.
+    from .type_a_sensitivity import dbaasp_note_rows, with_rows
+    extra, _ = dbaasp_note_rows()
+    no_notes = dict(sources)
+    no_notes["dbaasp"] = {seq: [a for a in rows if not (
+        a.activity in CLASSES and a.state == "negative" and not a.measurement
+        and ": ? " in a.evidence)] for seq, rows in sources["dbaasp"].items()}
+    asym["sensitivity_note_rows_removed_on_all_classes"] = rerun(no_notes)
+    asym["sensitivity_note_rows_added_on_antibacterial"] = rerun(with_rows(sources, extra))
     print("RULE 1 - positive wins (ESCAPE-style union), sequence x class:")
     for k, v in r1["conflicted_pairs"].items():
         print(f"  {k:<14} {v}")
