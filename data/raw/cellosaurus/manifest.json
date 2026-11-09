@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "source": "Cellosaurus API",
+    "purpose": "cell-line species reference; not redistributed"
+  },
+  "files": {
+    "cache.json": {
+      "bytes": 11723,
+      "sha256": "5a89a09ed2f9b76716702ed3bdf3b44727d6d7369de823e481088c9ae18c24d6",
+      "downloaded_at": "2026-11-03",
+      "kind": "json",
+      "role": "token -> NCBI taxid",
+      "url": "https://api.cellosaurus.org/search/cell-line"
+    }
+  }
+}

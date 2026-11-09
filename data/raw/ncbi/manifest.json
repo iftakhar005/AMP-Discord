@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "source": "NCBI (E-utilities and taxdump)",
+    "purpose": "independent organism reference and publication dating; not redistributed"
+  },
+  "files": {
+    "taxdump.tar.gz": {
+      "bytes": 79971243,
+      "sha256": "f38c903aee03ea0646a9c828597ae162eed4827427f6ec30cc05ca8771dc37af",
+      "downloaded_at": "2026-11-03T18:30",
+      "kind": "tar.gz",
+      "role": "ete3 NCBITaxa database source",
+      "url": "https://ftp.ncbi.nih.gov/pub/taxonomy/taxdump.tar.gz (fetched by ete3)"
+    },
+    "taxonomy_cache.json": {
+      "bytes": 333558,
+      "sha256": "352d279ec074ce67ee65aadbb18f88c715f72e7821b8afb60a40f9ff088fd93d",
+      "downloaded_at": "2026-11-03",
+      "kind": "json",
+      "role": "E-utilities esearch/efetch cache",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
+    },
+    "pubmed_dates.json": {
+      "bytes": 40805,
+      "sha256": "18900143dde41e42f72325bbe8b60a8218a89a31c2a1ba31f1f61afadb7b1a1b",
+      "downloaded_at": "2026-11-03",
+      "kind": "json",
+      "role": "PubMed esummary pubdate cache for evidence dating",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi"
+    }
+  }
+}
