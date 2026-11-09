@@ -48,16 +48,16 @@ Resume from here. Reference configuration: `amp-discord-ref-2` (tag `config/ref-
   - Hemolysis vs QMAP: `hemolysis_vs_qmap.json`. 3,237 sequences rest only on non-HC50 rows; of 177 hemolytic DBAASP-side cells, 46 kept / 98 removed / 33 flipped.
   - Methods §0, §22 and §23 written. ete4 not installable; ete3 used.
 
-- ete validation done: 290,239 occurrences agree, 305 disagree (254 validator artefacts, 46 conservative map misses, 5 oddities). Final outputs stamped clean at f25dc58.
+- ete validation done: 290,239 occurrences agree, 305 disagree (254 validator artefacts, 46 map `unknown`, 5 others including 2 wrong-axis map errors). Final outputs stamped clean at f25dc58, committed d03508c.
+- `cell`-rule leak found: at least 15 strings / 21 occurrences naming a microbe are read as mammalian because an assay prefix matches Cellosaurus (§17). Not fixed; goes into ref-3. Effect on the figures unresolved.
 
 ### Running
 - (none)
 
 ### Next
-1. When pass 2 finishes: `python -m src.validate.build_organism_map`, then `python -m src.validate.recompute_orgmap`.
-2. Review candidate verdict changes and the residual `unknown` table; re-audit until no unexplained disagreement remains.
-3. Methods §17: every classifier-dependent figure, ref-2 vs candidate.
-4. Commit (as the user only).
+1. ref-3 composition: fixed map plus the `cell`-rule fix and `Polystictus`, admitted token fixes, dbAMP toxicity removal, G-series exclusion, misspellings, rulings, config errata.
+2. Report the corrected count, ref-2 superseded with delta, and the span across defensible parsing configurations.
+3. Open checks: DRAMP33019 full text; DRAMP organism reference file; the 43 web-vs-bulk differences; DRAMP log 140 vs 1,097.
 
 ### Blocked (on the study lead)
 - b2 ruling: resolve 162, reclassify 38 (§20).

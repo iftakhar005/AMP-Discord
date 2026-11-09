@@ -616,9 +616,11 @@ The remaining disagreements are reference-side errors: the reference's own heade
 | DRAMP | 16,639 | 48 | 9,529 |
 
 **Residue, all 305 disagreeing occurrences** (290,239 agree):
-- 254 are validator artefacts: "Herpes simplex virus" and "Avian … virus" are read by the validator as the animal genus *Herpes* or *Avian*; the map's antiviral verdict is correct.
+- 254 (21 strings) are validator artefacts: the first word of "Herpes simplex virus" and "Avian … virus" resolves in NCBI to a metazoan name (*Herpes*, taxid 3065876; "avian", the common name of taxid 8782). The map's antiviral verdict is correct.
 - 46 are map misses, all conservative: the map says `unknown` and never a wrong kingdom. They are strings with an unrecognised prefix (`[Swiss_Prot Entry P84927]Gram-positive bacteria: …`, `Type strains: …`) and one unlisted fungus (*Gibberella*).
-- 5 are single-occurrence oddities, such as one string naming a bacterium and a virus together.
+- 5 single occurrences remain, and they are not all harmless. Two are **wrong-axis map errors**: `100 mM NaCl: Escherichia coli DH5a` → mammalian, and the fungus `Polystictus versicolor ITCC 13` → other (NCBI's genus *Polystictus* is metazoan; the binomial is a fungus). Two are multi-organism lists containing a virus, which the map assigns to antiviral (`Bacillus, herpes simplex virus.`). One is on the reference side (`Morganella morgannii`, a misspelled name under a homonym genus; the map's antibacterial verdict comes from the Gram-negative header).
+
+**`cell`-rule leak, found while checking that residue.** The `cell|` lookup fires on an assay or condition prefix that happens to be a Cellosaurus name (`MIC for Escherichia coli …`, `MIC and MBC against A. flavus`, `MS-1 (methicillin-susceptible S. aureus)`, `L100 Staphylococcus aureus …`), so the string becomes mammalian. Most of these strings never reach ete, because the prefixed name does not resolve, so the agreement counts above do not bound this error. Of the 3,955 `cell`-rule occurrences (479 strings), at least 15 strings / 21 occurrences name a microbe: 12 / 18 found with the map's own genus and abbreviation tables, and 3 / 3 more naming the homonym genus *Bacillus*. This is a lower bound, since other homonym genera were not enumerated. **Not fixed in this round**, so the figures above still contain it; whether any occurrence touches a conflict cell is unresolved. The fix (a microbial name in the string outranks a `cell|` match) goes into the ref-3 composition, and the recompute there gives the effect.
 
 The validation found three real map bugs in its first pass (abbreviated homonym genera, `P. falciparum`-infected RBC, bracketed prefixes), all fixed before the figures above.
 
