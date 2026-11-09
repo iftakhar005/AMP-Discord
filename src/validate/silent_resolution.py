@@ -40,9 +40,12 @@ ref-2 classifier and Phase 1 DRAMP, so the numbers line up with the headline.
 from __future__ import annotations
 
 import json
+import math
 import re
 import statistics
 from collections import Counter, defaultdict
+
+import numpy as np
 
 from ..conflict import typed_conflicts as tc
 from ..conflict.axes import target_axis
@@ -59,32 +62,116 @@ CLASSES = ("antibacterial", "antifungal", "antiviral", "antiparasitic")
 NUM = re.compile(r"(\d+(?:\.\d+)?)")
 
 
-def rule1(sources, distinct) -> dict:
-    # Measurements per (sequence, class), across all three sources.
+def rule1(sources, distinct) -> tuple[dict, list]:
+    """Conflicted pairs by what every measurement says, and the same split over
+    ALL positives in the union. Returns (report, pair rows for the asymmetry)."""
     meas = defaultdict(Counter)
+
+    def tally(key, state, bound):
+        meas[key][state] += 1
+        if state == "negative":
+            meas[key]["neg_bound" if bound else "neg_point"] += 1
+
     for db in ("dbaasp", "dbamp"):
         for seq, rows in sources[db].items():
             for a in rows:
                 if a.grade == "measurement" and a.activity in CLASSES:
-                    meas[(seq, a.activity)][a.state] += 1
+                    tally((seq, a.activity), a.state, bool(a.measurement and a.measurement[1]))
     for rec in load_primary():
         if not any(v == "positive" for v in dramp_activity_states(rec["activity_raw"]).values()):
             continue
         for e in parse(rec["target_organism_raw"]):
             if e.kingdom in CLASSES:
                 for m in e.measurements:
-                    meas[(rec["sequence"], e.kingdom)]["positive" if m.kind == "value"
-                                                       else "negative"] += 1
+                    tally((rec["sequence"], e.kingdom),
+                          "positive" if m.kind == "value" else "negative", m.kind != "value")
+
+    def state_of(m):
+        return ("no_measurement" if not m else
+                "contested" if m["positive"] and m["negative"] else
+                "all_measurements_negative" if m["negative"] else "all_measurements_positive")
+
     pairs = {(c.sequence, c.activity) for c in distinct if c.activity in CLASSES}
-    out = defaultdict(Counter)
+    union = {(seq, a.activity) for db in sources for seq, rows in sources[db].items()
+             for a in rows if a.state == "positive" and a.activity in CLASSES}
+    out, rows, whole = defaultdict(Counter), [], defaultdict(Counter)
     for seq, act in pairs:
         m = meas.get((seq, act), Counter())
-        k = ("no_measurement" if not m else
-             "contested" if m["positive"] and m["negative"] else
-             "all_measurements_negative" if m["negative"] else "all_measurements_positive")
+        k = state_of(m)
         out[act][k] += 1
         out["all_classes"][k] += 1
-    return {k: dict(v) for k, v in out.items()}
+        all_neg = k == "all_measurements_negative"
+        rows.append({"seq": seq, "act": act, "all_neg": all_neg,
+                     "all_neg_point": all_neg and m["neg_point"] > 0,
+                     "n": m["positive"] + m["negative"]})
+    for seq, act in union:
+        m = meas.get((seq, act), Counter())
+        k = state_of(m)
+        for key in (act, "all_classes"):
+            whole[key]["positives_in_union"] += 1
+            whole[key][k] += 1
+            if k != "no_measurement":
+                whole[key]["with_measurement"] += 1
+    return ({"conflicted_pairs": {k: dict(v) for k, v in out.items()},
+             "all_positives_in_union": {k: dict(v) for k, v in whole.items()}}, rows)
+
+
+def two_prop(a, n, b, m) -> dict:
+    p1, p2 = a / n, b / m
+    pool = (a + b) / (n + m)
+    z = (p1 - p2) / math.sqrt(pool * (1 - pool) * (1 / n + 1 / m))
+    return {"non_bacterial": f"{a}/{n}", "antibacterial": f"{b}/{m}", "p1": p1, "p2": p2,
+            "risk_ratio": p1 / p2 if p2 else None, "z": z}
+
+
+def asymmetry(rows, r1) -> dict:
+    """All-negative share, non-bacterial classes vs antibacterial. The unit of
+    the z-test is the pair, but one sequence can contribute pairs on several
+    classes, so the interval comes from a bootstrap over SEQUENCES."""
+    nb = [r for r in rows if r["act"] != "antibacterial"]
+    ab = [r for r in rows if r["act"] == "antibacterial"]
+
+    def split(key):
+        return (sum(r[key] for r in nb), len(nb), sum(r[key] for r in ab), len(ab))
+
+    res = {"conflicted_pairs": two_prop(*split("all_neg")),
+           "conflicted_pairs_requiring_non_bound_negative": two_prop(*split("all_neg_point"))}
+    res["per_class"] = {c: {"all_negative": sum(r["all_neg"] for r in rows if r["act"] == c),
+                            "n": sum(1 for r in rows if r["act"] == c)} for c in CLASSES}
+    res["sequences_in_both_groups"] = len({r["seq"] for r in nb} & {r["seq"] for r in ab})
+    u = r1["all_positives_in_union"]
+    a = sum(u.get(c, {}).get("all_measurements_negative", 0) for c in CLASSES[1:])
+    n = sum(u.get(c, {}).get("positives_in_union", 0) for c in CLASSES[1:])
+    res["all_positives_in_union"] = two_prop(
+        a, n, u["antibacterial"].get("all_measurements_negative", 0),
+        u["antibacterial"]["positives_in_union"])
+    seqs = sorted({r["seq"] for r in rows})
+    idx = {s: i for i, s in enumerate(seqs)}
+    v = np.zeros((len(seqs), 4))
+    for r in rows:
+        j = 0 if r["act"] != "antibacterial" else 2
+        v[idx[r["seq"]], j] += r["all_neg"]
+        v[idx[r["seq"]], j + 1] += 1
+    rng = np.random.default_rng(20261109)
+    draws = v[rng.integers(0, len(seqs), (2000, len(seqs)))].sum(axis=1)
+    rr = (draws[:, 0] / draws[:, 1]) / (draws[:, 2] / draws[:, 3])
+    res["risk_ratio_95ci_sequence_bootstrap"] = [float(np.percentile(rr, 2.5)),
+                                                 float(np.percentile(rr, 97.5))]
+    # Fewer measurements leave less room for a positive, so compare like with like.
+    strata = {}
+    num = den = 0.0
+    for name, lo, hi in (("1", 1, 1), ("2", 2, 2), ("3-5", 3, 5), ("6-10", 6, 10), (">10", 11, 10**9)):
+        a2 = [r for r in nb if lo <= r["n"] <= hi]
+        b2 = [r for r in ab if lo <= r["n"] <= hi]
+        x, y = sum(r["all_neg"] for r in a2), sum(r["all_neg"] for r in b2)
+        strata[name] = {"non_bacterial": f"{x}/{len(a2)}", "antibacterial": f"{y}/{len(b2)}"}
+        t = len(a2) + len(b2)
+        if a2 and b2:
+            num += x * len(b2) / t
+            den += y * len(a2) / t
+    res["by_measurement_depth"] = strata
+    res["mantel_haenszel_risk_ratio_by_depth"] = num / den if den else None
+    return res
 
 
 def parse_conc(s: str):
@@ -102,8 +189,32 @@ def parse_conc(s: str):
     return "value", nums[:1]
 
 
+def fold_summary(folds) -> dict:
+    return {"n": len(folds),
+            "median": statistics.median(folds) if folds else None,
+            "within_2_fold": sum(1 for f in folds if f <= 2),
+            "within_4_fold": sum(1 for f in folds if f <= 4),
+            "over_4_fold": sum(1 for f in folds if f > 4),
+            "over_8_fold": sum(1 for f in folds if f > 8)}
+
+
+def contradiction_folds(groups):
+    """(as reported: largest bound / smallest value, closest contradicting pair)."""
+    widest, closest = [], []
+    for rows in groups.values():
+        xs = [v[0] for k, v in rows if k == "bound_gt"]
+        vs = [min(v) for k, v in rows if k in ("value", "range", "bound_lt")]
+        if not xs or not vs or max(xs) < min(vs) or min(vs) <= 0:
+            continue
+        widest.append(max(xs) / min(vs))
+        closest.append(min(x / v for x in xs for v in vs if x >= v and v > 0))
+    return widest, closest
+
+
 def rule2(distinct) -> dict:
     pairs = defaultdict(list)
+    by_strain = defaultdict(list)
+    by_paper = defaultdict(list)
     with open(RAW / "dbaasp" / "peptides_detail.jsonl", encoding="utf-8") as fh:
         for line in fh:
             line = line.strip()
@@ -127,8 +238,9 @@ def rule2(distinct) -> dict:
                 if kind:
                     unit = (a.get("unit") or {}).get("name")
                     pairs[(seq, o.canonical, unit)].append((kind, vals))
+                    by_strain[(seq, sp, unit)].append((kind, vals))
+                    by_paper[(seq, o.canonical, unit, a.get("reference"))].append((kind, vals))
     c = Counter()
-    folds = []
     for rows in pairs.values():
         kinds = {k for k, _ in rows}
         if kinds == {"bound_gt"}:
@@ -137,23 +249,22 @@ def rule2(distinct) -> dict:
         if "bound_gt" in kinds and ({"value", "range", "bound_lt"} & kinds):
             xs = [v[0] for k, v in rows if k == "bound_gt"]
             vs = [min(v) for k, v in rows if k in ("value", "range", "bound_lt")]
-            if max(xs) >= min(vs):
-                c["mixed_contradictory"] += 1
-                if min(vs) > 0:
-                    folds.append(max(xs) / min(vs))
-            else:
-                c["mixed_consistent"] += 1
+            c["mixed_contradictory" if max(xs) >= min(vs) else "mixed_consistent"] += 1
             continue
         c["no_bound"] += 1
+    widest, closest = contradiction_folds(pairs)
+    st_w, st_c = contradiction_folds(by_strain)
+    pa_w, pa_c = contradiction_folds(by_paper)
     type_a = [x for x in distinct if x.kind == "A_same_organism"]
     neg_bound = sum(1 for x in type_a if x.negative_measurement and x.negative_measurement[1])
     return {"dbaasp_mic_species_pairs": len(pairs), "by_class": dict(c),
-            "contradictory_fold_bound_over_value": {
-                "n": len(folds),
-                "median": statistics.median(folds) if folds else None,
-                "within_2_fold": sum(1 for f in folds if f <= 2),
-                "within_4_fold": sum(1 for f in folds if f <= 4),
-                "over_8_fold": sum(1 for f in folds if f > 8)},
+            "contradictory_fold_bound_over_value": fold_summary(widest),
+            "fold_sensitivity": {
+                "closest_contradicting_pair": fold_summary(closest),
+                "same_strain_string_widest": fold_summary(st_w),
+                "same_strain_string_closest": fold_summary(st_c),
+                "same_paper_widest": fold_summary(pa_w),
+                "same_paper_closest": fold_summary(pa_c)},
             "type_a_cells": len(type_a),
             "type_a_negative_side_is_bound": neg_bound}
 
@@ -165,17 +276,24 @@ def main() -> None:
     for c in tc.type_conflicts(sources):
         seen.setdefault((c.sequence, c.activity, c.matched_organism, c.negative_measurement), c)
     distinct = list(seen.values())
-    r1, r2 = rule1(sources, distinct), rule2(distinct)
+    r1, pair_rows = rule1(sources, distinct)
+    r2 = rule2(distinct)
+    asym = asymmetry(pair_rows, r1)
     print("RULE 1 - positive wins (ESCAPE-style union), sequence x class:")
-    for k, v in r1.items():
+    for k, v in r1["conflicted_pairs"].items():
         print(f"  {k:<14} {v}")
+    print(f"  all positives in the union: {r1['all_positives_in_union']}")
+    print(f"  asymmetry: {asym}")
     print("\nRULE 2 - bounds as measurements + mean (QMAP-style), DBAASP MIC pairs:")
     print(f"  {r2['dbaasp_mic_species_pairs']:,} pairs: {r2['by_class']}")
     print(f"  contradictory pairs, fold X/value: {r2['contradictory_fold_bound_over_value']}")
     print(f"  Type A cells whose negative side is a bound: "
           f"{r2['type_a_negative_side_is_bound']} of {r2['type_a_cells']}")
     with open(OUT / "silent_resolution.json", "w", encoding="utf-8") as fh:
-        json.dump(stamped({"rule1_positive_wins": r1, "rule2_bounds_as_measurements": r2,
+        json.dump(stamped({"rule1_positive_wins": r1["conflicted_pairs"],
+                           "rule1_all_positives_in_union": r1["all_positives_in_union"],
+                           "cross_axis_asymmetry": asym,
+                           "rule2_bounds_as_measurements": r2,
                            "sources": "ref-2 classifier, Phase 1 DRAMP"}), fh, indent=2)
     print("-> outputs/tables/silent_resolution.json")
 

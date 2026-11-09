@@ -28,9 +28,10 @@ from __future__ import annotations
 import csv
 import importlib
 import json
+import os
 from collections import Counter, defaultdict
 
-from ..conflict import axes, organism_map
+from ..conflict import axes, dramp_evidence, organism_map
 from ..utils.config import resolve_path
 from ..utils.provenance import stamped
 
@@ -48,7 +49,17 @@ PRODUCERS = [
     ("src.validate.dbamp_bound_parsing", "dbamp_bound_parsing.json"),
     ("src.validate.activity_term_misspellings", "activity_term_misspellings.json"),
     ("src.validate.silent_resolution", "silent_resolution.json"),
+    ("src.validate.type_a_sensitivity", "type_a_sensitivity.json"),
 ]
+
+# Re-run with oomycetes counted as antifungal: the stated sensitivity.
+OOMYCETE_SENSITIVITY = ["src.conflict.typed_conflicts", "src.validate.intra_record",
+                        "src.validate.headline_split", "src.validate.silent_resolution",
+                        "src.validate.type_a_sensitivity"]
+OOMYCETE_DIR = "oomycete_in_antifungal"
+# These read ref3_orgmap/strings.csv and write beside it.
+POST = ["src.validate.ete_validation", "src.validate.source_grouping_overrides",
+        "src.validate.cell_rule_validation"]
 
 # (label, file, path into the JSON). Every figure in notes/labelling_methods.md
 # whose derivation passes through the classifier.
@@ -107,6 +118,14 @@ FIGURES = [
      ["bounds_read", "by_kind", "A_same_organism"]),
     ("misspellings corrected: Type A (863)", "activity_term_misspellings.json",
      ["conflict_tables", "broad_corrected", "by_kind", "A_same_organism"]),
+    ("Type A: bounds as negative", "type_a_sensitivity.json",
+     ["bounds_as_negative", "type_a"]),
+    ("Type A: bounds as negative, b2 removed", "type_a_sensitivity.json",
+     ["bounds_as_negative", "type_a_b2_removed"]),
+    ("Type A: non-bound negative required", "type_a_sensitivity.json",
+     ["non_bound_negative_required", "type_a"]),
+    ("Type A: non-bound negative required, b2 removed", "type_a_sensitivity.json",
+     ["non_bound_negative_required", "type_a_b2_removed"]),
     ("positive wins: false positive by all evidence", "silent_resolution.json",
      ["rule1_positive_wins", "all_classes", "all_measurements_negative"]),
     ("bounds as measurements: pure-bound DBAASP pairs", "silent_resolution.json",
@@ -164,16 +183,17 @@ def string_table() -> dict:
 
 def patch() -> None:
     axes.target_axis = organism_map.target_axis
+    dramp_evidence._kingdom = organism_map.evidence_kingdom
     for name in ("src.conflict.typed_conflicts", "src.conflict.dbamp_self_contradiction",
                  "src.validate.coverage_table"):
         importlib.import_module(name).target_axis = organism_map.target_axis
 
 
-def run_one(modname: str) -> None:
+def run_one(modname: str, subdir: str = "") -> None:
     """Run one producer under the candidate map, output redirected."""
     patch()
     mod = importlib.import_module(modname)
-    mod.OUT = OUT
+    mod.OUT = OUT / subdir if subdir else OUT
     mod.main()
 
 
@@ -199,6 +219,18 @@ def main() -> None:
                         f"from src.validate.recompute_orgmap import run_one; run_one({modname!r})"],
                        check=True, stdout=subprocess.DEVNULL)
 
+    (OUT / OOMYCETE_DIR).mkdir(parents=True, exist_ok=True)
+    env = dict(os.environ, AMP_OOMYCETE_AS="antifungal")
+    for modname in OOMYCETE_SENSITIVITY:
+        print(f"\n  running {modname} (oomycetes as antifungal) ...", flush=True)
+        subprocess.run([sys.executable, "-c",
+                        "from src.validate.recompute_orgmap import run_one; "
+                        f"run_one({modname!r}, {OOMYCETE_DIR!r})"],
+                       check=True, stdout=subprocess.DEVNULL, env=env)
+    for modname in POST:
+        print(f"\n  running {modname} ...", flush=True)
+        subprocess.run([sys.executable, "-m", modname], check=True)
+
     # Hard-case stratum populations (S3, S4 depend on the evidence kingdom).
     from .hard_case_sheet import load_primary, strata_for
     pop = Counter()
@@ -214,7 +246,7 @@ def main() -> None:
     print("=" * 78)
     table = []
     for label, f, path in FIGURES:
-        a = get(json.loads((TABLES / f).read_text(encoding="utf-8")), path)
+        a = get(json.loads((TABLES / f).read_text(encoding="utf-8")), path) if (TABLES / f).exists() else None
         b = get(json.loads((OUT / f).read_text(encoding="utf-8")), path)
         table.append({"figure": label, "file": f, "ref2": a, "candidate": b})
         print(f"  {label:<62} {str(a):>9} -> {str(b):>9}")

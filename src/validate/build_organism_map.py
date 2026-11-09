@@ -51,6 +51,11 @@ ACRONYMS = {
 }
 
 
+# Binomials whose genus name resolves to a different kingdom in NCBI than the
+# binomial does. Listed in full, reviewed by hand.
+BINOMIAL_OVERRIDES = {"Polystictus versicolor": "antifungal"}
+
+
 def axis_of_lineage(lineage: str, name: str, cell_line: bool = False) -> str:
     L = f"{lineage}; {name}"
     parts = lineage.split("; ")
@@ -61,7 +66,7 @@ def axis_of_lineage(lineage: str, name: str, cell_line: bool = False) -> str:
     if L.startswith("Viruses") or "Viruses" in parts[:1]:
         return "antiviral"
     if "Oomycota" in L or "Peronosporomycetes" in L:
-        return "other"            # oomycetes: fungus-like, not Fungi; ruling pending
+        return "oomycete"         # own class by ruling; never folded into other
     if "Fungi" in L:
         return "antifungal"
     if "Metazoa" in L:
@@ -137,7 +142,8 @@ def main() -> None:
            "fuzzy_genera": dict(sorted(fuzzy.items())),
            "fuzzy_genera_matched_to": {w: difflib.get_close_matches(w, pool, n=1, cutoff=0.88)[0]
                                        for w in fuzzy},
-           "acronyms": ACRONYMS}
+           "acronyms": ACRONYMS,
+           "binomial_overrides": BINOMIAL_OVERRIDES}
     OUT_TABLE.parent.mkdir(parents=True, exist_ok=True)
     OUT_TABLE.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"keys {len(keys):,}  homonym genera {len(homonym_genera)}  expansions "

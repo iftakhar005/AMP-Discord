@@ -27,13 +27,22 @@ This map replaces the whole function rather than patching instances:
 
 Kingdom -> axis: Bacteria -> antibacterial; Fungi -> antifungal; Viruses ->
 antiviral; protists and helminths -> antiparasitic; Mammalia and mammalian
-cell lines -> mammalian; Archaea, plants, insects, other animals -> other;
-oomycetes -> other, pending a ruling (they are fungus-like but not fungi).
+cell lines -> mammalian; oomycetes -> oomycete (their own class: fungus-like
+but not fungi, and filed under "Fungi" by DRAMP); Archaea, plants, insects,
+other animals -> other.
+
+Rule precedence closes the substring-versus-whole-field class of error (rbc /
+RBCs, vero / Aeromonas veronii, influenza / Haemophilus influenzae, the bound
+tokens, MIC / Cellosaurus). Every taxonomy step, including a scan for a
+microbial name anywhere in the string, runs before the cell-line lookup. The
+cell rule sees only strings taxonomy could not place, and it must match the
+WHOLE field.
 """
 
 from __future__ import annotations
 
 import json
+import os
 import re
 from functools import lru_cache
 
@@ -82,6 +91,58 @@ CELL_WORD = re.compile(
 MICROBIAL = ("antibacterial", "antifungal", "antiviral", "antiparasitic")
 
 
+CELL_SUFFIX = re.compile(r"(?:cells?|cell[- ]lines?)", re.I)
+_SCAN_BINOMIAL = re.compile(r"\b([A-Z][a-z]{2,})\s+(spp?\b\.?|[A-Za-z][a-z]{2,})")
+_SCAN_ABBREV = re.compile(r"\b([A-Z])\.\s?([a-z]{3,})\b")
+
+
+def scan_taxonomy(s: str) -> str | None:
+    """Microbial axis of the binomials and abbreviated binomials ANYWHERE in the
+    string. Only microbial axes count, so "Cancer cells" (the crab genus) and
+    "Rat hepatocytes" cannot be placed by it. A string naming more than one
+    kingdom is prose about several targets and is not placed at all."""
+    t = table()
+    keys = t["keys"]
+    hits = [(m.group(1), m.group(2).lower()) for m in _SCAN_BINOMIAL.finditer(s)]
+    for m in _SCAN_ABBREV.finditer(s):
+        g = t["expansions"].get(f"{m.group(1)}. {m.group(2)}")
+        if g:
+            hits.append((g, m.group(2).lower()))
+    found = set()
+    for genus, species in hits:
+        ax = keys.get(f"binomial|{genus} {species}")
+        if ax not in MICROBIAL:
+            ax = keys.get(f"genus|{genus}")
+        if ax not in MICROBIAL:
+            micro = [a for a in t.get("homonym_axes", {}).get(genus, []) if a in MICROBIAL]
+            ax = micro[0] if len(micro) == 1 else None
+        if ax:
+            found.add(ax)
+    return found.pop() if len(found) == 1 else None
+
+
+def cell_fields(core: str, keys: dict) -> list[str] | None:
+    """The cell-line names if EVERY comma-, semicolon- or "and"-separated field
+    is exactly one Cellosaurus name, optionally followed by "cells" / "cell
+    line". Otherwise None: a token that merely starts the string does not
+    qualify, and a purely numeric token never does."""
+    out = []
+    for field in re.split(r"[,;]|\s+and\s+", core):
+        field = field.strip(" .:")
+        if not field:
+            continue
+        if f"cell|{field}" in keys and re.search(r"[A-Za-z]", field):
+            out.append(field)
+            continue
+        tok = field.split()[0]
+        rest = field[len(tok):].strip()
+        if (not re.search(r"[A-Za-z]", tok) or f"cell|{tok}" not in keys
+                or (rest and not CELL_SUFFIX.fullmatch(rest))):
+            return None
+        out.append(tok)
+    return out or None
+
+
 def _header_split(s: str) -> tuple[str, str]:
     """A "Header: rest" prefix counts as a header ONLY if it matches the header
     vocabulary. "Escherichia coli O157:H7" and "ΔmutS::kan" are not headers."""
@@ -93,13 +154,14 @@ def _header_split(s: str) -> tuple[str, str]:
 
 def classify(text: str | None, header: str = "") -> tuple[str, str]:
     """(axis, rule) for one target string. axis is one of antibacterial,
-    antifungal, antiviral, antiparasitic, mammalian, other, unknown.
+    antifungal, oomycete, antiviral, antiparasitic, mammalian, other, unknown.
 
-    Order: erythrocyte; virus word; TAXONOMY (genus, homonym binomial,
-    abbreviation, token, core name, cell line); homonym genus with a single
-    microbial kingdom; misspelt genus; listed acronym; host-species prefix or
-    cell word; the section HEADER only if the organism itself did not resolve;
-    otherwise unknown. Taxonomy wins over the header: DRAMP files C. albicans
+    Order: erythrocyte; virus word; TAXONOMY (listed binomial, genus, homonym
+    binomial, abbreviation, token, core name); homonym genus with a single
+    microbial kingdom; misspelt genus; listed acronym; microbial name anywhere
+    in the string; only then the CELL LINE, on the whole field; host-species
+    prefix or cell word; the section HEADER only if the organism itself did
+    not resolve; otherwise unknown. Taxonomy wins over the header: DRAMP files C. albicans
     and HeLa cells under "Gram-positive bacteria:", and those are curation
     findings, not classifications to inherit.
     """
@@ -118,6 +180,8 @@ def classify(text: str | None, header: str = "") -> tuple[str, str]:
     mg = re.match(r"^([A-Z][a-z]{2,})\b", c)
     mb = re.match(r"^([A-Z][a-z]+ [a-z]{3,})", c)
     ma = re.match(r"^([A-Z])\.\s?([a-z]{3,})", c)
+    if mb and mb.group(1) in t.get("binomial_overrides", {}):
+        return t["binomial_overrides"][mb.group(1)], "binomial_override"
     cands = []
     if mg and mg.group(1) in t["homonym_genera"] and mb:
         cands.append(f"binomial|{mb.group(1)}")
@@ -135,7 +199,7 @@ def classify(text: str | None, header: str = "") -> tuple[str, str]:
     if words and words[0]:
         tok = re.split(r"[\s,;]", c)[0]
         cands += [f"token|{tok}", f"core4|{' '.join(words[:4])}",
-                  f"core2|{' '.join(words[:2])}", f"cell|{tok}"]
+                  f"core2|{' '.join(words[:2])}"]
     for k in cands:
         if k in keys:
             return keys[k], k.split("|", 1)[0]
@@ -149,6 +213,14 @@ def classify(text: str | None, header: str = "") -> tuple[str, str]:
     for acro, axis in t["acronyms"].items():
         if re.match(rf"^{re.escape(acro)}\b", c, re.I):
             return axis, f"acronym:{acro}"
+    scanned = scan_taxonomy(s)
+    if scanned:
+        return scanned, "taxonomy_scan"
+    fields = cell_fields(c, keys) if c else None
+    if fields:
+        ax = {keys[f"cell|{f}"] for f in fields}
+        if len(ax) == 1:
+            return ax.pop(), "cell"
     if NONMAMMAL_PREFIX.match(c):
         return "other", "nonmammal_host_prefix"
     if MAMMAL_PREFIX.match(c) or CELL_WORD.search(c):
@@ -166,4 +238,23 @@ def target_axis(text: str | None) -> str:
     (archaea, plants, insects) must be dropped too, not become an axis.
     """
     axis = classify(text)[0]
+    if axis == "oomycete":
+        return oomycete_as()
     return "unknown" if axis == "other" else axis
+
+
+def oomycete_as() -> str:
+    """"oomycete" (primary) or "antifungal" (the stated sensitivity)."""
+    return os.environ.get("AMP_OOMYCETE_AS", "oomycete")
+
+
+def evidence_kingdom(header: str, organism: str) -> tuple[str, str]:
+    """Replacement for dramp_evidence._kingdom: the map's precedence, where
+    taxonomy outranks the section header. ref-2's parser is header-first."""
+    ax, rule = classify(organism, header=header)
+    src = "header" if rule.startswith("header_fallback") else "name"
+    if ax == "oomycete":
+        ax = oomycete_as()
+    if ax in ("antibacterial", "antifungal", "oomycete"):
+        return ax, src
+    return ("unknown" if ax == "unknown" else "other"), src
