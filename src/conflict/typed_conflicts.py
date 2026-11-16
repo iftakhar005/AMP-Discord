@@ -33,6 +33,7 @@ from __future__ import annotations
 import io
 import json
 import logging
+import os
 import re
 import zipfile
 from collections import Counter, defaultdict
@@ -196,9 +197,16 @@ def assertions_dbaasp() -> dict[str, list[Assertion]]:
                 if axis in {"mammalian", "unknown"}:
                     continue
                 measure = (a.get("activityMeasureGroup") or {}).get("name")
-                if axis == "antibacterial" and measure not in BACTERIAL_MEASURES:
-                    continue
                 unit = (a.get("unit") or {}).get("name")
+                if axis == "antibacterial" and measure not in BACTERIAL_MEASURES:
+                    # ref-3 (off by default, so ref-2 is unchanged): an NA-
+                    # concentration "Not active" row has no measure group and
+                    # was dropped on antibacterial only; it counts on every
+                    # other class.
+                    if not (os.environ.get("AMP_NOTE_ROWS") == "include" and measure is None
+                            and activity_state(a.get("concentration"), a.get("note"), unit)
+                            == "negative"):
+                        continue
                 st = activity_state(a.get("concentration"), a.get("note"), unit)
                 if st is None:
                     continue

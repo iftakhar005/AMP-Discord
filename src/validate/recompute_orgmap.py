@@ -184,19 +184,9 @@ def patch() -> None:
     dramp_evidence._kingdom = organism_map.evidence_kingdom
     # ref-3: DBAASP's NA-concentration "Not active" rows count on antibacterial
     # as they already do on every other class (ref-2 dropped them there only).
-    if os.environ.get("AMP_NOTE_ROWS", "include") == "include":
-        tc = importlib.import_module("src.conflict.typed_conflicts")
-        tc.target_axis = organism_map.target_axis
-        if not getattr(tc.assertions_dbaasp, "with_note_rows", False):
-            base = tc.assertions_dbaasp
-
-            def with_notes():
-                from . import type_a_sensitivity as tas
-                extra, _ = tas.dbaasp_note_rows()
-                return tas.with_rows({"dbaasp": base()}, extra)["dbaasp"]
-
-            with_notes.with_note_rows = True
-            tc.assertions_dbaasp = with_notes
+    # An environment switch read inside assertions_dbaasp, so producers that
+    # reload typed_conflicts keep it.
+    os.environ.setdefault("AMP_NOTE_ROWS", "include")
     for name in ("src.conflict.typed_conflicts", "src.conflict.dbamp_self_contradiction",
                  "src.validate.coverage_table"):
         importlib.import_module(name).target_axis = organism_map.target_axis
