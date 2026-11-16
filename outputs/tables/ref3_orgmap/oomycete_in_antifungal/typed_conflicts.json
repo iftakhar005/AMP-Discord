@@ -1,51 +1,51 @@
 {
   "provenance": {
-    "generated_at": "2026-11-09T17:33:54+00:00",
+    "generated_at": "2026-11-16T03:54:40+00:00",
     "config_id": "amp-discord-ref-2",
     "config_frozen_on": "2026-10-30",
     "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_dirty": false,
     "config_uncommitted": false,
-    "git_commit": "1505e1a0d316e3e9a20d951abfbf2f61a209487e",
-    "git_describe": "config/ref-2-31-g1505e1a",
+    "git_commit": "afaf214318413b8c450902acc67740fbf6783360",
+    "git_describe": "config/ref-2-34-gafaf214",
     "git_branch": "main",
     "git_dirty": false
   },
   "sequences_total": 44523,
-  "sequences_in_2plus_sources": 15981,
-  "typed_conflicts_total": 3129,
+  "sequences_in_2plus_sources": 16114,
+  "typed_conflicts_total": 4024,
   "by_kind": {
-    "U_undetermined": 1667,
-    "A_same_organism": 863,
-    "B_different_organism": 599
+    "U_undetermined": 2247,
+    "A_same_organism": 1101,
+    "B_different_organism": 676
   },
   "distinct_sequences_by_kind": {
-    "U_undetermined": 1509,
-    "A_same_organism": 751,
-    "B_different_organism": 579
+    "U_undetermined": 1882,
+    "A_same_organism": 927,
+    "B_different_organism": 654
   },
   "rates_pct_of_shared": {
-    "A_same_organism": 4.699330454915212,
-    "B_different_organism": 3.62305237469495,
-    "U_undetermined": 9.44246292472311
+    "A_same_organism": 5.75276157378677,
+    "B_different_organism": 4.058582598982252,
+    "U_undetermined": 11.679285093707335
   },
   "by_kind_activity": {
     "U_undetermined": {
-      "antibacterial": 734,
+      "antibacterial": 1314,
       "antiviral": 297,
       "antifungal": 431,
       "hemolytic": 178,
       "antiparasitic": 27
     },
     "A_same_organism": {
-      "antibacterial": 605,
+      "antibacterial": 843,
       "antifungal": 190,
       "antiviral": 53,
       "antiparasitic": 15
     },
     "B_different_organism": {
-      "antibacterial": 543,
+      "antibacterial": 620,
       "antifungal": 48,
       "antiparasitic": 2,
       "antiviral": 6
@@ -53,34 +53,46 @@
   },
   "by_kind_db_pair": {
     "U_undetermined": {
-      "dbamp(+) vs dbaasp(-)": 1063,
-      "dramp(+) vs dbaasp(-)": 498,
+      "dbamp(+) vs dbaasp(-)": 1633,
+      "dramp(+) vs dbaasp(-)": 508,
       "dbaasp(+) vs dramp(-)": 63,
       "dbamp(+) vs dramp(-)": 7,
       "dramp(+) vs dbamp(-)": 21,
       "dbaasp(+) vs dbamp(-)": 15
     },
     "A_same_organism": {
-      "dramp(+) vs dbaasp(-)": 657,
-      "dbamp(+) vs dbaasp(-)": 142,
-      "dramp(+) vs dbamp(-)": 42,
+      "dramp(+) vs dbaasp(-)": 712,
+      "dbamp(+) vs dbaasp(-)": 324,
+      "dramp(+) vs dbamp(-)": 43,
       "dbaasp(+) vs dbamp(-)": 22
     },
     "B_different_organism": {
-      "dramp(+) vs dbaasp(-)": 536,
-      "dbamp(+) vs dbaasp(-)": 32,
+      "dramp(+) vs dbaasp(-)": 528,
+      "dbamp(+) vs dbaasp(-)": 117,
       "dramp(+) vs dbamp(-)": 18,
       "dbaasp(+) vs dbamp(-)": 13
     }
   },
   "provenance_type_a": {
-    "type_a_total": 863,
-    "both_sides_cited": 647,
-    "same_paper": 490,
-    "different_papers": 157,
-    "at_least_one_uncited": 216,
-    "same_paper_pct_of_cited": 75.73415765069552,
+    "type_a_total": 1101,
+    "both_sides_cited": 692,
+    "same_paper": 527,
+    "different_papers": 165,
+    "at_least_one_uncited": 409,
+    "same_paper_pct_of_cited": 76.15606936416185,
     "examples_same_paper": [
+      {
+        "sequence": "SNDSLWYGVGQFMGKQANCITNHPVKHMIIPGYCLSKILG",
+        "activity": "antibacterial",
+        "organism": "enterococcus faecium",
+        "shared_pmids": [
+          "20418437"
+        ],
+        "evidence": [
+          "POS DRAMP00105: Activity = Antimicrobial, Antibacterial, Anti-Gram+",
+          "NEG DBAASPR_1029: ? NA  vs Enterococcus faecium JCM 5804T"
+        ]
+      },
       {
         "sequence": "GAWKNFWSSLRKGFYDGEAGRAIRR",
         "activity": "antibacterial",
@@ -215,18 +227,6 @@
       },
       {
         "sequence": "GLPVCGETCVGGTCNTPGCTCSWPVCTRN",
-        "activity": "antifungal",
-        "organism": "candida kefyr",
-        "shared_pmids": [
-          "10430870"
-        ],
-        "evidence": [
-          "POS DRAMP00856: Activity = Antimicrobial, Antibacterial, Anti-Gram+, Anti-Gram-, Antifu",
-          "NEG DBAASPR_734: MIC >500 µM vs Candida kefyr ATCC 37095"
-        ]
-      },
-      {
-        "sequence": "GLPVCGETCVGGTCNTPGCTCSWPVCTRN",
         "activity": "antibacterial",
         "organism": "staphylococcus aureus",
         "shared_pmids": [
@@ -238,15 +238,15 @@
         ]
       },
       {
-        "sequence": "GIPCGESCVWIPCISAALGCSCKNKVCYRN",
+        "sequence": "GLPVCGETCVGGTCNTPGCTCSWPVCTRN",
         "activity": "antifungal",
         "organism": "candida kefyr",
         "shared_pmids": [
           "10430870"
         ],
         "evidence": [
-          "POS DRAMP00877: Activity = Antimicrobial, Antibacterial, Anti-Gram+, Anti-Gram-, Antivi",
-          "NEG DBAASPR_755: MIC >500 µM vs Candida kefyr ATCC 37095"
+          "POS DRAMP00856: Activity = Antimicrobial, Antibacterial, Anti-Gram+, Anti-Gram-, Antifu",
+          "NEG DBAASPR_734: MIC >500 µM vs Candida kefyr ATCC 37095"
         ]
       },
       {
@@ -262,15 +262,15 @@
         ]
       },
       {
-        "sequence": "GVIPCGESCVFIPCISTLLGCSCKNKVCYRN",
+        "sequence": "GIPCGESCVWIPCISAALGCSCKNKVCYRN",
         "activity": "antifungal",
         "organism": "candida kefyr",
         "shared_pmids": [
           "10430870"
         ],
         "evidence": [
-          "POS DRAMP00878: Activity = Antimicrobial, Antibacterial, Anti-Gram+, Anti-Gram-, Antivi",
-          "NEG DBAASPR_757: MIC >500 µM vs Candida kefyr ATCC 37095"
+          "POS DRAMP00877: Activity = Antimicrobial, Antibacterial, Anti-Gram+, Anti-Gram-, Antivi",
+          "NEG DBAASPR_755: MIC >500 µM vs Candida kefyr ATCC 37095"
         ]
       },
       {
@@ -283,6 +283,18 @@
         "evidence": [
           "POS DRAMP00878: Activity = Antimicrobial, Antibacterial, Anti-Gram+, Anti-Gram-, Antivi",
           "NEG DBAASPR_757: MIC >500 µM vs Staphylococcus aureus ATCC 29213"
+        ]
+      },
+      {
+        "sequence": "GVIPCGESCVFIPCISTLLGCSCKNKVCYRN",
+        "activity": "antifungal",
+        "organism": "candida kefyr",
+        "shared_pmids": [
+          "10430870"
+        ],
+        "evidence": [
+          "POS DRAMP00878: Activity = Antimicrobial, Antibacterial, Anti-Gram+, Anti-Gram-, Antivi",
+          "NEG DBAASPR_757: MIC >500 µM vs Candida kefyr ATCC 37095"
         ]
       },
       {
@@ -299,18 +311,6 @@
       },
       {
         "sequence": "SIPCGESCVFIPCTVTALLGCSCKSKVCYKN",
-        "activity": "antifungal",
-        "organism": "candida albicans",
-        "shared_pmids": [
-          "10430870"
-        ],
-        "evidence": [
-          "POS DRAMP01018: Activity = Antimicrobial, Antibacterial, Anti-Gram+, Anti-Gram-, Antifu",
-          "NEG DBAASPR_756: MIC >500 µM vs Candida albicans ATCC 37092"
-        ]
-      },
-      {
-        "sequence": "SIPCGESCVFIPCTVTALLGCSCKSKVCYKN",
         "activity": "antibacterial",
         "organism": "escherichia coli",
         "shared_pmids": [
@@ -319,6 +319,18 @@
         "evidence": [
           "POS DRAMP01018: Activity = Antimicrobial, Antibacterial, Anti-Gram+, Anti-Gram-, Antifu",
           "NEG DBAASPR_756: MIC >500 µM vs Escherichia coli ATCC 25922"
+        ]
+      },
+      {
+        "sequence": "SIPCGESCVFIPCTVTALLGCSCKSKVCYKN",
+        "activity": "antifungal",
+        "organism": "candida albicans",
+        "shared_pmids": [
+          "10430870"
+        ],
+        "evidence": [
+          "POS DRAMP01018: Activity = Antimicrobial, Antibacterial, Anti-Gram+, Anti-Gram-, Antifu",
+          "NEG DBAASPR_756: MIC >500 µM vs Candida albicans ATCC 37092"
         ]
       },
       {
@@ -368,18 +380,6 @@
           "POS DRAMP01200: Activity = Antimicrobial, Antibacterial, Anti-Gram+, Anti-Gram-, Antifu",
           "NEG DBAASPR_3741: MIC >100 µg/ml vs Escherichia coli ATCC 25922"
         ]
-      },
-      {
-        "sequence": "GFMKYIGPLIPHAVKAISDLI",
-        "activity": "antifungal",
-        "organism": "candida albicans",
-        "shared_pmids": [
-          "15885852"
-        ],
-        "evidence": [
-          "POS DRAMP01218: Activity = Antimicrobial, Antibacterial, Anti-Gram+, Anti-Gram-, Antifu",
-          "NEG DBAASPR_2511: MIC >200 µM vs Candida albicans ATCC 90028"
-        ]
       }
     ],
     "examples_different_papers": [
@@ -400,22 +400,6 @@
       },
       {
         "sequence": "TRSSRAGLQFPVGRVHRLLRK",
-        "activity": "antifungal",
-        "organism": "candida albicans",
-        "positive_pmids": [
-          "8573171",
-          "8946958"
-        ],
-        "negative_pmids": [
-          "16469314"
-        ],
-        "evidence": [
-          "POS DRAMP01163: Activity = Antimicrobial, Antibacterial, Anti-Gram+, Anti-Gram-, Antifu",
-          "NEG DBAASPR_872: MIC >64 µg/ml vs Candida albicans KCTC 7270"
-        ]
-      },
-      {
-        "sequence": "TRSSRAGLQFPVGRVHRLLRK",
         "activity": "antibacterial",
         "organism": "staphylococcus aureus",
         "positive_pmids": [
@@ -428,6 +412,22 @@
         "evidence": [
           "POS DRAMP01163: Activity = Antimicrobial, Antibacterial, Anti-Gram+, Anti-Gram-, Antifu",
           "NEG DBAASPR_872: MIC >71 µM vs Staphylococcus aureus USA 300"
+        ]
+      },
+      {
+        "sequence": "TRSSRAGLQFPVGRVHRLLRK",
+        "activity": "antifungal",
+        "organism": "candida albicans",
+        "positive_pmids": [
+          "8573171",
+          "8946958"
+        ],
+        "negative_pmids": [
+          "16469314"
+        ],
+        "evidence": [
+          "POS DRAMP01163: Activity = Antimicrobial, Antibacterial, Anti-Gram+, Anti-Gram-, Antifu",
+          "NEG DBAASPR_872: MIC >64 µg/ml vs Candida albicans KCTC 7270"
         ]
       },
       {
@@ -447,21 +447,6 @@
       },
       {
         "sequence": "AVNIPFKVHFRCKAAFC",
-        "activity": "antifungal",
-        "organism": "candida albicans",
-        "positive_pmids": [
-          "22029824"
-        ],
-        "negative_pmids": [
-          "38794259"
-        ],
-        "evidence": [
-          "POS DRAMP01190: Activity = Antimicrobial, Antibacterial, Anti-Gram+, Anti-Gram-, Antifu",
-          "NEG DBAASPR_3731: MIC >512 µM vs Candida albicans ATCC 10231"
-        ]
-      },
-      {
-        "sequence": "AVNIPFKVHFRCKAAFC",
         "activity": "antibacterial",
         "organism": "staphylococcus aureus",
         "positive_pmids": [
@@ -473,6 +458,21 @@
         "evidence": [
           "POS DRAMP01190: Activity = Antimicrobial, Antibacterial, Anti-Gram+, Anti-Gram-, Antifu",
           "NEG DBAASPR_3731: MIC >512 µM vs Staphylococcus aureus ATCC 6538"
+        ]
+      },
+      {
+        "sequence": "AVNIPFKVHFRCKAAFC",
+        "activity": "antifungal",
+        "organism": "candida albicans",
+        "positive_pmids": [
+          "22029824"
+        ],
+        "negative_pmids": [
+          "38794259"
+        ],
+        "evidence": [
+          "POS DRAMP01190: Activity = Antimicrobial, Antibacterial, Anti-Gram+, Anti-Gram-, Antifu",
+          "NEG DBAASPR_3731: MIC >512 µM vs Candida albicans ATCC 10231"
         ]
       },
       {
@@ -582,6 +582,21 @@
         "evidence": [
           "POS DRAMP01417: Activity = Antimicrobial, Antibacterial, Anti-Gram-",
           "NEG DBAASPR_1524: MIC >100 µg/ml vs Escherichia coli"
+        ]
+      },
+      {
+        "sequence": "GLVSSIGRALGGLLADVVKSKEQPA",
+        "activity": "antibacterial",
+        "organism": "pasteurella multocida",
+        "positive_pmids": [
+          "15203252"
+        ],
+        "negative_pmids": [
+          "16824041"
+        ],
+        "evidence": [
+          "POS DRAMP01563: Activity = Antimicrobial, Antibacterial, Anti-Gram+, Anti-Gram-",
+          "NEG DBAASPR_1992: ? NA  vs Pasteurella multocida"
         ]
       },
       {
@@ -752,26 +767,41 @@
           "POS DRAMP02125: Activity = Antimicrobial, Antibacterial, Anti-Gram+, Anti-Gram-, Antifu",
           "NEG DBAASPR_3892: MIC >32 µM vs Pseudomonas aeruginosa ATCC 27853"
         ]
-      },
-      {
-        "sequence": "GWASKIGQTLGKIAKVGLKELIQPK",
-        "activity": "antifungal",
-        "organism": "candida albicans",
-        "positive_pmids": [
-          "1717472"
-        ],
-        "negative_pmids": [
-          "38911757"
-        ],
-        "evidence": [
-          "POS DRAMP02268: Activity = Antimicrobial, Antibacterial, Anti-Gram+, Anti-Gram-, Antifu",
-          "NEG DBAASPR_22447: MIC50 >128 µg/ml vs Candida albicans NCPF 3281"
-        ]
       }
     ]
   },
   "examples": {
     "A_same_organism": [
+      {
+        "sequence": "SNDSLWYGVGQFMGKQANCITNHPVKHMIIPGYCLSKILG",
+        "activity": "antibacterial",
+        "positive_db": "dramp",
+        "negative_db": "dbaasp",
+        "matched_organism": "enterococcus faecium",
+        "positive_organisms": [
+          "enterococcus faecalis",
+          "enterococcus faecium",
+          "enterococcus hirae",
+          "lactobacillus plantarum",
+          "lactobacillus sakeii",
+          "lactococcus lactis",
+          "listeria innocua"
+        ],
+        "negative_organisms": [
+          "bacillus cereus",
+          "bacillus coagulans",
+          "bacillus subtilis",
+          "enterococcus faecium",
+          "micrococcus luteus",
+          "niallia circulans",
+          "staphylococcus aureus",
+          "streptococcus salivarius"
+        ],
+        "evidence": [
+          "POS DRAMP00105: Activity = Antimicrobial, Antibacterial, Anti-Gram+",
+          "NEG DBAASPR_1029: ? NA  vs Enterococcus faecium JCM 5804T"
+        ]
+      },
       {
         "sequence": "GAWKNFWSSLRKGFYDGEAGRAIRR",
         "activity": "antibacterial",
@@ -1021,28 +1051,6 @@
           "POS DRAMP00795: Activity = Antimicrobial, Antibacterial, Anti-Gram+, Anti-Gram-, Anti-c",
           "NEG DBAASPR_4278: MIC >100 µM vs Staphylococcus aureus ATCC 12600"
         ]
-      },
-      {
-        "sequence": "GIPCGESCVFIPCITGAIGCSCKSKVCYRN",
-        "activity": "antibacterial",
-        "positive_db": "dramp",
-        "negative_db": "dbaasp",
-        "matched_organism": "staphylococcus aureus",
-        "positive_organisms": [
-          "enterococcus faecalis",
-          "escherichia coli",
-          "klebsiella pneumonia",
-          "pseudomonas aeruginosa",
-          "staphylococcus aureus"
-        ],
-        "negative_organisms": [
-          "enterococcus faecalis",
-          "staphylococcus aureus"
-        ],
-        "evidence": [
-          "POS DRAMP00798: Activity = Antimicrobial, Antibacterial, Anti-Gram+, Anti-Gram-, Anti-c",
-          "NEG DBAASPR_4276: MIC >100 µM vs Staphylococcus aureus ATCC 12600"
-        ]
       }
     ],
     "B_different_organism": [
@@ -1171,6 +1179,26 @@
         ]
       },
       {
+        "sequence": "RESPSSRMECYEQAERYGYGGYGGGRYGGGYGSGRGQPVGQGVERSHDDNRNQPR",
+        "activity": "antibacterial",
+        "positive_db": "dbamp",
+        "negative_db": "dbaasp",
+        "matched_organism": "",
+        "positive_organisms": [
+          "proteus vulgaris"
+        ],
+        "negative_organisms": [
+          "salmonella enterica",
+          "staphylococcus aureus"
+        ],
+        "evidence": [
+          "POS member of dbAMP_Antibacterial.fasta",
+          "POS member of dbAMP_AntiGram_p.fasta",
+          "NEG DBAASPR_2445: ? NA  vs Salmonella enterica subsp. enterica serovar Typhimurium ATCC 14028",
+          "NEG DBAASPR_2445: ? NA  vs Staphylococcus aureus"
+        ]
+      },
+      {
         "sequence": "CIGNGGRCNENVGPPYCCSGFCLRQPNQGYGVCRNR",
         "activity": "antibacterial",
         "positive_db": "dramp",
@@ -1294,34 +1322,55 @@
           "POS DRAMP01091: Activity = Antimicrobial, Antibacterial, Anti-Gram+, Antifungal",
           "NEG DBAASPR_2226: MIC >400 µM vs Escherichia coli"
         ]
-      },
-      {
-        "sequence": "GIGAAILSAGKSALKGLAKGLAEHF",
-        "activity": "antibacterial",
-        "positive_db": "dramp",
-        "negative_db": "dbaasp",
-        "matched_organism": "",
-        "positive_organisms": [
-          "bacillus megaterium",
-          "candida albicans",
-          "escherichia coli",
-          "neisseria cinerea",
-          "neisseria gonorrhoeoe",
-          "neisseria meningitidis",
-          "pseudomonas aeruginosa",
-          "staphylococcus aureus"
-        ],
-        "negative_organisms": [
-          "neisseria lactamica"
-        ],
-        "evidence": [
-          "POS DRAMP01098: Activity = Antimicrobial, Antibacterial, Anti-Gram-",
-          "POS DRAMP01098: Activity = Antimicrobial, Antibacterial, Anti-Gram-",
-          "NEG DBAASPR_534: MBC 20 µg/ml vs Neisseria lactamica"
-        ]
       }
     ],
     "U_undetermined": [
+      {
+        "sequence": "SNDSLWYGVGQFMGKQANCITNHPVKHMIIPGYCLSKILG",
+        "activity": "antibacterial",
+        "positive_db": "dbamp",
+        "negative_db": "dbaasp",
+        "matched_organism": "",
+        "positive_organisms": [],
+        "negative_organisms": [
+          "bacillus cereus",
+          "bacillus coagulans",
+          "bacillus subtilis",
+          "enterococcus faecium",
+          "micrococcus luteus",
+          "niallia circulans",
+          "staphylococcus aureus",
+          "streptococcus salivarius"
+        ],
+        "evidence": [
+          "POS member of dbAMP_Antibacterial.fasta",
+          "POS member of dbAMP_AntiGram_p.fasta",
+          "NEG DBAASPR_6: ? NA  vs Staphylococcus aureus ATCC 12600T",
+          "NEG DBAASPR_6: ? NA  vs Streptococcus salivarius JCM 5707T"
+        ]
+      },
+      {
+        "sequence": "IAPIIVAGLGYLVKDAWDHSDQIISGFKKGWNGGRRK",
+        "activity": "antibacterial",
+        "positive_db": "dbamp",
+        "negative_db": "dbaasp",
+        "matched_organism": "",
+        "positive_organisms": [],
+        "negative_organisms": [
+          "bacillus cereus",
+          "enterococcus faecium",
+          "lactococcus lactis",
+          "micrococcus luteus",
+          "staphylococcus aureus",
+          "streptococcus salivarius"
+        ],
+        "evidence": [
+          "POS member of dbAMP_Antibacterial.fasta",
+          "POS member of dbAMP_AntiGram_p.fasta",
+          "NEG DBAASPR_6: ? NA  vs Staphylococcus aureus ATCC 12600T",
+          "NEG DBAASPR_6: ? NA  vs Streptococcus salivarius JCM 5707T"
+        ]
+      },
       {
         "sequence": "FNRGGYNFGKSVRHVVDAIGSVAGIRGILKSIR",
         "activity": "antibacterial",
@@ -1360,20 +1409,6 @@
       },
       {
         "sequence": "GAWKNFWSSLRKGFYDGEAGRAIRR",
-        "activity": "antiviral",
-        "positive_db": "dbamp",
-        "negative_db": "dbaasp",
-        "matched_organism": "",
-        "positive_organisms": [],
-        "negative_organisms": [],
-        "evidence": [
-          "POS member of dbAMP_Antiviral.fasta",
-          "POS dbAMP_02440: Targets = HIV-1 IIIB (IC50 REP=>34.1µM)",
-          "NEG DBAASPR_2299: IC50 REP >34.1 µM vs HIV-1 IIIB"
-        ]
-      },
-      {
-        "sequence": "GAWKNFWSSLRKGFYDGEAGRAIRR",
         "activity": "antibacterial",
         "positive_db": "dbamp",
         "negative_db": "dbaasp",
@@ -1393,6 +1428,20 @@
           "POS member of dbAMP_AntiGram_p.fasta",
           "NEG DBAASPR_3493: MIC >=0.40 µM vs Lacticaseibacillus casei subsp. casei NCDO 161",
           "NEG DBAASPR_3493: MIC >=0.40 µM vs Lacticaseibacillus casei NCDO 2713"
+        ]
+      },
+      {
+        "sequence": "GAWKNFWSSLRKGFYDGEAGRAIRR",
+        "activity": "antiviral",
+        "positive_db": "dbamp",
+        "negative_db": "dbaasp",
+        "matched_organism": "",
+        "positive_organisms": [],
+        "negative_organisms": [],
+        "evidence": [
+          "POS member of dbAMP_Antiviral.fasta",
+          "POS dbAMP_02440: Targets = HIV-1 IIIB (IC50 REP=>34.1µM)",
+          "NEG DBAASPR_2299: IC50 REP >34.1 µM vs HIV-1 IIIB"
         ]
       },
       {
@@ -1416,6 +1465,43 @@
           "POS member of dbAMP_AntiGram_p.fasta",
           "NEG DBAASPR_3493: MIC >=0.40 µM vs Lacticaseibacillus casei subsp. casei NCDO 161",
           "NEG DBAASPR_3493: MIC >=0.40 µM vs Lacticaseibacillus casei NCDO 2713"
+        ]
+      },
+      {
+        "sequence": "LIDHLGAPRWAVDTILGAIAVGNLASWVLALVPGPGWAVKAGLATAAAIVKHQGKAAAAAW",
+        "activity": "antibacterial",
+        "positive_db": "dbamp",
+        "negative_db": "dbaasp",
+        "matched_organism": "",
+        "positive_organisms": [],
+        "negative_organisms": [
+          "salmonella enterica"
+        ],
+        "evidence": [
+          "POS member of dbAMP_Antibacterial.fasta",
+          "POS member of dbAMP_AntiGram_p.fasta",
+          "NEG DBAASPR_5811: ? NA  vs Salmonella enterica serovar Typhimurium NBRC 13245"
+        ]
+      },
+      {
+        "sequence": "KGLGKLIGIDWLLGQAKDAVKQYKKDYKRWH",
+        "activity": "antibacterial",
+        "positive_db": "dbamp",
+        "negative_db": "dbaasp",
+        "matched_organism": "",
+        "positive_organisms": [],
+        "negative_organisms": [
+          "bacillus coagulans",
+          "bacillus subtilis",
+          "kocuria rhizophila",
+          "lactococcus lactis",
+          "pediococcus pentosaceus"
+        ],
+        "evidence": [
+          "POS member of dbAMP_Antibacterial.fasta",
+          "POS member of dbAMP_AntiGram_p.fasta",
+          "NEG DBAASPR_9001: ? NA  vs Bacillus coagulans JCM 2257T",
+          "NEG DBAASPR_9001: ? NA  vs Bacillus subtilis JCM 1465T"
         ]
       },
       {
@@ -1457,24 +1543,6 @@
       },
       {
         "sequence": "GLPVCGETCVGGTCNTPGCTCSWPVCTRN",
-        "activity": "antifungal",
-        "positive_db": "dbamp",
-        "negative_db": "dbaasp",
-        "matched_organism": "",
-        "positive_organisms": [],
-        "negative_organisms": [
-          "candida albicans",
-          "candida kefyr",
-          "candida tropicalis"
-        ],
-        "evidence": [
-          "POS member of dbAMP_Antifungal.fasta",
-          "NEG DBAASPR_734: MIC >500 µM vs Candida albicans ATCC 37092",
-          "NEG DBAASPR_734: MIC >500 µM vs Candida albicans ATCC 37092"
-        ]
-      },
-      {
-        "sequence": "GLPVCGETCVGGTCNTPGCTCSWPVCTRN",
         "activity": "antibacterial",
         "positive_db": "dbamp",
         "negative_db": "dbaasp",
@@ -1493,52 +1561,6 @@
           "POS member of dbAMP_AntiGram_p.fasta",
           "NEG DBAASPR_734: MIC >500 µM vs Escherichia coli ATCC 25922",
           "NEG DBAASPR_734: MIC >500 µM vs Escherichia coli ATCC 25922"
-        ]
-      },
-      {
-        "sequence": "RESPSSRMECYEQAERYGYGGYGGGRYGGGYGSGRGQPVGQGVERSHDDNRNQPR",
-        "activity": "antifungal",
-        "positive_db": "dbamp",
-        "negative_db": "dbaasp",
-        "matched_organism": "",
-        "positive_organisms": [],
-        "negative_organisms": [
-          "aspergillus fumigatus",
-          "fusarium oxysporum",
-          "rhizoctonia solani",
-          "trichoderma harzianum"
-        ],
-        "evidence": [
-          "POS member of dbAMP_Antifungal.fasta",
-          "NEG DBAASPR_2445: ? NA  vs Trichoderma harzianum",
-          "NEG DBAASPR_2445: ? NA  vs Aspergillus fumigatus"
-        ]
-      },
-      {
-        "sequence": "GLKEIFKAGLGSLVKGIAAHVAS",
-        "activity": "hemolytic",
-        "positive_db": "dramp",
-        "negative_db": "dbaasp",
-        "matched_organism": "",
-        "positive_organisms": [],
-        "negative_organisms": [],
-        "evidence": [
-          "POS DRAMP01085: [Ref:19463738] LC50 = 145 μM against human erthrocytes.",
-          "NEG DBAASPR_14273: 0% Hemolysis at 62.5 on Human erythrocytes"
-        ]
-      },
-      {
-        "sequence": "TRSSRAGLQFPVGRVHRLLRK",
-        "activity": "antiviral",
-        "positive_db": "dbamp",
-        "negative_db": "dbaasp",
-        "matched_organism": "",
-        "positive_organisms": [],
-        "negative_organisms": [],
-        "evidence": [
-          "POS member of dbAMP_Antiviral.fasta",
-          "POS dbAMP_11548: Targets = HIV-1 IIIB (IC50 REP=>41.1µM)",
-          "NEG DBAASPR_872: IC50 REP >41.1 µM vs HIV-1 IIIB"
         ]
       }
     ]

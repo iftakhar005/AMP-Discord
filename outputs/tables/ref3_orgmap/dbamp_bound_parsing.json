@@ -1,14 +1,14 @@
 {
   "provenance": {
-    "generated_at": "2026-11-09T17:30:25+00:00",
+    "generated_at": "2026-11-16T03:47:41+00:00",
     "config_id": "amp-discord-ref-2",
     "config_frozen_on": "2026-10-30",
     "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_dirty": false,
     "config_uncommitted": false,
-    "git_commit": "1505e1a0d316e3e9a20d951abfbf2f61a209487e",
-    "git_describe": "config/ref-2-31-g1505e1a",
+    "git_commit": "afaf214318413b8c450902acc67740fbf6783360",
+    "git_describe": "config/ref-2-34-gafaf214",
     "git_branch": "main",
     "git_dirty": false
   },
@@ -27,44 +27,44 @@
   },
   "as_parsed_ref2": {
     "by_kind": {
-      "U_undetermined": 1667,
-      "A_same_organism": 863,
-      "B_different_organism": 598
+      "U_undetermined": 2247,
+      "A_same_organism": 1101,
+      "B_different_organism": 675
     },
     "distinct_sequences_by_kind": {
-      "U_undetermined": 1509,
-      "A_same_organism": 751,
-      "B_different_organism": 579
+      "U_undetermined": 1882,
+      "A_same_organism": 927,
+      "B_different_organism": 654
     }
   },
   "bounds_read": {
     "by_kind": {
-      "U_undetermined": 1698,
-      "A_same_organism": 868,
-      "B_different_organism": 599
+      "U_undetermined": 2278,
+      "A_same_organism": 1106,
+      "B_different_organism": 676
     },
     "distinct_sequences_by_kind": {
-      "U_undetermined": 1541,
-      "A_same_organism": 756,
-      "B_different_organism": 580
+      "U_undetermined": 1914,
+      "A_same_organism": 932,
+      "B_different_organism": 655
     }
   },
   "cells_that_move": {
     "A_same_organism|dramp(+) vs dbamp(-)|antibacterial": {
-      "as_parsed": 37,
-      "bounds_read": 40
+      "as_parsed": 38,
+      "bounds_read": 41
     },
     "A_same_organism|dramp(+) vs dbamp(-)|antifungal": {
       "as_parsed": 5,
       "bounds_read": 7
     },
     "B_different_organism|dramp(+) vs dbaasp(-)|antibacterial": {
-      "as_parsed": 495,
-      "bounds_read": 496
+      "as_parsed": 487,
+      "bounds_read": 488
     },
     "U_undetermined|dbamp(+) vs dbaasp(-)|antibacterial": {
-      "as_parsed": 388,
-      "bounds_read": 385
+      "as_parsed": 958,
+      "bounds_read": 955
     },
     "U_undetermined|dbamp(+) vs dramp(-)|antibacterial": {
       "as_parsed": 6,

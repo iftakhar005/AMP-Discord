@@ -1,14 +1,14 @@
 {
   "provenance": {
-    "generated_at": "2026-11-09T17:37:29+00:00",
+    "generated_at": "2026-11-16T04:01:20+00:00",
     "config_id": "amp-discord-ref-2",
     "config_frozen_on": "2026-10-30",
     "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_dirty": false,
     "config_uncommitted": false,
-    "git_commit": "1505e1a0d316e3e9a20d951abfbf2f61a209487e",
-    "git_describe": "config/ref-2-31-g1505e1a",
+    "git_commit": "afaf214318413b8c450902acc67740fbf6783360",
+    "git_describe": "config/ref-2-34-gafaf214",
     "git_branch": "main",
     "git_dirty": false
   },
@@ -433,61 +433,61 @@
       "figure": "Type A contradictions",
       "file": "typed_conflicts.json",
       "ref2": 861,
-      "candidate": 863
+      "candidate": 1101
     },
     {
       "figure": "Type B contradictions",
       "file": "typed_conflicts.json",
       "ref2": 596,
-      "candidate": 598
+      "candidate": 675
     },
     {
       "figure": "Type U contradictions",
       "file": "typed_conflicts.json",
       "ref2": 1654,
-      "candidate": 1667
+      "candidate": 2247
     },
     {
       "figure": "Type A sequences",
       "file": "typed_conflicts.json",
       "ref2": 745,
-      "candidate": 751
+      "candidate": 927
     },
     {
       "figure": "Type B sequences",
       "file": "typed_conflicts.json",
       "ref2": 576,
-      "candidate": 579
+      "candidate": 654
     },
     {
       "figure": "Type U sequences",
       "file": "typed_conflicts.json",
       "ref2": 1499,
-      "candidate": 1509
+      "candidate": 1882
     },
     {
       "figure": "sequences in >=2 sources",
       "file": "typed_conflicts.json",
       "ref2": 16011,
-      "candidate": 15981
+      "candidate": 16114
     },
     {
       "figure": "Type A rate %",
       "file": "typed_conflicts.json",
       "ref2": 4.65305102741865,
-      "candidate": 4.699330454915212
+      "candidate": 5.75276157378677
     },
     {
       "figure": "Type A DRAMP(+) vs DBAASP(-) (the 654)",
       "file": "typed_conflicts.json",
       "ref2": 654,
-      "candidate": 657
+      "candidate": 712
     },
     {
       "figure": "Type A same-paper",
       "file": "typed_conflicts.json",
       "ref2": 488,
-      "candidate": 490
+      "candidate": 527
     },
     {
       "figure": "dbAMP self-contradiction sequences (1,720)",
@@ -499,37 +499,37 @@
       "figure": "strict reading: Type A",
       "file": "bare_antimicrobial_sensitivity.json",
       "ref2": 856,
-      "candidate": 862
+      "candidate": 1099
     },
     {
       "figure": "strict reading: Type B sequences",
       "file": "bare_antimicrobial_sensitivity.json",
       "ref2": 297,
-      "candidate": 301
+      "candidate": 374
     },
     {
       "figure": "kind (a) evidence vs evidence",
       "file": "headline_by_kind.json",
       "ref2": 326,
-      "candidate": 328
+      "candidate": 389
     },
     {
       "figure": "kind (b) label vs own evidence, organism level",
       "file": "headline_by_kind.json",
       "ref2": 292,
-      "candidate": 298
+      "candidate": 303
     },
     {
       "figure": "kind (b1) axis level",
       "file": "headline_by_kind.json",
       "ref2": 94,
-      "candidate": 96
+      "candidate": 99
     },
     {
       "figure": "kind (c)",
       "file": "headline_by_kind.json",
       "ref2": 234,
-      "candidate": 228
+      "candidate": 400
     },
     {
       "figure": "kind (u)",
@@ -541,7 +541,7 @@
       "figure": "hard-case: DRAMP(+) cells on hard-case records only",
       "file": "headline_by_kind.json",
       "ref2": 2,
-      "candidate": 1
+      "candidate": 2
     },
     {
       "figure": "intra-record: antifungal all-bound (49)",
@@ -577,7 +577,7 @@
       "figure": "Type A overlap: antibacterial own-evidence contradicted (53)",
       "file": "intra_record_contradiction.json",
       "ref2": 53,
-      "candidate": 53
+      "candidate": 56
     },
     {
       "figure": "coverage: DRAMP antibacterial measured entries",
@@ -625,43 +625,37 @@
       "figure": "dbAMP bound gap: Type A with bounds read (867)",
       "file": "dbamp_bound_parsing.json",
       "ref2": 867,
-      "candidate": 868
+      "candidate": 1106
     },
     {
       "figure": "misspellings corrected: Type A (863)",
       "file": "activity_term_misspellings.json",
       "ref2": 863,
-      "candidate": 865
+      "candidate": 1103
     },
     {
-      "figure": "Type A: bounds as negative",
+      "figure": "Type A headline: note rows included, b2 removed",
       "file": "type_a_sensitivity.json",
-      "ref2": 861,
-      "candidate": 863
+      "ref2": 909,
+      "candidate": 895
     },
     {
-      "figure": "Type A: bounds as negative, b2 removed",
+      "figure": "Type A headline: no stated ceiling of any kind",
+      "file": "type_a_sensitivity.json",
+      "ref2": 9,
+      "candidate": 9
+    },
+    {
+      "figure": "Type A span: ref-2 note filter, b2 removed",
       "file": "type_a_sensitivity.json",
       "ref2": 661,
       "candidate": 659
     },
     {
-      "figure": "Type A: non-bound negative required",
-      "file": "type_a_sensitivity.json",
-      "ref2": 73,
-      "candidate": 79
-    },
-    {
-      "figure": "Type A: non-bound negative required, b2 removed",
-      "file": "type_a_sensitivity.json",
-      "ref2": 72,
-      "candidate": 79
-    },
-    {
       "figure": "positive wins: false positive by all evidence",
       "file": "silent_resolution.json",
       "ref2": 670,
-      "candidate": 676
+      "candidate": 976
     },
     {
       "figure": "bounds as measurements: pure-bound DBAASP pairs",

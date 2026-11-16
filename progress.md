@@ -60,14 +60,17 @@ Resume from here. Reference configuration: `amp-discord-ref-2` (tag `config/ref-
   - Asymmetry: 506/989 vs 170/1,761, RR 5.30, z 24.26; depth-adjusted MH RR 1.11 (§0).
   - Magnitude replaces the old threshold wording. Gap definition changes the conclusion (widest: median 8-fold; closest: median 2-fold).
 
+- 2026-11-16 round, outputs clean at afaf214:
+  - Note rows included on antibacterial (ruling): Type A headline **895**, span 659 (§26).
+  - §0 restructured: (1) within-article aggregation, measured as 90.1% within one article, strain at most 38.6%, same named strain 55.8%; (2) evidence depth 27.2% vs 0.98% (27.9-fold), stratified RR 0.84; (3) counts. The bound dependency is stated as total (886 stated ceiling + 9 bare "Not active"). Both gap definitions reported. Ojeda sentence uses 48.7% unevidenced.
+
 ### Running
 - (none)
 
 ### Next
-1. Decide ref-3 treatment of NA "Not active" rows on antibacterial (§26): 659 vs 895.
-2. ref-3 composition: fixed map, admitted token fixes, dbAMP toxicity removal, G-series exclusion, misspellings, b2 removal, rulings, config errata.
-3. Report the corrected count, ref-2 superseded with delta, and the span across defensible parsing configurations.
-4. Open checks: DRAMP33019 full text; DRAMP organism reference file; the 43 web-vs-bulk differences; DRAMP log 140 vs 1,097.
+1. ref-3 composition: fixed map, admitted token fixes, dbAMP toxicity removal, G-series exclusion, misspellings, b2 removal, rulings, config errata.
+2. Report the corrected count, ref-2 superseded with delta, and the span across defensible parsing configurations.
+3. Open checks: DRAMP33019 full text; DRAMP organism reference file; the 43 web-vs-bulk differences; DRAMP log 140 vs 1,097.
 
 ### Blocked (on the study lead)
 - Token-fix flip validation: model-run labels for `logs/flip_validation_sheet.csv`.

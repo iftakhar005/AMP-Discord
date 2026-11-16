@@ -22,51 +22,40 @@ Two benchmarks built on our sources within months of each other each silently re
 
 **The argument.** Merging a positive and a negative under positive-wins yields a positive. If the negative was right, that is a false positive, and every such case is invisible in the merged benchmark. Treating a bound as a measurement does the same to the measurement itself: "no inhibition up to 64" becomes "inhibits at 64".
 
-**Scope of every inactivity claim in this study (abstract-level).** A negative here means *no inhibition up to the highest concentration tested*, not absolute inactivity. 91% of the headline rests on this reading, so it is stated with the headline and not left to an appendix. Treating a definite bound as a data point has published precedent: QMAP treats "all definite bounds" as measurements. Our use differs in direction: a bound is kept as a statement of inactivity within range and is never read as a potency.
+All figures below are the ref-3 candidate (fixed map; (b2) removed; DBAASP's NA-concentration "Not active" rows counted on every class, §26), produced by `silent_resolution.py` and `type_a_sensitivity.py` at one commit.
 
-| Type A (fixed map) | Before (b2) removal | After (b2) removal (§20) |
-|---|---|---|
-| Bounds as negative | 863 | **659** |
-| of which the negative side is a numeric bound | 784 (90.8%) | 580 (88.0%) |
-| Numeric bound not accepted as a negative | **79** | **79** |
-| Prose ceilings ("Not active up to 100 µM") also not accepted | 1 | 1 |
+**(1) Aggregating to peptide × species pools disagreement that lives inside single studies.** QMAP's documented unit is the peptide–species pair: definite bounds are treated as measurements and values are averaged per pair. Applied to our DBAASP snapshot, 3,398 such pairs hold a value and a `>X` bound that contradicts it (X ≥ value).
+- **3,063 (90.1%) contain a contradicting value–bound pair reported in one article** (article identified by PMID, else title); in 2,597 (76.4%) every contradicting pair is within one article. 2,324 (68.4%) have a contradiction inside a single DBAASP record.
+- **Strain explains a minority.** In 1,313 pairs (38.6%), every contradiction is across different strain strings, so merging strains to species can account for at most these. In 1,896 (55.8%), a value and a bound contradict on the *same named strain* (e.g. `Escherichia coli ATCC 25922`); 1,795 (52.8%) do so within one article. For these, the cause is a difference in conditions or peptide form that the record carries and the aggregation discards; this study does not resolve which.
+- *So:* species-level averaging erases variation that is reported within single studies, mostly between conditions on the same strain and partly between strains. It is not a disagreement between databases.
+- *Scope.* These are DBAASP-internal pairs, the population a QMAP-style benchmark aggregates. They are not the cross-database counts in (3). For those, 527 of the 692 Type A cells with a PMID on both sides cite the same article on both sides (before (b2) removal): mostly one study read two ways, not two laboratories disagreeing.
 
-The 79 are not free of the dependency. All 79 are DBAASP rows with concentration `NA` and a note, and 78 of them state a numeric ceiling in that note: a bound written as prose. Only one Type A cell has a negative with no stated tested ceiling. The whole contradiction count therefore rests on inactivity within a tested range (`type_a_sensitivity.py`).
+**(2) Non-bacterial classes enter benchmarks on far thinner evidence.** Among conflicted sequence × class pairs, **269 of 989 non-bacterial pairs (27.2%) rest on a single measurement, against 25 of 2,560 antibacterial pairs (0.98%), a 27.9-fold difference.** Under ref-2's note filter the antibacterial share is 6 of 1,761 (0.34%), a 79.8-fold difference.
 
-**Lead finding: the cross-axis asymmetry, measured on our snapshots.** Among sequence × class pairs with a cross-database conflict, the share whose every measurement is negative:
+**This is not a claim about label quality.** A conflicted pair with one measurement is all-negative by construction. Stratified by measurement depth, the risk of an all-negative pair is **0.84 times** as high for non-bacterial as for antibacterial classes (Mantel–Haenszel; 1.11 under the ref-2 filter). At equal depth, non-bacterial labels are not contradicted more often. The crude all-negative shares, 506/989 (51.2%) against 470/2,560 (18.4%), RR 2.79 (z = 19.62), differ only because of depth.
 
-| Class | All negative / conflicted pairs | Share |
-|---|---|---|
-| Non-bacterial, pooled | **506 / 989** | **51.2%** |
-| antiviral | 176 / 310 | 56.8% |
-| antiparasitic | 23 / 44 | 52.3% |
-| antifungal | 307 / 635 | 48.3% |
-| Antibacterial | **170 / 1,761** | **9.7%** |
+Per class, the share of conflicted pairs whose every measurement is negative is antiviral 176/310, antiparasitic 23/44 and antifungal 307/635. Over all positives in the union, the share with no measurement at all is the sharper fact: **antiparasitic 415 of 852 (48.7%) unevidenced.**
 
-Risk ratio **5.30**, two-proportion z = **24.26**; 95% CI of the ratio 4.57–6.24 by bootstrap over sequences (247 sequences contribute to both groups, so pairs are not independent).
+**Consequence for ESCAPE.** Ojeda *et al.* report a 35.7% relative AP gain on the antiparasitic class (Table 2: 37.6 ± 2.87 vs 27.7 ± 1.33 for the second-best method). On our snapshots that is the class where 48.7% of positives have no measurement behind them (415 / 852); 34 (4.0%) have only negative measurements. **Inference, labelled as such:** that positive-wins applies is our reading of their multilabel merge. The paper describes merging complementary annotations and states no rule for conflicts. It used DRAMP 4.0 and DBAASP v3 with its own filters, and these figures do not show that its gain is an artefact.
 
-*What the ratio does and does not show.* Two things sit behind it and have to be stated with it.
-- *Measurement depth accounts for nearly all of it.* A conflicted pair with one measurement is all-negative by construction, since the conflict needs a negative. 269 of the 989 non-bacterial pairs (27.2%) have one measurement, against 6 of 1,761 antibacterial pairs (0.3%); 190 (19.2%) against 1,267 (71.9%) have more than ten. Stratified by depth, the Mantel–Haenszel risk ratio is **1.11**. So the asymmetry is real as a description of what a merged benchmark ingests, and its substance is **evidence depth**. At equal depth, non-bacterial labels are not contradicted more often.
-- *A ref-2 filter inflates it.* NA-concentration "Not active" rows are kept on every class except antibacterial (§26). Removing them everywhere gives 229/532 (43.0%) vs 170/1,761, RR 4.46, z = 17.80. Adding them on antibacterial gives 506/989 vs 470/2,560 (18.4%), RR 2.79, z = 19.62. The depth-adjusted ratios are 1.06 and 0.84.
+**(3) The conflict counts.** **Type A: 895** contradictions (761 sequences; antibacterial 666, antifungal 161, antiviral 53, antiparasitic 15). The reported span runs down to **659**. The two differ only because ref-2's antibacterial measure filter drops 5,217 NA-concentration "Not active" rows on antibacterial while keeping them on every other class (§26).
 
-*The denominator is conflicted pairs, not all positives.* Over every positive in the union, the all-negative share is 1,010 / 12,176 (8.3%) non-bacterial against 1,305 / 27,630 (4.7%) antibacterial (RR 1.76, z = 14.03).
+*Type A is entirely a measured-inactivity phenomenon.* Every negative side is a measured statement of inactivity. 886 of the 895 rest on a stated tested ceiling (a `>X` value, or a note such as "Not active up to 100 µM"). The other 9 rest on DBAASP rows reading "Not active" with no concentration stated. The claim is therefore **inactivity within the tested concentration range**, not absolute inactivity. Treating a definite bound as a datum has published precedent in QMAP, which treats "all definite bounds" as measurements; here a bound is kept as a statement of inactivity within range and never read as a potency. No subset of Type A escapes this definitional choice, and no robustness check against it exists.
 
-**Consequence for ESCAPE.** Ojeda *et al.* report a 35.7% relative AP gain on the antiparasitic class (Table 2: 37.6 ± 2.87 vs 27.7 ± 1.33 for the second-best method). On our snapshots that is the class with the thinnest evidence: of 852 antiparasitic positives in the union, 415 (48.7%) have no measurement at all, and 34 (4.0%) have only negative measurements. Of the 44 with a cross-database conflict, 23 (52.3%) have only negative measurements. **Inference, labelled as such:** that positive-wins applies is our reading of their multilabel merge. The paper describes merging complementary annotations and states no rule for conflicts. It used DRAMP 4.0 and DBAASP v3 and its own filters, and these figures do not show that its gain is an artefact. The asymmetry above is measured on our snapshots and does not depend on that reading.
+**Measured harm under each documented rule:**
+- **Positive wins.** 3,549 sequence × class pairs carry a strict cross-database conflict and would all enter as positive. In **976 (27.5%), every available measurement across all three sources is negative.** 2,570 are contested, with measured positives and negatives both; 3 have no measurement.
+- **Bounds as measurements plus mean.** Of 75,496 DBAASP peptide–species MIC pairs, **16,053 (21.3%) are pure `>X` bounds**, measured inactivity that would enter as a finite MIC. **3,398** mix a measured value with a bound that contradicts it; 81 mix them consistently.
 
-**Measured harm under each documented rule** (`silent_resolution.py`; ref-2 classifier, with the fixed map in brackets):
-- **Positive wins.** 2,734 (2,750) sequence × class pairs carry a strict cross-database conflict, and all would enter as positive.
-  - In **670 (676), 24.5% (24.6%), every available measurement across all three sources is negative**.
-  - 2,061 (2,071) are contested, with measured positives and negatives both; 3 have no measurement.
-- **Bounds as measurements plus mean.** Of 76,548 (75,496) DBAASP peptide–species MIC pairs:
-  - **16,291 (16,053), 21.3%, are pure `>X` bounds**: measured inactivity that would enter as a finite MIC;
-  - **3,401 (3,398)** mix a measured value with a bound that contradicts it (X ≥ value) and would be averaged into one number;
-  - 82 (81) mix them consistently (X < value).
+**Magnitude of the 3,398 contradictions: definition-dependent.**
 
-**Magnitude of the bound-vs-measurement contradictions (fixed map, 3,398 pairs).** The gap is the pair's largest bound over its smallest value: **28.2% (958) are within 2-fold, the median is 8-fold, and 42.7% (1,451) exceed 8-fold**; 56.8% (1,929) exceed 4-fold.
+| Gap definition | Median | Within 2-fold | Over 4-fold | Over 8-fold |
+|---|---|---|---|---|
+| Widest pair (largest bound / smallest value) | 8-fold | 958 (28.2%) | 1,929 (56.8%) | **1,451 (42.7%)** |
+| Closest contradicting pair | 2-fold | **1,949 (57.4%)** | 936 (27.5%) | 569 (16.7%) |
 
-Ordinary MIC reproducibility, about one doubling dilution either way, allows up to 4-fold between two determinations. By this definition assay variability cannot explain the majority of pairs. That conclusion depends on the definition. A pair with many rows has a wider extreme range, so the same test on each pair's *closest* contradicting bound and value gives a median of 2-fold, with 57.4% (1,949) within 2-fold, 27.5% (936) over 4-fold and 16.7% (569) over 8-fold. The distribution is the same within one exact strain string (2,457 pairs: median 8-fold by widest gap, 2-fold by closest). 3,177 of the pairs arise within one cited article, so strain and medium differences within a study are not excluded as the cause.
+The widest gap grows with the number of rows in a pair, and the closest gap is the conservative reading. Whether most contradictions exceed ordinary MIC reproducibility therefore depends on the definition, and no conclusion about magnitude is drawn from either alone.
 
-Silent averaging is indefensible on either definition. The mean of a value and a `>X` bound is a number that neither row reports, and it erases gaps of this size without trace.
+**The argument does not rest on magnitude.** Averaging a measured value with a `>X` bound yields a number that neither source reports, whatever the gap.
 
 These estimates apply each benchmark's *documented rule* to our snapshots. They are not counts of errors in the released benchmarks, which used DBAASP v3 and DRAMP 4.0 and their own filters.
 
@@ -664,37 +653,37 @@ The validation found three real map bugs in its first pass (abbreviated homonym 
 
 **Every figure in this file that passes through the classifier, recomputed** (`recompute_orgmap.py`; each producer run in a fresh process; ref-2 tables untouched; token fixes NOT applied, so this isolates the map):
 
-| Figure | ref-2 | Fixed map |
+| Figure | ref-2 | ref-3 candidate (fixed map + note rows, §26) |
 |---|---|---|
-| Type A / B / U contradictions | 861 / 596 / 1,654 | **863 / 598 / 1,667** |
-| Type A / B / U sequences | 745 / 576 / 1,499 | 751 / 579 / 1,509 |
-| Sequences in ≥ 2 sources | 16,011 | 15,981 |
-| Type A rate | 4.653% | 4.699% |
-| Type A DRAMP(+) vs DBAASP(−) | 654 | 657 |
-| Type A same-paper | 488 | 490 |
+| Type A / B / U contradictions | 861 / 596 / 1,654 | **1,101 / 675 / 2,247** |
+| Type A / B / U sequences | 745 / 576 / 1,499 | 927 / 654 / 1,882 |
+| Sequences in ≥ 2 sources | 16,011 | 16,114 |
+| Type A rate | 4.653% | 5.753% |
+| Type A DRAMP(+) vs DBAASP(−) | 654 | 712 |
+| Type A same-paper | 488 | 527 |
 | dbAMP self-contradiction sequences | 1,720 | **1,748** |
-| Strict reading: Type A / Type B sequences | 856 / 297 | 862 / 301 |
-| Kinds (a) / (b) / (b1) / (c) / (u) | 326 / 292 / 94 / 234 / 9 | 328 / 298 / 96 / 228 / 9 |
-| Hard-case-only DRAMP(+) cells | 2 | 1 |
+| Strict reading: Type A / Type B sequences | 856 / 297 | 1,099 / 374 |
+| Kinds (a) / (b) / (b1) / (c) / (u) | 326 / 292 / 94 / 234 / 9 | 389 / 303 / 99 / 400 / 9 |
+| Hard-case-only DRAMP(+) cells | 2 | 2 |
 | Intra-record antifungal all-bound / measured | 49 / 937 | 50 / 940 |
 | Intra-record explicit antibacterial all-bound | 73 | 69 |
 | Intra-record bare-term all-bound | 57 | **0** (artefact; §11) |
-| Type A own-evidence contradicted, antifungal / antibacterial | 41 / 53 | 43 / 53 |
+| Type A own-evidence contradicted, antifungal / antibacterial | 41 / 53 | 43 / 56 |
 | Coverage: DRAMP / DBAASP / dbAMP antibacterial measured entries | 2,670 / 22,140 / 12,853 | **2,427** / 21,605 / 12,519 |
 | Coverage: dbAMP antibacterial label-only | 4,311 | 4,378 |
 | dbAMP non-cancer / cancer-line mammalian values | 308 / 1,530 | **382** / 1,533 |
 | dbAMP hemolytic Type U cells | 8 | 8 |
-| dbAMP bound gap: Type A with bounds read | 867 | 868 |
-| Misspellings corrected: Type A | 863 | 865 |
-| Positive wins: all measurements negative (§0) | 670 | 676 |
+| dbAMP bound gap: Type A with bounds read | 867 | 1,106 |
+| Misspellings corrected: Type A | 863 | 1,103 |
+| Positive wins: all measurements negative (§0) | 670 | 976 |
 | Bounds as measurements: pure-bound DBAASP pairs / Type A with a bound negative (§0) | 16,291 / 789 | 16,053 / 784 |
-| Type A after (b2) removal (§20) | 661 | **659** |
-| Type A requiring a non-bound negative (§0) | 73 | 79 |
+| **Type A headline, (b2) removed (§0)** | 661 | **895** |
+| Type A span, ref-2 note filter, (b2) removed (§26) | 661 | 659 |
 | Hard-case populations S1 / S2 / S3 / S4 | 13 / 41 / 135 / 249 | 13 / 41 / 135 / 249 |
 | Cytotoxic-axis conflict cells | 0 | 0 |
 
 **What moves, and why.**
-- *The headline is robust to the classifier:* Type A goes 861 → 863. Misfiled targets mostly moved assertions between axes that do not conflict, or out of every axis.
+- *The headline is robust to the classifier:* with the map alone Type A goes 861 → 863. The note rows (§26) then take it to 1,101 before (b2) removal. Misfiled targets mostly moved assertions between axes that do not conflict, or out of every axis.
 - *Not robust:* any figure that counted "bacterial measurements" by the default:
   - DRAMP antibacterial measured entries (−243, chiefly antiviral assay prose);
   - the bare-term intra-record rate (57 → 0);
@@ -702,7 +691,7 @@ The validation found three real map bugs in its first pass (abbreviated homonym 
 - *The cytotoxic axis's zero-conflict result is unchanged.* It rests on ingestion (no cytotoxic assertion is emitted), not on the classifier.
 - *The DBAASP genus leak* reported earlier as "4,714 rows, 2.94%" is superseded by this audit's occurrence-weighted figures (fungi as bacteria: DBAASP 2,672 rows) and by the fixed map.
 
-These are the ref-3 candidate figures for the classifier alone. ref-3 composes them with the admitted token fixes (§7c) and the dbAMP toxicity removal (§16).
+Coverage rows count DBAASP measured entries from the raw file and do not include the note rows. Apart from the note rows, these are the ref-3 candidate figures for the classifier. ref-3 composes them with the admitted token fixes (§7c) and the dbAMP toxicity removal (§16).
 
 ---
 
@@ -793,7 +782,7 @@ Every PMID on either side of a contradiction is dated from NCBI PubMed (esummary
 
 *Data source of the organism-level attachment.* `typed_conflicts.assertions_dramp()` copies the record-level `Activity` state onto every organism parsed from `Target_Organism`. DRAMP's published per-organism content is organism | measurement, and no per-organism active/inactive label exists in any DRAMP file (above). In a (b2) cell, DRAMP's only per-organism statement for the matched organism is a bound, and the label is supported by other organisms. The positive at that organism is therefore this pipeline's inference about what a record-level label covers, so the ruling's second branch applies.
 
-*Effect.* 200 cells at ref-2 and 204 under the fixed map leave Type A: 861 → 661 and 863 → **659** (`type_a_sensitivity.py`; removed cells listed in `b2_removed_cells.csv`). The 38 class-level observations above stay in this section as a description of DRAMP's records and are not counted as conflicts or reclassified.
+*Effect.* 200 cells at ref-2, 204 under the fixed map and 206 in the ref-3 candidate leave Type A: 861 → 661, 863 → 659 and 1,101 → **895** (`type_a_sensitivity.py`; removed cells listed in `b2_removed_cells.csv`). The 38 class-level observations above stay in this section as a description of DRAMP's records and are not counted as conflicts or reclassified.
 
 *Other kinds.* The same copying creates every DRAMP positive at organism level. (a) survives because DRAMP records an on-axis value for that organism. (b1) survives because the contradiction is at the level of the label itself. (c), 228 cells, survives because DRAMP names the organism as a target, but no value supports it there, so it is the weakest of the three.
 
@@ -945,16 +934,18 @@ The axis is insensitive to the choice. No conflict cell falls on the `oomycete` 
 
 ---
 
-## 26. NA-concentration "Not active" rows: a ref-2 filter that treats classes differently (open for ref-3)
+## 26. NA-concentration "Not active" rows: a class-asymmetric ref-2 filter, corrected at ref-3
 
-DBAASP often states inactivity with no concentration: `NA` plus a note such as "Not active up to 100 µM". The row has no measure group. ref-2's `assertions_dbaasp` applies `measure not in BACTERIAL_MEASURES` to antibacterial rows only, so these rows are dropped on antibacterial and kept on every other class. **5,217 antibacterial rows are dropped this way** (fixed map; counted per sequence copy).
+DBAASP often states inactivity with no concentration: `NA` plus a note such as "Not active up to 100 µM". The row has no measure group. ref-2's `assertions_dbaasp` applies `measure not in BACTERIAL_MEASURES` to antibacterial rows only, so these rows were dropped on antibacterial and kept on every other class: **5,217 antibacterial rows** (fixed map; counted per sequence copy). The filter was written to exclude non-MIC measures, and dropping these rows was a side effect.
 
-| Fixed map, (b2) removed | ref-2 filter | Rows included on antibacterial |
+**Ruling (study lead): include them on antibacterial at ref-3.** A filter that treats classes differently cannot be defended. The direction of the effect also shows the choice is not tuned to a result: including the rows raises the count and lowers the crude cross-axis ratio.
+
+| ref-3 candidate, (b2) removed | Rows included (**headline**) | ref-2 filter (span) |
 |---|---|---|
-| Type A | 659 | 895 |
-| of which antibacterial | 430 | 666 |
-| Numeric bound not accepted as a negative | 79 | 320 |
-| Prose ceilings also not accepted | 1 | 9 |
+| Type A | **895** | 659 |
+| of which antibacterial | 666 | 430 |
+| Resting on no stated tested ceiling | 9 | 1 |
+| Crude all-negative ratio, non-bacterial vs antibacterial (§0, reported only with its stratified value) | 2.79 | 5.30 |
+| Stratified by measurement depth (Mantel–Haenszel) | 0.84 | 1.11 |
 
-The filter was written to exclude non-MIC measures. Dropping these rows looks like a side effect, but it moves the headline by 236 cells. Not changed here; it is a ref-3 decision and part of the span across defensible configurations. Effect on the asymmetry: §0.
-
+**Implementation.** A switch read inside `assertions_dbaasp` (`AMP_NOTE_ROWS=include`), off by default so that ref-2 output is unchanged. `recompute_orgmap` sets it. A wrapper was tried first and was lost when two producers reloaded `typed_conflicts` (dead_ends.md). Coverage counts read the raw file and are unaffected.

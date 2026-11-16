@@ -1,19 +1,19 @@
 {
   "provenance": {
-    "generated_at": "2026-11-09T17:35:12+00:00",
+    "generated_at": "2026-11-16T03:57:03+00:00",
     "config_id": "amp-discord-ref-2",
     "config_frozen_on": "2026-10-30",
     "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_dirty": false,
     "config_uncommitted": false,
-    "git_commit": "1505e1a0d316e3e9a20d951abfbf2f61a209487e",
-    "git_describe": "config/ref-2-31-g1505e1a",
+    "git_commit": "afaf214318413b8c450902acc67740fbf6783360",
+    "git_describe": "config/ref-2-34-gafaf214",
     "git_branch": "main",
     "git_dirty": false
   },
   "configuration_of_cells": "ref-2",
-  "type_a_total": 863,
+  "type_a_total": 1101,
   "kinds": {
     "a": "(a) evidence vs evidence",
     "b": "(b) label vs its own evidence",
@@ -21,25 +21,25 @@
     "u": "(u) unassessed axis"
   },
   "by_kind_organism_level": {
-    "a": 328,
-    "c": 228,
-    "b": 298,
+    "a": 389,
+    "c": 400,
+    "b": 303,
     "u": 9
   },
   "by_kind_axis_level": {
-    "a": 550,
-    "b": 96,
-    "c": 208,
+    "a": 615,
+    "c": 378,
+    "b": 99,
     "u": 9
   },
   "by_cell": {
     "dramp(+) vs dbaasp(-)|antibacterial": {
-      "org:a": 230,
-      "axis:a": 407,
-      "org:c": 81,
-      "org:b": 210,
-      "axis:b": 50,
-      "axis:c": 64
+      "org:a": 268,
+      "axis:a": 448,
+      "org:c": 94,
+      "org:b": 214,
+      "axis:c": 75,
+      "axis:b": 53
     },
     "dramp(+) vs dbaasp(-)|antifungal": {
       "org:a": 40,
@@ -49,23 +49,23 @@
       "org:c": 18,
       "axis:c": 15
     },
+    "dbamp(+) vs dbaasp(-)|antibacterial": {
+      "org:a": 42,
+      "axis:a": 42,
+      "org:c": 165,
+      "axis:c": 165
+    },
     "dbamp(+) vs dbaasp(-)|antiviral": {
       "org:c": 53,
       "axis:c": 53
     },
     "dramp(+) vs dbamp(-)|antibacterial": {
-      "org:b": 16,
-      "axis:a": 27,
+      "org:b": 17,
+      "axis:a": 28,
       "org:a": 14,
       "axis:b": 3,
       "org:c": 7,
       "axis:c": 7
-    },
-    "dbamp(+) vs dbaasp(-)|antibacterial": {
-      "org:a": 19,
-      "axis:a": 19,
-      "org:c": 6,
-      "axis:c": 6
     },
     "dbaasp(+) vs dbamp(-)|antibacterial": {
       "org:a": 22,
@@ -92,20 +92,20 @@
       "axis:c": 6
     }
   },
-  "dramp_positive_cells": 699,
+  "dramp_positive_cells": 755,
   "hard_case_share": {
-    "easy_case_only": 688,
+    "easy_case_only": 743,
     "touches_a_hard_case_record": 1,
-    "rests_only_on_hard_case_records": 1,
+    "rests_only_on_hard_case_records": 2,
     "axis_not_in_hard_case_frame": 9
   },
   "dramp_cells_organism_x_axis": {
-    "org=a axis=a": 284,
-    "org=c axis=a": 18,
-    "org=b axis=a": 204,
-    "org=b axis=b": 94,
-    "org=c axis=b": 2,
-    "org=c axis=c": 88
+    "org=a axis=a": 322,
+    "org=c axis=a": 20,
+    "org=b axis=a": 206,
+    "org=c axis=c": 99,
+    "org=b axis=b": 97,
+    "org=c axis=b": 2
   },
   "examples_b_organism_level": [
     {

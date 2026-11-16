@@ -161,7 +161,7 @@ antibacterial,staphylococcus aureus,dbaasp,DRAMP21310
 antibacterial,staphylococcus aureus,dbaasp,DRAMP29029
 antibacterial,staphylococcus aureus,dbaasp,DRAMP29095
 antibacterial,staphylococcus aureus,dbaasp,DRAMP29121
-antibacterial,staphylococcus aureus,dbaasp,DRAMP29141
+antibacterial,staphylococcus aureus,dbamp,DRAMP29141
 antibacterial,staphylococcus aureus,dbaasp,DRAMP39072
 antibacterial,staphylococcus aureus,dbaasp,DRAMP39073
 antibacterial,staphylococcus epidermidis,dbaasp,DRAMP00774
@@ -169,6 +169,8 @@ antibacterial,staphylococcus epidermidis,dbaasp,DRAMP02358
 antibacterial,staphylococcus epidermidis,dbaasp,DRAMP04079
 antibacterial,staphylococcus haemolyticus,dbaasp,DRAMP02932
 antibacterial,stenotrophomonas maltophilia,dbaasp,DRAMP21103
+antibacterial,streptococcus agalactiae,dbaasp,DRAMP21142
+antibacterial,streptococcus agalactiae,dbaasp,DRAMP21140
 antibacterial,streptococcus agalactiae,dbaasp,DRAMP21241
 antibacterial,streptococcus agalactiae,dbamp,DRAMP21241
 antibacterial,streptococcus mutans,dbaasp,DRAMP29084

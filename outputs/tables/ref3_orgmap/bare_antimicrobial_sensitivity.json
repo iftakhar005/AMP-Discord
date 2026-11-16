@@ -1,14 +1,14 @@
 {
   "provenance": {
-    "generated_at": "2026-11-09T17:27:10+00:00",
+    "generated_at": "2026-11-16T03:41:17+00:00",
     "config_id": "amp-discord-ref-2",
     "config_frozen_on": "2026-10-30",
     "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_dirty": false,
     "config_uncommitted": false,
-    "git_commit": "1505e1a0d316e3e9a20d951abfbf2f61a209487e",
-    "git_describe": "config/ref-2-31-g1505e1a",
+    "git_commit": "afaf214318413b8c450902acc67740fbf6783360",
+    "git_describe": "config/ref-2-34-gafaf214",
     "git_branch": "main",
     "git_dirty": false
   },
@@ -25,33 +25,33 @@
   },
   "broad_reading_true": {
     "rule_enabled": true,
-    "sequences_in_2plus_sources": 15981,
+    "sequences_in_2plus_sources": 16114,
     "by_kind": {
-      "U_undetermined": 1667,
-      "A_same_organism": 863,
-      "B_different_organism": 598
+      "U_undetermined": 2247,
+      "A_same_organism": 1101,
+      "B_different_organism": 675
     },
     "distinct_sequences_by_kind": {
-      "U_undetermined": 1509,
-      "A_same_organism": 751,
-      "B_different_organism": 579
+      "U_undetermined": 1882,
+      "A_same_organism": 927,
+      "B_different_organism": 654
     },
     "rates_pct_of_shared": {
-      "A_same_organism": 4.699330454915212,
-      "B_different_organism": 3.62305237469495,
-      "U_undetermined": 9.44246292472311
+      "A_same_organism": 5.75276157378677,
+      "B_different_organism": 4.058582598982252,
+      "U_undetermined": 11.679285093707335
     },
-    "type_a_total": 863,
+    "type_a_total": 1101,
     "type_a_by_pair": {
-      "dramp(+) vs dbaasp(-)": 657,
-      "dbamp(+) vs dbaasp(-)": 142,
-      "dramp(+) vs dbamp(-)": 42,
+      "dramp(+) vs dbaasp(-)": 712,
+      "dbamp(+) vs dbaasp(-)": 324,
+      "dramp(+) vs dbamp(-)": 43,
       "dbaasp(+) vs dbamp(-)": 22
     },
-    "type_a_same_paper": 490,
-    "type_a_both_cited": 647,
+    "type_a_same_paper": 527,
+    "type_a_both_cited": 692,
     "type_a_by_activity": {
-      "antibacterial": 605,
+      "antibacterial": 843,
       "antifungal": 190,
       "antiviral": 53,
       "antiparasitic": 15
@@ -59,43 +59,43 @@
   },
   "strict_reading_false": {
     "rule_enabled": false,
-    "sequences_in_2plus_sources": 15663,
+    "sequences_in_2plus_sources": 15802,
     "by_kind": {
-      "U_undetermined": 1467,
-      "A_same_organism": 862,
-      "B_different_organism": 314
+      "U_undetermined": 2038,
+      "A_same_organism": 1099,
+      "B_different_organism": 389
     },
     "distinct_sequences_by_kind": {
-      "U_undetermined": 1321,
-      "A_same_organism": 750,
-      "B_different_organism": 301
+      "U_undetermined": 1685,
+      "A_same_organism": 925,
+      "B_different_organism": 374
     },
     "rates_pct_of_shared": {
-      "A_same_organism": 4.788354721317755,
-      "B_different_organism": 1.921726361488859,
-      "U_undetermined": 8.433888782481008
+      "A_same_organism": 5.853689406404253,
+      "B_different_organism": 2.3667890140488543,
+      "U_undetermined": 10.663207188963423
     },
-    "type_a_total": 862,
+    "type_a_total": 1099,
     "type_a_by_pair": {
-      "dramp(+) vs dbaasp(-)": 656,
-      "dbamp(+) vs dbaasp(-)": 142,
-      "dramp(+) vs dbamp(-)": 42,
+      "dramp(+) vs dbaasp(-)": 710,
+      "dbamp(+) vs dbaasp(-)": 324,
+      "dramp(+) vs dbamp(-)": 43,
       "dbaasp(+) vs dbamp(-)": 22
     },
-    "type_a_same_paper": 489,
-    "type_a_both_cited": 646,
+    "type_a_same_paper": 525,
+    "type_a_both_cited": 690,
     "type_a_by_activity": {
-      "antibacterial": 604,
+      "antibacterial": 841,
       "antifungal": 190,
       "antiviral": 53,
       "antiparasitic": 15
     }
   },
   "asked_cell": {
-    "broad": 657,
-    "strict": 656,
-    "dependent_on_bare_term": 1,
-    "pct_of_cell": 0.15220700152207
+    "broad": 712,
+    "strict": 710,
+    "dependent_on_bare_term": 2,
+    "pct_of_cell": 0.2808988764044944
   },
   "config_on_disk_unchanged": true
 }

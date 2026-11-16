@@ -22,4 +22,6 @@ What was tried, why it failed. Do not repeat these.
 - **Reading "negative with no numeric bound" as free of a tested ceiling** (2026-11-09). 78 of the 79 such Type A cells are DBAASP notes like "Not active up to 100 µM": bounds in prose. Check the note before calling a negative non-bound.
 - **Comparing all-negative shares across classes without stratifying by measurement count** (2026-11-09). A conflicted pair with one measurement is all-negative by construction. Crude RR 5.30 falls to 1.11 by depth.
 - **Taking a fold gap from one definition only** (2026-11-09). Largest bound over smallest value grows with the number of rows. Report the closest contradicting pair beside it.
+- **Identifying "same article" by DBAASP's per-record reference index** (2026-11-16). The index is local to a record ("1" is each record's first article), so pairs from different records collide. Key on the PMID, else the title. 3,177 by index became 3,063 by article.
+- **Patching a module function with a wrapper when producers `importlib.reload` that module** (2026-11-16). The reload restored the original, and two producers silently ran without the note rows. Put the switch inside the function, read from the environment.
 

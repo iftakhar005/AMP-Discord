@@ -1,14 +1,14 @@
 {
   "provenance": {
-    "generated_at": "2026-11-09T17:27:46+00:00",
+    "generated_at": "2026-11-16T03:42:27+00:00",
     "config_id": "amp-discord-ref-2",
     "config_frozen_on": "2026-10-30",
     "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_dirty": false,
     "config_uncommitted": false,
-    "git_commit": "1505e1a0d316e3e9a20d951abfbf2f61a209487e",
-    "git_describe": "config/ref-2-31-g1505e1a",
+    "git_commit": "afaf214318413b8c450902acc67740fbf6783360",
+    "git_describe": "config/ref-2-34-gafaf214",
     "git_branch": "main",
     "git_dirty": false
   },
@@ -207,10 +207,10 @@
   },
   "type_a_overlap_ref2": {
     "antibacterial": {
-      "type_a_dramp_positive": 558,
-      "dramp_side_supported": 434,
-      "dramp_contradicted_by_own_evidence": 53,
-      "dramp_side_unmeasured": 71
+      "type_a_dramp_positive": 614,
+      "dramp_side_supported": 476,
+      "dramp_side_unmeasured": 82,
+      "dramp_contradicted_by_own_evidence": 56
     },
     "antifungal": {
       "type_a_dramp_positive": 132,

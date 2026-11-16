@@ -1,18 +1,56 @@
 {
   "provenance": {
-    "generated_at": "2026-11-09T17:37:08+00:00",
+    "generated_at": "2026-11-16T04:00:42+00:00",
     "config_id": "amp-discord-ref-2",
     "config_frozen_on": "2026-10-30",
     "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_dirty": false,
     "config_uncommitted": false,
-    "git_commit": "1505e1a0d316e3e9a20d951abfbf2f61a209487e",
-    "git_describe": "config/ref-2-31-g1505e1a",
+    "git_commit": "afaf214318413b8c450902acc67740fbf6783360",
+    "git_describe": "config/ref-2-34-gafaf214",
     "git_branch": "main",
     "git_dirty": false
   },
-  "bounds_as_negative": {
+  "headline_note_rows_included": {
+    "type_a": 1101,
+    "b2": 206,
+    "type_a_b2_removed": 895,
+    "sequences": 927,
+    "sequences_b2_removed": 761,
+    "negative_side_is_bound": 784,
+    "negative_side_is_bound_b2_removed": 580,
+    "by_axis": {
+      "antibacterial": 843,
+      "antifungal": 190,
+      "antiviral": 53,
+      "antiparasitic": 15
+    },
+    "by_axis_b2_removed": {
+      "antibacterial": 666,
+      "antifungal": 161,
+      "antiviral": 53,
+      "antiparasitic": 15
+    }
+  },
+  "headline_no_stated_ceiling": {
+    "type_a": 9,
+    "b2": 0,
+    "type_a_b2_removed": 9,
+    "sequences": 8,
+    "sequences_b2_removed": 8,
+    "negative_side_is_bound": 0,
+    "negative_side_is_bound_b2_removed": 0,
+    "by_axis": {
+      "antifungal": 1,
+      "antibacterial": 8
+    },
+    "by_axis_b2_removed": {
+      "antifungal": 1,
+      "antibacterial": 8
+    }
+  },
+  "ref2_note_filter": {
     "type_a": 863,
     "b2": 204,
     "type_a_b2_removed": 659,
@@ -33,26 +71,7 @@
       "antiparasitic": 15
     }
   },
-  "non_bound_negative_required": {
-    "type_a": 79,
-    "b2": 0,
-    "type_a_b2_removed": 79,
-    "sequences": 79,
-    "sequences_b2_removed": 79,
-    "negative_side_is_bound": 0,
-    "negative_side_is_bound_b2_removed": 0,
-    "by_axis": {
-      "antifungal": 69,
-      "antiviral": 4,
-      "antiparasitic": 6
-    },
-    "by_axis_b2_removed": {
-      "antifungal": 69,
-      "antiviral": 4,
-      "antiparasitic": 6
-    }
-  },
-  "no_stated_ceiling_required": {
+  "ref2_note_filter_no_stated_ceiling": {
     "type_a": 1,
     "b2": 0,
     "type_a_b2_removed": 1,
@@ -67,68 +86,7 @@
       "antifungal": 1
     }
   },
-  "antibacterial_note_rows_dropped_by_ref2_filter": 5217,
-  "with_antibacterial_note_rows": {
-    "bounds_as_negative": {
-      "type_a": 1101,
-      "b2": 206,
-      "type_a_b2_removed": 895,
-      "sequences": 927,
-      "sequences_b2_removed": 761,
-      "negative_side_is_bound": 784,
-      "negative_side_is_bound_b2_removed": 580,
-      "by_axis": {
-        "antibacterial": 843,
-        "antifungal": 190,
-        "antiviral": 53,
-        "antiparasitic": 15
-      },
-      "by_axis_b2_removed": {
-        "antibacterial": 666,
-        "antifungal": 161,
-        "antiviral": 53,
-        "antiparasitic": 15
-      }
-    },
-    "non_bound_negative_required": {
-      "type_a": 324,
-      "b2": 4,
-      "type_a_b2_removed": 320,
-      "sequences": 263,
-      "sequences_b2_removed": 259,
-      "negative_side_is_bound": 0,
-      "negative_side_is_bound_b2_removed": 0,
-      "by_axis": {
-        "antibacterial": 245,
-        "antifungal": 69,
-        "antiviral": 4,
-        "antiparasitic": 6
-      },
-      "by_axis_b2_removed": {
-        "antibacterial": 241,
-        "antifungal": 69,
-        "antiviral": 4,
-        "antiparasitic": 6
-      }
-    },
-    "no_stated_ceiling_required": {
-      "type_a": 9,
-      "b2": 0,
-      "type_a_b2_removed": 9,
-      "sequences": 8,
-      "sequences_b2_removed": 8,
-      "negative_side_is_bound": 0,
-      "negative_side_is_bound_b2_removed": 0,
-      "by_axis": {
-        "antibacterial": 8,
-        "antifungal": 1
-      },
-      "by_axis_b2_removed": {
-        "antibacterial": 8,
-        "antifungal": 1
-      }
-    }
-  },
-  "claim_scope": "inactivity within the tested concentration range",
+  "antibacterial_note_rows": 5217,
+  "claim_scope": "measured inactivity within the tested concentration range",
   "b2_source_of_organism_level_attachment": "typed_conflicts.assertions_dramp copies the record-level Activity state onto every Target_Organism organism; DRAMP publishes no per-organism active/inactive label"
 }
