@@ -18,12 +18,11 @@ label is supported by other organisms, is this pipeline's inference about what
 a record-level label covers. All (b2) cells are removed.
 
 NOTE ROWS. A DBAASP row can state inactivity with no concentration: NA plus a
-note such as "Not active up to 100 uM". Two consequences are measured here.
-(1) That note is a bound written as prose, so "non-bound negative" is reported
-with and without those rows. (2) ref-2 keeps these rows on every class except
-antibacterial, where the measure filter drops them because the row has no
-measure group. Each reading is also reported with the rows included on
-antibacterial.
+note such as "Not active up to 100 uM", a bound written as prose. ref-2 keeps
+these rows on every class except antibacterial, where the measure filter drops
+them because the row has no measure group. ref-3 includes them on every class
+(headline); the ref-2 filter is reported as the other end of the span. For
+each, the cells that rest on no stated ceiling of any kind are counted.
 
     .venv\\Scripts\\python.exe -m src.validate.type_a_sensitivity
 """
@@ -86,11 +85,30 @@ def dbaasp_note_rows() -> tuple[dict, set]:
 
 
 def with_rows(sources, extra) -> dict:
+    """sources with the note rows added on antibacterial. Idempotent: a row
+    already present (same evidence) is not added twice."""
     out = dict(sources)
-    merged = {seq: list(rows) for seq, rows in sources["dbaasp"].items()}
+    merged = defaultdict(list)
+    for seq, rows in sources["dbaasp"].items():
+        merged[seq] = list(rows)
     for seq, rows in extra.items():
-        merged.setdefault(seq, []).extend(rows)
+        have = {a.evidence for a in merged[seq] if a.activity == "antibacterial"}
+        merged[seq].extend(r for r in rows if r.evidence not in have)
     out["dbaasp"] = merged
+    return out
+
+
+def is_note_row(a) -> bool:
+    """An antibacterial NA-concentration negative: the rows ref-2 drops."""
+    return (a.db == "dbaasp" and a.activity == "antibacterial" and a.state == "negative"
+            and a.evidence.partition(": ")[2].startswith("? "))
+
+
+def without_note_rows(sources) -> dict:
+    """ref-2's behaviour: the antibacterial note rows filtered out."""
+    out = dict(sources)
+    out["dbaasp"] = defaultdict(list, {seq: [a for a in rows if not is_note_row(a)]
+                                       for seq, rows in sources["dbaasp"].items()})
     return out
 
 
@@ -168,34 +186,31 @@ def main() -> None:
 
     sources = {"dramp": tc.assertions_dramp(), "dbamp": tc.assertions_dbamp(),
                "dbaasp": tc.assertions_dbaasp()}
-    r1, removed = report(distinct_type_a(sources))
-    r2, _ = report(distinct_type_a(without_bound_negatives(sources)))
     extra, ceilings = dbaasp_note_rows()
-    r3, _ = report(distinct_type_a(without_ceilings(sources, ceilings)))
-    widened = with_rows(sources, extra)
-    r1w, _ = report(distinct_type_a(widened))
-    r2w, _ = report(distinct_type_a(without_bound_negatives(widened)))
-    r3w, _ = report(distinct_type_a(without_ceilings(widened, ceilings)))
+    included = with_rows(sources, extra)          # ref-3: the rows count on every class
+    filtered = without_note_rows(sources)         # ref-2: dropped on antibacterial only
+    head, removed = report(distinct_type_a(included))
+    head_nc, _ = report(distinct_type_a(without_ceilings(included, ceilings)))
+    ref2, _ = report(distinct_type_a(filtered))
+    ref2_nc, _ = report(distinct_type_a(without_ceilings(filtered, ceilings)))
 
     with open(OUT / "b2_removed_cells.csv", "w", encoding="utf-8", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(["axis", "organism", "negative_db", "dramp_ids"])
         for c, ids in sorted(removed, key=lambda x: (x[0].activity, x[0].matched_organism)):
             w.writerow([c.activity, c.matched_organism, c.negative_db, ";".join(ids)])
-    print("bounds as negative        :", r1)
-    print("non-bound negative needed :", r2)
-    print("no stated ceiling needed  :", r3)
-    print("with antibacterial notes  :", r1w, r2w, r3w)
+    print("note rows included (headline):", head)
+    print("  no stated ceiling of any kind:", head_nc)
+    print("ref-2 note filter (span)      :", ref2)
+    print("  no stated ceiling of any kind:", ref2_nc)
     with open(OUT / "type_a_sensitivity.json", "w", encoding="utf-8") as fh:
         json.dump(stamped({
-            "bounds_as_negative": r1,
-            "non_bound_negative_required": r2,
-            "no_stated_ceiling_required": r3,
-            "antibacterial_note_rows_dropped_by_ref2_filter": sum(len(v) for v in extra.values()),
-            "with_antibacterial_note_rows": {
-                "bounds_as_negative": r1w, "non_bound_negative_required": r2w,
-                "no_stated_ceiling_required": r3w},
-            "claim_scope": "inactivity within the tested concentration range",
+            "headline_note_rows_included": head,
+            "headline_no_stated_ceiling": head_nc,
+            "ref2_note_filter": ref2,
+            "ref2_note_filter_no_stated_ceiling": ref2_nc,
+            "antibacterial_note_rows": sum(len(v) for v in extra.values()),
+            "claim_scope": "measured inactivity within the tested concentration range",
             "b2_source_of_organism_level_attachment": (
                 "typed_conflicts.assertions_dramp copies the record-level Activity state "
                 "onto every Target_Organism organism; DRAMP publishes no per-organism "

@@ -118,14 +118,12 @@ FIGURES = [
      ["bounds_read", "by_kind", "A_same_organism"]),
     ("misspellings corrected: Type A (863)", "activity_term_misspellings.json",
      ["conflict_tables", "broad_corrected", "by_kind", "A_same_organism"]),
-    ("Type A: bounds as negative", "type_a_sensitivity.json",
-     ["bounds_as_negative", "type_a"]),
-    ("Type A: bounds as negative, b2 removed", "type_a_sensitivity.json",
-     ["bounds_as_negative", "type_a_b2_removed"]),
-    ("Type A: non-bound negative required", "type_a_sensitivity.json",
-     ["non_bound_negative_required", "type_a"]),
-    ("Type A: non-bound negative required, b2 removed", "type_a_sensitivity.json",
-     ["non_bound_negative_required", "type_a_b2_removed"]),
+    ("Type A headline: note rows included, b2 removed", "type_a_sensitivity.json",
+     ["headline_note_rows_included", "type_a_b2_removed"]),
+    ("Type A headline: no stated ceiling of any kind", "type_a_sensitivity.json",
+     ["headline_no_stated_ceiling", "type_a_b2_removed"]),
+    ("Type A span: ref-2 note filter, b2 removed", "type_a_sensitivity.json",
+     ["ref2_note_filter", "type_a_b2_removed"]),
     ("positive wins: false positive by all evidence", "silent_resolution.json",
      ["rule1_positive_wins", "all_classes", "all_measurements_negative"]),
     ("bounds as measurements: pure-bound DBAASP pairs", "silent_resolution.json",
@@ -184,6 +182,21 @@ def string_table() -> dict:
 def patch() -> None:
     axes.target_axis = organism_map.target_axis
     dramp_evidence._kingdom = organism_map.evidence_kingdom
+    # ref-3: DBAASP's NA-concentration "Not active" rows count on antibacterial
+    # as they already do on every other class (ref-2 dropped them there only).
+    if os.environ.get("AMP_NOTE_ROWS", "include") == "include":
+        tc = importlib.import_module("src.conflict.typed_conflicts")
+        tc.target_axis = organism_map.target_axis
+        if not getattr(tc.assertions_dbaasp, "with_note_rows", False):
+            base = tc.assertions_dbaasp
+
+            def with_notes():
+                from . import type_a_sensitivity as tas
+                extra, _ = tas.dbaasp_note_rows()
+                return tas.with_rows({"dbaasp": base()}, extra)["dbaasp"]
+
+            with_notes.with_note_rows = True
+            tc.assertions_dbaasp = with_notes
     for name in ("src.conflict.typed_conflicts", "src.conflict.dbamp_self_contradiction",
                  "src.validate.coverage_table"):
         importlib.import_module(name).target_axis = organism_map.target_axis

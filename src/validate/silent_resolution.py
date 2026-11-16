@@ -170,6 +170,11 @@ def asymmetry(rows, r1) -> dict:
             num += x * len(b2) / t
             den += y * len(a2) / t
     res["by_measurement_depth"] = strata
+    one_nb = sum(1 for r in nb if r["n"] == 1)
+    one_ab = sum(1 for r in ab if r["n"] == 1)
+    res["single_measurement_pairs"] = {
+        "non_bacterial": f"{one_nb}/{len(nb)}", "antibacterial": f"{one_ab}/{len(ab)}",
+        "ratio_of_shares": (one_nb / len(nb)) / (one_ab / len(ab)) if one_ab else None}
     res["mantel_haenszel_risk_ratio_by_depth"] = num / den if den else None
     return res
 
@@ -211,8 +216,37 @@ def contradiction_folds(groups):
     return widest, closest
 
 
+def attribution(detail) -> dict:
+    """Where each species-level bound-vs-value contradiction comes from: one
+    article or several, one strain string or several, one DBAASP record or
+    several. A pair counts under a heading if ANY of its contradicting
+    (bound, value) row pairs qualifies; "only_*" means none does."""
+    c = Counter()
+    for rows in detail.values():
+        xs = [r for r in rows if r[0] == "bound_gt"]
+        vs = [r for r in rows if r[0] in ("value", "range", "bound_lt")]
+        if not xs or not vs or max(x[1][0] for x in xs) < min(min(v[1]) for v in vs):
+            continue
+        con = [(b, v) for b in xs for v in vs if b[1][0] >= min(v[1])]
+        c["contradictory_pairs"] += 1
+        same_art = [(b, v) for b, v in con if b[2] == v[2]]
+        c["a_contradiction_within_one_article"] += bool(same_art)
+        c["every_contradiction_within_one_article"] += len(same_art) == len(con)
+        same_str = [(b, v) for b, v in con if b[3] == v[3]]
+        named = [(b, v) for b, v in same_str if len(b[3].split()) > 2]
+        c["a_contradiction_on_one_strain_string"] += bool(same_str)
+        c["a_contradiction_on_one_named_strain"] += bool(named)
+        c["only_across_different_strain_strings"] += not same_str
+        c["a_contradiction_within_one_article_and_one_named_strain"] += any(
+            b[2] == v[2] and len(b[3].split()) > 2 for b, v in same_str)
+        c["a_contradiction_within_one_record"] += any(b[4] == v[4] for b, v in con)
+        c["only_across_different_records"] += not any(b[4] == v[4] for b, v in con)
+    return dict(c)
+
+
 def rule2(distinct) -> dict:
     pairs = defaultdict(list)
+    detail = defaultdict(list)
     by_strain = defaultdict(list)
     by_paper = defaultdict(list)
     with open(RAW / "dbaasp" / "peptides_detail.jsonl", encoding="utf-8") as fh:
@@ -225,6 +259,24 @@ def rule2(distinct) -> dict:
             except json.JSONDecodeError:
                 continue
             seq = str(rec.get("sequence") or "").strip()
+            acc = rec.get("dbaaspId") or rec.get("id")
+            arts = rec.get("articles") or []
+
+            def article(ref):
+                """The cited article itself (PMID, else title), not the row's
+                per-record reference index."""
+                try:
+                    i = int(str(ref).strip()) - 1
+                except (TypeError, ValueError):
+                    return ("no_reference", acc)
+                if not 0 <= i < len(arts):
+                    return ("bad_reference", acc, ref)
+                pm = (arts[i].get("pubmed") or {}).get("pubmedId")
+                if pm:
+                    return ("pmid", str(pm))
+                title = (arts[i].get("title") or "").strip().lower()[:80]
+                return ("title", title) if title else ("index", acc, i)
+
             for a in rec.get("targetActivities") or []:
                 if (a.get("activityMeasureGroup") or {}).get("name") != "MIC":
                     continue
@@ -239,6 +291,8 @@ def rule2(distinct) -> dict:
                     unit = (a.get("unit") or {}).get("name")
                     pairs[(seq, o.canonical, unit)].append((kind, vals))
                     by_strain[(seq, sp, unit)].append((kind, vals))
+                    detail[(seq, o.canonical, unit)].append(
+                        (kind, vals, article(a.get("reference")), sp.strip(), acc))
                     by_paper[(seq, o.canonical, unit, a.get("reference"))].append((kind, vals))
     c = Counter()
     for rows in pairs.values():
@@ -258,6 +312,7 @@ def rule2(distinct) -> dict:
     type_a = [x for x in distinct if x.kind == "A_same_organism"]
     neg_bound = sum(1 for x in type_a if x.negative_measurement and x.negative_measurement[1])
     return {"dbaasp_mic_species_pairs": len(pairs), "by_class": dict(c),
+            "contradiction_attribution": attribution(detail),
             "contradictory_fold_bound_over_value": fold_summary(widest),
             "fold_sensitivity": {
                 "closest_contradicting_pair": fold_summary(closest),
@@ -295,8 +350,10 @@ def main() -> None:
     no_notes["dbaasp"] = {seq: [a for a in rows if not (
         a.activity in CLASSES and a.state == "negative" and not a.measurement
         and ": ? " in a.evidence)] for seq, rows in sources["dbaasp"].items()}
+    from .type_a_sensitivity import without_note_rows
     asym["sensitivity_note_rows_removed_on_all_classes"] = rerun(no_notes)
-    asym["sensitivity_note_rows_added_on_antibacterial"] = rerun(with_rows(sources, extra))
+    asym["sensitivity_note_rows_included_on_antibacterial"] = rerun(with_rows(sources, extra))
+    asym["sensitivity_ref2_note_filter"] = rerun(without_note_rows(sources))
     print("RULE 1 - positive wins (ESCAPE-style union), sequence x class:")
     for k, v in r1["conflicted_pairs"].items():
         print(f"  {k:<14} {v}")
