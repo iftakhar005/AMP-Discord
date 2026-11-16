@@ -50,6 +50,7 @@ PRODUCERS = [
     ("src.validate.activity_term_misspellings", "activity_term_misspellings.json"),
     ("src.validate.silent_resolution", "silent_resolution.json"),
     ("src.validate.type_a_sensitivity", "type_a_sensitivity.json"),
+    ("src.validate.same_paper_partition", "same_paper_partition.json"),
 ]
 
 # Re-run with oomycetes counted as antifungal: the stated sensitivity.

@@ -145,7 +145,8 @@ def without_bound_negatives(sources) -> dict:
             for db, per in sources.items()}
 
 
-def main() -> None:
+def b2_checker():
+    """A function cell -> DRAMP IDs if the cell is (b2), else None."""
     claims = defaultdict(list)
     for rec in load_primary():
         for axis, st in dramp_activity_states(rec["activity_raw"]).items():
@@ -166,6 +167,12 @@ def main() -> None:
                 m.kind == "value" for m in on_axis):
             return [r["id"] for r in recs]
         return None
+
+    return b2_ids
+
+
+def main() -> None:
+    b2_ids = b2_checker()
 
     def report(cells) -> tuple[dict, list]:
         removed = [(c, b2_ids(c)) for c in cells]

@@ -216,6 +216,40 @@ def contradiction_folds(groups):
     return widest, closest
 
 
+CONDITION_FIELDS = ("medium", "ph", "ionicStrength", "saltType")
+
+
+def conditions(a) -> tuple:
+    """(medium, pH, ionic strength, salt type, inoculum) as recorded, "" if blank."""
+    def f(k):
+        v = a.get(k)
+        v = v.get("name") if isinstance(v, dict) else v
+        return str(v).strip() if v not in (None, "", ".") else ""
+    return tuple(f(k) for k in CONDITION_FIELDS) + (f("cfu"),)
+
+
+def condition_partition(row_pairs) -> str:
+    """For contradicting (bound, value) rows on one named strain: does any pair
+    differ in a condition field recorded on both rows, else in a field recorded
+    on one row only, else are the recorded conditions identical?"""
+    both, one, inoc = False, False, False
+    for b, v in row_pairs:
+        cb, cv = b[5], v[5]
+        for i in range(len(CONDITION_FIELDS)):
+            if cb[i] and cv[i] and cb[i] != cv[i]:
+                both = True
+            elif bool(cb[i]) != bool(cv[i]):
+                one = True
+        if cb[4] and cv[4] and cb[4] != cv[4]:
+            inoc = True
+    if both:
+        return "differ_in_a_field_recorded_on_both"
+    if one:
+        return "differ_only_in_a_field_recorded_on_one"
+    return ("same_recorded_conditions_inoculum_differs" if inoc
+            else "same_recorded_conditions_and_inoculum")
+
+
 def attribution(detail) -> dict:
     """Where each species-level bound-vs-value contradiction comes from: one
     article or several, one strain string or several, one DBAASP record or
@@ -239,6 +273,15 @@ def attribution(detail) -> dict:
         c["only_across_different_strain_strings"] += not same_str
         c["a_contradiction_within_one_article_and_one_named_strain"] += any(
             b[2] == v[2] and len(b[3].split()) > 2 for b, v in same_str)
+        if named:
+            c[f"named_strain|{condition_partition(named)}"] += 1
+            for b, v in named:
+                for i, k in enumerate(CONDITION_FIELDS):
+                    if b[5][i] and v[5][i] and b[5][i] != v[5][i]:
+                        c[f"named_strain_field_differs_on_some_row_pair|{k}"] += 1
+            in_art = [(b, v) for b, v in named if b[2] == v[2]]
+            if in_art:
+                c[f"named_strain_within_one_article|{condition_partition(in_art)}"] += 1
         c["a_contradiction_within_one_record"] += any(b[4] == v[4] for b, v in con)
         c["only_across_different_records"] += not any(b[4] == v[4] for b, v in con)
     return dict(c)
@@ -292,7 +335,8 @@ def rule2(distinct) -> dict:
                     pairs[(seq, o.canonical, unit)].append((kind, vals))
                     by_strain[(seq, sp, unit)].append((kind, vals))
                     detail[(seq, o.canonical, unit)].append(
-                        (kind, vals, article(a.get("reference")), sp.strip(), acc))
+                        (kind, vals, article(a.get("reference")), sp.strip(), acc,
+                         conditions(a)))
                     by_paper[(seq, o.canonical, unit, a.get("reference"))].append((kind, vals))
     c = Counter()
     for rows in pairs.values():
