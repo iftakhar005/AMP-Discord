@@ -57,6 +57,7 @@ PRODUCERS = [
     ("src.validate.benchmark_rules", "benchmark_rules.json"),
     ("src.validate.condition_coverage", "condition_coverage.json"),
     ("src.validate.ecoff_audit", "ecoff_audit.json"),
+    ("src.validate.type_a_kinds", "type_a_kinds.json"),
 ]
 
 # ref-2 columns, written to outputs/tables/ with the candidate map and note rows OFF.
@@ -262,11 +263,20 @@ def run_step(label: str, code: str, target_dir: Path, main_file: str, commit: st
     staging = target_dir / ".staging" / label.replace(":", "_").replace("/", "_")
     shutil.rmtree(staging, ignore_errors=True)
     staging.mkdir(parents=True)
+    # Some producers read what earlier producers wrote (typed_conflicts.json),
+    # so staging starts as a copy of the current outputs; only files the step
+    # creates or changes are moved back.
+    seeded = {}
+    for f in target_dir.iterdir():
+        if f.is_file() and not f.name.startswith(("regenerate", ".")):
+            shutil.copy2(f, staging / f.name)
+            seeded[f.name] = (staging / f.name).stat().st_mtime_ns
     log(f"start {label}")
     subprocess.run([sys.executable, "-c", code.format(staging=str(staging))], check=True,
                    stdout=subprocess.DEVNULL, env=env)
     for f in staging.iterdir():
-        os.replace(f, target_dir / f.name)
+        if f.is_file() and seeded.get(f.name) != f.stat().st_mtime_ns:
+            os.replace(f, target_dir / f.name)
     shutil.rmtree(staging, ignore_errors=True)
     if not stamp_clean(target_dir / main_file, commit):
         raise RuntimeError(f"{label}: output not stamp-clean after run")
