@@ -1,0 +1,110 @@
+{
+  "provenance": {
+    "generated_at": "2026-11-17T17:59:44+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "b708459227f37e10b57038477c6b2113c60f8d99",
+    "git_describe": "config/ref-2-68-gb708459",
+    "git_branch": "main",
+    "git_dirty": false
+  },
+  "encoding_equivalent_unjoined": {
+    "labels": 1257,
+    "values_only": 844,
+    "has_bound": 27,
+    "test|labels": 1036,
+    "test|has_bound": 18,
+    "test|values_only": 689,
+    "pure_bound": 363,
+    "test|pure_bound": 310,
+    "no_mic_row": 23,
+    "test|no_mic_row": 19
+  },
+  "encoding_equivalent_pure_bound_share": 0.28878281622911695,
+  "encoding_equivalent_test_pure_bound_share": 0.29922779922779924,
+  "unjoined_labels": 1313,
+  "joined_labels": 61416,
+  "how_sequences_differ": {
+    "same_length_residues_differ": 1261,
+    "length_differs": 52,
+    "case_only": 0
+  },
+  "features": {
+    "nonstd": {
+      "unjoined": "1273/1313",
+      "joined": "824/61416",
+      "p_unjoined": 0.9695354150799695,
+      "p_joined": 0.013416699231470626,
+      "z": 190.70802397301708,
+      "p_two_sided": 0.0
+    },
+    "lower": {
+      "unjoined": "840/1313",
+      "joined": "5301/61416",
+      "p_unjoined": 0.6397562833206397,
+      "p_joined": 0.08631301289566237,
+      "z": 66.77266329822348,
+      "p_two_sided": 0.0
+    },
+    "term": {
+      "unjoined": "389/1313",
+      "joined": "30833/61416",
+      "p_unjoined": 0.2962680883472963,
+      "p_joined": 0.5020353002474925,
+      "z": -14.755352728452158,
+      "p_two_sided": 2.8420162754895847e-49
+    },
+    "bonds": {
+      "unjoined": "774/1313",
+      "joined": "10032/61416",
+      "p_unjoined": 0.5894897182025894,
+      "p_joined": 0.1633450566627589,
+      "z": 40.462432793121295,
+      "p_two_sided": 0.0
+    },
+    "test": {
+      "unjoined": "1082/1313",
+      "joined": "35361/61416",
+      "p_unjoined": 0.824067022086824,
+      "p_joined": 0.5757620164126612,
+      "z": 18.043611656066354,
+      "p_two_sided": 8.85621665271309e-73
+    }
+  },
+  "length": {
+    "unjoined": {
+      "median": 11,
+      "q1_q3": [
+        9.0,
+        14.0
+      ]
+    },
+    "joined": {
+      "median": 17.0,
+      "q1_q3": [
+        12.0,
+        24.0
+      ]
+    }
+  },
+  "median_qmap_label_uM": {
+    "unjoined": 20.3,
+    "joined": 14.8
+  },
+  "headline_share_bounds": {
+    "complete_set": {
+      "if_no_unjoined_label_is_bound_only": 0.21565782971193548,
+      "if_every_unjoined_label_is_bound_only": 0.23658913740056434,
+      "as_reported_over_joined": 0.22026833398462942
+    },
+    "test_splits": {
+      "if_no_unjoined_label_is_bound_only": 0.23063414098729523,
+      "if_every_unjoined_label_is_bound_only": 0.26032434212331584,
+      "as_reported_over_joined": 0.2376912417635248
+    }
+  }
+}

@@ -83,3 +83,9 @@ Every DOI in §29 was re-resolved through doi.org. All 15 redirect to the publis
 
 Six files from `huggingface.co/datasets/anthol42/qmap_benchmark_2025` (the dataset QMAP's data-availability statement names), 34.3 MB, hashes in `data/raw/qmap/manifest.json`. No licence is stated; the files are used for audit only and are not redistributed (`data/raw` is git-ignored).
 
+## DBAASP redistribution decided (2026-11-17)
+
+The redistribution question had been open since Phase 1 (config `decisions.licensing`: "unclear — assume no redistribution"). DBAASP's Terms and Conditions permit redistribution "without restriction", provided DBAASP is acknowledged as the source (page retrieved 2026-11-17; text saved with SHA-256 d053bf9142db46b7329668d404fe4f43f3504866557c475da71b9c3e8cf7a7ce).
+
+**Decision.** The raw DBAASP snapshot is published with the required acknowledgement and citation (methods §35). DRAMP and dbAMP terms are checked separately before release.
+

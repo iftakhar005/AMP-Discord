@@ -49,6 +49,23 @@ The released label *is* the bound. DBAASP peptide 14 against *S. mutans* reads `
 
 The snapshot objection is therefore answered, not merely acknowledged: **at least 99.3% of these labels are bounds released as potencies, whatever the difference between v3 and V4.**
 
+**What the drift test cannot see, and its bound.** The 0.71% applies inside the join only. A label outside the join can appear in neither number. Because the audit starts from QMAP's released label set, nothing is invisible: every released label is either joined or counted as not joined. No QMAP peptide is missing from V4 entirely (0). The residual is **1,821 labels (2.9%)**: 1,313 whose sequence differs in V4, and 508 joined labels whose species has no MIC row in V4. That 2.9% is the bound on what the join cannot speak to, and it is measured rather than assumed:
+- *Bracketed.* If every one of the 1,313 unjoined labels were bound-only, or none were, the complete-set share would lie between 21.6% and 23.7%, and the test-split share between 23.1% and 26.0%.
+- *Measured.* 1,257 of the 1,313 differ from our sequence only where QMAP writes ornithine (O) or diaminobutyric acid (B) and DBAASP writes X. They are the same peptide, encoded differently, so they can be joined safely by DBAASP id. **Among them, 363 of 1,257 (28.9%) are bound-only, 310 of 1,036 (29.9%) in the test splits**: higher than in the joined set. Including them gives 13,891 of 62,673 (22.2%) overall and **8,715 of 36,397 (23.9%)** in the test splits. Only 56 labels stay unjoinable (52 because the sequence length changed).
+
+**Are the unjoined labels a neutral exclusion?** No. They differ systematically from the joined labels (`qmap_unjoined.py`):
+
+| Feature | Unjoined (1,313) | Joined (61,416) |
+|---|---|---|
+| contain a non-standard residue | 1,273 (97.0%) | 824 (1.3%) |
+| contain lowercase residues | 840 (64.0%) | — |
+| carry intrachain bonds | 774 (58.9%) | 10,032 (16.3%) |
+| carry a terminal modification | 389 (29.6%) | 30,833 (50.2%) |
+| sit in a test split | 1,082 (82.4%) | 35,361 (57.6%) |
+| median length | 11 | 17 |
+
+They are short, non-canonical, often cyclic peptides, concentrated in the test splits. The selection runs *against* the finding: their bound-only share is higher. So excluding them makes **22.0% and 23.8% conservative lower bounds**, not inflated figures.
+
 No model is trained; the released-artefact route made the ablation unnecessary. What the other documented rules do to these records is in §30.
 
 **Divergence: two released benchmarks treat the same data class in opposite ways.** QMAP and GRAMPA both draw on DBAASP. GRAMPA's MIC data spans APD, DBAASP, DRAMP, YADAMP and DADP, as AMPBench-MT describes its "Witten-derived exports". Faced with the same class of record, a `>X` bound with no value beside it, they do opposite things, each consistent with its own documented rule:
@@ -1316,5 +1333,25 @@ None of these bears on the reason for the review's rejection:
 
 The floor sheet stays, because the floor moves counts inside (a) (§31). The n-run adjudication path built for the hard-case scorer now serves the floor scorer.
 
-**What replaces them: a human audit on a non-circular frame** (`organism_measurement_audit.py`). It has 120 rows, stratified 30 each across (a)-antibacterial, (b), (c)-DRAMP and (c)-dbAMP, with parser verdicts and strata withheld. A single human auditor answers two questions per row. Does *this record* contain a measurement for this organism (value / bound only / none)? And, where a PMID exists, does the *cited article* report one? This bounds the lead's input and the 393 together, and separates "not in the database" from "not in the literature". The existing human audit (0.886 on hemolytic and cytotoxic) bounds axes that contribute no Type A cell, so until this sheet returns, nothing load-bearing in this study has a human bound.
+**What replaces them: a human audit on a non-circular frame** (`organism_measurement_audit.py`). It has 120 rows, stratified 30 each across (a)-antibacterial, (b), (c)-DRAMP and (c)-dbAMP, with parser verdicts and strata withheld. A single human auditor answers two questions per row. Does *this record* contain a measurement for this organism (value / bound only / none)? And, where a PMID exists, does the *cited article* report one? This bounds the lead's input and the 393 together, and separates "not in the database" from "not in the literature".
+
+**Prepared for one sitting** (`organism_audit_passages.py`). The record-level question is left unaided: the sheet already carries the record's text. For the article-level question, the obtainable evidence is pre-fetched and placed inline: the open-access full-text passage naming the organism, else the abstract, plus the DBAASP records that cite the same PMID and name the organism. The auditor judges a passage instead of searching for one. Parser verdicts and strata stay withheld on both questions.
+
+Coverage: 84 of 120 rows carry a passage (open-access full text on 12; abstract on 72, of which 69 also have DBAASP records citing the same PMID). By stratum: (b) 30 / 30, (c)-DRAMP 30 / 30, (a)-antibacterial 24 / 30, (c)-dbAMP 0 / 30.
+
+**All 36 rows marked "unavailable" lack a PMID**: 35 dbAMP rows (dbAMP's bulk file carries none) and 1 DRAMP row. No row with a PMID came up empty. This is a stated coverage limit, alongside the 57 curation-depth cells.
+
+Because the passages are copyrighted text, the passage-bearing sheet is kept out of the repository (`data/raw/audit/`, git-ignored); `logs/organism_measurement_audit_passages_manifest.json` records what was found for each row. The existing human audit (0.886 on hemolytic and cytotoxic) bounds axes that contribute no Type A cell, so until this sheet returns, nothing load-bearing in this study has a human bound.
+
+---
+
+## 35. Redistribution: what the release can contain (decided 2026-11-17)
+
+**Why this is a submission blocker.** Our snapshots cannot be re-pulled identically: DBAASP is live, and DRAMP updates every two to three months (§18). Reproducibility therefore depends entirely on what can be published.
+
+**DBAASP: raw records may be published, with attribution.** DBAASP's Terms and Conditions (Data Access Policy) say its data "may be accessed, downloaded, copied, used, adapted, and redistributed without restriction". The condition is that users acknowledge DBAASP as the source in any public material, including datasets. The page was retrieved on 2026-11-17 (rendered `https://dbaasp.org/terms-and-conditions`; text saved as `data/raw/dbaasp/terms_2026-11-17.txt`, SHA-256 d053bf9142db46b7…). The V4 paper's data-availability statement adds that data is available "without registration", with bulk download in FASTA, CSV and JSON.
+
+**Decision.** The release includes the raw DBAASP snapshot as pulled (`peptides_detail.jsonl`, `peptides_list.jsonl`, 2026-08-27, hashes in `data/raw/dbaasp/manifest.json`). It carries DBAASP's suggested acknowledgement and the DBAASP v3 citation that the terms request, and the V4 paper is cited as well. Regeneration code and the accession manifest ship alongside. This replaces the Phase 1 working assumption of no redistribution, which was recorded in `config.yaml` as "unclear"; the config text is updated at ref-3.
+
+**Not decided here.** DRAMP's and dbAMP's terms are separate questions with the same reproducibility stake, and they are checked before the release is assembled. Until then, the release plan for those two is regeneration code plus accession manifest.
 

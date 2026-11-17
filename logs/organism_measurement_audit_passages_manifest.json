@@ -1,0 +1,1835 @@
+{
+  "provenance": {
+    "generated_at": "2026-11-17T18:10:04+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "8426c3cce0cb54866f6b5aa7290f6f14fa2189eb",
+    "git_describe": "config/ref-2-69-g8426c3c",
+    "git_branch": "main",
+    "git_dirty": false
+  },
+  "sheet_with_passages": "organism_measurement_audit_sheet_with_passages.csv",
+  "location": "data/raw/audit/ (git-ignored: copyrighted text)",
+  "coverage": {
+    "abstract;dbaasp_same_pmid": 69,
+    "oa_fulltext": 10,
+    "unavailable": 36,
+    "abstract;oa_fulltext": 1,
+    "abstract;dbaasp_same_pmid;oa_fulltext": 1,
+    "abstract": 3
+  },
+  "rows": {
+    "H001": {
+      "pmids": [
+        "15616305",
+        "15620707",
+        "17088326",
+        "34206990"
+      ],
+      "sources": [
+        {
+          "pmid": "15616305",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "15620707",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "17088326",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "17088326",
+          "kind": "dbaasp_same_pmid",
+          "rows": 5
+        },
+        {
+          "pmid": "34206990",
+          "kind": "abstract",
+          "organism_named": false
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H002": {
+      "pmids": [
+        "28002968"
+      ],
+      "sources": [
+        {
+          "pmid": "28002968",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "28002968",
+          "kind": "dbaasp_same_pmid",
+          "rows": 8
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H003": {
+      "pmids": [
+        "31242693"
+      ],
+      "sources": [
+        {
+          "pmid": "31242693",
+          "kind": "oa_fulltext",
+          "pmcid": "PMC6627226",
+          "snippets": 3
+        }
+      ],
+      "article_source": "oa_fulltext"
+    },
+    "H004": {
+      "pmids": [],
+      "sources": [],
+      "article_source": "unavailable"
+    },
+    "H005": {
+      "pmids": [
+        "22029824"
+      ],
+      "sources": [
+        {
+          "pmid": "22029824",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "22029824",
+          "kind": "dbaasp_same_pmid",
+          "rows": 103
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H006": {
+      "pmids": [],
+      "sources": [],
+      "article_source": "unavailable"
+    },
+    "H007": {
+      "pmids": [
+        "12950255"
+      ],
+      "sources": [
+        {
+          "pmid": "12950255",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "12950255",
+          "kind": "dbaasp_same_pmid",
+          "rows": 2
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H008": {
+      "pmids": [
+        "27917162"
+      ],
+      "sources": [
+        {
+          "pmid": "27917162",
+          "kind": "oa_fulltext",
+          "pmcid": "PMC5114273",
+          "snippets": 3
+        }
+      ],
+      "article_source": "oa_fulltext"
+    },
+    "H009": {
+      "pmids": [
+        "28443279"
+      ],
+      "sources": [
+        {
+          "pmid": "28443279",
+          "kind": "oa_fulltext",
+          "pmcid": "PMC5387044",
+          "snippets": 4
+        }
+      ],
+      "article_source": "oa_fulltext"
+    },
+    "H010": {
+      "pmids": [
+        "15556063"
+      ],
+      "sources": [
+        {
+          "pmid": "15556063",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "15556063",
+          "kind": "dbaasp_same_pmid",
+          "rows": 4
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H011": {
+      "pmids": [
+        "14636071"
+      ],
+      "sources": [
+        {
+          "pmid": "14636071",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "14636071",
+          "kind": "dbaasp_same_pmid",
+          "rows": 6
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H012": {
+      "pmids": [],
+      "sources": [],
+      "article_source": "unavailable"
+    },
+    "H013": {
+      "pmids": [
+        "28002968"
+      ],
+      "sources": [
+        {
+          "pmid": "28002968",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "28002968",
+          "kind": "dbaasp_same_pmid",
+          "rows": 8
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H014": {
+      "pmids": [],
+      "sources": [],
+      "article_source": "unavailable"
+    },
+    "H015": {
+      "pmids": [
+        "23894079"
+      ],
+      "sources": [
+        {
+          "pmid": "23894079",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "23894079",
+          "kind": "dbaasp_same_pmid",
+          "rows": 39
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H016": {
+      "pmids": [],
+      "sources": [],
+      "article_source": "unavailable"
+    },
+    "H017": {
+      "pmids": [],
+      "sources": [],
+      "article_source": "unavailable"
+    },
+    "H018": {
+      "pmids": [],
+      "sources": [],
+      "article_source": "unavailable"
+    },
+    "H019": {
+      "pmids": [
+        "28630199"
+      ],
+      "sources": [
+        {
+          "pmid": "28630199",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "28630199",
+          "kind": "dbaasp_same_pmid",
+          "rows": 3
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H020": {
+      "pmids": [
+        "23894079"
+      ],
+      "sources": [
+        {
+          "pmid": "23894079",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "23894079",
+          "kind": "dbaasp_same_pmid",
+          "rows": 39
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H021": {
+      "pmids": [
+        "28178190"
+      ],
+      "sources": [
+        {
+          "pmid": "28178190",
+          "kind": "oa_fulltext",
+          "pmcid": "PMC5343874",
+          "snippets": 2
+        }
+      ],
+      "article_source": "oa_fulltext"
+    },
+    "H022": {
+      "pmids": [
+        "27912176"
+      ],
+      "sources": [
+        {
+          "pmid": "27912176",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "27912176",
+          "kind": "dbaasp_same_pmid",
+          "rows": 16
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H023": {
+      "pmids": [
+        "23894079"
+      ],
+      "sources": [
+        {
+          "pmid": "23894079",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "23894079",
+          "kind": "dbaasp_same_pmid",
+          "rows": 39
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H024": {
+      "pmids": [
+        "15003829"
+      ],
+      "sources": [
+        {
+          "pmid": "15003829",
+          "kind": "abstract",
+          "organism_named": true
+        },
+        {
+          "pmid": "15003829",
+          "kind": "dbaasp_same_pmid",
+          "rows": 9
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H025": {
+      "pmids": [],
+      "sources": [],
+      "article_source": "unavailable"
+    },
+    "H026": {
+      "pmids": [],
+      "sources": [],
+      "article_source": "unavailable"
+    },
+    "H027": {
+      "pmids": [],
+      "sources": [],
+      "article_source": "unavailable"
+    },
+    "H028": {
+      "pmids": [],
+      "sources": [],
+      "article_source": "unavailable"
+    },
+    "H029": {
+      "pmids": [],
+      "sources": [],
+      "article_source": "unavailable"
+    },
+    "H030": {
+      "pmids": [
+        "25818457"
+      ],
+      "sources": [
+        {
+          "pmid": "25818457",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "25818457",
+          "kind": "dbaasp_same_pmid",
+          "rows": 27
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H031": {
+      "pmids": [],
+      "sources": [],
+      "article_source": "unavailable"
+    },
+    "H032": {
+      "pmids": [],
+      "sources": [],
+      "article_source": "unavailable"
+    },
+    "H033": {
+      "pmids": [
+        "18620012",
+        "18795096"
+      ],
+      "sources": [
+        {
+          "pmid": "18620012",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "18795096",
+          "kind": "oa_fulltext",
+          "pmcid": "PMC2528936",
+          "snippets": 1
+        }
+      ],
+      "article_source": "abstract;oa_fulltext"
+    },
+    "H034": {
+      "pmids": [
+        "7635204",
+        "8471044"
+      ],
+      "sources": [
+        {
+          "pmid": "7635204",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "8471044",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "8471044",
+          "kind": "dbaasp_same_pmid",
+          "rows": 3
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H035": {
+      "pmids": [],
+      "sources": [],
+      "article_source": "unavailable"
+    },
+    "H036": {
+      "pmids": [
+        "20451254"
+      ],
+      "sources": [
+        {
+          "pmid": "20451254",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "20451254",
+          "kind": "dbaasp_same_pmid",
+          "rows": 1
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H037": {
+      "pmids": [
+        "17688900"
+      ],
+      "sources": [
+        {
+          "pmid": "17688900",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "17688900",
+          "kind": "dbaasp_same_pmid",
+          "rows": 7
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H038": {
+      "pmids": [
+        "31199117"
+      ],
+      "sources": [
+        {
+          "pmid": "31199117",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "31199117",
+          "kind": "dbaasp_same_pmid",
+          "rows": 98
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H039": {
+      "pmids": [
+        "11738090"
+      ],
+      "sources": [
+        {
+          "pmid": "11738090",
+          "kind": "abstract",
+          "organism_named": true
+        },
+        {
+          "pmid": "11738090",
+          "kind": "dbaasp_same_pmid",
+          "rows": 7
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H040": {
+      "pmids": [
+        "14744858"
+      ],
+      "sources": [
+        {
+          "pmid": "14744858",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "14744858",
+          "kind": "dbaasp_same_pmid",
+          "rows": 2
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H041": {
+      "pmids": [
+        "14642822",
+        "18041836",
+        "24102563",
+        "26369301",
+        "26986223",
+        "3410055",
+        "9442044"
+      ],
+      "sources": [
+        {
+          "pmid": "14642822",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "14642822",
+          "kind": "dbaasp_same_pmid",
+          "rows": 2
+        },
+        {
+          "pmid": "18041836",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "18041836",
+          "kind": "dbaasp_same_pmid",
+          "rows": 11
+        },
+        {
+          "pmid": "24102563",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "24102563",
+          "kind": "dbaasp_same_pmid",
+          "rows": 3
+        },
+        {
+          "pmid": "26369301",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "26369301",
+          "kind": "dbaasp_same_pmid",
+          "rows": 5
+        },
+        {
+          "pmid": "26986223",
+          "kind": "oa_fulltext",
+          "pmcid": "PMC4795541",
+          "snippets": 4
+        },
+        {
+          "pmid": "3410055",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "3410055",
+          "kind": "dbaasp_same_pmid",
+          "rows": 20
+        },
+        {
+          "pmid": "9442044",
+          "kind": "abstract",
+          "organism_named": true
+        },
+        {
+          "pmid": "9442044",
+          "kind": "dbaasp_same_pmid",
+          "rows": 6
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid;oa_fulltext"
+    },
+    "H042": {
+      "pmids": [
+        "17688900"
+      ],
+      "sources": [
+        {
+          "pmid": "17688900",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "17688900",
+          "kind": "dbaasp_same_pmid",
+          "rows": 7
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H043": {
+      "pmids": [
+        "28178190"
+      ],
+      "sources": [
+        {
+          "pmid": "28178190",
+          "kind": "oa_fulltext",
+          "pmcid": "PMC5343874",
+          "snippets": 2
+        }
+      ],
+      "article_source": "oa_fulltext"
+    },
+    "H044": {
+      "pmids": [
+        "16735513"
+      ],
+      "sources": [
+        {
+          "pmid": "16735513",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "16735513",
+          "kind": "dbaasp_same_pmid",
+          "rows": 10
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H045": {
+      "pmids": [
+        "7726486"
+      ],
+      "sources": [
+        {
+          "pmid": "7726486",
+          "kind": "abstract",
+          "organism_named": false
+        }
+      ],
+      "article_source": "abstract"
+    },
+    "H046": {
+      "pmids": [],
+      "sources": [],
+      "article_source": "unavailable"
+    },
+    "H047": {
+      "pmids": [
+        "17272268"
+      ],
+      "sources": [
+        {
+          "pmid": "17272268",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "17272268",
+          "kind": "dbaasp_same_pmid",
+          "rows": 30
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H048": {
+      "pmids": [
+        "11835991"
+      ],
+      "sources": [
+        {
+          "pmid": "11835991",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "11835991",
+          "kind": "dbaasp_same_pmid",
+          "rows": 9
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H049": {
+      "pmids": [
+        "10561573",
+        "11028917",
+        "9353298"
+      ],
+      "sources": [
+        {
+          "pmid": "10561573",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "10561573",
+          "kind": "dbaasp_same_pmid",
+          "rows": 2
+        },
+        {
+          "pmid": "11028917",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "9353298",
+          "kind": "abstract",
+          "organism_named": false
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H050": {
+      "pmids": [
+        "10223951"
+      ],
+      "sources": [
+        {
+          "pmid": "10223951",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "10223951",
+          "kind": "dbaasp_same_pmid",
+          "rows": 15
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H051": {
+      "pmids": [
+        "11689009"
+      ],
+      "sources": [
+        {
+          "pmid": "11689009",
+          "kind": "abstract",
+          "organism_named": true
+        },
+        {
+          "pmid": "11689009",
+          "kind": "dbaasp_same_pmid",
+          "rows": 1
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H052": {
+      "pmids": [
+        "22029824"
+      ],
+      "sources": [
+        {
+          "pmid": "22029824",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "22029824",
+          "kind": "dbaasp_same_pmid",
+          "rows": 103
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H053": {
+      "pmids": [],
+      "sources": [],
+      "article_source": "unavailable"
+    },
+    "H054": {
+      "pmids": [
+        "23894079"
+      ],
+      "sources": [
+        {
+          "pmid": "23894079",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "23894079",
+          "kind": "dbaasp_same_pmid",
+          "rows": 39
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H055": {
+      "pmids": [
+        "11738090"
+      ],
+      "sources": [
+        {
+          "pmid": "11738090",
+          "kind": "abstract",
+          "organism_named": true
+        },
+        {
+          "pmid": "11738090",
+          "kind": "dbaasp_same_pmid",
+          "rows": 7
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H056": {
+      "pmids": [],
+      "sources": [],
+      "article_source": "unavailable"
+    },
+    "H057": {
+      "pmids": [
+        "28960954"
+      ],
+      "sources": [
+        {
+          "pmid": "28960954",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "28960954",
+          "kind": "dbaasp_same_pmid",
+          "rows": 33
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H058": {
+      "pmids": [
+        "11689009"
+      ],
+      "sources": [
+        {
+          "pmid": "11689009",
+          "kind": "abstract",
+          "organism_named": true
+        },
+        {
+          "pmid": "11689009",
+          "kind": "dbaasp_same_pmid",
+          "rows": 1
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H059": {
+      "pmids": [
+        "11053427",
+        "16170803"
+      ],
+      "sources": [
+        {
+          "pmid": "11053427",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "11053427",
+          "kind": "dbaasp_same_pmid",
+          "rows": 6
+        },
+        {
+          "pmid": "16170803",
+          "kind": "abstract",
+          "organism_named": false
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H060": {
+      "pmids": [
+        "9001389",
+        "9237689"
+      ],
+      "sources": [
+        {
+          "pmid": "9001389",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "9237689",
+          "kind": "abstract",
+          "organism_named": false
+        }
+      ],
+      "article_source": "abstract"
+    },
+    "H061": {
+      "pmids": [
+        "16720578"
+      ],
+      "sources": [
+        {
+          "pmid": "16720578",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "16720578",
+          "kind": "dbaasp_same_pmid",
+          "rows": 9
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H062": {
+      "pmids": [
+        "10223951"
+      ],
+      "sources": [
+        {
+          "pmid": "10223951",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "10223951",
+          "kind": "dbaasp_same_pmid",
+          "rows": 15
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H063": {
+      "pmids": [],
+      "sources": [],
+      "article_source": "unavailable"
+    },
+    "H064": {
+      "pmids": [
+        "29040295"
+      ],
+      "sources": [
+        {
+          "pmid": "29040295",
+          "kind": "oa_fulltext",
+          "pmcid": "PMC5645128",
+          "snippets": 4
+        }
+      ],
+      "article_source": "oa_fulltext"
+    },
+    "H065": {
+      "pmids": [
+        "25069749"
+      ],
+      "sources": [
+        {
+          "pmid": "25069749",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "25069749",
+          "kind": "dbaasp_same_pmid",
+          "rows": 4
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H066": {
+      "pmids": [],
+      "sources": [],
+      "article_source": "unavailable"
+    },
+    "H067": {
+      "pmids": [
+        "11113283",
+        "12878506"
+      ],
+      "sources": [
+        {
+          "pmid": "11113283",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "12878506",
+          "kind": "abstract",
+          "organism_named": true
+        },
+        {
+          "pmid": "12878506",
+          "kind": "dbaasp_same_pmid",
+          "rows": 22
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H068": {
+      "pmids": [
+        "22491685"
+      ],
+      "sources": [
+        {
+          "pmid": "22491685",
+          "kind": "abstract",
+          "organism_named": true
+        },
+        {
+          "pmid": "22491685",
+          "kind": "dbaasp_same_pmid",
+          "rows": 13
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H069": {
+      "pmids": [],
+      "sources": [],
+      "article_source": "unavailable"
+    },
+    "H070": {
+      "pmids": [
+        "29043494"
+      ],
+      "sources": [
+        {
+          "pmid": "29043494",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "29043494",
+          "kind": "dbaasp_same_pmid",
+          "rows": 3
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H071": {
+      "pmids": [
+        "3286634"
+      ],
+      "sources": [
+        {
+          "pmid": "3286634",
+          "kind": "abstract",
+          "organism_named": true
+        },
+        {
+          "pmid": "3286634",
+          "kind": "dbaasp_same_pmid",
+          "rows": 4
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H072": {
+      "pmids": [],
+      "sources": [],
+      "article_source": "unavailable"
+    },
+    "H073": {
+      "pmids": [],
+      "sources": [],
+      "article_source": "unavailable"
+    },
+    "H074": {
+      "pmids": [
+        "31199117"
+      ],
+      "sources": [
+        {
+          "pmid": "31199117",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "31199117",
+          "kind": "dbaasp_same_pmid",
+          "rows": 98
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H075": {
+      "pmids": [
+        "28236791"
+      ],
+      "sources": [
+        {
+          "pmid": "28236791",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "28236791",
+          "kind": "dbaasp_same_pmid",
+          "rows": 2
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H076": {
+      "pmids": [
+        "23894079"
+      ],
+      "sources": [
+        {
+          "pmid": "23894079",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "23894079",
+          "kind": "dbaasp_same_pmid",
+          "rows": 39
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H077": {
+      "pmids": [
+        "11034317",
+        "11113131",
+        "12138110"
+      ],
+      "sources": [
+        {
+          "pmid": "11034317",
+          "kind": "abstract",
+          "organism_named": true
+        },
+        {
+          "pmid": "11113131",
+          "kind": "abstract",
+          "organism_named": true
+        },
+        {
+          "pmid": "12138110",
+          "kind": "abstract",
+          "organism_named": false
+        }
+      ],
+      "article_source": "abstract"
+    },
+    "H078": {
+      "pmids": [],
+      "sources": [],
+      "article_source": "unavailable"
+    },
+    "H079": {
+      "pmids": [
+        "11279030"
+      ],
+      "sources": [
+        {
+          "pmid": "11279030",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "11279030",
+          "kind": "dbaasp_same_pmid",
+          "rows": 7
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H080": {
+      "pmids": [
+        "25312021"
+      ],
+      "sources": [
+        {
+          "pmid": "25312021",
+          "kind": "abstract",
+          "organism_named": true
+        },
+        {
+          "pmid": "25312021",
+          "kind": "dbaasp_same_pmid",
+          "rows": 7
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H081": {
+      "pmids": [
+        "15118082",
+        "15616305",
+        "19253295",
+        "34206990"
+      ],
+      "sources": [
+        {
+          "pmid": "15118082",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "15616305",
+          "kind": "abstract",
+          "organism_named": true
+        },
+        {
+          "pmid": "15616305",
+          "kind": "dbaasp_same_pmid",
+          "rows": 18
+        },
+        {
+          "pmid": "19253295",
+          "kind": "abstract",
+          "organism_named": true
+        },
+        {
+          "pmid": "19253295",
+          "kind": "dbaasp_same_pmid",
+          "rows": 4
+        },
+        {
+          "pmid": "34206990",
+          "kind": "abstract",
+          "organism_named": false
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H082": {
+      "pmids": [
+        "22467870"
+      ],
+      "sources": [
+        {
+          "pmid": "22467870",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "22467870",
+          "kind": "dbaasp_same_pmid",
+          "rows": 9
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H083": {
+      "pmids": [
+        "22467870"
+      ],
+      "sources": [
+        {
+          "pmid": "22467870",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "22467870",
+          "kind": "dbaasp_same_pmid",
+          "rows": 9
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H084": {
+      "pmids": [
+        "24211081"
+      ],
+      "sources": [
+        {
+          "pmid": "24211081",
+          "kind": "abstract",
+          "organism_named": true
+        },
+        {
+          "pmid": "24211081",
+          "kind": "dbaasp_same_pmid",
+          "rows": 10
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H085": {
+      "pmids": [
+        "29614317"
+      ],
+      "sources": [
+        {
+          "pmid": "29614317",
+          "kind": "abstract",
+          "organism_named": true
+        },
+        {
+          "pmid": "29614317",
+          "kind": "dbaasp_same_pmid",
+          "rows": 8
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H086": {
+      "pmids": [
+        "14744858"
+      ],
+      "sources": [
+        {
+          "pmid": "14744858",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "14744858",
+          "kind": "dbaasp_same_pmid",
+          "rows": 2
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H087": {
+      "pmids": [
+        "25735802"
+      ],
+      "sources": [
+        {
+          "pmid": "25735802",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "25735802",
+          "kind": "dbaasp_same_pmid",
+          "rows": 42
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H088": {
+      "pmids": [
+        "22029824"
+      ],
+      "sources": [
+        {
+          "pmid": "22029824",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "22029824",
+          "kind": "dbaasp_same_pmid",
+          "rows": 103
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H089": {
+      "pmids": [],
+      "sources": [],
+      "article_source": "unavailable"
+    },
+    "H090": {
+      "pmids": [
+        "12354111",
+        "12457879",
+        "14575699"
+      ],
+      "sources": [
+        {
+          "pmid": "12354111",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "12354111",
+          "kind": "dbaasp_same_pmid",
+          "rows": 12
+        },
+        {
+          "pmid": "12457879",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "14575699",
+          "kind": "abstract",
+          "organism_named": false
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H091": {
+      "pmids": [
+        "18676150"
+      ],
+      "sources": [
+        {
+          "pmid": "18676150",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "18676150",
+          "kind": "dbaasp_same_pmid",
+          "rows": 53
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H092": {
+      "pmids": [],
+      "sources": [],
+      "article_source": "unavailable"
+    },
+    "H093": {
+      "pmids": [],
+      "sources": [],
+      "article_source": "unavailable"
+    },
+    "H094": {
+      "pmids": [],
+      "sources": [],
+      "article_source": "unavailable"
+    },
+    "H095": {
+      "pmids": [
+        "31242693"
+      ],
+      "sources": [
+        {
+          "pmid": "31242693",
+          "kind": "oa_fulltext",
+          "pmcid": "PMC6627226",
+          "snippets": 4
+        }
+      ],
+      "article_source": "oa_fulltext"
+    },
+    "H096": {
+      "pmids": [
+        "23894079"
+      ],
+      "sources": [
+        {
+          "pmid": "23894079",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "23894079",
+          "kind": "dbaasp_same_pmid",
+          "rows": 39
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H097": {
+      "pmids": [
+        "11279030"
+      ],
+      "sources": [
+        {
+          "pmid": "11279030",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "11279030",
+          "kind": "dbaasp_same_pmid",
+          "rows": 10
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H098": {
+      "pmids": [
+        "27243004"
+      ],
+      "sources": [
+        {
+          "pmid": "27243004",
+          "kind": "oa_fulltext",
+          "pmcid": "PMC4861708",
+          "snippets": 4
+        }
+      ],
+      "article_source": "oa_fulltext"
+    },
+    "H099": {
+      "pmids": [
+        "33285267"
+      ],
+      "sources": [
+        {
+          "pmid": "33285267",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "33285267",
+          "kind": "dbaasp_same_pmid",
+          "rows": 25
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H100": {
+      "pmids": [],
+      "sources": [],
+      "article_source": "unavailable"
+    },
+    "H101": {
+      "pmids": [
+        "26385363"
+      ],
+      "sources": [
+        {
+          "pmid": "26385363",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "26385363",
+          "kind": "dbaasp_same_pmid",
+          "rows": 4
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H102": {
+      "pmids": [
+        "16735513",
+        "16939228"
+      ],
+      "sources": [
+        {
+          "pmid": "16735513",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "16735513",
+          "kind": "dbaasp_same_pmid",
+          "rows": 20
+        },
+        {
+          "pmid": "16939228",
+          "kind": "abstract",
+          "organism_named": false
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H103": {
+      "pmids": [],
+      "sources": [],
+      "article_source": "unavailable"
+    },
+    "H104": {
+      "pmids": [
+        "31045339"
+      ],
+      "sources": [
+        {
+          "pmid": "31045339",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "31045339",
+          "kind": "dbaasp_same_pmid",
+          "rows": 2
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H105": {
+      "pmids": [
+        "8702979"
+      ],
+      "sources": [
+        {
+          "pmid": "8702979",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "8702979",
+          "kind": "dbaasp_same_pmid",
+          "rows": 6
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H106": {
+      "pmids": [
+        "22032337"
+      ],
+      "sources": [
+        {
+          "pmid": "22032337",
+          "kind": "oa_fulltext",
+          "pmcid": "PMC3213222",
+          "snippets": 3
+        }
+      ],
+      "article_source": "oa_fulltext"
+    },
+    "H107": {
+      "pmids": [],
+      "sources": [],
+      "article_source": "unavailable"
+    },
+    "H108": {
+      "pmids": [
+        "31145591"
+      ],
+      "sources": [
+        {
+          "pmid": "31145591",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "31145591",
+          "kind": "dbaasp_same_pmid",
+          "rows": 10
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H109": {
+      "pmids": [],
+      "sources": [],
+      "article_source": "unavailable"
+    },
+    "H110": {
+      "pmids": [
+        "22029824"
+      ],
+      "sources": [
+        {
+          "pmid": "22029824",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "22029824",
+          "kind": "dbaasp_same_pmid",
+          "rows": 103
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H111": {
+      "pmids": [],
+      "sources": [],
+      "article_source": "unavailable"
+    },
+    "H112": {
+      "pmids": [
+        "27243004"
+      ],
+      "sources": [
+        {
+          "pmid": "27243004",
+          "kind": "oa_fulltext",
+          "pmcid": "PMC4861708",
+          "snippets": 4
+        }
+      ],
+      "article_source": "oa_fulltext"
+    },
+    "H113": {
+      "pmids": [],
+      "sources": [],
+      "article_source": "unavailable"
+    },
+    "H114": {
+      "pmids": [],
+      "sources": [],
+      "article_source": "unavailable"
+    },
+    "H115": {
+      "pmids": [
+        "29614317"
+      ],
+      "sources": [
+        {
+          "pmid": "29614317",
+          "kind": "abstract",
+          "organism_named": true
+        },
+        {
+          "pmid": "29614317",
+          "kind": "dbaasp_same_pmid",
+          "rows": 8
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H116": {
+      "pmids": [],
+      "sources": [],
+      "article_source": "unavailable"
+    },
+    "H117": {
+      "pmids": [
+        "11467858"
+      ],
+      "sources": [
+        {
+          "pmid": "11467858",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "11467858",
+          "kind": "dbaasp_same_pmid",
+          "rows": 11
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H118": {
+      "pmids": [
+        "28372989"
+      ],
+      "sources": [
+        {
+          "pmid": "28372989",
+          "kind": "abstract",
+          "organism_named": true
+        },
+        {
+          "pmid": "28372989",
+          "kind": "dbaasp_same_pmid",
+          "rows": 16
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H119": {
+      "pmids": [
+        "23085001"
+      ],
+      "sources": [
+        {
+          "pmid": "23085001",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "23085001",
+          "kind": "dbaasp_same_pmid",
+          "rows": 14
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    },
+    "H120": {
+      "pmids": [
+        "23894079"
+      ],
+      "sources": [
+        {
+          "pmid": "23894079",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "23894079",
+          "kind": "dbaasp_same_pmid",
+          "rows": 39
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
+    }
+  }
+}

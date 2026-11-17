@@ -97,6 +97,10 @@ Resume from here. Reference configuration: `amp-discord-ref-2` (tag `config/ref-
 
 - §0 final structure: (1) QMAP test labels 8,405/35,361 bound-only, 99.3% equal a bound, drift capped at 0.71%; (2) mechanism (intra-record, V4 policy); (3) curation depth 76/76, CI [0.952, 1.000]; (4) Type A 393 + classes; (5) limitations. Floor sheet and human audit are supporting work, not blockers.
 
+- Drift residual stated: 1,821 labels (2.9%) outside the join. Unjoined labels are non-canonical peptides, bound-only at 28.9%, so the headline shares are conservative lower bounds; including them gives 23.9% for the test splits.
+- DBAASP redistribution decided: raw snapshot publishable with attribution (terms retrieved 2026-11-17). DRAMP/dbAMP terms to check before release.
+- Audit sheet pre-fetched: 84/120 rows with passages; the 36 unavailable all lack a PMID.
+
 ### Running
 - (none)
 
