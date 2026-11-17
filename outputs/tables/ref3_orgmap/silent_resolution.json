@@ -1,80 +1,80 @@
 {
   "provenance": {
-    "generated_at": "2026-11-17T04:06:02+00:00",
+    "generated_at": "2026-11-17T14:42:29+00:00",
     "config_id": "amp-discord-ref-2",
     "config_frozen_on": "2026-10-30",
     "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_dirty": false,
     "config_uncommitted": false,
-    "git_commit": "d907087bae58b3c70cd7b282fb347310faadfeb5",
-    "git_describe": "config/ref-2-41-gd907087",
+    "git_commit": "55184998ec5436aef2f8856f4ebdcbe75bf02e9a",
+    "git_describe": "config/ref-2-59-g5518499",
     "git_branch": "main",
     "git_dirty": false
   },
   "rule1_positive_wins": {
-    "antiparasitic": {
-      "all_measurements_negative": 23,
-      "contested": 21
-    },
-    "all_classes": {
-      "all_measurements_negative": 976,
-      "contested": 2570,
-      "no_measurement": 3
-    },
     "antibacterial": {
       "contested": 2087,
       "all_measurements_negative": 470,
       "no_measurement": 3
     },
+    "all_classes": {
+      "contested": 2570,
+      "all_measurements_negative": 976,
+      "no_measurement": 3
+    },
+    "antifungal": {
+      "contested": 328,
+      "all_measurements_negative": 307
+    },
     "antiviral": {
       "all_measurements_negative": 176,
       "contested": 134
     },
-    "antifungal": {
-      "all_measurements_negative": 307,
-      "contested": 328
+    "antiparasitic": {
+      "all_measurements_negative": 23,
+      "contested": 21
     }
   },
   "rule1_all_positives_in_union": {
-    "antibacterial": {
-      "positives_in_union": 27630,
-      "all_measurements_positive": 10257,
-      "with_measurement": 18584,
-      "contested": 6740,
-      "no_measurement": 9046,
-      "all_measurements_negative": 1587
+    "antiparasitic": {
+      "positives_in_union": 852,
+      "all_measurements_positive": 370,
+      "with_measurement": 437,
+      "no_measurement": 415,
+      "contested": 33,
+      "all_measurements_negative": 34
     },
     "all_classes": {
       "positives_in_union": 39806,
       "all_measurements_positive": 15816,
       "with_measurement": 26342,
-      "contested": 7929,
       "no_measurement": 13464,
+      "contested": 7929,
       "all_measurements_negative": 2597
     },
-    "antiparasitic": {
-      "positives_in_union": 852,
-      "no_measurement": 415,
-      "all_measurements_positive": 370,
-      "with_measurement": 437,
-      "all_measurements_negative": 34,
-      "contested": 33
+    "antibacterial": {
+      "positives_in_union": 27630,
+      "no_measurement": 9046,
+      "all_measurements_positive": 10257,
+      "with_measurement": 18584,
+      "contested": 6740,
+      "all_measurements_negative": 1587
     },
     "antifungal": {
       "positives_in_union": 7466,
+      "no_measurement": 1577,
       "all_measurements_positive": 4095,
       "with_measurement": 5889,
-      "all_measurements_negative": 793,
-      "no_measurement": 1577,
-      "contested": 1001
+      "contested": 1001,
+      "all_measurements_negative": 793
     },
     "antiviral": {
       "positives_in_union": 3858,
-      "contested": 155,
-      "with_measurement": 1432,
       "all_measurements_positive": 1094,
+      "with_measurement": 1432,
       "no_measurement": 2426,
+      "contested": 155,
       "all_measurements_negative": 183
     }
   },

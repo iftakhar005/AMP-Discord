@@ -29,4 +29,5 @@ What was tried, why it failed. Do not repeat these.
 
 - **ete3 `NCBITaxa()` with its default `update=True`** (2026-11-17). It decided the 3 Nov database was stale, downloaded a fresh taxdump and its `*.tab` parse files into the repo root (dirtying four stamps), then failed on a Unix `rm`. Use `NCBITaxa(update=False)` so the pinned database is used.
 - **Trusting a config lookup that falls back to a default** (2026-11-17). `axes._NEG_FLOOR` read `thresholds.negative_assertion_min_concentration`, but the key sat under `dramp_activity_terms`. `.get(...) or {}` silently gave an empty table, and the documented floor never ran. Any config read that has a fallback must assert the key exists; any check against it ("meets the floor") must be shown to be able to fail.
+- **Reporting a kind split inside the class it was meant to separate** (2026-10-31 to 2026-11-17). Kinds (b) and (c) were reported as sub-rows of Type A, so every headline counted them. When a definition excludes a kind, the excluded kind is a separately named class with its own count, never a row under the headline.
 

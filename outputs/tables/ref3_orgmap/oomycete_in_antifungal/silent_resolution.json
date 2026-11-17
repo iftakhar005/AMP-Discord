@@ -1,35 +1,35 @@
 {
   "provenance": {
-    "generated_at": "2026-11-17T05:29:36+00:00",
+    "generated_at": "2026-11-17T14:55:39+00:00",
     "config_id": "amp-discord-ref-2",
     "config_frozen_on": "2026-10-30",
     "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_dirty": false,
     "config_uncommitted": false,
-    "git_commit": "d907087bae58b3c70cd7b282fb347310faadfeb5",
-    "git_describe": "config/ref-2-41-gd907087",
+    "git_commit": "55184998ec5436aef2f8856f4ebdcbe75bf02e9a",
+    "git_describe": "config/ref-2-59-g5518499",
     "git_branch": "main",
     "git_dirty": false
   },
   "rule1_positive_wins": {
-    "antibacterial": {
-      "contested": 2087,
-      "all_measurements_negative": 470,
-      "no_measurement": 3
+    "antiviral": {
+      "contested": 134,
+      "all_measurements_negative": 176
     },
     "all_classes": {
       "contested": 2572,
       "all_measurements_negative": 975,
       "no_measurement": 3
     },
+    "antibacterial": {
+      "contested": 2087,
+      "all_measurements_negative": 470,
+      "no_measurement": 3
+    },
     "antifungal": {
       "contested": 330,
       "all_measurements_negative": 306
-    },
-    "antiviral": {
-      "contested": 134,
-      "all_measurements_negative": 176
     },
     "antiparasitic": {
       "all_measurements_negative": 23,
@@ -55,26 +55,26 @@
     },
     "antifungal": {
       "positives_in_union": 7466,
+      "no_measurement": 1574,
       "all_measurements_positive": 4095,
       "with_measurement": 5892,
       "contested": 1005,
-      "no_measurement": 1574,
       "all_measurements_negative": 792
     },
     "antiviral": {
       "positives_in_union": 3858,
       "no_measurement": 2426,
-      "all_measurements_negative": 183,
-      "with_measurement": 1432,
       "all_measurements_positive": 1094,
-      "contested": 155
+      "with_measurement": 1432,
+      "contested": 155,
+      "all_measurements_negative": 183
     },
     "antiparasitic": {
       "positives_in_union": 852,
+      "all_measurements_positive": 370,
+      "with_measurement": 437,
       "no_measurement": 415,
       "all_measurements_negative": 34,
-      "with_measurement": 437,
-      "all_measurements_positive": 370,
       "contested": 33
     }
   },

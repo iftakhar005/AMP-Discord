@@ -1,0 +1,70 @@
+{
+  "provenance": {
+    "generated_at": "2026-11-17T14:52:00+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "55184998ec5436aef2f8856f4ebdcbe75bf02e9a",
+    "git_describe": "config/ref-2-59-g5518499",
+    "git_branch": "main",
+    "git_dirty": false
+  },
+  "population": "DRAMP general stratum, explicit Activity term per axis",
+  "scope": "these records, at this snapshot, as our parser extracts their Target_Organism field",
+  "per_axis": {
+    "antibacterial": {
+      "claims": 4238,
+      "claims_with_on_axis_measurement": 2406,
+      "all_bound": 69,
+      "all_bound_with_floor_as_configured": 69,
+      "share_of_measured": 0.028678304239401497,
+      "share_of_all_claims": 0.016281264747522416
+    },
+    "antifungal": {
+      "claims": 1852,
+      "claims_with_on_axis_measurement": 940,
+      "all_bound": 50,
+      "all_bound_with_floor_as_configured": 50,
+      "share_of_measured": 0.05319148936170213,
+      "share_of_all_claims": 0.026997840172786176
+    }
+  },
+  "test_share_of_measured": {
+    "antifungal": "50/940",
+    "antibacterial": "69/2406",
+    "p_antifungal": 0.05319148936170213,
+    "p_antibacterial": 0.028678304239401497,
+    "difference": 0.02451318512230063,
+    "z": 3.4411332358308835,
+    "p_two_sided": 0.00057928321188215
+  },
+  "test_share_of_all_claims": {
+    "antifungal": "50/1852",
+    "antibacterial": "69/4238",
+    "p_antifungal": 0.026997840172786176,
+    "p_antibacterial": 0.016281264747522416,
+    "difference": 0.01071657542526376,
+    "z": 2.7795124414961316,
+    "p_two_sided": 0.0054440568048729635
+  },
+  "other_strata": {
+    "clinical|antibacterial|explicit": {
+      "claim": 48,
+      "with_axis_measurement": 5,
+      "all_bound": 0
+    },
+    "clinical|antifungal|explicit": {
+      "claim": 9,
+      "with_axis_measurement": 0,
+      "all_bound": 0
+    },
+    "general|antibacterial|bare_term": {
+      "claim": 6675,
+      "with_axis_measurement": 8,
+      "all_bound": 0
+    }
+  }
+}

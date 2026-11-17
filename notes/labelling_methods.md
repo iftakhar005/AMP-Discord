@@ -5,59 +5,51 @@
 
 ---
 
-## 0. Thesis: the conflict count measures label resolution, not biological disagreement (final structure; draft for the introduction)
+## 0. Lead: a DRAMP activity label unsupported inside its own record (final structure; draft for the introduction)
 
-**Thesis.** A record-level activity label cannot be resolved to one organism without the resolver making a claim the source never made. Cross-database conflicts produced that way are artefacts of the resolution rule, not disagreements about biology. Measured on DRAMP, dbAMP and DBAASP, most of the cross-database conflict count rests on a label that has no measurement behind it for the organism in question. Demonstrable disagreement between two curation teams about one result is small.
+**Why this leads.** The lead finding needs no organism resolver, no attachment of a label to an organism, no join between databases and no PMID. It is read from one record at a time. Every other result in this study depends on at least one of those steps, so this one leads.
 
-**What is not claimed as new.** Ventura (2026, *Biomolecules* 16:1445) already states in print three things:
-- pooling condition-specific values can create labels that describe different experiments;
-- censored results "should not be converted to an arbitrary point value without sensitivity analysis";
-- "There is no universal inactive peptide."
+**Not claimed as new.** Ventura (2026, *Biomolecules* 16:1445) states in print that pooling condition-specific values can create "labels that appear uniform while describing biologically different experiments", that censored results "should not be converted to an arbitrary point value without sensitivity analysis", and that "There is no universal inactive peptide". It is "a critical narrative, not a systematic review", with no audit, rates or counts. Those concepts are Ventura's. **This study's contribution is the measurement**, and every novelty claim here is a count.
 
-Ventura describes the review as "a critical narrative, not a systematic review", and it reports no audit, rates or counts. Those concepts are Ventura's and are cited as establishing that the question matters. **This study's contribution is the measurement.** Every claim of novelty in this section is a claim about a count.
+**Standing rule.** Every figure states its population, denominator and join key. Every absence is qualified: *in these three databases, at these snapshot dates, as our parser extracts them*.
 
-**Standing rule.** Every figure states its population, denominator and join key beside it, before it is used in an argument.
+All figures are from the ref-3 candidate: fixed organism map, NA "Not active" rows on every class, one dbAMP assertion per measurement, species-level organism match, (b2) removed (§33). ref-3 is not frozen: it waits on the floor-validation sheet (§31).
 
-All figures are from the ref-3 candidate: fixed organism map; (b2) removed; DBAASP's NA-concentration "Not active" rows counted on every class (§26). They are stamped clean at one commit.
+### The lead: intra-record contradiction
 
-### The lead: 497 of 895
+A DRAMP record whose Activity field names an axis, while every on-axis measurement in that same record is an unreached bound (`>X`, or "not active up to X").
 
-> *Population:* Type A cross-database conflicts. *Unit and join key:* distinct (sequence, class, matched organism, negative measurement), with organisms matched on canonical names. *Denominator:* **895**. Kinds as `headline_split` (`type_a_kinds.py`, which reproduces `headline_split`'s pre-removal counts exactly).
+> *Population:* DRAMP general stratum, records whose Activity field names the axis by an explicit term (`intra_record_lead.py`). *Unit:* the record. *Scope:* these records, at the DRAMP snapshot used here, as our parser extracts their Target_Organism field. No join.
 
-**In 497 of the 895 cross-database conflicts (55.5%), the positive side has no measurement for the organism, and it stands against a measured negative.** That states the thesis directly on the whole Type A population.
-
-| Positive side | Cells | Share of 895 |
+| Axis | All-bound / claims carrying an on-axis measurement | All-bound / all claims |
 |---|---|---|
-| (b) a label whose own source holds only bounds for the organism | 97 | 10.8% |
-| (c) a label or target listing with no measurement for the organism (DRAMP 121, dbAMP 279) | 400 | 44.7% |
-| **(b) + (c): a positive with no organism-level measurement** | **497** | **55.5%** |
-| (a) a measurement for the organism | 389 | 43.5% |
-| (u) a DRAMP label on an antiviral or antiparasitic axis | 9 | 1.0% |
-| **Total** | **895** | 100% |
+| antifungal | **50 / 940 (5.3%)** | 50 / 1,852 (2.7%) |
+| antibacterial | **69 / 2,406 (2.9%)** | 69 / 4,238 (1.6%) |
+| antifungal vs antibacterial, two-proportion z | z = 3.44, p = 0.0006 | z = 2.78, p = 0.005 |
 
-*The nine (u) cells* are DRAMP labels on axes where DRAMP's Target_Organism parser does not resolve organisms. Whether a measurement backs their positive side cannot be assessed, so they are counted in neither the 497 nor the 389. 497 + 389 + 9 = 895.
+- With the 4-unit floor applied as configured, the counts are identical (50 and 69): every bound in these records is at least 4 µM or 4 µg/ml.
+- The clinical stratum has no all-bound record (antibacterial 0 of 5 measured claims), and the bare `Antimicrobial` term has none (8 measured claims).
+- *Interpretation, labelled as such.* The observation is that no on-axis measurement in the record supports the label. Calling it an error requires knowing how DRAMP assigns its Activity field, and that rule is undocumented (below). DRAMP may assign labels from evidence outside the record; §11 states the inference and its limits.
 
-Counting the 206 (b2) cells that our own resolution rule manufactured and that have been removed (§20), 703 of the 1,101 cells before removal (63.9%) had a positive with no organism-level measurement.
+### Supporting results, equally resolver-free
 
-**The measured floor on genuine curation disagreement: 28 cells.** In these, two curation teams read one result oppositely: DRAMP records a value for the organism and DBAASP a negative, from one article reporting a single strain and recorded condition. Two caveats bound the figure.
-1. *Only 351 cells can be partitioned this way.* Their two sides cite the same article (join key: sequence, shared PMID, organism via `org_match`); only DRAMP and DBAASP carry PMIDs. The other 544 cells have no shared article, so 28 is a floor, not an estimate for the 895.
-2. *"Single result" means single as recorded.* Salt, pH and assay method are rarely or never recorded (§8), so an article that looks like it reports one result may report several the record cannot distinguish. In 15 of the 169 single-result cells, DBAASP itself holds both a value and a negative under one recorded condition.
+1. **DRAMP's Activity assignment rule is undocumented across three releases.** DRAMP 3.0 and 4.0 were read in full (§11). DRAMP 5.0 is the study lead's reading: its full text is behind a bot check this study does not pass (§18).
+2. **Eight IC50 values duplicate hemolysis percentages, all from one source paper.** PMID 20708052 (Feliu *et al.* 2010) gives BPC88, 94, 96, 98, 184, 194, 198 and 202, each repeating the percentage's mean and error as an IC50 (e.g. "2 ± 0.2% Hemolysis=375 µM; IC50=2 ± 0.2 µM"). *What was checked:* the strings are in DRAMP's bulk file and on DRAMP's own record pages (2026-10-30). The paper's full text is paywalled and was not read, so the values are not verified against the publisher. BPC198's own value stays unresolved (§4).
+3. **DBAASP V4's published curation policy.** DBAASP V4 (Pirtskhalava *et al.* 2026, *Nucleic Acids Res* gkag1050; read from the full text) states two things:
+- activity values "are not inferred, averaged across experimental conditions, or converted into synthetic labels";
+- conflicting measurements "may coexist when they were obtained under different conditions or reported by different studies".
 
-**How the 351 same-article cells divide** (§27):
-- 182 come from articles reporting more than one strain or condition for the organism (114 named strains differ, 59 conditions only, 9 named vs unnamed);
-- in 77, DRAMP's record-level label contradicts DRAMP's own inactive entry, and both databases read the result as inactive;
-- in 64, DRAMP's label stands against DBAASP's result, with no DRAMP reading for the organism;
-- in 28, the result is read oppositely (the floor above).
+DBAASP's value-vs-bound pairs are therefore its documented curation policy. **This note no longer calls them contradictions: they are coexisting value–bound records.**
 
-### Scope of the counts
+### Type A, as defined: 393 cross-database contradictions
 
-**Type A: 895** (761 sequences; antibacterial 666, antifungal 161, antiviral 53, antiparasitic 15). *Pending ref-3:* with the admitted token fixes, the same population gives 899. With the 4-unit floor enforced as configured, it gives 887; the floor waits on its own validation sheet (§31). 895 stays the quoted figure until ref-3 is frozen. The reported span runs to **659**. The two differ only because ref-2's antibacterial measure filter dropped 5,217 NA-concentration "Not active" rows on that axis alone (§26).
+**Definition.** A contradiction counts as same-organism (Type A) only when **both sides hold an organism-level measurement for the same organism**, and they disagree. Categories (b) and (c) are separate classes. This is the study lead's definition, which was not enforced until now (provenance note).
 
-**Type A is entirely a measured-inactivity phenomenon.** Every negative side is a measured statement of inactivity:
-- 886 of the 895 rest on a stated tested ceiling: a `>X` value, or a note such as "Not active up to 100 µM";
-- 9 rest on DBAASP rows that read "Not active" with no concentration.
+> *Population:* same-organism cells, distinct by (sequence, class, matched organism, negative measurement), organisms matched at species level. *Kinds* as `headline_split` (`type_a_partition.py`).
 
-The claim is therefore **inactivity within the tested concentration range**, not absolute inactivity. QMAP is published precedent for treating "all definite bounds" as measurements; here a bound is kept as a statement of inactivity within range and is never read as a potency. No subset of Type A escapes this definitional choice, and no robustness check against it exists.
+**Type A = category (a) = 393** in the ref-3 candidate (348 sequences; antibacterial 346, antifungal 45, antiviral 2). It is **399 without the floor**, which waits on its sheet. At the configuration quoted until now (no token fixes, no granularity fix, no species match), it is 389. The full configuration table is in §33.
+
+*Negative side.* Every same-organism cell's negative is measured inactivity within a tested range. At the previously quoted configuration, 886 of 895 cells state a ceiling (`>X` or "not active up to X") and 9 rest on bare "Not active" rows. The claim is therefore **inactivity within the tested concentration range**. QMAP is published precedent for treating definite bounds as measurements (§22).
 
 *Reading convention.* `>X` is read as "no inhibition at X, the highest concentration tested", the convention of the dilution MIC method (Wiegand, Hilpert & Hancock 2008). The statistics of censored MIC data are treated by Annis & Craig (2005) and Hammel *et al.* (2006).
 
@@ -69,15 +61,38 @@ The claim is therefore **inactivity within the tested concentration range**, not
 - 618 fields match weaker terms ("wild type", "(S)"). In the rows read, these are strain or isolate descriptions (`Wild-type Streptococcus mutans`, `1 clinical isolate (S)`); 59 of them carry a `>` in the same field.
 - The ECOFF reading of `>` therefore has no support in the corpus text (full list: `ecoff_audit_hits.csv`).
 
-### Supporting arm: what aggregation does, documented on both sides
+*Two parser defects fixed for ref-3, each measured.*
+- **dbAMP Targets granularity.** A segment such as `Gram-positive bacteria: A (MIC…), B (MIC…)` was parsed as one assertion carrying only its first measurement: 587 multi-measurement segments, 1,734 measurements dropped. The flip validation confirmed that the parser implements the first-parenthetical rule *as written*. It did not test whether that rule is right for conflict detection, and it is not. One assertion per measurement turns **1** (c) cell into (a) and creates 29 new same-organism cells. So the defect did not materially inflate (c).
+- **Genus fallback.** The config says species-level matching, but the code fell back to the genus, which would pair hepatitis B with hepatitis C. Named viruses now match on their whole name, and a genus-only name matches nothing. This adds 23 same-organism cells, almost all dbAMP (c) cells on antiviral axes, because virus names that were previously an unmatchable group now resolve. Type A (a) changes by +1.
 
-**The source documents preservation.** DBAASP V4 (Pirtskhalava *et al.* 2026, *Nucleic Acids Res* gkag1050; read from the full text) states two things:
-- activity values "are not inferred, averaged across experimental conditions, or converted into synthetic labels";
-- conflicting measurements "may coexist when they were obtained under different conditions or reported by different studies".
+### The separate classes
 
-DBAASP's value-vs-bound pairs are therefore its documented curation policy. **This note no longer calls them contradictions: they are coexisting value–bound records.**
+> *Scope of every absence below:* in these three databases, at these snapshot dates, as our parser extracts them.
 
-**The benchmarks document aggregation**, each by a stated rule. What those rules do to these records is the strongest harm evidence in the study, and has its own section (§30).
+| Class (ref-3 candidate) | Cells |
+|---|---|
+| **(b)** a label whose own source holds only bounds for the organism | 105 |
+| **(c)** a label or target listing with no organism-level measurement in its own source | **432** |
+| — DRAMP: the cited article holds a DBAASP measurement for the organism (PMID join), not curated by DRAMP | 76 |
+| — DRAMP: no measurement found in the record or through the article join | 57 |
+| — dbAMP: a listing with no independent measurement (dbAMP's bulk file carries no PMIDs, so no article join; dbAMP mirrors DBAASP for 99.1% of shared measurements) | 299 |
+| **(u)** DRAMP labels on antiviral or antiparasitic axes, unassessed | 9 |
+| (b2), removed: the record-level label copied onto an organism that DRAMP's own entry records as a bound (§20) | 247 |
+
+*The measured floor on curation disagreement* (§27, at the previously quoted configuration). Of the 895 same-organism cells then, 351 could be partitioned by a shared PMID. The other 544 have **no PMID join**: 387 lack a PMID on at least one side, including every dbAMP cell, and 157 cite different PMIDs on the two sides. Among the 351, in 28 cells two curation teams read a single recorded result oppositely. Those 28 are Type A (a) cells. "Single" means single as recorded: salt, pH and assay method are rarely or never recorded (§8).
+
+### Downstream consequence, measured on a released artefact
+
+QMAP releases its benchmark labels (`huggingface.co/datasets/anthol42/qmap_benchmark_2025`, the link in its data-availability statement). Each label is one consensus MIC per peptide × species; none is 0 or ∞.
+
+> *Population:* QMAP's 62,729 released peptide × species labels (`qmap_label_audit.py`). *Join key:* DBAASP numeric id, sequence checked, species on canonical name, against our DBAASP snapshot (V4, August 2026). *Denominator:* 61,416 joined labels; 1,313 have a different sequence in our snapshot and are not joined.
+
+- **13,528 of 61,416 released labels (22.0%) rest on DBAASP evidence that is only `>X` bounds** for that peptide and species in our snapshot. 8,405 of them are in QMAP's test splits. For example, DBAASP peptide 14 against *Streptococcus mutans* reads `>100`, and the released label is 100.
+- A further 1,928 labels rest on a value and a bound at or above it, averaged into one number.
+- 508 labels have no MIC row for that species in our snapshot.
+- *Caveat.* QMAP used an earlier DBAASP pull. These are counts against our snapshot, not a claim that QMAP's own pull held only bounds for every one of these labels.
+
+No model is trained; the released-artefact route made the ablation unnecessary. What published benchmark rules do to these records is in §30.
 
 **Condition-dependence, at its measured scope only.**
 
@@ -112,7 +127,7 @@ Our records also carry all four features that V4's Table 1 lists as absent from 
 
 **Verdict.** The pull is V4 data: it cannot be v3, so the policy quotes apply. It is not shown to be the identical snapshot the paper describes, because one of six comparable counts falls short (9,070 vs > 9,200). The paper itself notes that the exact total is snapshot-dependent. The pull was made on 2026-08-27 from the live site (asset version 4.1.2); the paper was received on 14 Sep 2026 and published online on 31 Oct 2026.
 
-Supporting findings that are not part of this thesis (evidence depth, the ESCAPE consequence, the gap-size definitions) are in §28.
+Supporting findings outside this structure (evidence depth, the ESCAPE consequence, gap-size definitions) are in §28.
 
 **Withdrawn from this section. Do not reintroduce.**
 - The **93.5% within-article rate**, and the keying behind it: DBAASP's per-record reference index, which collides across records. The measured figure is 90.1%, keyed on PMID or title.
@@ -125,6 +140,10 @@ Supporting findings that are not part of this thesis (evidence depth, the ESCAPE
 - **"Our 27 Aug pull is the V4 August release snapshot" asserted from two dates.** Replaced by the count check: V4 data, not shown to be the identical snapshot.
 - **The 28 as the lead.** It is the measured floor on curation disagreement; the lead is 497 of 895.
 - **"Only 28 of 895" as a statement about all 895.** The 28 are the opposite readings demonstrated among 351 same-article cells; 544 cells cannot be partitioned this way.
+- **Type A = 895, 899, 887, 659 or 1,101.** These counted every same-organism cell, including (b) and (c), which the study lead's definition excludes. They are same-organism-cell counts, each tied to its configuration in §33. Type A is category (a): 393 in the ref-3 candidate (399 without the floor; 389 at the configuration formerly quoted).
+- **"497 of 895" as the lead.** It stated the share of (b) + (c) inside a count that should never have contained them. The lead is intra-record contradiction.
+- **"The other 544 cells have no shared article".** They have no PMID join; dbAMP carries no PMIDs in its bulk file.
+- **"Verified against publisher pages"** for the eight duplicated IC50 values. They were checked against DRAMP's bulk file and record pages only.
 ---
 
 ## 1. Two separate claims: agreement measures consistency, the audit measures validity
@@ -368,7 +387,7 @@ No composed figure is quoted until then.
 - **No DRAMP(+) cell is corrected for parser precision.** There is no non-circular precision instrument for the antibacterial, antifungal or antiparasitic activity terms (§10). Activity-term extraction is a string match, audited by code inspection and constructed cases; the hard-case sheet (§13) covers the cases where the parser makes a judgment.
 - **A share of the headline is intra-DRAMP** (§11): 41 of 127 antifungal and 53 of 566 antibacterial Type A DRAMP(+) contradictions have DRAMP's own evidence all-bound on that axis.
 - **Clipped fields exist in the sources** (§12): 5 DRAMP and 2 dbAMP evidence fields end inside a measurement.
-- **Type A is not one kind of disagreement** (§0, §14). In the headline configuration, 389 of 895 are measurement vs measurement and 497 set a positive with no supporting measurement for the organism against a measured negative. The 206 (b2) cells the typer manufactured are removed (§20).
+- **Type A is category (a) only** (§0, §33). Type A was formerly counted over every same-organism cell, including (b) and (c), against the study lead's definition. In the ref-3 candidate it is 393; (b) is 105 and (c) is 432. (c) is defined *in these three databases, at these snapshot dates, as our parser extracts them*. The 247 (b2) cells the typer manufactured are removed (§20).
 - **Three dimensions of absent metadata: salt, pH and assay method** (`condition_coverage.py`; DBAASP V4 snapshot, 138,596 MIC rows). Each could explain a coexisting value and bound on the same strain, and the source rarely or never records it.
   - *Salt:* salt type is filled on 5.0% of MIC rows and salt concentration on 4.3% (5.0% with either).
   - *pH:* 0.9%.
@@ -515,7 +534,9 @@ Corpus-wide (`outputs/tables/field_integrity.json`):
 
 ## 13. Hard-case sheet (`logs/hard_case_sheet.csv`)
 
-**Labelling route (2026-11-17, study lead).** The sheet goes to the same two model labellers as the flip validation, under the same protocol, with only disagreements sent to human adjudication. The resulting precision is therefore *model consensus with human adjudication of disagreements*. It is reported under that name and not as a human-validated figure: the standing rule keeps model labels out of the human ground-truth path (§1). The scorer's n-run path (`hard_case_sheet.py consensus`) reads every run in `data/external/hard_case_labels/` and keeps unanimous rows. Disputed rows go to a blank adjudication sheet (`logs/hard_case_adjudication_sheet.csv`, no model labels shown). Once the human file covers them, it scores under that provenance label. It was self-tested on synthetic runs before use.
+**Dropped (2026-11-17, study lead).** The sheet can affect at most three cells, which does not justify the round trip. It is not labelled. Its n-run adjudication path is reused by the floor scorer (§31).
+
+**Labelling route (superseded).** The sheet goes to the same two model labellers as the flip validation, under the same protocol, with only disagreements sent to human adjudication. The resulting precision is therefore *model consensus with human adjudication of disagreements*. It is reported under that name and not as a human-validated figure: the standing rule keeps model labels out of the human ground-truth path (§1). The scorer's n-run path (`hard_case_sheet.py consensus`) reads every run in `data/external/hard_case_labels/` and keeps unanimous rows. Disputed rows go to a blank adjudication sheet (`logs/hard_case_adjudication_sheet.csv`, no model labels shown). Once the human file covers them, it scores under that provenance label. It was self-tested on synthetic runs before use.
 
 **Frame:** where the parser's verdict is not a plain term match. DRAMP primary, antibacterial and antifungal axes. Population sizes were recorded before drawing (`logs/hard_case_manifest.json`):
 
@@ -746,7 +767,7 @@ The validation found three real map bugs in its first pass (abbreviated homonym 
 
 | Figure | ref-2 | ref-3 candidate (fixed map + note rows, §26) |
 |---|---|---|
-| Type A / B / U contradictions | 861 / 596 / 1,654 | **1,101 / 675 / 2,247** |
+| Same-organism (formerly 'Type A') / B / U cells | 861 / 596 / 1,654 | **1,101 / 675 / 2,247** |
 | Type A / B / U sequences | 745 / 576 / 1,499 | 927 / 654 / 1,882 |
 | Sequences in ≥ 2 sources | 16,011 | 16,114 |
 | Type A rate | 4.653% | 5.753% |
@@ -768,13 +789,14 @@ The validation found three real map bugs in its first pass (abbreviated homonym 
 | Misspellings corrected: Type A | 863 | 1,103 |
 | Positive wins: all measurements negative (§0) | 670 | 976 |
 | Bounds as measurements: pure-bound DBAASP pairs / Type A with a bound negative (§0) | 16,291 / 789 | 16,053 / 784 |
-| **Type A headline, (b2) removed (§0)** | 661 | **895** |
-| Type A span, ref-2 note filter, (b2) removed (§26) | 661 | 659 |
+| Same-organism cells, (b2) removed (formerly the 'Type A headline'; C2 in §33) | 661 | 895 |
+| **Type A = category (a)** (§33) | 328 (C1) | **389** (C2) |
+| Same-organism cells, ref-2 note filter, (b2) removed (C1) | 661 | 659 |
 | Hard-case populations S1 / S2 / S3 / S4 | 13 / 41 / 135 / 249 | 13 / 41 / 135 / 249 |
 | Cytotoxic-axis conflict cells | 0 | 0 |
 
 **What moves, and why.**
-- *The headline is robust to the classifier:* with the map alone Type A goes 861 → 863. The note rows (§26) then take it to 1,101 before (b2) removal. Misfiled targets mostly moved assertions between axes that do not conflict, or out of every axis.
+- *Same-organism cells are robust to the classifier:* with the map alone they go 861 → 863. The note rows (§26) then take them to 1,101 before (b2) removal. Type A in the sense of §0 is category (a) (§33). Misfiled targets mostly moved assertions between axes that do not conflict, or out of every axis.
 - *Not robust:* any figure that counted "bacterial measurements" by the default:
   - DRAMP antibacterial measured entries (−243, chiefly antiviral assay prose);
   - the bare-term intra-record rate (57 → 0);
@@ -873,7 +895,7 @@ Every PMID on either side of a contradiction is dated from NCBI PubMed (esummary
 
 *Data source of the organism-level attachment.* `typed_conflicts.assertions_dramp()` copies the record-level `Activity` state onto every organism parsed from `Target_Organism`. DRAMP's published per-organism content is organism | measurement, and no per-organism active/inactive label exists in any DRAMP file (above). In a (b2) cell, DRAMP's only per-organism statement for the matched organism is a bound, and the label is supported by other organisms. The positive at that organism is therefore this pipeline's inference about what a record-level label covers, so the ruling's second branch applies.
 
-*Effect.* 200 cells at ref-2, 204 under the fixed map and 206 in the ref-3 candidate leave Type A: 861 → 661, 863 → 659 and 1,101 → **895** (`type_a_sensitivity.py`; removed cells listed in `b2_removed_cells.csv`). The 38 class-level observations above stay in this section as a description of DRAMP's records and are not counted as conflicts or reclassified.
+*Effect.* (b2) cells leave the same-organism count: 200 at ref-2 (861 → 661), 204 under the fixed map (863 → 659) and 206 with the note rows (1,101 → 895). In the ref-3 candidate, with the dbAMP split and species-level match, 247 leave (§33). Type A proper is category (a) (`type_a_sensitivity.py`; removed cells listed in `b2_removed_cells.csv`). The 38 class-level observations above stay in this section as a description of DRAMP's records and are not counted as conflicts or reclassified.
 
 *Other kinds.* The same copying creates every DRAMP positive at organism level. (a) survives because DRAMP records an on-axis value for that organism. (b1) survives because the contradiction is at the level of the label itself. (c), 228 cells, survives because DRAMP names the organism as a target, but no value supports it there, so it is the weakest of the three.
 
@@ -1039,7 +1061,8 @@ DBAASP often states inactivity with no concentration: `NA` plus a note such as "
 
 | ref-3 candidate, (b2) removed | Rows included (**headline**) | ref-2 filter (span) |
 |---|---|---|
-| Type A | **895** | 659 |
+| Same-organism cells (formerly 'Type A'; C2 / C1 in §33) | 895 | 659 |
+| **Type A = category (a)** | 389 | 328 |
 | of which antibacterial | 666 | 430 |
 | Resting on no stated tested ceiling | 9 | 1 |
 | Crude all-negative ratio, non-bacterial vs antibacterial (§0, reported only with its stratified value) | 2.79 | 5.30 |
@@ -1053,7 +1076,7 @@ DBAASP often states inactivity with no concentration: `NA` plus a note such as "
 
 > *Population:* Type A cells of the headline configuration ((b2) removed) whose positive and negative sides both carry a PMID and share one. Only DRAMP and DBAASP assertions carry PMIDs, so every such cell is DRAMP(+) vs DBAASP(−). *Join key:* (sequence, shared PMID, organism matched with `org_match`). *Evidence per cell:* DBAASP rows of that sequence citing the PMID, with strain string and recorded conditions; DRAMP Target_Organism entries for the organism in records of that sequence citing the PMID. Multiplicity is judged within each source, so one result recorded once in each database counts as one.
 
-**Denominators:** 895 Type A cells → 508 with a PMID on both sides → **351 sharing one**. None was unlocatable.
+**Denominators:** 895 same-organism cells (C2 in §33; formerly 'Type A') → 508 with a PMID on both sides → **351 sharing one**. The other 544 have no PMID join: 387 lack a PMID on at least one side (every dbAMP cell, since dbAMP's bulk file carries no PMIDs) and 157 cite different PMIDs. None of the 351 was unlocatable.
 
 | Same-PMID cells (denominator 351) | Cells | Reading |
 |---|---|---|
@@ -1064,7 +1087,7 @@ DBAASP often states inactivity with no concentration: `NA` plus a note such as "
 | **The article reports one strain and one recorded condition** | **169** | |
 | — DRAMP's entry is a value, DBAASP's a negative | **28** | The two teams read one result oppositely: curation disagreement in the strict sense |
 | — DRAMP's own entry is also inactive; its record-level label is positive | 77 | Both databases read the result the same way. The disagreement is DRAMP's label against its own entry, the (b1) mechanism |
-| — DRAMP gives no reading for the organism | 64 | DRAMP's record-level label against DBAASP's result |
+| — DRAMP gives no reading for the organism (in these three databases, at these snapshot dates, as our parser extracts them) | 64 | DRAMP's record-level label against DBAASP's result; the cited article does hold DBAASP's measurement |
 
 In 15 of the 169, DBAASP itself holds both a value and a negative under that one strain and recorded condition.
 
@@ -1084,7 +1107,7 @@ ref-2 filter configuration, for the span: 661 cells, 316 sharing a PMID; 160 mul
 
 - 269 of 989 non-bacterial pairs (27.2%) rest on a single measurement, against 25 of 2,560 antibacterial pairs (0.98%): 27.9-fold.
 - Stratified by depth, the risk of an all-negative pair is 0.84 times as high for non-bacterial classes (Mantel–Haenszel). This is not a label-quality claim; the crude RR is 2.79.
-- Over all union positives, 415 of 852 antiparasitic positives (48.7%) have no measurement.
+- Over all union positives, 415 of 852 antiparasitic positives (48.7%) have no measurement (in these three databases, at these snapshot dates, as our parser extracts them).
 
 **ESCAPE consequence.** Ojeda *et al.* report a 35.7% relative AP gain on antiparasitic. On our snapshots that is the class where 48.7% of positives are unevidenced. That positive-wins applies is our inference from their multilabel merge.
 
@@ -1116,7 +1139,7 @@ Each DOI, arXiv ID or PMID was resolved in Crossref, arXiv or Europe PMC, and au
 | Yan J, *et al.* MIC prediction against *E. coli* (Multi-Branch-CNN and Attention). *mSystems* 2023;8:e00345-23 | 10.1128/msystems.00345-23 | yes |
 | Zhou Z, *et al.* AMPBench-MT. arXiv 2026 | arXiv:2607.25518 | yes |
 | Lu Y, *et al.* PathoMIC. arXiv 2026 | arXiv:2608.26228 | yes |
-| Szymczak P, *et al.* BATTLE-AMP. bioRxiv 2026 | 10.64898/2026.06.19.733349 | abstract only; thresholds taken from the public configuration |
+| Szymczak P, *et al.* BATTLE-AMP. bioRxiv 2026 | 10.64898/2026.06.19.733349 (re-resolved 2026-11-17: doi.org redirects to biorxiv.org; Crossref registrant openRxiv) | abstract only; thresholds taken from the public configuration |
 | Lavertu A, Corbeil J, Germain M. QMAP. *Sci Rep* 2026;16:25387 | 10.1038/s41598-026-56004-8 | yes (earlier round) |
 | Ojeda S, *et al.* ESCAPE. arXiv 2025 | arXiv:2511.04814 | yes (earlier round) |
 | Ma T, *et al.* DRAMP 5.0. *Nucleic Acids Res* 2026, gkag989 | 10.1093/nar/gkag989 | abstract only (§18) |
@@ -1155,7 +1178,7 @@ This is the strongest harm evidence in the study. Each row is a published rule a
 > *Population:* DBAASP activity rows (182,681) and dbAMP Targets measurements (90,197) on antimicrobial axes. *Counted:* rows whose verdict is no-verdict with the floor and negative without it.
 
 - 314 assertions: 224 DBAASP rows and 90 dbAMP measurements.
-- Type A falls from 1,108 to 1,092 before (b2) removal, and from **899 to 887** after it. Type U falls from 2,278 to 2,236 and Type B from 676 to 675.
+- Same-organism cells fall from 1,108 to 1,092 before (b2) removal, and from 899 to 887 after it (C3 → C4 in §33). **Type A (category a) falls from 390 to 384.** Type U falls from 2,278 to 2,236 and Type B from 676 to 675. In the ref-3 candidate the floor moves Type A from 399 to 393.
 
 **Two earlier statements rechecked with the floor applied.** Both survive:
 - §11's "every all-bound record also meets the floor" (69 / 69 antibacterial, 50 / 50 antifungal);
@@ -1167,7 +1190,7 @@ The check behind them had been vacuous: it compared against a floor of 0.
 
 **Decision (study lead, 2026-11-17): ref-3 waits for the floor sheet.** Freezing a reference configuration whose `config.yaml` states a rule the code does not apply would reproduce, in our own artefact, the failure this paper documents in databases. The sheet goes to three model labellers (Gemini, DeepSeek, Qwen) under the flip protocol, and is scored before the freeze.
 
-**Erratum, full span.** ref-1 and ref-2 never applied the floor. The token-fixed headline is 899 without it and 887 with it; Type U is 2,278 without it and 2,236 with it.
+**Erratum, full span.** ref-1 and ref-2 never applied the floor. With the token fixes, same-organism cells are 899 without it and 887 with it, Type A (category a) is 390 and 384, and Type U is 2,278 and 2,236. In the ref-3 candidate, Type A is 399 without the floor and 393 with it.
 
 **Scope of the flip result.** The 111 / 111 flip validation (§7c) shows agreement on the clauses it exercised. The floor was not among them, and is not covered by it.
 
@@ -1188,4 +1211,47 @@ The check behind them had been vacuous: it compared against a floor of 0.
   - `reference_configuration.deferred_and_NOT_in_this_configuration`: its first item (the genus table) is superseded by the fixed map (§17).
 
 This audit is run once, as the last sweep before the freeze. Full output: `outputs/tables/config_audit.json`.
+
+---
+
+## 33. Type A re-partitioned: category (a) only, every configuration (`type_a_partition.py`)
+
+**Definition enforced.** A contradiction is same-organism (Type A) only when both sides hold an organism-level measurement for the same organism and disagree. Kinds (b) and (c) are separate classes. Before this section, every "Type A" figure counted all same-organism cells. The provenance note records this as a failure to enforce an existing definition, not as a redefinition.
+
+> *Population:* same-organism cells, distinct by (sequence, class, matched organism, negative measurement). All configurations use the fixed organism map; (b2) removed except where stated. *Absence scope for (c):* in these three databases, at these snapshot dates, as our parser extracts them.
+
+| Configuration | Same-organism cells (before (b2) / removed / after) | **Type A (a)** | (b) | (c) (DRAMP / dbAMP) | (u) | Type B | Type U |
+|---|---|---|---|---|---|---|---|
+| C1 ref-2 note filter | 863 / 204 / **659** | **328** | 94 | 228 (108 / 120) | 9 | 598 | 1,667 |
+| C2 + NA "Not active" rows (formerly quoted) | 1,101 / 206 / **895** | **389** | 97 | 400 (121 / 279) | 9 | 675 | 2,247 |
+| C3 + admitted token fixes | 1,108 / 209 / **899** | **390** | 99 | 401 (122 / 279) | 9 | 676 | 2,278 |
+| C4 + 4-unit floor | 1,092 / 205 / **887** | **384** | 95 | 399 (122 / 277) | 9 | 675 | 2,236 |
+| C5 + one dbAMP assertion per measurement | 1,163 / 247 / 916 | **392** | 105 | 410 (133 / 277) | 9 | 675 | 2,200 |
+| **C6 + species-level match (ref-3 candidate)** | 1,186 / 247 / 939 | **393** | 105 | 432 (133 / 299) | 9 | 689 | 2,169 |
+| C6 without the floor | 1,208 / 252 / 956 | **399** | 109 | 439 (133 / 306) | 9 | 690 | 2,210 |
+
+**Every superseded figure, assigned:**
+- 1,101 is C2 before (b2) removal.
+- 895 is C2 after it.
+- 659 is C1.
+- 899 is C3.
+- 887 is C4.
+
+All five are same-organism-cell counts, and none is Type A. They are on the withdrawn list (§0).
+
+**Transitions from the granularity fix (C4 → C5):** 1 cell (c) → (a); 29 new same-organism cells; none lost. dbAMP Targets segments: 123,357; multi-measurement segments: 587; measurements dropped by the ref-2 parse: 1,734.
+
+---
+
+## 34. Dropped and not to be restarted (2026-11-17, study lead)
+
+None of these bears on the reason for the review's rejection:
+- the third (dbAMP) cytotoxic axis;
+- the patent stratum;
+- additional model-consensus runs;
+- the hard-case sheet (at most three cells).
+
+The floor sheet stays, because the floor moves counts inside (a) (§31). The n-run adjudication path built for the hard-case scorer now serves the floor scorer.
+
+**What replaces them: a human audit on a non-circular frame** (`organism_measurement_audit.py`). It has 120 rows, stratified 30 each across (a)-antibacterial, (b), (c)-DRAMP and (c)-dbAMP, with parser verdicts and strata withheld. A single human auditor answers two questions per row. Does *this record* contain a measurement for this organism (value / bound only / none)? And, where a PMID exists, does the *cited article* report one? This bounds the lead's input and the 393 together, and separates "not in the database" from "not in the literature". The existing human audit (0.886 on hemolytic and cytotoxic) bounds axes that contribute no Type A cell, so until this sheet returns, nothing load-bearing in this study has a human bound.
 

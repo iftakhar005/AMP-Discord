@@ -1,0 +1,274 @@
+{
+  "provenance": {
+    "generated_at": "2026-11-17T14:51:17+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "55184998ec5436aef2f8856f4ebdcbe75bf02e9a",
+    "git_describe": "config/ref-2-59-g5518499",
+    "git_branch": "main",
+    "git_dirty": false
+  },
+  "definition": "Type A = category (a): both sides hold an organism-level measurement for the same organism and disagree",
+  "absence_scope": "in these three databases, at these snapshot dates, as our parser extracts them",
+  "configurations": {
+    "C1_ref2_note_filter": {
+      "config": {
+        "notes": false,
+        "tokens": false,
+        "floor": false,
+        "split": false,
+        "strict": false
+      },
+      "all_same_organism_cells_before_b2": 863,
+      "b2_removed": 204,
+      "all_same_organism_cells": 659,
+      "type_a_category_a": 328,
+      "class_b_label_vs_own_bounds": 94,
+      "class_c_no_organism_level_measurement": 228,
+      "class_c_by_source": {
+        "dramp": 108,
+        "dbamp": 120,
+        "dbaasp": 0
+      },
+      "unassessed_u": 9,
+      "kinds_before_b2": {
+        "a": 328,
+        "c": 228,
+        "b": 298,
+        "u": 9
+      },
+      "type_b": 598,
+      "type_u": 1667,
+      "type_a_sequences": 290,
+      "type_a_by_axis": {
+        "antibacterial": 285,
+        "antifungal": 43
+      }
+    },
+    "C2_note_rows": {
+      "config": {
+        "notes": true,
+        "tokens": false,
+        "floor": false,
+        "split": false,
+        "strict": false
+      },
+      "all_same_organism_cells_before_b2": 1101,
+      "b2_removed": 206,
+      "all_same_organism_cells": 895,
+      "type_a_category_a": 389,
+      "class_b_label_vs_own_bounds": 97,
+      "class_c_no_organism_level_measurement": 400,
+      "class_c_by_source": {
+        "dramp": 121,
+        "dbamp": 279,
+        "dbaasp": 0
+      },
+      "unassessed_u": 9,
+      "kinds_before_b2": {
+        "a": 389,
+        "c": 400,
+        "b": 303,
+        "u": 9
+      },
+      "type_b": 675,
+      "type_u": 2247,
+      "type_a_sequences": 344,
+      "type_a_by_axis": {
+        "antibacterial": 346,
+        "antifungal": 43
+      }
+    },
+    "C3_token_fixes": {
+      "config": {
+        "notes": true,
+        "tokens": true,
+        "floor": false,
+        "split": false,
+        "strict": false
+      },
+      "all_same_organism_cells_before_b2": 1108,
+      "b2_removed": 209,
+      "all_same_organism_cells": 899,
+      "type_a_category_a": 390,
+      "class_b_label_vs_own_bounds": 99,
+      "class_c_no_organism_level_measurement": 401,
+      "class_c_by_source": {
+        "dramp": 122,
+        "dbamp": 279,
+        "dbaasp": 0
+      },
+      "unassessed_u": 9,
+      "kinds_before_b2": {
+        "a": 390,
+        "c": 401,
+        "b": 308,
+        "u": 9
+      },
+      "type_b": 676,
+      "type_u": 2278,
+      "type_a_sequences": 345,
+      "type_a_by_axis": {
+        "antibacterial": 347,
+        "antifungal": 43
+      }
+    },
+    "C4_floor": {
+      "config": {
+        "notes": true,
+        "tokens": true,
+        "floor": true,
+        "split": false,
+        "strict": false
+      },
+      "all_same_organism_cells_before_b2": 1092,
+      "b2_removed": 205,
+      "all_same_organism_cells": 887,
+      "type_a_category_a": 384,
+      "class_b_label_vs_own_bounds": 95,
+      "class_c_no_organism_level_measurement": 399,
+      "class_c_by_source": {
+        "dramp": 122,
+        "dbamp": 277,
+        "dbaasp": 0
+      },
+      "unassessed_u": 9,
+      "kinds_before_b2": {
+        "a": 384,
+        "c": 399,
+        "b": 300,
+        "u": 9
+      },
+      "type_b": 675,
+      "type_u": 2236,
+      "type_a_sequences": 339,
+      "type_a_by_axis": {
+        "antibacterial": 341,
+        "antifungal": 43
+      }
+    },
+    "C5_dbamp_split": {
+      "config": {
+        "notes": true,
+        "tokens": true,
+        "floor": true,
+        "split": true,
+        "strict": false
+      },
+      "all_same_organism_cells_before_b2": 1163,
+      "b2_removed": 247,
+      "all_same_organism_cells": 916,
+      "type_a_category_a": 392,
+      "class_b_label_vs_own_bounds": 105,
+      "class_c_no_organism_level_measurement": 410,
+      "class_c_by_source": {
+        "dramp": 133,
+        "dbamp": 277,
+        "dbaasp": 0
+      },
+      "unassessed_u": 9,
+      "kinds_before_b2": {
+        "a": 392,
+        "b": 352,
+        "c": 410,
+        "u": 9
+      },
+      "type_b": 675,
+      "type_u": 2200,
+      "type_a_sequences": 347,
+      "type_a_by_axis": {
+        "antibacterial": 347,
+        "antifungal": 45
+      }
+    },
+    "C6_species_match": {
+      "config": {
+        "notes": true,
+        "tokens": true,
+        "floor": true,
+        "split": true,
+        "strict": true
+      },
+      "all_same_organism_cells_before_b2": 1186,
+      "b2_removed": 247,
+      "all_same_organism_cells": 939,
+      "type_a_category_a": 393,
+      "class_b_label_vs_own_bounds": 105,
+      "class_c_no_organism_level_measurement": 432,
+      "class_c_by_source": {
+        "dramp": 133,
+        "dbamp": 299,
+        "dbaasp": 0
+      },
+      "unassessed_u": 9,
+      "kinds_before_b2": {
+        "a": 393,
+        "b": 352,
+        "c": 432,
+        "u": 9
+      },
+      "type_b": 689,
+      "type_u": 2169,
+      "type_a_sequences": 348,
+      "type_a_by_axis": {
+        "antibacterial": 346,
+        "antifungal": 45,
+        "antiviral": 2
+      }
+    },
+    "C6_without_floor": {
+      "config": {
+        "notes": true,
+        "tokens": true,
+        "floor": false,
+        "split": true,
+        "strict": true
+      },
+      "all_same_organism_cells_before_b2": 1208,
+      "b2_removed": 252,
+      "all_same_organism_cells": 956,
+      "type_a_category_a": 399,
+      "class_b_label_vs_own_bounds": 109,
+      "class_c_no_organism_level_measurement": 439,
+      "class_c_by_source": {
+        "dramp": 133,
+        "dbamp": 306,
+        "dbaasp": 0
+      },
+      "unassessed_u": 9,
+      "kinds_before_b2": {
+        "a": 399,
+        "b": 361,
+        "c": 439,
+        "u": 9
+      },
+      "type_b": 690,
+      "type_u": 2210,
+      "type_a_sequences": 354,
+      "type_a_by_axis": {
+        "antibacterial": 352,
+        "antifungal": 45,
+        "antiviral": 2
+      }
+    }
+  },
+  "granularity_fix_transitions_C4_to_C5": {
+    "c->a": 1,
+    "new_in_C5": 29,
+    "gone_in_C5": 0
+  },
+  "dbamp_targets_segments": {
+    "segments": 123357,
+    "multi_measurement_segments": 587,
+    "measurements_dropped_by_ref2": 1734
+  },
+  "class_c_split_final": {
+    "dramp|measurement_in_cited_article_not_curated_by_dramp": 76,
+    "dramp|no_measurement_found_in_record_or_article_join": 57,
+    "dbamp|no_independent_measurement_no_pmid_join": 299
+  }
+}

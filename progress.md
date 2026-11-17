@@ -86,6 +86,13 @@ Resume from here. Reference configuration: `amp-discord-ref-2` (tag `config/ref-
 - Config audit: one silent default (the floor); two stated rules differ from behaviour (organism match level, lowercase), 0 figures moved. Rule gaps: 0 effect on conflict figures. Hard-case scorer has an n-run + adjudication path.
 - ref-3 waits for the floor sheet (three model runs).
 
+- 2026-11-17 (review round), outputs clean at 797706f:
+  - Type A re-partitioned to category (a): 393 in the ref-3 candidate (399 without floor; 389 at C2). (b) 105, (c) 432, (u) 9.
+  - §0 leads with intra-record contradiction: antifungal 50/940, antibacterial 69/2,406, z = 3.44.
+  - dbAMP granularity fixed (587 segments, 1,734 measurements; 1 cell (c)->(a)). Species match fixed (+23 cells, +1 (a)).
+  - QMAP released-label audit: 13,528 / 61,416 labels (22.0%) rest on bound-only DBAASP evidence.
+  - Dropped: third cytotoxic axis, patent stratum, extra consensus runs, hard-case sheet.
+
 ### Running
 - (none)
 
@@ -96,4 +103,4 @@ Resume from here. Reference configuration: `amp-discord-ref-2` (tag `config/ref-
 
 ### Blocked (on the study lead)
 - Floor validation: model-run labels for `logs/floor_validation_sheet.csv` (-> data/external/floor_labels/).
-- Hard-case sheet: model-run labels (-> data/external/hard_case_labels/), then `hard_case_sheet consensus`; disagreements to human adjudication.
+- Organism-measurement audit: one human auditor on `logs/organism_measurement_audit_sheet.csv` (120 rows).

@@ -52,3 +52,30 @@ A folder `_analysis/` appeared in the repository root between 12:44 and 12:51 on
 ## Third flip labeller (2026-11-17)
 
 Qwen's labels (`data/external/flip_labels/qwen.csv`, SHA-256 prefix 60bb8243dc28) are unanimous with Gemini and DeepSeek on all 111 items, with the same 70 / 39 / 2 distribution. Eight item texts differ from the sheet by whitespace only (double spaces collapsed: F004, F013, F020, F021, F058, F078, F086, F109); no content was altered. The file carries per-row rationale on 40 items, including every trap row, and is kept as a methods appendix.
+
+## Failure to enforce an existing definition: Type A (2026-11-17)
+
+**The definition.** The study lead states it was set on **31 October 2026**: a contradiction qualifies as same-organism only when both sides carry organism-level evidence for that organism; categories (b) and (c) are axis-level and reported as a separate class.
+
+**What was done instead.** The kind split (methods §14, commit f9042c3, 2026-10-31) was reported *within* Type A. Every later "Type A" figure (861, 863, 1,101, 895, 899, 887, 659) counted (b) and (c) as well.
+
+**Who found it.** External review: two independent assessors.
+
+**Record of the ruling.** The repository and the accessible session record contain the 31 October request to split Type A by kind and §14's implementation of it. They do not contain the wording of the ruling that (b) and (c) fall outside Type A. Earlier session turns survive only as summaries. The ruling is recorded here as the study lead states it.
+
+**Status.** This is a failure to enforce, not a redefinition. Type A is re-partitioned to category (a) in every configuration (methods §33), and the superseded figures are withdrawn.
+
+## Config text versus the Phase 1 rulings (2026-11-17)
+
+- **Sequence case.** D-form and L-form are distinct sequences and are never merged (Phase 1 ruling). The code implements this with case-sensitive keys for every source. `config.yaml` (`sequence.lowercase_means_d_form`) wrongly says lowercase is not D-form in DRAMP or dbAMP, and its text is corrected at ref-3. Following it as written would have wrongly merged 57 DRAMP and 7 dbAMP sequences into their L-form counterparts.
+- **Organism match.** `conflict_typing.organism_match_level` says species; the code fell back to the genus. Now fixed under the ref-3 switch: named viruses match on their whole name, and genus-only names match nothing. It moves the figures: +23 same-organism cells and +1 Type A (a) (methods §0, §33).
+- **The config sweep is closed.** `config_audit.py` was the last sweep (methods §32).
+
+## Citation re-verification (2026-11-17)
+
+Every DOI in §29 was re-resolved through doi.org. All 15 redirect to the publisher's host. BATTLE-AMP's `10.64898/2026.06.19.733349` redirects to biorxiv.org, and Crossref gives openRxiv as the registrant, so it is kept.
+
+## Released QMAP labels downloaded (2026-11-17)
+
+Six files from `huggingface.co/datasets/anthol42/qmap_benchmark_2025` (the dataset QMAP's data-availability statement names), 34.3 MB, hashes in `data/raw/qmap/manifest.json`. No licence is stated; the files are used for audit only and are not redistributed (`data/raw` is git-ignored).
+
