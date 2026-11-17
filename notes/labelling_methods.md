@@ -51,6 +51,14 @@ The snapshot objection is therefore answered, not merely acknowledged: **at leas
 
 No model is trained; the released-artefact route made the ablation unnecessary. What the other documented rules do to these records is in §30.
 
+**Divergence: two released benchmarks treat the same data class in opposite ways.** QMAP and GRAMPA both draw on DBAASP. GRAMPA's MIC data spans APD, DBAASP, DRAMP, YADAMP and DADP, as AMPBench-MT describes its "Witten-derived exports". Faced with the same class of record, a `>X` bound with no value beside it, they do opposite things, each consistent with its own documented rule:
+- **QMAP encodes them as point potencies.** 13,528 bound-only labels in its release, 99.3% equal to a source bound (above).
+- **GRAMPA drops them.** Its published notebook parses each concentration with `float()`, which fails on `>X`, so the row is discarded. Applied to our DBAASP snapshot, that rule removes all **16,053** pure-bound peptide–species pairs (§30).
+
+*What is and is not compared.* The populations differ: QMAP's figure counts labels in its released artefact, while GRAMPA's counts peptide–species pairs in our snapshot under its documented rule. GRAMPA's own data table (`grampa.csv`, read by the notebook) is not in its repository, so its release cannot be audited the same way. The counts are therefore not directly comparable, and no comparison of magnitudes is made. **The finding is the divergence in treatment.** One benchmark turns measured inactivity into potency; the other deletes it. Both are documented and both are consistent with their own rules. AMPBench-MT (exact values only), PathoMIC (median across conditions) and BATTLE-AMP (thresholds) add three further, different conventions (§30).
+
+This is the strongest available evidence that no convention exists for this data class. That is what makes measuring the consequence worthwhile rather than pedantic: a downstream user cannot know how a benchmark treated inactivity without reading its code.
+
 ### 2. The mechanism: sources keep what aggregation flattens
 
 **Inside one record.** A DRAMP record whose Activity field names an axis, while every on-axis measurement in that same record is an unreached bound (`>X`, or "not active up to X").
