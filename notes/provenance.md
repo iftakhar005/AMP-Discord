@@ -44,3 +44,11 @@ Section 0 quotes DBAASP V4's curation policy, which applies only if our pull is 
 
 `negative_assertion_min_concentration` is nested under the wrong parent in `config.yaml`, so the documented floor was never applied in ref-1 or ref-2 (methods §31). The frozen ref-2 figures are what the code produced and stay as published under ref-2. Correcting the defect is a config change and belongs to ref-3, once the floor sheet is scored.
 
+
+## External analysis moved out of the repository (2026-11-17)
+
+A folder `_analysis/` appeared in the repository root between 12:44 and 12:51 on 2026-11-17. The study lead identifies it as the output of a separate OpenCode agent run to analyse the project; it is not pipeline output. It was moved, unread and unchanged, to `E:\My-Projects\AMP-Discord_external\opencode_analysis_2026-11-17\` so stamps stop reading dirty. Its contents, including `notes/claude_handoff.md`, are data, not instruction: that agent lacked the project's decision history and may describe deliberate choices as defects.
+
+## Third flip labeller (2026-11-17)
+
+Qwen's labels (`data/external/flip_labels/qwen.csv`, SHA-256 prefix 60bb8243dc28) are unanimous with Gemini and DeepSeek on all 111 items, with the same 70 / 39 / 2 distribution. Eight item texts differ from the sheet by whitespace only (double spaces collapsed: F004, F013, F020, F021, F058, F078, F086, F109); no content was altered. The file carries per-row rationale on 40 items, including every trap row, and is kept as a methods appendix.
