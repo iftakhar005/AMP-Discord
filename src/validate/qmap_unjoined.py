@@ -22,8 +22,10 @@ import math
 import statistics
 from collections import Counter
 
+from ..conflict.organism import normalise
 from ..utils.config import resolve_path
 from ..utils.provenance import stamped
+from .silent_resolution import parse_conc
 
 OUT = resolve_path("tables")
 RAW = resolve_path("raw")
@@ -44,7 +46,7 @@ def main() -> None:
     test = set()
     for i in range(5):
         test |= {e["id"] for e in json.loads((RAW / "qmap" / f"benchmark_split_{i}.json").read_text(encoding="utf-8"))}
-    ours = {}
+    ours, rows_by = {}, {}
     with open(RAW / "dbaasp" / "peptides_detail.jsonl", encoding="utf-8") as fh:
         for line in fh:
             line = line.strip()
@@ -54,6 +56,24 @@ def main() -> None:
                 except json.JSONDecodeError:
                     continue
                 ours[r.get("id")] = str(r.get("sequence") or "").strip()
+                rows = {}
+                for a_ in r.get("targetActivities") or []:
+                    if (a_.get("activityMeasureGroup") or {}).get("name") != "MIC":
+                        continue
+                    o = normalise((a_.get("targetSpecies") or {}).get("name"))
+                    if o.rank != "species":
+                        continue
+                    kind, vals = parse_conc(a_.get("concentration"))
+                    if kind:
+                        rows.setdefault(o.canonical, []).append((kind, vals))
+                rows_by[r.get("id")] = rows
+
+    def encoding_equivalent(a, b):
+        """Same length, and every mismatch sits where one side has a non-standard
+        residue (QMAP writes ornithine O and Dab B where DBAASP writes X)."""
+        return len(a) == len(b) and all((x.upper() not in STD) or (y.upper() not in STD)
+                                        for x, y in zip(a, b) if x != y)
+    enc = Counter()
     groups = {"unjoined": [], "joined": []}
     how = Counter()
     for e in q:
@@ -66,7 +86,18 @@ def main() -> None:
             how["case_only" if a.upper() == b.upper() else
                 "our_sequence_empty" if not b else
                 "length_differs" if len(a) != len(b) else "same_length_residues_differ"] += len(e.get("targets") or {})
+        eq = g == "unjoined" and encoding_equivalent(e["sequence"], mine)
         for sp, lab in (e.get("targets") or {}).items():
+            if eq:
+                rows = rows_by.get(e["id"], {}).get(sp.lower().strip(), [])
+                kinds = {r_[0] for r_ in rows}
+                k = ("no_mic_row" if not rows else "pure_bound" if kinds == {"bound_gt"} else
+                     "has_bound" if "bound_gt" in kinds else "values_only")
+                enc["labels"] += 1
+                enc[k] += 1
+                if e["id"] in test:
+                    enc["test|labels"] += 1
+                    enc[f"test|{k}"] += 1
             seq = e["sequence"]
             groups[g].append({"len": len(seq), "nonstd": any(ch.upper() not in STD for ch in seq),
                               "lower": any(ch.islower() for ch in seq),
@@ -95,7 +126,10 @@ def main() -> None:
               "test_splits": {"if_no_unjoined_label_is_bound_only": c["test_split|pure_bound"] / t_all,
                               "if_every_unjoined_label_is_bound_only": (c["test_split|pure_bound"] + t_un) / t_all,
                               "as_reported_over_joined": c["test_split|pure_bound"] / a["test_split_joined"]}}
-    summary = {"unjoined_labels": len(U), "joined_labels": len(Jn),
+    summary = {"encoding_equivalent_unjoined": dict(enc),
+               "encoding_equivalent_pure_bound_share": enc["pure_bound"] / enc["labels"] if enc["labels"] else None,
+               "encoding_equivalent_test_pure_bound_share": enc["test|pure_bound"] / enc["test|labels"] if enc["test|labels"] else None,
+               "unjoined_labels": len(U), "joined_labels": len(Jn),
                "how_sequences_differ": dict(how), "features": feats, "length": lens,
                "median_qmap_label_uM": labs, "headline_share_bounds": bounds}
     print(json.dumps(summary, indent=1))
