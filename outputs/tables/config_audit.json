@@ -1,0 +1,999 @@
+{
+  "provenance": {
+    "generated_at": "2026-11-17T09:18:50+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "4608df7236a4ce73906d74e1074a102a11a79f05",
+    "git_describe": "config/ref-2-52-g4608df7",
+    "git_branch": "main",
+    "git_dirty": false
+  },
+  "exercised": [
+    "src.conflict.typed_conflicts",
+    "src.conflict.dbamp_self_contradiction",
+    "src.validate.intra_record",
+    "src.validate.coverage_table",
+    "src.validate.headline_split",
+    "src.validate.activity_term_misspellings",
+    "src.validate.bare_antimicrobial_sensitivity",
+    "src.validate.hemolysis_vs_qmap",
+    "src.validate.silent_resolution"
+  ],
+  "missing_reads": {
+    "thresholds.negative_assertion_min_concentration": [
+      "get() default None at src/conflict/axes.py:116"
+    ]
+  },
+  "unread_leaves": [
+    {
+      "path": "reference_configuration.git_tag",
+      "source_mentions": []
+    },
+    {
+      "path": "reference_configuration.supersedes",
+      "source_mentions": []
+    },
+    {
+      "path": "reference_configuration.change_from_previous",
+      "source_mentions": []
+    },
+    {
+      "path": "reference_configuration.covers",
+      "source_mentions": []
+    },
+    {
+      "path": "reference_configuration.deferred_and_NOT_in_this_configuration",
+      "source_mentions": []
+    },
+    {
+      "path": "paths.interim",
+      "source_mentions": []
+    },
+    {
+      "path": "paths.processed",
+      "source_mentions": []
+    },
+    {
+      "path": "paths.rejects",
+      "source_mentions": []
+    },
+    {
+      "path": "paths.figures",
+      "source_mentions": [
+        "src/validate/recompute_orgmap.py"
+      ]
+    },
+    {
+      "path": "http.user_agent",
+      "source_mentions": [
+        "src/utils/http.py"
+      ]
+    },
+    {
+      "path": "http.timeout_seconds",
+      "source_mentions": [
+        "src/utils/http.py"
+      ]
+    },
+    {
+      "path": "http.max_retries",
+      "source_mentions": [
+        "src/utils/http.py"
+      ]
+    },
+    {
+      "path": "http.backoff_factor",
+      "source_mentions": [
+        "src/utils/http.py"
+      ]
+    },
+    {
+      "path": "http.retry_on_status",
+      "source_mentions": [
+        "src/utils/http.py"
+      ]
+    },
+    {
+      "path": "sources.dramp.enabled",
+      "source_mentions": [
+        "src/acquire/base.py"
+      ]
+    },
+    {
+      "path": "sources.dramp.name",
+      "source_mentions": [
+        "src/acquire/dbaasp.py",
+        "src/acquire/dbamp.py",
+        "src/acquire/dramp.py",
+        "src/acquire/dramp_snapshot.py",
+        "src/acquire/run_all.py",
+        "src/conflict/dramp_evidence.py",
+        "src/conflict/organism_map.py",
+        "src/conflict/typed_conflicts.py",
+        "src/probe/negative_labels.py",
+        "src/validate/benchmark_rules.py",
+        "src/validate/build_organism_map.py",
+        "src/validate/cell_rule_validation.py",
+        "src/validate/classifier_audit.py",
+        "src/validate/condition_coverage.py",
+        "src/validate/coverage_table.py",
+        "src/validate/dbaasp_version_check.py",
+        "src/validate/ecoff_audit.py",
+        "src/validate/floor_inertness.py",
+        "src/validate/floor_validation.py",
+        "src/validate/hemolysis_vs_qmap.py",
+        "src/validate/intra_record.py",
+        "src/validate/literature_check.py",
+        "src/validate/same_paper_partition.py",
+        "src/validate/silent_resolution.py",
+        "src/validate/source_grouping_overrides.py",
+        "src/validate/taxonomy_reference.py",
+        "src/validate/type_a_sensitivity.py"
+      ]
+    },
+    {
+      "path": "sources.dramp.version_declared",
+      "source_mentions": [
+        "src/acquire/dbaasp.py",
+        "src/acquire/dbamp.py",
+        "src/acquire/dramp.py",
+        "src/acquire/dramp_snapshot.py"
+      ]
+    },
+    {
+      "path": "sources.dramp.homepage",
+      "source_mentions": [
+        "src/acquire/dbaasp.py",
+        "src/acquire/dbamp.py",
+        "src/acquire/dramp.py",
+        "src/acquire/dramp_snapshot.py"
+      ]
+    },
+    {
+      "path": "sources.dramp.licence",
+      "source_mentions": [
+        "src/acquire/dbaasp.py",
+        "src/acquire/dbamp.py",
+        "src/acquire/dramp.py",
+        "src/acquire/dramp_snapshot.py"
+      ]
+    },
+    {
+      "path": "sources.dramp.verified_on",
+      "source_mentions": []
+    },
+    {
+      "path": "sources.dramp.rate_limit_seconds",
+      "source_mentions": [
+        "src/acquire/dbaasp.py",
+        "src/acquire/dbamp.py",
+        "src/acquire/dramp.py",
+        "src/acquire/dramp_snapshot.py"
+      ]
+    },
+    {
+      "path": "sources.dramp.base_url",
+      "source_mentions": [
+        "src/acquire/dbamp.py",
+        "src/acquire/dramp.py",
+        "src/acquire/dramp_snapshot.py"
+      ]
+    },
+    {
+      "path": "sources.dramp.files",
+      "source_mentions": [
+        "src/acquire/dramp.py",
+        "src/acquire/dramp_snapshot.py",
+        "src/utils/manifest.py",
+        "src/validate/dbamp_toxicity_provenance.py",
+        "src/validate/dramp_snapshot_diff.py"
+      ]
+    },
+    {
+      "path": "sources.dbamp.enabled",
+      "source_mentions": [
+        "src/acquire/base.py"
+      ]
+    },
+    {
+      "path": "sources.dbamp.name",
+      "source_mentions": [
+        "src/acquire/dbaasp.py",
+        "src/acquire/dbamp.py",
+        "src/acquire/dramp.py",
+        "src/acquire/dramp_snapshot.py",
+        "src/acquire/run_all.py",
+        "src/conflict/dramp_evidence.py",
+        "src/conflict/organism_map.py",
+        "src/conflict/typed_conflicts.py",
+        "src/probe/negative_labels.py",
+        "src/validate/benchmark_rules.py",
+        "src/validate/build_organism_map.py",
+        "src/validate/cell_rule_validation.py",
+        "src/validate/classifier_audit.py",
+        "src/validate/condition_coverage.py",
+        "src/validate/coverage_table.py",
+        "src/validate/dbaasp_version_check.py",
+        "src/validate/ecoff_audit.py",
+        "src/validate/floor_inertness.py",
+        "src/validate/floor_validation.py",
+        "src/validate/hemolysis_vs_qmap.py",
+        "src/validate/intra_record.py",
+        "src/validate/literature_check.py",
+        "src/validate/same_paper_partition.py",
+        "src/validate/silent_resolution.py",
+        "src/validate/source_grouping_overrides.py",
+        "src/validate/taxonomy_reference.py",
+        "src/validate/type_a_sensitivity.py"
+      ]
+    },
+    {
+      "path": "sources.dbamp.version_declared",
+      "source_mentions": [
+        "src/acquire/dbaasp.py",
+        "src/acquire/dbamp.py",
+        "src/acquire/dramp.py",
+        "src/acquire/dramp_snapshot.py"
+      ]
+    },
+    {
+      "path": "sources.dbamp.homepage",
+      "source_mentions": [
+        "src/acquire/dbaasp.py",
+        "src/acquire/dbamp.py",
+        "src/acquire/dramp.py",
+        "src/acquire/dramp_snapshot.py"
+      ]
+    },
+    {
+      "path": "sources.dbamp.licence",
+      "source_mentions": [
+        "src/acquire/dbaasp.py",
+        "src/acquire/dbamp.py",
+        "src/acquire/dramp.py",
+        "src/acquire/dramp_snapshot.py"
+      ]
+    },
+    {
+      "path": "sources.dbamp.verified_on",
+      "source_mentions": []
+    },
+    {
+      "path": "sources.dbamp.rate_limit_seconds",
+      "source_mentions": [
+        "src/acquire/dbaasp.py",
+        "src/acquire/dbamp.py",
+        "src/acquire/dramp.py",
+        "src/acquire/dramp_snapshot.py"
+      ]
+    },
+    {
+      "path": "sources.dbamp.tls_security_level",
+      "source_mentions": [
+        "src/acquire/dbamp.py"
+      ]
+    },
+    {
+      "path": "sources.dbamp.base_url",
+      "source_mentions": [
+        "src/acquire/dbamp.py",
+        "src/acquire/dramp.py",
+        "src/acquire/dramp_snapshot.py"
+      ]
+    },
+    {
+      "path": "sources.dbamp.bulk",
+      "source_mentions": [
+        "src/acquire/dbamp.py"
+      ]
+    },
+    {
+      "path": "sources.dbamp.activity_dir",
+      "source_mentions": [
+        "src/acquire/dbamp.py"
+      ]
+    },
+    {
+      "path": "sources.dbamp.activity_files",
+      "source_mentions": [
+        "src/acquire/dbamp.py"
+      ]
+    },
+    {
+      "path": "sources.dbaasp.enabled",
+      "source_mentions": [
+        "src/acquire/base.py"
+      ]
+    },
+    {
+      "path": "sources.dbaasp.name",
+      "source_mentions": [
+        "src/acquire/dbaasp.py",
+        "src/acquire/dbamp.py",
+        "src/acquire/dramp.py",
+        "src/acquire/dramp_snapshot.py",
+        "src/acquire/run_all.py",
+        "src/conflict/dramp_evidence.py",
+        "src/conflict/organism_map.py",
+        "src/conflict/typed_conflicts.py",
+        "src/probe/negative_labels.py",
+        "src/validate/benchmark_rules.py",
+        "src/validate/build_organism_map.py",
+        "src/validate/cell_rule_validation.py",
+        "src/validate/classifier_audit.py",
+        "src/validate/condition_coverage.py",
+        "src/validate/coverage_table.py",
+        "src/validate/dbaasp_version_check.py",
+        "src/validate/ecoff_audit.py",
+        "src/validate/floor_inertness.py",
+        "src/validate/floor_validation.py",
+        "src/validate/hemolysis_vs_qmap.py",
+        "src/validate/intra_record.py",
+        "src/validate/literature_check.py",
+        "src/validate/same_paper_partition.py",
+        "src/validate/silent_resolution.py",
+        "src/validate/source_grouping_overrides.py",
+        "src/validate/taxonomy_reference.py",
+        "src/validate/type_a_sensitivity.py"
+      ]
+    },
+    {
+      "path": "sources.dbaasp.version_declared",
+      "source_mentions": [
+        "src/acquire/dbaasp.py",
+        "src/acquire/dbamp.py",
+        "src/acquire/dramp.py",
+        "src/acquire/dramp_snapshot.py"
+      ]
+    },
+    {
+      "path": "sources.dbaasp.homepage",
+      "source_mentions": [
+        "src/acquire/dbaasp.py",
+        "src/acquire/dbamp.py",
+        "src/acquire/dramp.py",
+        "src/acquire/dramp_snapshot.py"
+      ]
+    },
+    {
+      "path": "sources.dbaasp.licence",
+      "source_mentions": [
+        "src/acquire/dbaasp.py",
+        "src/acquire/dbamp.py",
+        "src/acquire/dramp.py",
+        "src/acquire/dramp_snapshot.py"
+      ]
+    },
+    {
+      "path": "sources.dbaasp.verified_on",
+      "source_mentions": []
+    },
+    {
+      "path": "sources.dbaasp.api.list_url",
+      "source_mentions": [
+        "src/acquire/dbaasp.py"
+      ]
+    },
+    {
+      "path": "sources.dbaasp.api.detail_url",
+      "source_mentions": [
+        "src/acquire/dbaasp.py"
+      ]
+    },
+    {
+      "path": "sources.dbaasp.api.page_size",
+      "source_mentions": [
+        "src/acquire/dbaasp.py"
+      ]
+    },
+    {
+      "path": "sources.dbaasp.api.expected_total",
+      "source_mentions": [
+        "src/acquire/dbaasp.py"
+      ]
+    },
+    {
+      "path": "sources.dbaasp.rate_limit_seconds",
+      "source_mentions": [
+        "src/acquire/dbaasp.py",
+        "src/acquire/dbamp.py",
+        "src/acquire/dramp.py",
+        "src/acquire/dramp_snapshot.py"
+      ]
+    },
+    {
+      "path": "sources.dbaasp.checkpoint_every",
+      "source_mentions": [
+        "src/acquire/dbaasp.py"
+      ]
+    },
+    {
+      "path": "sources.campr4.enabled",
+      "source_mentions": [
+        "src/acquire/base.py"
+      ]
+    },
+    {
+      "path": "sources.campr4.name",
+      "source_mentions": [
+        "src/acquire/dbaasp.py",
+        "src/acquire/dbamp.py",
+        "src/acquire/dramp.py",
+        "src/acquire/dramp_snapshot.py",
+        "src/acquire/run_all.py",
+        "src/conflict/dramp_evidence.py",
+        "src/conflict/organism_map.py",
+        "src/conflict/typed_conflicts.py",
+        "src/probe/negative_labels.py",
+        "src/validate/benchmark_rules.py",
+        "src/validate/build_organism_map.py",
+        "src/validate/cell_rule_validation.py",
+        "src/validate/classifier_audit.py",
+        "src/validate/condition_coverage.py",
+        "src/validate/coverage_table.py",
+        "src/validate/dbaasp_version_check.py",
+        "src/validate/ecoff_audit.py",
+        "src/validate/floor_inertness.py",
+        "src/validate/floor_validation.py",
+        "src/validate/hemolysis_vs_qmap.py",
+        "src/validate/intra_record.py",
+        "src/validate/literature_check.py",
+        "src/validate/same_paper_partition.py",
+        "src/validate/silent_resolution.py",
+        "src/validate/source_grouping_overrides.py",
+        "src/validate/taxonomy_reference.py",
+        "src/validate/type_a_sensitivity.py"
+      ]
+    },
+    {
+      "path": "sources.campr4.homepage",
+      "source_mentions": [
+        "src/acquire/dbaasp.py",
+        "src/acquire/dbamp.py",
+        "src/acquire/dramp.py",
+        "src/acquire/dramp_snapshot.py"
+      ]
+    },
+    {
+      "path": "sources.campr4.verified_on",
+      "source_mentions": []
+    },
+    {
+      "path": "sources.campr4.status",
+      "source_mentions": [
+        "src/acquire/base.py",
+        "src/acquire/run_all.py",
+        "src/utils/provenance.py",
+        "src/validate/audit_sample.py",
+        "src/validate/axis_sheet.py",
+        "src/validate/bound_token_audit.py",
+        "src/validate/flip_validation.py",
+        "src/validate/headline_correction.py",
+        "src/validate/recompute_orgmap.py",
+        "src/validate/score_dramp.py",
+        "src/validate/three_way_precision.py"
+      ]
+    },
+    {
+      "path": "sources.lamp2.enabled",
+      "source_mentions": [
+        "src/acquire/base.py"
+      ]
+    },
+    {
+      "path": "sources.lamp2.name",
+      "source_mentions": [
+        "src/acquire/dbaasp.py",
+        "src/acquire/dbamp.py",
+        "src/acquire/dramp.py",
+        "src/acquire/dramp_snapshot.py",
+        "src/acquire/run_all.py",
+        "src/conflict/dramp_evidence.py",
+        "src/conflict/organism_map.py",
+        "src/conflict/typed_conflicts.py",
+        "src/probe/negative_labels.py",
+        "src/validate/benchmark_rules.py",
+        "src/validate/build_organism_map.py",
+        "src/validate/cell_rule_validation.py",
+        "src/validate/classifier_audit.py",
+        "src/validate/condition_coverage.py",
+        "src/validate/coverage_table.py",
+        "src/validate/dbaasp_version_check.py",
+        "src/validate/ecoff_audit.py",
+        "src/validate/floor_inertness.py",
+        "src/validate/floor_validation.py",
+        "src/validate/hemolysis_vs_qmap.py",
+        "src/validate/intra_record.py",
+        "src/validate/literature_check.py",
+        "src/validate/same_paper_partition.py",
+        "src/validate/silent_resolution.py",
+        "src/validate/source_grouping_overrides.py",
+        "src/validate/taxonomy_reference.py",
+        "src/validate/type_a_sensitivity.py"
+      ]
+    },
+    {
+      "path": "sources.lamp2.homepage",
+      "source_mentions": [
+        "src/acquire/dbaasp.py",
+        "src/acquire/dbamp.py",
+        "src/acquire/dramp.py",
+        "src/acquire/dramp_snapshot.py"
+      ]
+    },
+    {
+      "path": "sources.lamp2.verified_on",
+      "source_mentions": []
+    },
+    {
+      "path": "sources.lamp2.status",
+      "source_mentions": [
+        "src/acquire/base.py",
+        "src/acquire/run_all.py",
+        "src/utils/provenance.py",
+        "src/validate/audit_sample.py",
+        "src/validate/axis_sheet.py",
+        "src/validate/bound_token_audit.py",
+        "src/validate/flip_validation.py",
+        "src/validate/headline_correction.py",
+        "src/validate/recompute_orgmap.py",
+        "src/validate/score_dramp.py",
+        "src/validate/three_way_precision.py"
+      ]
+    },
+    {
+      "path": "sources.apd.enabled",
+      "source_mentions": [
+        "src/acquire/base.py"
+      ]
+    },
+    {
+      "path": "sources.apd.name",
+      "source_mentions": [
+        "src/acquire/dbaasp.py",
+        "src/acquire/dbamp.py",
+        "src/acquire/dramp.py",
+        "src/acquire/dramp_snapshot.py",
+        "src/acquire/run_all.py",
+        "src/conflict/dramp_evidence.py",
+        "src/conflict/organism_map.py",
+        "src/conflict/typed_conflicts.py",
+        "src/probe/negative_labels.py",
+        "src/validate/benchmark_rules.py",
+        "src/validate/build_organism_map.py",
+        "src/validate/cell_rule_validation.py",
+        "src/validate/classifier_audit.py",
+        "src/validate/condition_coverage.py",
+        "src/validate/coverage_table.py",
+        "src/validate/dbaasp_version_check.py",
+        "src/validate/ecoff_audit.py",
+        "src/validate/floor_inertness.py",
+        "src/validate/floor_validation.py",
+        "src/validate/hemolysis_vs_qmap.py",
+        "src/validate/intra_record.py",
+        "src/validate/literature_check.py",
+        "src/validate/same_paper_partition.py",
+        "src/validate/silent_resolution.py",
+        "src/validate/source_grouping_overrides.py",
+        "src/validate/taxonomy_reference.py",
+        "src/validate/type_a_sensitivity.py"
+      ]
+    },
+    {
+      "path": "sources.apd.homepage",
+      "source_mentions": [
+        "src/acquire/dbaasp.py",
+        "src/acquire/dbamp.py",
+        "src/acquire/dramp.py",
+        "src/acquire/dramp_snapshot.py"
+      ]
+    },
+    {
+      "path": "sources.apd.verified_on",
+      "source_mentions": []
+    },
+    {
+      "path": "sources.apd.status",
+      "source_mentions": [
+        "src/acquire/base.py",
+        "src/acquire/run_all.py",
+        "src/utils/provenance.py",
+        "src/validate/audit_sample.py",
+        "src/validate/axis_sheet.py",
+        "src/validate/bound_token_audit.py",
+        "src/validate/flip_validation.py",
+        "src/validate/headline_correction.py",
+        "src/validate/recompute_orgmap.py",
+        "src/validate/score_dramp.py",
+        "src/validate/three_way_precision.py"
+      ]
+    },
+    {
+      "path": "label_states",
+      "source_mentions": []
+    },
+    {
+      "path": "target_ontology",
+      "source_mentions": []
+    },
+    {
+      "path": "sequence.standard_residues",
+      "source_mentions": []
+    },
+    {
+      "path": "sequence.nonstandard_residues",
+      "source_mentions": []
+    },
+    {
+      "path": "sequence.case_sensitive_key",
+      "source_mentions": []
+    },
+    {
+      "path": "sequence.lowercase_means_d_form.dbaasp",
+      "source_mentions": [
+        "src/acquire/dbaasp.py",
+        "src/acquire/run_all.py",
+        "src/conflict/typed_conflicts.py",
+        "src/probe/negative_labels.py",
+        "src/validate/activity_term_misspellings.py",
+        "src/validate/axis_sheet.py",
+        "src/validate/b2_resolution.py",
+        "src/validate/bare_antimicrobial_sensitivity.py",
+        "src/validate/benchmark_rules.py",
+        "src/validate/bound_token_audit.py",
+        "src/validate/classifier_audit.py",
+        "src/validate/condition_coverage.py",
+        "src/validate/coverage_table.py",
+        "src/validate/dbaasp_version_check.py",
+        "src/validate/dbamp_bound_parsing.py",
+        "src/validate/dbamp_toxicity_provenance.py",
+        "src/validate/dramp_snapshot_conflicts.py",
+        "src/validate/ecoff_audit.py",
+        "src/validate/evidence_dating.py",
+        "src/validate/flip_validation.py",
+        "src/validate/floor_inertness.py",
+        "src/validate/floor_validation.py",
+        "src/validate/headline_split.py",
+        "src/validate/hemolysis_vs_qmap.py",
+        "src/validate/intra_record.py",
+        "src/validate/recompute_orgmap.py",
+        "src/validate/rule_gap_effect.py",
+        "src/validate/same_paper_partition.py",
+        "src/validate/silent_resolution.py",
+        "src/validate/source_grouping_overrides.py",
+        "src/validate/type_a_kinds.py",
+        "src/validate/type_a_sensitivity.py"
+      ]
+    },
+    {
+      "path": "sequence.lowercase_means_d_form.dramp",
+      "source_mentions": [
+        "src/acquire/dramp.py",
+        "src/acquire/dramp_snapshot.py",
+        "src/acquire/run_all.py",
+        "src/conflict/typed_conflicts.py",
+        "src/probe/negative_labels.py",
+        "src/validate/activity_term_misspellings.py",
+        "src/validate/audit_sample.py",
+        "src/validate/axis_sheet.py",
+        "src/validate/b2_resolution.py",
+        "src/validate/b2_web_check.py",
+        "src/validate/bare_antimicrobial_sensitivity.py",
+        "src/validate/bound_token_audit.py",
+        "src/validate/classifier_audit.py",
+        "src/validate/coverage_table.py",
+        "src/validate/dbamp_bound_parsing.py",
+        "src/validate/dbamp_toxicity_provenance.py",
+        "src/validate/dramp_sample.py",
+        "src/validate/dramp_snapshot_conflicts.py",
+        "src/validate/dramp_snapshot_diff.py",
+        "src/validate/ecoff_audit.py",
+        "src/validate/evidence_dating.py",
+        "src/validate/field_integrity.py",
+        "src/validate/flip_validation.py",
+        "src/validate/floor_inertness.py",
+        "src/validate/hard_case_sheet.py",
+        "src/validate/headline_split.py",
+        "src/validate/hemolysis_vs_qmap.py",
+        "src/validate/intra_record.py",
+        "src/validate/recompute_orgmap.py",
+        "src/validate/rule_gap_effect.py",
+        "src/validate/same_paper_partition.py",
+        "src/validate/silent_resolution.py",
+        "src/validate/type_a_kinds.py",
+        "src/validate/type_a_sensitivity.py"
+      ]
+    },
+    {
+      "path": "sequence.lowercase_means_d_form.dbamp",
+      "source_mentions": [
+        "src/acquire/dbamp.py",
+        "src/acquire/run_all.py",
+        "src/conflict/dbamp_self_contradiction.py",
+        "src/conflict/typed_conflicts.py",
+        "src/probe/negative_labels.py",
+        "src/validate/activity_term_misspellings.py",
+        "src/validate/axis_sheet.py",
+        "src/validate/b2_resolution.py",
+        "src/validate/bare_antimicrobial_sensitivity.py",
+        "src/validate/bound_token_audit.py",
+        "src/validate/classifier_audit.py",
+        "src/validate/coverage_table.py",
+        "src/validate/dbamp_bound_parsing.py",
+        "src/validate/dbamp_toxicity_provenance.py",
+        "src/validate/dramp_snapshot_conflicts.py",
+        "src/validate/ecoff_audit.py",
+        "src/validate/evidence_dating.py",
+        "src/validate/field_integrity.py",
+        "src/validate/flip_validation.py",
+        "src/validate/floor_inertness.py",
+        "src/validate/floor_validation.py",
+        "src/validate/headline_split.py",
+        "src/validate/hemolysis_vs_qmap.py",
+        "src/validate/intra_record.py",
+        "src/validate/recompute_orgmap.py",
+        "src/validate/rule_gap_effect.py",
+        "src/validate/same_paper_partition.py",
+        "src/validate/silent_resolution.py",
+        "src/validate/type_a_kinds.py",
+        "src/validate/type_a_sensitivity.py"
+      ]
+    },
+    {
+      "path": "sequence.modifications_separate_columns",
+      "source_mentions": []
+    },
+    {
+      "path": "strata.dramp.separate",
+      "source_mentions": []
+    },
+    {
+      "path": "dramp_activity_terms.negative_assertion_min_concentration.µM",
+      "source_mentions": [
+        "src/conflict/bounds.py",
+        "src/conflict/dramp_evidence.py",
+        "src/conflict/typed_conflicts.py",
+        "src/validate/dbamp_bound_parsing.py"
+      ]
+    },
+    {
+      "path": "dramp_activity_terms.negative_assertion_min_concentration.µg/ml",
+      "source_mentions": [
+        "src/conflict/bounds.py",
+        "src/conflict/dramp_evidence.py",
+        "src/conflict/typed_conflicts.py",
+        "src/validate/benchmark_rules.py",
+        "src/validate/dbamp_bound_parsing.py"
+      ]
+    },
+    {
+      "path": "dramp_activity_terms.negative_assertion_min_concentration._default",
+      "source_mentions": [
+        "src/conflict/axes.py"
+      ]
+    },
+    {
+      "path": "conflict_typing.types",
+      "source_mentions": []
+    },
+    {
+      "path": "conflict_typing.report_pooled_rate",
+      "source_mentions": []
+    },
+    {
+      "path": "conflict_typing.organism_match_level",
+      "source_mentions": []
+    },
+    {
+      "path": "decisions.stereochemistry.status",
+      "source_mentions": [
+        "src/acquire/base.py",
+        "src/acquire/run_all.py",
+        "src/utils/provenance.py",
+        "src/validate/audit_sample.py",
+        "src/validate/axis_sheet.py",
+        "src/validate/bound_token_audit.py",
+        "src/validate/flip_validation.py",
+        "src/validate/headline_correction.py",
+        "src/validate/recompute_orgmap.py",
+        "src/validate/score_dramp.py",
+        "src/validate/three_way_precision.py"
+      ]
+    },
+    {
+      "path": "decisions.stereochemistry.resolved_on",
+      "source_mentions": []
+    },
+    {
+      "path": "decisions.stereochemistry.question",
+      "source_mentions": [
+        "src/validate/activity_term_misspellings.py"
+      ]
+    },
+    {
+      "path": "decisions.stereochemistry.ruling",
+      "source_mentions": [
+        "src/validate/audit_sample.py",
+        "src/validate/dbamp_toxicity_provenance.py"
+      ]
+    },
+    {
+      "path": "decisions.stereochemistry.blocks_phase",
+      "source_mentions": []
+    },
+    {
+      "path": "decisions.stereochemistry.still_open",
+      "source_mentions": []
+    },
+    {
+      "path": "decisions.fourth_database.status",
+      "source_mentions": [
+        "src/acquire/base.py",
+        "src/acquire/run_all.py",
+        "src/utils/provenance.py",
+        "src/validate/audit_sample.py",
+        "src/validate/axis_sheet.py",
+        "src/validate/bound_token_audit.py",
+        "src/validate/flip_validation.py",
+        "src/validate/headline_correction.py",
+        "src/validate/recompute_orgmap.py",
+        "src/validate/score_dramp.py",
+        "src/validate/three_way_precision.py"
+      ]
+    },
+    {
+      "path": "decisions.fourth_database.resolved_on",
+      "source_mentions": []
+    },
+    {
+      "path": "decisions.fourth_database.question",
+      "source_mentions": [
+        "src/validate/activity_term_misspellings.py"
+      ]
+    },
+    {
+      "path": "decisions.fourth_database.ruling",
+      "source_mentions": [
+        "src/validate/audit_sample.py",
+        "src/validate/dbamp_toxicity_provenance.py"
+      ]
+    },
+    {
+      "path": "decisions.fourth_database.blocks_phase",
+      "source_mentions": []
+    },
+    {
+      "path": "decisions.low_conflict_rate.status",
+      "source_mentions": [
+        "src/acquire/base.py",
+        "src/acquire/run_all.py",
+        "src/utils/provenance.py",
+        "src/validate/audit_sample.py",
+        "src/validate/axis_sheet.py",
+        "src/validate/bound_token_audit.py",
+        "src/validate/flip_validation.py",
+        "src/validate/headline_correction.py",
+        "src/validate/recompute_orgmap.py",
+        "src/validate/score_dramp.py",
+        "src/validate/three_way_precision.py"
+      ]
+    },
+    {
+      "path": "decisions.low_conflict_rate.resolved_on",
+      "source_mentions": []
+    },
+    {
+      "path": "decisions.low_conflict_rate.question",
+      "source_mentions": [
+        "src/validate/activity_term_misspellings.py"
+      ]
+    },
+    {
+      "path": "decisions.low_conflict_rate.ruling",
+      "source_mentions": [
+        "src/validate/audit_sample.py",
+        "src/validate/dbamp_toxicity_provenance.py"
+      ]
+    },
+    {
+      "path": "decisions.low_conflict_rate.blocks_phase",
+      "source_mentions": []
+    },
+    {
+      "path": "decisions.licensing.status",
+      "source_mentions": [
+        "src/acquire/base.py",
+        "src/acquire/run_all.py",
+        "src/utils/provenance.py",
+        "src/validate/audit_sample.py",
+        "src/validate/axis_sheet.py",
+        "src/validate/bound_token_audit.py",
+        "src/validate/flip_validation.py",
+        "src/validate/headline_correction.py",
+        "src/validate/recompute_orgmap.py",
+        "src/validate/score_dramp.py",
+        "src/validate/three_way_precision.py"
+      ]
+    },
+    {
+      "path": "decisions.licensing.question",
+      "source_mentions": [
+        "src/validate/activity_term_misspellings.py"
+      ]
+    },
+    {
+      "path": "decisions.licensing.ruling",
+      "source_mentions": [
+        "src/validate/audit_sample.py",
+        "src/validate/dbamp_toxicity_provenance.py"
+      ]
+    },
+    {
+      "path": "decisions.licensing.blocks_phase",
+      "source_mentions": []
+    },
+    {
+      "path": "decisions.licensing.note",
+      "source_mentions": [
+        "src/conflict/axes.py",
+        "src/conflict/typed_conflicts.py",
+        "src/probe/negative_labels.py",
+        "src/validate/audit_sample.py",
+        "src/validate/axis_sheet.py",
+        "src/validate/bare_antimicrobial_sensitivity.py",
+        "src/validate/bound_token_audit.py",
+        "src/validate/condition_coverage.py",
+        "src/validate/coverage_table.py",
+        "src/validate/dbaasp_version_check.py",
+        "src/validate/dramp_sample.py",
+        "src/validate/ecoff_audit.py",
+        "src/validate/export_label_sheet.py",
+        "src/validate/flip_validation.py",
+        "src/validate/floor_inertness.py",
+        "src/validate/floor_validation.py",
+        "src/validate/hard_case_sheet.py",
+        "src/validate/headline_split.py",
+        "src/validate/recompute_orgmap.py",
+        "src/validate/type_a_sensitivity.py"
+      ]
+    }
+  ],
+  "unread_with_no_source_mention": [
+    "reference_configuration.git_tag",
+    "reference_configuration.supersedes",
+    "reference_configuration.change_from_previous",
+    "reference_configuration.covers",
+    "reference_configuration.deferred_and_NOT_in_this_configuration",
+    "paths.interim",
+    "paths.processed",
+    "paths.rejects",
+    "sources.dramp.verified_on",
+    "sources.dbamp.verified_on",
+    "sources.dbaasp.verified_on",
+    "sources.campr4.verified_on",
+    "sources.lamp2.verified_on",
+    "sources.apd.verified_on",
+    "label_states",
+    "target_ontology",
+    "sequence.standard_residues",
+    "sequence.nonstandard_residues",
+    "sequence.case_sensitive_key",
+    "sequence.modifications_separate_columns",
+    "strata.dramp.separate",
+    "conflict_typing.types",
+    "conflict_typing.report_pooled_rate",
+    "conflict_typing.organism_match_level",
+    "decisions.stereochemistry.resolved_on",
+    "decisions.stereochemistry.blocks_phase",
+    "decisions.stereochemistry.still_open",
+    "decisions.fourth_database.resolved_on",
+    "decisions.fourth_database.blocks_phase",
+    "decisions.low_conflict_rate.resolved_on",
+    "decisions.low_conflict_rate.blocks_phase",
+    "decisions.licensing.blocks_phase"
+  ]
+}
