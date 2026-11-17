@@ -22,15 +22,39 @@ Two benchmarks built on our sources within months of each other each silently re
 
 **The argument.** Merging a positive and a negative under positive-wins yields a positive. If the negative was right, that is a false positive, and every such case is invisible in the merged benchmark. Treating a bound as a measurement does the same to the measurement itself: "no inhibition up to 64" becomes "inhibits at 64".
 
-All figures below are the ref-3 candidate (fixed map; (b2) removed; DBAASP's NA-concentration "Not active" rows counted on every class, §26), produced by `silent_resolution.py` and `type_a_sensitivity.py` at one commit.
+All figures below are the ref-3 candidate (fixed map; (b2) removed; DBAASP's NA-concentration "Not active" rows counted on every class, §26), produced by `silent_resolution.py`, `type_a_sensitivity.py` and `same_paper_partition.py` at one commit.
 
-**(1) Aggregating to peptide × species pools disagreement that lives inside single studies.** QMAP's documented unit is the peptide–species pair: definite bounds are treated as measurements and values are averaged per pair. Applied to our DBAASP snapshot, 3,398 such pairs hold a value and a `>X` bound that contradicts it (X ≥ value).
-- **3,063 (90.1%) contain a contradicting value–bound pair reported in one article** (article identified by PMID, else title); in 2,597 (76.4%) every contradicting pair is within one article. 2,324 (68.4%) have a contradiction inside a single DBAASP record.
-- **Strain explains a minority.** In 1,313 pairs (38.6%), every contradiction is across different strain strings, so merging strains to species can account for at most these. In 1,896 (55.8%), a value and a bound contradict on the *same named strain* (e.g. `Escherichia coli ATCC 25922`); 1,795 (52.8%) do so within one article. For these, the cause is a difference in conditions or peptide form that the record carries and the aggregation discards; this study does not resolve which.
-- *So:* species-level averaging erases variation that is reported within single studies, mostly between conditions on the same strain and partly between strains. It is not a disagreement between databases.
-- *Scope.* These are DBAASP-internal pairs, the population a QMAP-style benchmark aggregates. They are not the cross-database counts in (3). For those, 527 of the 692 Type A cells with a PMID on both sides cite the same article on both sides (before (b2) removal): mostly one study read two ways, not two laboratories disagreeing.
+**Standing rule for this section.** Every figure states its population, denominator and join key beside it, before it is used in an argument. Two lead findings were withdrawn for failing on one of those three, not on arithmetic (list at the end of this section).
 
-**(2) Non-bacterial classes enter benchmarks on far thinner evidence.** Among conflicted sequence × class pairs, **269 of 989 non-bacterial pairs (27.2%) rest on a single measurement, against 25 of 2,560 antibacterial pairs (0.98%), a 27.9-fold difference.** Under ref-2's note filter the antibacterial share is 6 of 1,761 (0.34%), a 79.8-fold difference.
+**(1) Peptide × species averaging erases condition-dependent activity.** QMAP's documented unit is the peptide–species pair: definite bounds are treated as measurements and values are averaged per pair. AMP activity is known to be sensitive to salt and medium, which is a documented reason peptides fail at physiological conditions, and the sources record those conditions explicitly. DRAMP02727 gives *E. coli* MIC = 2 µM in 20% TSB/SPB and MIC > 32 µM in 20% TSB/PIL. DRAMP03197 reports low-salt and physiological-salt MICs. DRAMP01028 gives −Ca²⁺ / +Ca²⁺ columns (all three checked against the records).
+
+> *Population:* DBAASP MIC rows on antibacterial targets resolved to species (fixed map). *Unit and join key:* (sequence, canonical species, unit), QMAP's averaging unit. *Denominator:* **3,398** such pairs holding a value and a `>X` bound that contradicts it (X ≥ value). *Further keys:* article = the cited article's PMID, else its title (never the per-record reference index); strain = the raw target-species string, "named" when it carries more than the binomial; conditions = DBAASP's recorded `medium`, `pH`, `ionicStrength`, `saltType` and inoculum (`cfu`). A pair counts under a heading if any of its contradicting value–bound row pairs qualifies.
+
+The partition, as measured:
+- **1,896 (55.8%)** contradict on the *same named strain* (e.g. `Escherichia coli ATCC 25922`); 1,795 (52.8%) of them within one article.
+- **At most 1,313 (38.6%)** can be explained by merging strains: every contradiction in them is across different strain strings.
+- **2,324 (68.4%)** have a contradiction inside a single DBAASP record; 3,063 (90.1%) inside one article.
+
+**How far recorded conditions explain the 1,896 same-strain pairs:**
+
+| Same-strain pairs (denominator 1,896) | Pairs | Share |
+|---|---|---|
+| Differ in a condition recorded on both rows (medium, pH, ionic strength, salt) | 462 | 24.4% |
+| Differ only in a condition recorded on one row (e.g. salt given on one, blank on the other) | 428 | 22.6% |
+| Same recorded conditions, inoculum differs | 51 | 2.7% |
+| **Same recorded conditions and inoculum** | **955** | **50.4%** |
+
+Recording rates set the limit of this check: on DBAASP MIC rows `medium` is filled on 99.0%, inoculum on 80.2%, `saltType` on 5.5%, `ionicStrength` on 4.3% and `pH` on 0.9%. Within one article (denominator 1,795) the split is 357 / 434 / 18 / 986.
+
+*So:* for **941 of the 1,896 (49.6%)**, the contradiction coincides with a recorded difference in conditions or inoculum, and peptide × species averaging erases that condition-dependent activity. That is measured, not inferred. For the other **955 (50.4%)** the recorded conditions are identical, and the cause is **unresolved**. Candidates are unrecorded conditions (salt and pH are rarely filled), peptide forms that share a sequence, and duplicate or mistranscribed reporting.
+
+*Scope.* These are DBAASP-internal value-vs-bound pairs, the population a QMAP-style benchmark averages over. **They are not the cross-database conflict counts in (3)**, and nothing here is a disagreement between databases.
+
+**(2) Non-bacterial classes enter benchmarks on far thinner evidence.**
+
+> *Population:* sequence × class pairs that carry a strict cross-database conflict (any of Type A/B/U) on the four antimicrobial classes. *Join key:* (sequence, class). *Denominators:* 989 non-bacterial pairs, 2,560 antibacterial. *Depth:* the number of measurements on that class across the three sources (DBAASP and dbAMP measurement rows; DRAMP Target_Organism values in records that label the axis positive). *Union figures:* every (sequence, class) that any source asserts positive; antiparasitic denominator 852.
+
+Among conflicted sequence × class pairs, **269 of 989 non-bacterial pairs (27.2%) rest on a single measurement, against 25 of 2,560 antibacterial pairs (0.98%), a 27.9-fold difference.** Under ref-2's note filter the antibacterial share is 6 of 1,761 (0.34%), a 79.8-fold difference.
 
 **This is not a claim about label quality.** A conflicted pair with one measurement is all-negative by construction. Stratified by measurement depth, the risk of an all-negative pair is **0.84 times** as high for non-bacterial as for antibacterial classes (Mantel–Haenszel; 1.11 under the ref-2 filter). At equal depth, non-bacterial labels are not contradicted more often. The crude all-negative shares, 506/989 (51.2%) against 470/2,560 (18.4%), RR 2.79 (z = 19.62), differ only because of depth.
 
@@ -38,7 +62,11 @@ Per class, the share of conflicted pairs whose every measurement is negative is 
 
 **Consequence for ESCAPE.** Ojeda *et al.* report a 35.7% relative AP gain on the antiparasitic class (Table 2: 37.6 ± 2.87 vs 27.7 ± 1.33 for the second-best method). On our snapshots that is the class where 48.7% of positives have no measurement behind them (415 / 852); 34 (4.0%) have only negative measurements. **Inference, labelled as such:** that positive-wins applies is our reading of their multilabel merge. The paper describes merging complementary annotations and states no rule for conflicts. It used DRAMP 4.0 and DBAASP v3 with its own filters, and these figures do not show that its gain is an artefact.
 
-**(3) The conflict counts.** **Type A: 895** contradictions (761 sequences; antibacterial 666, antifungal 161, antiviral 53, antiparasitic 15). The reported span runs down to **659**. The two differ only because ref-2's antibacterial measure filter drops 5,217 NA-concentration "Not active" rows on antibacterial while keeping them on every other class (§26).
+**(3) The conflict counts.**
+
+> *Population:* Type A cells, distinct by (sequence, class, matched organism, negative measurement), (b2) removed. *Join key:* organism matched by `same_organism` on canonical names. *Denominator:* 895. *Harm under positive wins:* the 3,549 conflicted sequence × class pairs of (2). *Bounds as measurements:* 75,496 DBAASP (sequence, species, unit) MIC pairs.
+
+**Type A: 895** contradictions (761 sequences; antibacterial 666, antifungal 161, antiviral 53, antiparasitic 15). The reported span runs down to **659**. The two differ only because ref-2's antibacterial measure filter drops 5,217 NA-concentration "Not active" rows on antibacterial while keeping them on every other class (§26).
 
 *Type A is entirely a measured-inactivity phenomenon.* Every negative side is a measured statement of inactivity. 886 of the 895 rest on a stated tested ceiling (a `>X` value, or a note such as "Not active up to 100 µM"). The other 9 rest on DBAASP rows reading "Not active" with no concentration stated. The claim is therefore **inactivity within the tested concentration range**, not absolute inactivity. Treating a definite bound as a datum has published precedent in QMAP, which treats "all definite bounds" as measurements; here a bound is kept as a statement of inactivity within range and never read as a potency. No subset of Type A escapes this definitional choice, and no robustness check against it exists.
 
@@ -57,7 +85,17 @@ The widest gap grows with the number of rows in a pair, and the closest gap is t
 
 **The argument does not rest on magnitude.** Averaging a measured value with a `>X` bound yields a number that neither source reports, whatever the gap.
 
+**Cross-database Type A cells that cite the same article on both sides: partitioned in §27, not promoted.** 351 of the 895 share a PMID. In 182 the article reports more than one strain or condition for the organism. In 169 it reports one, and those split three ways: 28 where the two teams read the result oppositely, 77 where both read it as inactive and DRAMP's record-level label disagrees with both, and 64 where DRAMP gives no reading for the organism.
+
 These estimates apply each benchmark's *documented rule* to our snapshots. They are not counts of errors in the released benchmarks, which used DBAASP v3 and DRAMP 4.0 and their own filters.
+
+**Withdrawn from this section. Do not reintroduce.**
+- The **93.5% within-article rate**, and the keying behind it: DBAASP's per-record reference index, which collides across records. Replaced by 90.1%, keyed on PMID or title.
+- **"Species-level aggregation destroys strain-dependent activity"** as the lead claim. Strain can explain at most 38.6%; 55.8% contradict on the same named strain.
+- The **91-fold** evidence-depth ratio, which came from rounded percentages. Measured: 27.9-fold in the headline configuration (79.8-fold under the ref-2 filter).
+- The stratified **RR of 1.11** anywhere outside the old-filter configuration. The headline configuration gives 0.84.
+- **"One cell has no ceiling"** anywhere outside the 659 configuration. At 895 there are 9.
+- The earlier 527 / 692 same-article figure (before (b2) removal, mechanism unresolved). Superseded by the partition in §27.
 
 ---
 
@@ -949,3 +987,31 @@ DBAASP often states inactivity with no concentration: `NA` plus a note such as "
 | Stratified by measurement depth (Mantel–Haenszel) | 0.84 | 1.11 |
 
 **Implementation.** A switch read inside `assertions_dbaasp` (`AMP_NOTE_ROWS=include`), off by default so that ref-2 output is unchanged. `recompute_orgmap` sets it. A wrapper was tried first and was lost when two producers reloaded `typed_conflicts` (dead_ends.md). Coverage counts read the raw file and are unaffected.
+
+---
+
+## 27. Type A cells citing the same article on both sides (`same_paper_partition.py`)
+
+> *Population:* Type A cells of the headline configuration ((b2) removed) whose positive and negative sides both carry a PMID and share one. Only DRAMP and DBAASP assertions carry PMIDs, so every such cell is DRAMP(+) vs DBAASP(−). *Join key:* (sequence, shared PMID, organism matched with `org_match`). *Evidence per cell:* DBAASP rows of that sequence citing the PMID, with strain string and recorded conditions; DRAMP Target_Organism entries for the organism in records of that sequence citing the PMID. Multiplicity is judged within each source, so one result recorded once in each database counts as one.
+
+**Denominators:** 895 Type A cells → 508 with a PMID on both sides → **351 sharing one**. None was unlocatable.
+
+| Same-PMID cells (denominator 351) | Cells | Reading |
+|---|---|---|
+| **The article reports more than one strain or condition for the organism** | **182** | The databases may have taken different results from one paper |
+| — named strains differ | 114 | |
+| — conditions only (same strain) | 59 | e.g. *S. aureus* ATCC 29213, MIC 0.26 vs > 500 with 100 mM NaCl (PMID 10430870) |
+| — named vs unnamed strain only | 9 | |
+| **The article reports one strain and one recorded condition** | **169** | |
+| — DRAMP's entry is a value, DBAASP's a negative | **28** | The two teams read one result oppositely: curation disagreement in the strict sense |
+| — DRAMP's own entry is also inactive; its record-level label is positive | 77 | Both databases read the result the same way. The disagreement is DRAMP's label against its own entry, the (b1) mechanism |
+| — DRAMP gives no reading for the organism | 64 | DRAMP's record-level label against DBAASP's result |
+
+In 15 of the 169, DBAASP itself holds both a value and a negative under that one strain and recorded condition.
+
+**Limits.**
+- *More than one result is not the same as selecting different results.* "More than one strain or condition" says the article offers the databases a choice. It does not show which result each database took.
+- *Only the 28 are a curation-disagreement finding.* The 77 and the 64 rest on DRAMP's record-level label, which is the subject of §11 and §20.
+
+ref-2 filter configuration, for the span: 661 cells, 316 sharing a PMID; 160 multiple results (97 / 54 / 9); 156 single (23 / 79 / 54).
+

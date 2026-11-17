@@ -1,0 +1,1183 @@
+{
+  "provenance": {
+    "generated_at": "2026-11-17T02:07:32+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "ad067b3aec327cbb99a8592152de7de0e9329d88",
+    "git_describe": "config/ref-2-36-gad067b3",
+    "git_branch": "main",
+    "git_dirty": false
+  },
+  "population": "Type A cells, headline configuration, (b2) removed",
+  "type_a_cells": 661,
+  "both_sides_cite_a_pmid": 464,
+  "share_a_pmid": 316,
+  "join_key": "(sequence, shared PMID, organism via org_match)",
+  "partition": {
+    "multiple_results|named_strains_differ": 97,
+    "multiple_results|conditions_only": 54,
+    "single_result|no_dramp_reading:dramp_label_vs_dbaasp_result": 54,
+    "single_result_where_dbaasp_holds_a_value_and_a_negative": 14,
+    "single_result|opposite_readings:dramp_value_vs_dbaasp_negative": 23,
+    "single_result|same_reading:dramp_entry_also_inactive_label_positive": 79,
+    "multiple_results|named_vs_unnamed_strain_only": 9
+  },
+  "by_db_pair": {
+    "dramp(+) vs dbaasp(-)|multiple_results": 160,
+    "dramp(+) vs dbaasp(-)|single_result": 156
+  },
+  "examples": {
+    "multiple_results|named_strains_differ": [
+      {
+        "pmids": [
+          "9603847"
+        ],
+        "axis": "antibacterial",
+        "organism": "pediococcus pentosaceus",
+        "dbaasp_rows": [
+          [
+            "Pediococcus pentosaceus NCDO 990",
+            [
+              "M17-G",
+              "",
+              "",
+              "",
+              ""
+            ],
+            ">=0.40"
+          ],
+          [
+            "Pediococcus pentosaceus Pac1.0",
+            [
+              "M17-G",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "0.050"
+          ]
+        ],
+        "dramp_entries": [
+          "Gram-positive bacteria | Pediococcus pentosaceus Pac 1.0"
+        ]
+      },
+      {
+        "pmids": [
+          "9603847"
+        ],
+        "axis": "antibacterial",
+        "organism": "pediococcus pentosaceus",
+        "dbaasp_rows": [
+          [
+            "Pediococcus pentosaceus NCDO 990",
+            [
+              "M17-G",
+              "",
+              "",
+              "",
+              ""
+            ],
+            ">=0.40"
+          ],
+          [
+            "Pediococcus pentosaceus Pac1.0",
+            [
+              "M17-G",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "0.050"
+          ]
+        ],
+        "dramp_entries": [
+          "Gram-positive bacteria | Pediococcus pentosaceus Pac 1.0"
+        ]
+      },
+      {
+        "pmids": [
+          "15574930"
+        ],
+        "axis": "antibacterial",
+        "organism": "propionibacterium freudenreichii",
+        "dbaasp_rows": [
+          [
+            "Propionibacterium freudenreichii ATCC 9616",
+            [
+              "SLB",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "0.020"
+          ],
+          [
+            "Propionibacterium freudenreichii IFO12426",
+            [
+              "SLB",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "0.0025"
+          ],
+          [
+            "Propionibacterium freudenreichii ISU-P104",
+            [
+              "SLB",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "0.0002"
+          ],
+          [
+            "Propionibacterium freudenreichii ISU-P24",
+            [
+              "SLB",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "0.0007"
+          ],
+          [
+            "Propionibacterium freudenreichii ISU-P59",
+            [
+              "SLB",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "0.0025"
+          ],
+          [
+            "Propionibacterium freudenreichii ISU-P83",
+            [
+              "SLB",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "0.005"
+          ]
+        ],
+        "dramp_entries": [
+          "Gram-positive bacteria | Propionibacterium freudenreichii ssp. freudenreichii ATCC 6207T"
+        ]
+      },
+      {
+        "pmids": [
+          "21867685"
+        ],
+        "axis": "antibacterial",
+        "organism": "staphylococcus aureus",
+        "dbaasp_rows": [
+          [
+            "Staphylococcus aureus ATCC 43300",
+            [
+              "MHB",
+              "",
+              "",
+              "",
+              "1E6"
+            ],
+            ">100"
+          ],
+          [
+            "Staphylococcus aureus ATCC 6538",
+            [
+              "MHB",
+              "",
+              "",
+              "",
+              "1E6"
+            ],
+            "25"
+          ]
+        ],
+        "dramp_entries": [
+          "Gram-positive bacteria | Staphylococcus aureus"
+        ]
+      },
+      {
+        "pmids": [
+          "21816202"
+        ],
+        "axis": "antifungal",
+        "organism": "candida albicans",
+        "dbaasp_rows": [
+          [
+            "Candida albicans ATCC 2002",
+            [
+              "TSB",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "60"
+          ],
+          [
+            "Candida albicans ATCC 90028",
+            [
+              "TSB",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "NA"
+          ]
+        ],
+        "dramp_entries": [
+          "Yeast | Candida albicans ATCC2002"
+        ]
+      },
+      {
+        "pmids": [
+          "12878506"
+        ],
+        "axis": "antibacterial",
+        "organism": "salmonella enterica",
+        "dbaasp_rows": [
+          [
+            "Salmonella enterica serovar typhimurium MS7953s",
+            [
+              "MHB",
+              "",
+              "",
+              "",
+              "1E6"
+            ],
+            "16"
+          ],
+          [
+            "Salmonella enterica serovar typhimurium MS7953s",
+            [
+              "MHB",
+              "",
+              "",
+              "",
+              "1E6"
+            ],
+            "160"
+          ],
+          [
+            "Salmonella enterica subsp. enterica serovar Typhimurium ATCC 14028s",
+            [
+              "MHB",
+              "",
+              "",
+              "",
+              "1E6"
+            ],
+            ">64"
+          ]
+        ],
+        "dramp_entries": [
+          "Gram-negative bacteria | Salmonella enterica serovar Typhimurium 14028s",
+          "Gram-negative bacteria | Salmonella enterica serovar Typhimurium MS7953s"
+        ]
+      }
+    ],
+    "multiple_results|conditions_only": [
+      {
+        "pmids": [
+          "10860545"
+        ],
+        "axis": "antifungal",
+        "organism": "fusarium oxysporum",
+        "dbaasp_rows": [
+          [
+            "Fusarium oxysporum 2665 UFPe",
+            [
+              "PDB",
+              "",
+              "",
+              "",
+              ""
+            ],
+            ">100"
+          ],
+          [
+            "Fusarium oxysporum 2665 UFPe",
+            [
+              "PDB",
+              "",
+              "1",
+              "CaCl2",
+              ""
+            ],
+            ">100"
+          ]
+        ],
+        "dramp_entries": [
+          "PD | Fusarium oxysporum",
+          "PD+ | Fusarium oxysporum"
+        ]
+      },
+      {
+        "pmids": [
+          "10430870"
+        ],
+        "axis": "antifungal",
+        "organism": "candida kefyr",
+        "dbaasp_rows": [
+          [
+            "Candida kefyr ATCC 37095",
+            [
+              "TSA",
+              "",
+              "",
+              "",
+              "1E6-4E6"
+            ],
+            "21.4"
+          ],
+          [
+            "Candida kefyr ATCC 37095",
+            [
+              "TSA",
+              "",
+              "100",
+              "NaCl",
+              "1E6-4E6"
+            ],
+            ">500"
+          ]
+        ],
+        "dramp_entries": [
+          "Fungi | Candida kefyr"
+        ]
+      },
+      {
+        "pmids": [
+          "10430870"
+        ],
+        "axis": "antibacterial",
+        "organism": "staphylococcus aureus",
+        "dbaasp_rows": [
+          [
+            "Staphylococcus aureus ATCC 29213",
+            [
+              "TSA",
+              "",
+              "",
+              "",
+              "1E6-4E6"
+            ],
+            "0.26"
+          ],
+          [
+            "Staphylococcus aureus ATCC 29213",
+            [
+              "TSA",
+              "",
+              "100",
+              "NaCl",
+              "1E6-4E6"
+            ],
+            ">500"
+          ]
+        ],
+        "dramp_entries": [
+          "Gram-positive bacterium | Staphylococcus aureus"
+        ]
+      },
+      {
+        "pmids": [
+          "10430870"
+        ],
+        "axis": "antifungal",
+        "organism": "candida kefyr",
+        "dbaasp_rows": [
+          [
+            "Candida kefyr ATCC 37095",
+            [
+              "TSA",
+              "",
+              "",
+              "",
+              "1E6-4E6"
+            ],
+            "18.6"
+          ],
+          [
+            "Candida kefyr ATCC 37095",
+            [
+              "TSA",
+              "",
+              "100",
+              "NaCl",
+              "1E6-4E6"
+            ],
+            ">500"
+          ]
+        ],
+        "dramp_entries": [
+          "Fungi | Candida kefyr"
+        ]
+      },
+      {
+        "pmids": [
+          "10430870"
+        ],
+        "axis": "antibacterial",
+        "organism": "staphylococcus aureus",
+        "dbaasp_rows": [
+          [
+            "Staphylococcus aureus ATCC 29213",
+            [
+              "TSA",
+              "",
+              "",
+              "",
+              "1E6-4E6"
+            ],
+            "0.19"
+          ],
+          [
+            "Staphylococcus aureus ATCC 29213",
+            [
+              "TSA",
+              "",
+              "100",
+              "NaCl",
+              "1E6-4E6"
+            ],
+            ">500"
+          ]
+        ],
+        "dramp_entries": [
+          "Gram-positive bacterium | Staphylococcus aureus"
+        ]
+      },
+      {
+        "pmids": [
+          "10430870"
+        ],
+        "axis": "antifungal",
+        "organism": "candida kefyr",
+        "dbaasp_rows": [
+          [
+            "Candida kefyr ATCC 37095",
+            [
+              "TSA",
+              "",
+              "",
+              "",
+              "1E6-4E6"
+            ],
+            "29.0"
+          ],
+          [
+            "Candida kefyr ATCC 37095",
+            [
+              "TSA",
+              "",
+              "100",
+              "NaCl",
+              "1E6-4E6"
+            ],
+            ">500"
+          ]
+        ],
+        "dramp_entries": [
+          " | Candida kefyr"
+        ]
+      }
+    ],
+    "single_result|no_dramp_reading:dramp_label_vs_dbaasp_result": [
+      {
+        "pmids": [
+          "21596752"
+        ],
+        "axis": "antibacterial",
+        "organism": "staphylococcus aureus",
+        "dbaasp_rows": [
+          [
+            "Staphylococcus aureus ATCC 12600",
+            [
+              "TSA",
+              "",
+              "",
+              "",
+              ""
+            ],
+            ">100"
+          ]
+        ],
+        "dramp_entries": []
+      },
+      {
+        "pmids": [
+          "21596752"
+        ],
+        "axis": "antibacterial",
+        "organism": "staphylococcus aureus",
+        "dbaasp_rows": [
+          [
+            "Staphylococcus aureus ATCC 12600",
+            [
+              "TSA",
+              "",
+              "",
+              "",
+              ""
+            ],
+            ">100"
+          ]
+        ],
+        "dramp_entries": []
+      },
+      {
+        "pmids": [
+          "19857508"
+        ],
+        "axis": "antibacterial",
+        "organism": "escherichia coli",
+        "dbaasp_rows": [
+          [
+            "Escherichia coli ATCC 11775",
+            [
+              "LBB",
+              "",
+              "",
+              "",
+              ""
+            ],
+            ">=100"
+          ]
+        ],
+        "dramp_entries": []
+      },
+      {
+        "pmids": [
+          "21596752"
+        ],
+        "axis": "antibacterial",
+        "organism": "staphylococcus aureus",
+        "dbaasp_rows": [
+          [
+            "Staphylococcus aureus ATCC 12600",
+            [
+              "TSA",
+              "",
+              "",
+              "",
+              ""
+            ],
+            ">100"
+          ]
+        ],
+        "dramp_entries": []
+      },
+      {
+        "pmids": [
+          "21596752"
+        ],
+        "axis": "antibacterial",
+        "organism": "staphylococcus aureus",
+        "dbaasp_rows": [
+          [
+            "Staphylococcus aureus ATCC 12600",
+            [
+              "TSA",
+              "",
+              "",
+              "",
+              ""
+            ],
+            ">100"
+          ]
+        ],
+        "dramp_entries": []
+      },
+      {
+        "pmids": [
+          "16126239"
+        ],
+        "axis": "antifungal",
+        "organism": "fusarium culmorum",
+        "dbaasp_rows": [
+          [
+            "Fusarium culmorum (Smith) Sacc.",
+            [
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "NA"
+          ]
+        ],
+        "dramp_entries": []
+      }
+    ],
+    "single_result|opposite_readings:dramp_value_vs_dbaasp_negative": [
+      {
+        "pmids": [
+          "15885852"
+        ],
+        "axis": "antifungal",
+        "organism": "candida albicans",
+        "dbaasp_rows": [
+          [
+            "Candida albicans ATCC 90028",
+            [
+              "RPMI-1640",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "100"
+          ],
+          [
+            "Candida albicans ATCC 90028",
+            [
+              "RPMI-1640",
+              "",
+              "",
+              "",
+              ""
+            ],
+            ">200"
+          ]
+        ],
+        "dramp_entries": [
+          "Yeast | Candida albicans"
+        ]
+      },
+      {
+        "pmids": [
+          "10504394"
+        ],
+        "axis": "antibacterial",
+        "organism": "leuconostoc lactis",
+        "dbaasp_rows": [
+          [
+            "Leuconostoc lactis",
+            [
+              "MHA",
+              "",
+              "",
+              "",
+              ""
+            ],
+            ">50"
+          ]
+        ],
+        "dramp_entries": [
+          "Gram-positive bacteria | Leuconostoc lactis"
+        ]
+      },
+      {
+        "pmids": [
+          "11738090"
+        ],
+        "axis": "antifungal",
+        "organism": "candida albicans",
+        "dbaasp_rows": [
+          [
+            "Candida albicans ATCC 90028",
+            [
+              "RPMI-1640",
+              "",
+              "",
+              "",
+              ""
+            ],
+            ">100"
+          ]
+        ],
+        "dramp_entries": [
+          "Yeast | Candida albicans"
+        ]
+      },
+      {
+        "pmids": [
+          "18375018"
+        ],
+        "axis": "antibacterial",
+        "organism": "escherichia coli",
+        "dbaasp_rows": [
+          [
+            "Escherichia coli",
+            [
+              "LBB",
+              "",
+              "",
+              "",
+              "1.2E4-7.5E4"
+            ],
+            "5.0"
+          ],
+          [
+            "Escherichia coli",
+            [
+              "LBB",
+              "",
+              "",
+              "",
+              "1.2E4-7.5E4"
+            ],
+            "80"
+          ],
+          [
+            "Escherichia coli",
+            [
+              "LBB",
+              "",
+              "",
+              "",
+              "1E6-5E6"
+            ],
+            "100"
+          ],
+          [
+            "Escherichia coli",
+            [
+              "LBB",
+              "",
+              "",
+              "",
+              "1E6-5E6"
+            ],
+            "65"
+          ],
+          [
+            "Escherichia coli",
+            [
+              "LBB",
+              "",
+              "",
+              "",
+              "1E6-5E6"
+            ],
+            ">100"
+          ]
+        ],
+        "dramp_entries": [
+          "Gram-negative bacterium | Escherichia coli"
+        ]
+      },
+      {
+        "pmids": [
+          "7568275"
+        ],
+        "axis": "antibacterial",
+        "organism": "enterobacter cloacae",
+        "dbaasp_rows": [
+          [
+            "Enterobacter cloacae NCTC 10005",
+            [
+              "NA",
+              "",
+              "",
+              "",
+              ""
+            ],
+            ">50"
+          ]
+        ],
+        "dramp_entries": [
+          "Gram-positive bacteria | Enterobacter cloacae beta12"
+        ]
+      },
+      {
+        "pmids": [
+          "10753865"
+        ],
+        "axis": "antifungal",
+        "organism": "trichophyton mentagrophytes",
+        "dbaasp_rows": [
+          [
+            "Trichophyton mentagrophytes",
+            [
+              "MHB",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "NA"
+          ]
+        ],
+        "dramp_entries": [
+          "Fungi | Trichophyton mentagrophytes"
+        ]
+      }
+    ],
+    "single_result|same_reading:dramp_entry_also_inactive_label_positive": [
+      {
+        "pmids": [
+          "18603306"
+        ],
+        "axis": "antibacterial",
+        "organism": "escherichia coli",
+        "dbaasp_rows": [
+          [
+            "Escherichia coli ATCC 25922",
+            [
+              "MHB",
+              "",
+              "",
+              "",
+              "5E6"
+            ],
+            ">500"
+          ]
+        ],
+        "dramp_entries": [
+          "Gram-negative bacteria | Escherichia coli ATCC 25922"
+        ]
+      },
+      {
+        "pmids": [
+          "17272268"
+        ],
+        "axis": "antibacterial",
+        "organism": "escherichia coli",
+        "dbaasp_rows": [
+          [
+            "Escherichia coli",
+            [
+              "LBB",
+              "",
+              "",
+              "",
+              ""
+            ],
+            ">100"
+          ]
+        ],
+        "dramp_entries": [
+          "Gram-negative bacterium | Escherichia coli"
+        ]
+      },
+      {
+        "pmids": [
+          "16621155"
+        ],
+        "axis": "antifungal",
+        "organism": "candida albicans",
+        "dbaasp_rows": [
+          [
+            "Candida albicans ATCC 90028",
+            [
+              "RPMI-1640",
+              "",
+              "",
+              "",
+              "5E4"
+            ],
+            ">50"
+          ]
+        ],
+        "dramp_entries": [
+          "Yeast | Candida albicans"
+        ]
+      },
+      {
+        "pmids": [
+          "17561225"
+        ],
+        "axis": "antibacterial",
+        "organism": "batrachochytrium dendrobatidis",
+        "dbaasp_rows": [
+          [
+            "Batrachochytrium dendrobatidis",
+            [
+              "HB",
+              "",
+              "",
+              "",
+              "5E5"
+            ],
+            ">100"
+          ]
+        ],
+        "dramp_entries": [
+          "Fungi | Batrachochytrium dendrobatidis"
+        ]
+      },
+      {
+        "pmids": [
+          "16621155"
+        ],
+        "axis": "antifungal",
+        "organism": "candida albicans",
+        "dbaasp_rows": [
+          [
+            "Candida albicans ATCC 90028",
+            [
+              "RPMI-1640",
+              "",
+              "",
+              "",
+              "5E4"
+            ],
+            ">100"
+          ]
+        ],
+        "dramp_entries": [
+          "Yeast | Candida albicans"
+        ]
+      },
+      {
+        "pmids": [
+          "22943778"
+        ],
+        "axis": "antifungal",
+        "organism": "candida albicans",
+        "dbaasp_rows": [
+          [
+            "Candida albicans ATCC 2002",
+            [
+              "MHB",
+              "",
+              "",
+              "",
+              "1E6"
+            ],
+            ">43"
+          ]
+        ],
+        "dramp_entries": [
+          "Yeast | Candida albicans ATCC 2002"
+        ]
+      }
+    ],
+    "multiple_results|named_vs_unnamed_strain_only": [
+      {
+        "pmids": [
+          "10561605"
+        ],
+        "axis": "antibacterial",
+        "organism": "staphylococcus aureus",
+        "dbaasp_rows": [
+          [
+            "Staphylococcus aureus",
+            [
+              "MHB",
+              "",
+              "",
+              "",
+              "1.5E5"
+            ],
+            "25"
+          ],
+          [
+            "Staphylococcus aureus MR",
+            [
+              "MHB",
+              "",
+              "",
+              "",
+              "1.5E5"
+            ],
+            ">50"
+          ]
+        ],
+        "dramp_entries": [
+          "Gram-positive bacteria | Staphylococcus aureus"
+        ]
+      },
+      {
+        "pmids": [
+          "11738090"
+        ],
+        "axis": "antifungal",
+        "organism": "candida albicans",
+        "dbaasp_rows": [
+          [
+            "Candida albicans",
+            [
+              "RPMI-1640",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "56"
+          ],
+          [
+            "Candida albicans ATCC 90028",
+            [
+              "RPMI-1640",
+              "",
+              "",
+              "",
+              ""
+            ],
+            ">200"
+          ],
+          [
+            "Candida albicans ATCC 90028",
+            [
+              "RPMI-1640",
+              "",
+              "",
+              "",
+              "5E5"
+            ],
+            "40"
+          ]
+        ],
+        "dramp_entries": []
+      },
+      {
+        "pmids": [
+          "8910461"
+        ],
+        "axis": "antibacterial",
+        "organism": "staphylococcus aureus",
+        "dbaasp_rows": [
+          [
+            "Staphylococcus aureus",
+            [
+              "MHB",
+              "",
+              "",
+              "",
+              ""
+            ],
+            ">=64"
+          ],
+          [
+            "Staphylococcus aureus ATCC 25923",
+            [
+              "MHB",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "8"
+          ]
+        ],
+        "dramp_entries": [
+          "Gram-positive bacteria | Staphylococcus aureus",
+          "Gram-positive bacteria | Staphylococcus aureus ATCC 25923"
+        ]
+      },
+      {
+        "pmids": [
+          "16041366"
+        ],
+        "axis": "antifungal",
+        "organism": "candida albicans",
+        "dbaasp_rows": [
+          [
+            "Candida albicans",
+            [
+              "MHB",
+              "",
+              "",
+              "",
+              "2E5-7E5"
+            ],
+            "16"
+          ],
+          [
+            "Candida albicans ATCC 90028",
+            [
+              "YMM",
+              "",
+              "",
+              "",
+              "1E6-2E6"
+            ],
+            ">100"
+          ]
+        ],
+        "dramp_entries": [
+          "Yeast | Candida albicans"
+        ]
+      },
+      {
+        "pmids": [
+          "16041366"
+        ],
+        "axis": "antifungal",
+        "organism": "candida albicans",
+        "dbaasp_rows": [
+          [
+            "Candida albicans",
+            [
+              "MHB",
+              "",
+              "",
+              "",
+              "2E5-7E5"
+            ],
+            "8"
+          ],
+          [
+            "Candida albicans ATCC 90028",
+            [
+              "YMM",
+              "",
+              "",
+              "",
+              "1E6-2E6"
+            ],
+            ">100"
+          ]
+        ],
+        "dramp_entries": [
+          "Yeast | Candida albicans"
+        ]
+      },
+      {
+        "pmids": [
+          "10561605"
+        ],
+        "axis": "antibacterial",
+        "organism": "staphylococcus aureus",
+        "dbaasp_rows": [
+          [
+            "Staphylococcus aureus",
+            [
+              "MHB",
+              "",
+              "",
+              "",
+              "1.5E5"
+            ],
+            "5"
+          ],
+          [
+            "Staphylococcus aureus MR",
+            [
+              "MHB",
+              "",
+              "",
+              "",
+              "1.5E5"
+            ],
+            ">48"
+          ]
+        ],
+        "dramp_entries": [
+          "Gram-positive bacteria | Staphylococcus aureus"
+        ]
+      }
+    ]
+  }
+}

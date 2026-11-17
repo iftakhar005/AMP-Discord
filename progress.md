@@ -64,6 +64,11 @@ Resume from here. Reference configuration: `amp-discord-ref-2` (tag `config/ref-
   - Note rows included on antibacterial (ruling): Type A headline **895**, span 659 (§26).
   - §0 restructured: (1) within-article aggregation, measured as 90.1% within one article, strain at most 38.6%, same named strain 55.8%; (2) evidence depth 27.2% vs 0.98% (27.9-fold), stratified RR 0.84; (3) counts. The bound dependency is stated as total (886 stated ceiling + 9 bare "Not active"). Both gap definitions reported. Ojeda sentence uses 48.7% unevidenced.
 
+- 2026-11-17 round, outputs clean at ad067b3:
+  - Item (1) reframed to condition-dependence and measured. 1,896 same-strain pairs: 941 (49.6%) carry a recorded condition or inoculum difference; 955 (50.4%) have identical recorded conditions (unresolved).
+  - Same-PMID partition (§27): 351 of 895; 182 multiple results, 169 single (28 opposite readings, 77 DRAMP label vs its own entry, 64 no DRAMP reading).
+  - Standing rule added: every §0 figure states population, denominator and join key. Withdrawn list added to §0 and dead_ends.md.
+
 ### Running
 - (none)
 
