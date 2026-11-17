@@ -1,16 +1,27 @@
 {
   "provenance": {
-    "generated_at": "2026-11-17T14:52:10+00:00",
+    "generated_at": "2026-11-17T15:39:55+00:00",
     "config_id": "amp-discord-ref-2",
     "config_frozen_on": "2026-10-30",
     "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_dirty": false,
     "config_uncommitted": false,
-    "git_commit": "55184998ec5436aef2f8856f4ebdcbe75bf02e9a",
-    "git_describe": "config/ref-2-59-g5518499",
+    "git_commit": "2d5b06d50af3bd07080f0a0acc4d8be4d60b058e",
+    "git_describe": "config/ref-2-63-g2d5b06d",
     "git_branch": "main",
     "git_dirty": false
+  },
+  "complete_label_set": 62729,
+  "joined_share_of_complete_label_set": 0.9790686923113712,
+  "test_split_labels": 36443,
+  "test_split_joined": 35361,
+  "test_split_pure_bound_share_of_joined": 0.2376912417635248,
+  "drift_indicators": {
+    "sequence_differs": 1313,
+    "no_mic_row": 508,
+    "peptide_not_in_our_snapshot": 0,
+    "share_of_complete_label_set": 0.029029635415836374
   },
   "source": "huggingface.co/datasets/anthol42/qmap_benchmark_2025 (data/raw/qmap/manifest.json)",
   "join_key": "(DBAASP numeric id, sequence check, canonical species)",
@@ -18,16 +29,58 @@
     "labels": 62729,
     "values_only": 45377,
     "test_split|values_only": 25531,
+    "test_split|labels": 36443,
+    "split_3|labels": 13485,
+    "split_3|values_only": 9699,
     "no_mic_row": 508,
     "test_split|no_mic_row": 286,
+    "split_3|no_mic_row": 116,
     "coexisting": 1928,
+    "split_2|labels": 12479,
+    "split_2|values_only": 8664,
+    "split_4|labels": 12163,
+    "split_4|values_only": 8534,
     "pure_bound": 13528,
     "test_split|pure_bound": 8405,
+    "split_2|pure_bound": 2788,
+    "split_4|pure_bound": 2914,
+    "pure_bound_encoding|label_equals_a_bound_within_5pct": 13432,
+    "test_split|pure_bound_encoding|label_equals_a_bound_within_5pct": 8327,
+    "split_0|labels": 12282,
+    "split_0|values_only": 8967,
+    "split_1|labels": 13498,
+    "split_1|values_only": 9381,
     "test_split|coexisting": 1080,
+    "split_4|coexisting": 446,
+    "split_3|pure_bound": 3147,
     "sequence_differs": 1313,
+    "split_1|pure_bound": 2994,
+    "split_1|coexisting": 365,
+    "split_2|coexisting": 416,
+    "split_0|pure_bound": 2608,
+    "split_3|coexisting": 334,
+    "split_0|coexisting": 410,
     "bound_and_higher_values": 75,
+    "split_0|no_mic_row": 95,
+    "split_2|no_mic_row": 63,
+    "split_1|no_mic_row": 91,
     "test_split|bound_and_higher_values": 59,
-    "test_split|sequence_differs": 1082
+    "split_3|bound_and_higher_values": 21,
+    "split_0|bound_and_higher_values": 27,
+    "split_1|bound_and_higher_values": 14,
+    "split_4|bound_and_higher_values": 23,
+    "split_4|no_mic_row": 106,
+    "pure_bound_encoding|label_within_2fold_of_a_bound": 19,
+    "test_split|pure_bound_encoding|label_within_2fold_of_a_bound": 17,
+    "test_split|sequence_differs": 1082,
+    "split_1|sequence_differs": 653,
+    "split_2|sequence_differs": 535,
+    "split_4|sequence_differs": 140,
+    "split_3|sequence_differs": 168,
+    "split_2|bound_and_higher_values": 13,
+    "pure_bound_encoding|not_convertible": 77,
+    "test_split|pure_bound_encoding|not_convertible": 61,
+    "split_0|sequence_differs": 175
   },
   "labels_joined": 61416,
   "pure_bound_share_of_joined": 0.22026833398462942,
@@ -42,7 +95,7 @@
           100.0
         ],
         "our_rows": [
-          ">100.0"
+          ">100.0 µM"
         ]
       },
       {
@@ -54,7 +107,7 @@
           100.0
         ],
         "our_rows": [
-          ">100.0"
+          ">100.0 µM"
         ]
       },
       {
@@ -66,7 +119,7 @@
           132.0
         ],
         "our_rows": [
-          ">400.0"
+          ">400.0 µg/ml"
         ]
       },
       {
@@ -78,8 +131,8 @@
           132.0
         ],
         "our_rows": [
-          ">400.0",
-          ">400.0"
+          ">400.0 µg/ml",
+          ">400.0 µg/ml"
         ]
       },
       {
@@ -91,7 +144,7 @@
           132.0
         ],
         "our_rows": [
-          ">400.0"
+          ">400.0 µg/ml"
         ]
       },
       {
@@ -103,7 +156,7 @@
           42.2
         ],
         "our_rows": [
-          ">128.0"
+          ">128.0 µg/ml"
         ]
       },
       {
@@ -115,7 +168,7 @@
           42.2
         ],
         "our_rows": [
-          ">128.0"
+          ">128.0 µg/ml"
         ]
       },
       {
@@ -127,7 +180,7 @@
           131.0
         ],
         "our_rows": [
-          ">256.0"
+          ">256.0 µg/ml"
         ]
       },
       {
@@ -139,7 +192,7 @@
           131.0
         ],
         "our_rows": [
-          ">256.0"
+          ">256.0 µg/ml"
         ]
       },
       {
@@ -151,7 +204,7 @@
           131.0
         ],
         "our_rows": [
-          ">256.0"
+          ">256.0 µg/ml"
         ]
       },
       {
@@ -163,7 +216,7 @@
           22.0
         ],
         "our_rows": [
-          ">100.0"
+          ">100.0 µg/ml"
         ]
       },
       {
@@ -175,7 +228,7 @@
           22.0
         ],
         "our_rows": [
-          ">100.0"
+          ">100.0 µg/ml"
         ]
       }
     ]

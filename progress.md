@@ -93,6 +93,8 @@ Resume from here. Reference configuration: `amp-discord-ref-2` (tag `config/ref-
   - QMAP released-label audit: 13,528 / 61,416 labels (22.0%) rest on bound-only DBAASP evidence.
   - Dropped: third cytotoxic axis, patent stratum, extra consensus runs, hard-case sheet.
 
+- QMAP: 8,405 / 35,361 joined test-split labels bound-only; 99.3% of bound-only labels equal a bound (strong form); drift at most 96. DRAMP (c) curation depth: 76/76 checkable cells hold the measurement in the cited article; 57 not checkable. Ruling wording recorded with reviewer provenance.
+
 ### Running
 - (none)
 

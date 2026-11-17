@@ -61,7 +61,11 @@ Qwen's labels (`data/external/flip_labels/qwen.csv`, SHA-256 prefix 60bb8243dc28
 
 **Who found it.** External review: two independent assessors.
 
-**Record of the ruling.** The repository and the accessible session record contain the 31 October request to split Type A by kind and §14's implementation of it. They do not contain the wording of the ruling that (b) and (c) fall outside Type A. Earlier session turns survive only as summaries. The ruling is recorded here as the study lead states it.
+**Record of the ruling.** The wording, supplied by the reviewer from the session record of 31 October 2026. It is not recoverable from the repository, where only the kind split (§14) was committed:
+
+> "Adopt the rule that a contradiction qualifies as same-organism only when both sides carry organism-level evidence for that organism. Consequences: Type A becomes 326 (category a). The 200 b2 cells are removed entirely. Categories b1 (94) and c (232) are real conflicts but axis-level, not organism-level; report them as a separate class."
+
+The figures it names are the ref-2 kinds (methods §14: (a) 326, (b1) 94, (c) 232, (b2) 200). They agree with the re-partition at the ref-2 configuration.
 
 **Status.** This is a failure to enforce, not a redefinition. Type A is re-partitioned to category (a) in every configuration (methods §33), and the superseded figures are withdrawn.
 
