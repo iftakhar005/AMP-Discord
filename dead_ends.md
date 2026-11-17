@@ -28,3 +28,5 @@ What was tried, why it failed. Do not repeat these.
 - **Backgrounding a whole `&&` chain with a trailing `&` in the Bash tool** (2026-11-17). It ran the commit and the regeneration unseen and untracked. Use `run_in_background` for the long part only.
 
 - **ete3 `NCBITaxa()` with its default `update=True`** (2026-11-17). It decided the 3 Nov database was stale, downloaded a fresh taxdump and its `*.tab` parse files into the repo root (dirtying four stamps), then failed on a Unix `rm`. Use `NCBITaxa(update=False)` so the pinned database is used.
+- **Trusting a config lookup that falls back to a default** (2026-11-17). `axes._NEG_FLOOR` read `thresholds.negative_assertion_min_concentration`, but the key sat under `dramp_activity_terms`. `.get(...) or {}` silently gave an empty table, and the documented floor never ran. Any config read that has a fallback must assert the key exists; any check against it ("meets the floor") must be shown to be able to fail.
+

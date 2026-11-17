@@ -1,0 +1,103 @@
+{
+  "provenance": {
+    "generated_at": "2026-11-17T06:04:55+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "b99a8a51963b59d1947ad6e62ad48bbb085d2343",
+    "git_describe": "config/ref-2-45-gb99a8a5",
+    "git_branch": "main",
+    "git_dirty": false
+  },
+  "runs": [
+    "deepseek",
+    "gemini"
+  ],
+  "cells": {
+    "bound|dbaasp_activity|no_verdict->negative": {
+      "n": 5,
+      "agree_fixed": 5,
+      "agree_stock": 0,
+      "split": [],
+      "disagree": [],
+      "status": "admitted"
+    },
+    "bound|dbaasp_activity|no_verdict->positive": {
+      "n": 15,
+      "agree_fixed": 15,
+      "agree_stock": 0,
+      "split": [],
+      "disagree": [],
+      "status": "admitted"
+    },
+    "bound|dbaasp_hemolysis|no_verdict->positive": {
+      "n": 10,
+      "agree_fixed": 10,
+      "agree_stock": 0,
+      "split": [],
+      "disagree": [],
+      "status": "admitted"
+    },
+    "bound|dbamp|no_verdict->positive": {
+      "n": 15,
+      "agree_fixed": 15,
+      "agree_stock": 0,
+      "split": [],
+      "disagree": [],
+      "status": "admitted"
+    },
+    "bound|dbamp|positive->negative": {
+      "n": 15,
+      "agree_fixed": 15,
+      "agree_stock": 0,
+      "split": [],
+      "disagree": [],
+      "status": "admitted"
+    },
+    "bound|dramp_hemolysis|no_verdict->negative": {
+      "n": 10,
+      "agree_fixed": 10,
+      "agree_stock": 0,
+      "split": [],
+      "disagree": [],
+      "status": "admitted"
+    },
+    "error_bar|dbaasp_hemolysis|negative->no_verdict": {
+      "n": 2,
+      "agree_fixed": 2,
+      "agree_stock": 0,
+      "split": [],
+      "disagree": [],
+      "status": "admitted"
+    },
+    "error_bar|dbaasp_hemolysis|no_verdict->negative": {
+      "n": 9,
+      "agree_fixed": 9,
+      "agree_stock": 0,
+      "split": [],
+      "disagree": [],
+      "status": "admitted"
+    },
+    "error_bar|dbaasp_hemolysis|no_verdict->positive": {
+      "n": 15,
+      "agree_fixed": 15,
+      "agree_stock": 0,
+      "split": [],
+      "disagree": [],
+      "status": "admitted"
+    },
+    "error_bar|dramp_hemolysis|negative->positive": {
+      "n": 15,
+      "agree_fixed": 15,
+      "agree_stock": 0,
+      "split": [],
+      "disagree": [],
+      "status": "admitted"
+    }
+  },
+  "disputed_items": [],
+  "final": true
+}

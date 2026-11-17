@@ -51,7 +51,7 @@ Counting the 206 (b2) cells that our own resolution rule manufactured and that h
 
 ### Scope of the counts
 
-**Type A: 895** (761 sequences; antibacterial 666, antifungal 161, antiviral 53, antiparasitic 15). The reported span runs to **659**. The two differ only because ref-2's antibacterial measure filter dropped 5,217 NA-concentration "Not active" rows on that axis alone (§26).
+**Type A: 895** (761 sequences; antibacterial 666, antifungal 161, antiviral 53, antiparasitic 15). *Pending ref-3:* with the admitted token fixes, the same population gives 899. With the 4-unit floor enforced as configured, it gives 887; the floor waits on its own validation sheet (§31). 895 stays the quoted figure until ref-3 is frozen. The reported span runs to **659**. The two differ only because ref-2's antibacterial measure filter dropped 5,217 NA-concentration "Not active" rows on that axis alone (§26).
 
 **Type A is entirely a measured-inactivity phenomenon.** Every negative side is a measured statement of inactivity:
 - 886 of the 895 rest on a stated tested ceiling: a `>X` value, or a note such as "Not active up to 100 µM";
@@ -231,7 +231,7 @@ Antibacterial positive precision 1.000 (57/57 definition-matched). The headline 
 
 Fixing them and rescoring the same 166 records would measure a parser tuned on its own test set, and would change the parser under the labels. They belong in `ref-3`, validated on held-out records.
 
-**DRAMP33019 is withdrawn from this list** and is on the adjudication track (`logs/adjudication_pending.json`), excluded from parser-error scoring until settled:
+**DRAMP33019 is withdrawn from this list** and is on the adjudication track (`logs/adjudication_pending.json`), excluded from parser-error scoring until settled. Flip rows F007 and F049 carry the same curation defect, a mean and error duplicated in two units ("73 ± 1.6% Hemolysis=375 µM; IC50=73 ± 1.6 µM"). The pinned DRAMP rule resolves both at the percentage step (73% and 89%, both ≥ 50%, so positive) before it reaches the IC50 clause. So the rule ordering is robust to that defect by construction, however the adjudication lands. Both labellers and the fixed parser agree on both rows:
 
 - The cell reads `Human erythrocytes: 14 ± 1.4% Hemolysis=375 µM; IC50=14 ± 1.4 µM`. The same mean and error bar appear in two incompatible units. An IC50 of 14 µM is inconsistent with 14% lysis at 375 µM.
 - **Not a pipeline artefact.** The string is in DRAMP's bulk xlsx and on DRAMP's own record page (checked 2026-10-30).
@@ -347,6 +347,8 @@ dbAMP and DBAASP activity are unaffected: their values lead with the mean. An ea
 - **Labelled by:** the model runs, against the pinned bound rules stated on the sheet, with no verdicts shown.
 - **Rule:** a cell where every item is unanimous and agrees with the fixed verdict is admitted. A cell with any disagreement or model split is **not discarded**: its disputed items go to human adjudication (`logs/flip_adjudication_sheet.csv`). The cell is then admitted if every final label (the human's where adjudicated, the models' otherwise) equals the fixed verdict, and rejected otherwise. Discarding a demonstrably correct fix on one model error would leave a known-wrong parse in the headline. A rejected fix that is revised needs a fresh draw.
 - **Why direction is stratified:** errors in opposite directions cancel in aggregate and still corrupt Type A.
+- **Result (2026-11-17): 111 / 111, all ten cells admitted.** Two independent model runs (Gemini, DeepSeek; `data/external/flip_labels/`, SHA-256 prefixes ba350ea4250e and 43c27c1dfddc) returned identical labels on every item: 70 positive, 39 negative, 2 no_verdict, with no blanks. Neither file altered any item text. The unanimous label equals the fixed verdict on all 111 items, so no item went to adjudication (`outputs/tables/flip_validation.json`, final). The labels include the trap rows: the first-parenthetical-only rule (F055, F063, F067), the 0% vs sub-50% hemolysis split and the ordered DRAMP rules. The bound- and error-bar fixes are admitted.
+- **What it did not test.** No item carries a `>X` bound below the 4-unit floor, so the floor clause was never exercised by this pass. It turned out never to have run at all (§31).
 
 No composed figure is quoted until then.
 
@@ -390,7 +392,8 @@ No composed figure is quoted until then.
 
 ref-3 must land before submission.
 - `config.yaml` comments (ref-1, ref-2): "two independent labellers … (kappa 0.47)" → the unpinned labellers agreed with each other (κ 1.00); 0.47 was labeller vs the parser's rule.
-- The bound- and error-bar fixes in `src/conflict/bounds.py`, admitted cell by cell per the flip validation.
+- The bound- and error-bar fixes in `src/conflict/bounds.py`: **admitted, all ten cells, 111 / 111** (§7c).
+- **The 4-unit floor never ran** (§31). `negative_assertion_min_concentration` is nested under `dramp_activity_terms` in `config.yaml` but read from `thresholds`. Moving it is a config change that moves the headline, and it waits on the floor sheet.
 - Misspelled activity terms (§7), moved into config.
 - The `Non-antimicrobial` ruling pinned in config with its justification.
 - The five DRAMP rule gaps (§4), validated on held-out records.
@@ -499,6 +502,8 @@ Corpus-wide (`outputs/tables/field_integrity.json`):
 ---
 
 ## 13. Hard-case sheet (`logs/hard_case_sheet.csv`)
+
+**Labelling route (2026-11-17, study lead).** The sheet goes to the same two model labellers as the flip validation, under the same protocol, with only disagreements sent to human adjudication. The resulting precision is therefore *model consensus with human adjudication of disagreements*. It is reported under that name and not as a human-validated figure: the standing rule keeps model labels out of the human ground-truth path (§1). The scorer (`hard_case_sheet.py score`) currently reads one human file and needs the two-run / adjudication path before it can score this.
 
 **Frame:** where the parser's verdict is not a plain term match. DRAMP primary, antibacterial and antifungal axes. Population sizes were recorded before drawing (`logs/hard_case_manifest.json`):
 
@@ -810,7 +815,7 @@ All ref-2 figures use the Phase 1 DRAMP cache. Both DRAMP snapshots are kept.
 
 **Limitations of DRAMP's documentation, as they bear on this study:**
 - *The Activity-field assignment rule is undocumented across DRAMP 3.0, 4.0 and 5.0.* 3.0 and 4.0 are verified here from their full texts (§11); 5.0 is per the study lead's reading. That span is reportable: the field that drives every downstream DRAMP label has no published rule across three releases.
-- *Unit conversion is undocumented.* How original MIC units were converted to µM is not documented in 5.0 (study lead's reading). This bears on our threshold comparisons across µg/ml and µM sources: the 4 µM / 4 µg/ml negative floor is applied per unit, never by conversion.
+- *Unit conversion is undocumented.* How original MIC units were converted to µM is not documented in 5.0 (study lead's reading). This bears on our threshold comparisons across µg/ml and µM sources: the 4 µM / 4 µg/ml negative floor is configured per unit, never by conversion. It was not applied in ref-1 or ref-2 (§31).
 - *Patent quality is not evaluated* despite patents being about 58% of entries. That supports this study's separate patent stratum (primary = general + clinical).
 - *Sequence overlap is not label agreement.* DRAMP 5.0's Figure 1 compares databases at sequence level, excluding long and predicted peptides. This study compares *labels on shared sequences*: two databases can hold the same sequence and still disagree about what it does, which a sequence-overlap analysis cannot show.
 
@@ -1124,4 +1129,29 @@ This is the strongest harm evidence in the study. Each row is a published rule a
 | **Yan *et al.*** (2023) | average MIC where several entries exist (full text); bound handling not stated | either GRAMPA's outcome or QMAP's |
 
 **Standing caveat.** These figures apply each benchmark's documented rule to our snapshot. They are not counts of errors in the released benchmark artefacts, which were built from other snapshots with their own filters and may differ in implementation detail. Where a rule was taken from public code rather than the paper (GRAMPA, BATTLE-AMP), that is stated in the row.
+
+---
+
+## 31. The 4-unit floor never ran in ref-1 or ref-2 (`floor_inertness.py`, `floor_validation.py`)
+
+**The rule as pinned.** A `>X` bound is a negative only if X ≥ 4 µM or X ≥ 4 µg/ml; below that it gives no verdict. The rule is stated in `config.yaml`, on the flip-sheet header and in this note.
+
+**What actually ran.** `axes.py` reads the floor table from `thresholds.negative_assertion_min_concentration`, but `config.yaml` nests that key under `dramp_activity_terms`. The lookup has returned an empty table since the conflict typer was added (aed41d9, 2026-08-27). Every unit therefore fell back to a floor of 0, and every sub-floor bound counted as a negative. ref-1 and ref-2 both ran without the floor.
+
+**What it touches** (configuration as ref-3 will run: fixed map, note rows, admitted token fixes):
+
+> *Population:* DBAASP activity rows (182,681) and dbAMP Targets measurements (90,197) on antimicrobial axes. *Counted:* rows whose verdict is no-verdict with the floor and negative without it.
+
+- 314 assertions: 224 DBAASP rows and 90 dbAMP measurements.
+- Type A falls from 1,108 to 1,092 before (b2) removal, and from **899 to 887** after it. Type U falls from 2,278 to 2,236 and Type B from 676 to 675.
+
+**Two earlier statements rechecked with the floor applied.** Both survive:
+- §11's "every all-bound record also meets the floor" (69 / 69 antibacterial, 50 / 50 antifungal);
+- the three `Non-antimicrobial` records' bounds (100–200 µM and 100 µg/ml).
+
+The check behind them had been vacuous: it compared against a floor of 0.
+
+**Validation before ref-3 relies on it.** The flip validation contained no sub-floor bound, so the clause has never been checked. A supplementary sheet is drawn: `logs/floor_validation_sheet.csv` (seed 20261117). It holds 40 items, 15 sub-floor bounds and 5 at-or-above-floor controls from each of DBAASP activity and dbAMP Targets, drawn from 88 and 69 distinct sub-floor texts. The pinned header is the flip sheet's, with no verdicts shown. Labels go to `data/external/floor_labels/`, then `floor_validation score`.
+
+Until that sheet is labelled and scored, ref-3 either freezes without the floor, stating that the pinned clause is not applied, or waits.
 

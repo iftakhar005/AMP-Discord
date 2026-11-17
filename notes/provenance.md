@@ -35,3 +35,12 @@ Section 0 quotes DBAASP V4's curation policy, which applies only if our pull is 
 
 **Verdict.** V4 data, so the policy quotes apply. Not shown to be the identical snapshot.
 
+## Attribution corrections (2026-11-17)
+
+- **"V4 advertises ionic strength and serum capture."** This came from a third-party GitHub summary, not the V4 paper. The paper mentions neither. The absent-metadata finding stands only on what was measured in our snapshot: salt 5.0% / 4.3%, pH 0.9%, assay method 0%. It makes no claim about V4's intentions.
+- **ete figures.** The 290,239 / 305 figures given as the check target came from the map before the precedence fix. The correct current figures are 290,281 agree, 263 disagree and 34,178 unresolvable, reproduced at ad067b3, 4686179 and d907087.
+
+## Configuration defect found: the 4-unit floor never ran (2026-11-17)
+
+`negative_assertion_min_concentration` is nested under the wrong parent in `config.yaml`, so the documented floor was never applied in ref-1 or ref-2 (methods §31). The frozen ref-2 figures are what the code produced and stay as published under ref-2. Correcting the defect is a config change and belongs to ref-3, once the floor sheet is scored.
+

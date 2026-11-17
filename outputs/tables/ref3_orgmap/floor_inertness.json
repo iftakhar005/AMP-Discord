@@ -1,0 +1,167 @@
+{
+  "provenance": {
+    "generated_at": "2026-11-17T06:11:13+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "4904fddb11495cc61486e8b0d6ba1906977cbb8c",
+    "git_describe": "config/ref-2-47-g4904fdd",
+    "git_branch": "main",
+    "git_dirty": false
+  },
+  "configuration": "fixed organism map, note rows, admitted token fixes",
+  "floor_as_run_in_ref2": {},
+  "floor_as_configured": {
+    "µM": 4.0,
+    "µg/ml": 4.0,
+    "_default": 0.0
+  },
+  "assertions": {
+    "dbaasp|activity_rows": 182681,
+    "dbaasp|sub_floor_bounds": 224,
+    "dbamp|measurements": 90197,
+    "dbamp|sub_floor_bounds": 90
+  },
+  "examples": [
+    [
+      "dbaasp",
+      ">0.50",
+      "µM"
+    ],
+    [
+      "dbaasp",
+      ">0.025",
+      "µM"
+    ],
+    [
+      "dbaasp",
+      ">0.025",
+      "µM"
+    ],
+    [
+      "dbaasp",
+      ">3",
+      "µM"
+    ],
+    [
+      "dbaasp",
+      ">3",
+      "µM"
+    ],
+    [
+      "dbaasp",
+      ">0.50",
+      "µM"
+    ],
+    [
+      "dbaasp",
+      ">=0.619",
+      "µM"
+    ],
+    [
+      "dbaasp",
+      ">=0.643",
+      "µM"
+    ],
+    [
+      "dbaasp",
+      ">=0.692",
+      "µM"
+    ],
+    [
+      "dbaasp",
+      ">1.2",
+      "µM"
+    ],
+    [
+      "dbaasp",
+      ">1.2",
+      "µM"
+    ],
+    [
+      "dbaasp",
+      ">1.2",
+      "µM"
+    ],
+    [
+      "dbamp",
+      ">0.5µM",
+      "µM"
+    ],
+    [
+      "dbamp",
+      ">0.5µM",
+      "µM"
+    ],
+    [
+      "dbamp",
+      ">1µM",
+      "µM"
+    ],
+    [
+      "dbamp",
+      ">2.4µM",
+      "µM"
+    ],
+    [
+      "dbamp",
+      ">2.4µM",
+      "µM"
+    ],
+    [
+      "dbamp",
+      ">2.4µM",
+      "µM"
+    ],
+    [
+      "dbamp",
+      ">2.4µM",
+      "µM"
+    ],
+    [
+      "dbamp",
+      ">2.4µM",
+      "µM"
+    ],
+    [
+      "dbamp",
+      ">2.4µM",
+      "µM"
+    ],
+    [
+      "dbamp",
+      ">1µM",
+      "µM"
+    ],
+    [
+      "dbamp",
+      ">1µM",
+      "µM"
+    ],
+    [
+      "dbamp",
+      ">=0.50µM",
+      "µM"
+    ]
+  ],
+  "cells_with_floor": {
+    "by_kind": {
+      "U_undetermined": 2236,
+      "A_same_organism": 1092,
+      "B_different_organism": 675
+    },
+    "type_a_b2_removed": 887
+  },
+  "cells_without_floor": {
+    "by_kind": {
+      "U_undetermined": 2278,
+      "A_same_organism": 1108,
+      "B_different_organism": 676
+    },
+    "type_a_b2_removed": 899
+  },
+  "type_a_moves": 12
+}

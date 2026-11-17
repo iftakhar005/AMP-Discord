@@ -79,6 +79,9 @@ Resume from here. Reference configuration: `amp-discord-ref-2` (tag `config/ref-
 
 - 2026-11-17 (final) round: §0 now leads with 497 of 895 (55.5%), and the partition sums to 895 (389 + 497 + 9 unassessed). The 28 is the measured floor on curation disagreement, with two caveats. DBAASP version verified by counts: V4 data, 5 of 6 counts match, MD entries 9,070 vs > 9,200, so not shown to be the identical snapshot. Benchmark table moved to §30. V4 does not mention ionic strength or serum; the earlier claim that it did came from a third-party summary.
 
+- 2026-11-17 flip validation scored: 111/111, all 10 cells admitted (gemini + deepseek identical). Token fixes admitted.
+- 4-unit floor never ran (config key under the wrong parent). It touches 314 assertions; Type A 899 -> 887 if enforced. Floor sheet drawn (40 items); ref-3 freeze waits on it, or freezes without the floor.
+
 ### Running
 - (none)
 
@@ -88,5 +91,6 @@ Resume from here. Reference configuration: `amp-discord-ref-2` (tag `config/ref-
 3. Open checks: DRAMP33019 full text; DRAMP organism reference file; the 43 web-vs-bulk differences; DRAMP log 140 vs 1,097.
 
 ### Blocked (on the study lead)
-- Token-fix flip validation: model-run labels for `logs/flip_validation_sheet.csv`.
+- Floor validation: model-run labels for `logs/floor_validation_sheet.csv` (-> data/external/floor_labels/).
+- Decision: freeze ref-3 with or without the floor; the two §9 items (DRAMP rule gaps on held-out records, DRAMP33019) deferred or blocking.
 - Hard-case sheet: human labels for `logs/hard_case_sheet.csv`.
