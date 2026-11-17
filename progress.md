@@ -95,6 +95,8 @@ Resume from here. Reference configuration: `amp-discord-ref-2` (tag `config/ref-
 
 - QMAP: 8,405 / 35,361 joined test-split labels bound-only; 99.3% of bound-only labels equal a bound (strong form); drift at most 96. DRAMP (c) curation depth: 76/76 checkable cells hold the measurement in the cited article; 57 not checkable. Ruling wording recorded with reviewer provenance.
 
+- §0 final structure: (1) QMAP test labels 8,405/35,361 bound-only, 99.3% equal a bound, drift capped at 0.71%; (2) mechanism (intra-record, V4 policy); (3) curation depth 76/76, CI [0.952, 1.000]; (4) Type A 393 + classes; (5) limitations. Floor sheet and human audit are supporting work, not blockers.
+
 ### Running
 - (none)
 
@@ -103,6 +105,6 @@ Resume from here. Reference configuration: `amp-discord-ref-2` (tag `config/ref-
 2. Report the corrected count, ref-2 superseded with delta, and the span across defensible parsing configurations.
 3. Open checks: DRAMP33019 full text; DRAMP organism reference file; the 43 web-vs-bulk differences; DRAMP log 140 vs 1,097.
 
-### Blocked (on the study lead)
+### Supporting work (ref-3 freezes when these land; the paper's spine does not wait)
 - Floor validation: model-run labels for `logs/floor_validation_sheet.csv` (-> data/external/floor_labels/).
 - Organism-measurement audit: one human auditor on `logs/organism_measurement_audit_sheet.csv` (120 rows).

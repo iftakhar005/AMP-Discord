@@ -5,19 +5,55 @@
 
 ---
 
-## 0. Lead: a DRAMP activity label unsupported inside its own record (final structure; draft for the introduction)
+## 0. Lead: released benchmark labels that encode bounds as potencies (final structure; draft for the introduction)
 
-**Why this leads.** The lead finding needs no organism resolver, no attachment of a label to an organism, no join between databases and no PMID. It is read from one record at a time. Every other result in this study depends on at least one of those steps, so this one leads.
+**The practice, and the measured instance.** AMP benchmarks routinely collapse the censored, condition-resolved records their sources keep into one label per peptide and target, each by its own documented rule:
+- QMAP treats definite bounds as measurements and averages;
+- GRAMPA drops `>X` values and takes a geometric mean;
+- AMPBench-MT keeps exact values only;
+- PathoMIC takes medians across conditions;
+- BATTLE-AMP binarises at fixed thresholds (§30).
+
+QMAP states its rule plainly: "all definite bounds were treated as measurements". What follows measures the consequence of a stated, documented choice on a released artefact. It is not the exposure of a concealed error, and not a critique of one group. QMAP is the instance we can measure, because it releases its labels.
+
+**Why this leads.** The measurement needs no organism resolver, no attachment of a label to an organism, no Type A definition, no conflict engine and no human validation. Anyone can reproduce it from two published datasets: QMAP's released labels and DBAASP.
 
 **Not claimed as new.** Ventura (2026, *Biomolecules* 16:1445) states in print that pooling condition-specific values can create "labels that appear uniform while describing biologically different experiments", that censored results "should not be converted to an arbitrary point value without sensitivity analysis", and that "There is no universal inactive peptide". It is "a critical narrative, not a systematic review", with no audit, rates or counts. Those concepts are Ventura's. **This study's contribution is the measurement**, and every novelty claim here is a count.
 
 **Standing rule.** Every figure states its population, denominator and join key. Every absence is qualified: *in these three databases, at these snapshot dates, as our parser extracts them*.
 
-All figures are from the ref-3 candidate: fixed organism map, NA "Not active" rows on every class, one dbAMP assertion per measurement, species-level organism match, (b2) removed (§33). ref-3 is not frozen: it waits on the floor-validation sheet (§31).
+### 1. A released benchmark's test labels encode bound-only evidence as point potencies
 
-### The lead: intra-record contradiction
+> *Population:* QMAP's complete released MIC label set (`huggingface.co/datasets/anthol42/qmap_benchmark_2025`, the link in its data-availability statement), **62,729** peptide × species labels, built from DBAASP v3 with every MIC converted to µM (`qmap_label_audit.py`). *Join key:* DBAASP numeric id, sequence checked, species on canonical name, against our DBAASP snapshot (V4, August 2026). *Joined:* **61,416, 97.9% of the released set**. *Test splits:* the five overlapping splits hold 36,443 labels, 35,361 joined.
 
-A DRAMP record whose Activity field names an axis, while every on-axis measurement in that same record is an unreached bound (`>X`, or "not active up to X").
+**In QMAP's test splits, 8,405 of 35,361 joined labels (23.8%) rest on DBAASP evidence that is only `>X` bounds.** 8,327 of the 8,405 equal one of those source bounds within 5% after molecular-weight conversion to µM. Each split carries between 21.2% and 24.0% (bound-only labels over all labels in the split: 2,608 / 12,282; 2,994 / 13,498; 2,788 / 12,479; 3,147 / 13,485; 2,914 / 12,163). Test labels come first because test-split contamination invalidates a reported metric, while training contamination only degrades a model.
+
+Across the whole set, **13,528 of 61,416 joined labels (22.0%) are bound-only.** A further 1,928 average a value with a bound at or above it.
+
+**How the labels encode the bound:**
+
+| Bound-only labels | All (13,528) | Test splits (8,405) |
+|---|---|---|
+| label equals one of our bounds within 5% | **13,432 (99.3%)** | **8,327 (99.1%)** |
+| label within 2-fold of a bound | 19 | 17 |
+| label more than 2-fold from every bound | 0 | 0 |
+| not convertible (non-standard residue or unit) | 77 | 61 |
+
+The released label *is* the bound. DBAASP peptide 14 against *S. mutans* reads `>100 µM` and is labelled 100. Peptide 15 against *S. aureus* reads `>400 µg/ml` and is labelled 132 µM, the same bound converted. "No inhibition up to X" is released as "inhibits at X". This rests on 99.3% of the distribution, not on one example.
+
+**The drift bound is a result, not a caveat.** QMAP built its labels from DBAASP v3; we compare against V4. The argument has four steps:
+1. A label derived from a value that existed in v3 and later changed or disappeared would not equal our V4 bound, except by coincidence.
+2. 13,432 of the 13,528 bound-only labels (99.3%) equal one of our bounds within 5%. Those labels were derived from the bound, not from a value lost to drift.
+3. Drift can therefore account for at most the remainder, **96 labels: 0.71%** of the 13,528 (19 within 2-fold, 77 not convertible). Record-level drift indicators, a changed sequence (1,313) or a vanished MIC row (508), touch 2.9% of the whole label set, and neither can turn a value into an equal bound.
+4. DBAASP V4's stated policy points the same way: values "are not inferred, averaged … or converted", and inactive observations are retained.
+
+The snapshot objection is therefore answered, not merely acknowledged: **at least 99.3% of these labels are bounds released as potencies, whatever the difference between v3 and V4.**
+
+No model is trained; the released-artefact route made the ablation unnecessary. What the other documented rules do to these records is in §30.
+
+### 2. The mechanism: sources keep what aggregation flattens
+
+**Inside one record.** A DRAMP record whose Activity field names an axis, while every on-axis measurement in that same record is an unreached bound (`>X`, or "not active up to X").
 
 > *Population:* DRAMP general stratum, records whose Activity field names the axis by an explicit term (`intra_record_lead.py`). *Unit:* the record. *Scope:* these records, at the DRAMP snapshot used here, as our parser extracts their Target_Organism field. No join.
 
@@ -31,17 +67,46 @@ A DRAMP record whose Activity field names an axis, while every on-axis measureme
 - The clinical stratum has no all-bound record (antibacterial 0 of 5 measured claims), and the bare `Antimicrobial` term has none (8 measured claims).
 - *Interpretation, labelled as such.* The observation is that no on-axis measurement in the record supports the label. Calling it an error requires knowing how DRAMP assigns its Activity field, and that rule is undocumented (below). DRAMP may assign labels from evidence outside the record; §11 states the inference and its limits.
 
-### Supporting results, equally resolver-free
-
-1. **DRAMP's Activity assignment rule is undocumented across three releases.** DRAMP 3.0 and 4.0 were read in full (§11). DRAMP 5.0 is the study lead's reading: its full text is behind a bot check this study does not pass (§18).
-2. **Eight IC50 values duplicate hemolysis percentages, all from one source paper.** PMID 20708052 (Feliu *et al.* 2010) gives BPC88, 94, 96, 98, 184, 194, 198 and 202, each repeating the percentage's mean and error as an IC50 (e.g. "2 ± 0.2% Hemolysis=375 µM; IC50=2 ± 0.2 µM"). *What was checked:* the strings are in DRAMP's bulk file and on DRAMP's own record pages (2026-10-30). The paper's full text is paywalled and was not read, so the values are not verified against the publisher. BPC198's own value stays unresolved (§4).
-3. **DBAASP V4's published curation policy.** DBAASP V4 (Pirtskhalava *et al.* 2026, *Nucleic Acids Res* gkag1050; read from the full text) states two things:
+**Across records, by policy.** DBAASP V4 documents that it keeps conflicting, condition-resolved records rather than resolving them: DBAASP V4 (Pirtskhalava *et al.* 2026, *Nucleic Acids Res* gkag1050; read from the full text) states two things:
 - activity values "are not inferred, averaged across experimental conditions, or converted into synthetic labels";
 - conflicting measurements "may coexist when they were obtained under different conditions or reported by different studies".
 
 DBAASP's value-vs-bound pairs are therefore its documented curation policy. **This note no longer calls them contradictions: they are coexisting value–bound records.**
 
-### Type A, as defined: 393 cross-database contradictions
+So a source preserves the condition, the bound and the conflict, and the benchmark's documented rule collapses them into one number per pair (§1, §30).
+
+**Condition-dependence, at its measured scope only.**
+
+> *Population:* the 3,398 coexisting pairs. *Denominator:* **1,896** pairs where a value and a bound sit on the same named strain. *Join key:* raw strain string; conditions as recorded by DBAASP.
+
+- **941 of the 1,896 (49.6%)** carry a recorded difference in medium, salt, pH or inoculum. For these, peptide × species averaging erases condition-dependent activity.
+- **955 (50.4%) have identical recorded conditions. Their cause is unresolved.** The leading candidate is salt and pH that were never recorded.
+
+The coverage figures support that candidate. In this snapshot (138,596 MIC rows) the fill rates are:
+- medium 98.5% and inoculum 80.2%;
+- salt type 5.0%, salt concentration 4.3% and pH 0.9%;
+- serum 1.0%: it has no field, so this counts mentions in the medium or note.
+
+- assay method 0%: our activity rows carry no assay-method field.
+
+Salt, pH and assay method are three dimensions of absent metadata, measured in our snapshot (§8). The assay-method explanation in particular is unfalsifiable in our data. No claim is made about what V4 intended to record. The V4 paper mentions neither ionic strength nor serum; an earlier instruction saying it advertises both came from a third-party summary, not the paper. So about half of the same-strain coexisting pairs cannot be explained from the metadata recorded: the determining metadata was not captured (`condition_coverage.py`).
+
+**Resolver-free supporting results:**
+
+1. **DRAMP's Activity assignment rule is undocumented across three releases.** DRAMP 3.0 and 4.0 were read in full (§11). DRAMP 5.0 is the study lead's reading: its full text is behind a bot check this study does not pass (§18).
+2. **Eight IC50 values duplicate hemolysis percentages, all from one source paper.** PMID 20708052 (Feliu *et al.* 2010) gives BPC88, 94, 96, 98, 184, 194, 198 and 202, each repeating the percentage's mean and error as an IC50 (e.g. "2 ± 0.2% Hemolysis=375 µM; IC50=2 ± 0.2 µM"). *What was checked:* the strings are in DRAMP's bulk file and on DRAMP's own record pages (2026-10-30). The paper's full text is paywalled and was not read, so the values are not verified against the publisher. BPC198's own value stays unresolved (§4).
+
+### 3. Curation depth: absent from DRAMP, present in the article DRAMP cites
+
+> *Population:* DRAMP (c) cells in the ref-3 candidate: DRAMP labels the axis, its record holds no measurement for the organism, and DBAASP holds a negative for it. *Join key:* (sequence, shared PMID, organism matched with `org_match`). An article can be checked only where DRAMP and DBAASP cite the same PMID (`type_a_partition.py`). *Scope:* these databases, at these snapshot dates, as our parser extracts them.
+
+**Where an article check was possible, DBAASP had curated a measurement from the article DRAMP cites, in every case: n = 76, 76 / 76, 95% CI [0.952, 1.000]** (Wilson). In each, DRAMP cites the article and labels the peptide active on the axis but records no measurement for this organism; DBAASP curated an inactive reading from the same article.
+
+**Coverage limit:** 57 further DRAMP (c) cells have no shared PMID, so their article cannot be reached by this route. They are reported separately, not counted as empty.
+
+This answers directly the objection that absence from a database is not absence from the literature. Wherever the literature could be reached, the measurement was there, and DRAMP had not curated it.
+
+### 4. Type A: 393 cross-database contradictions, with the axis-level classes reported separately
 
 **Definition.** A contradiction counts as same-organism (Type A) only when **both sides hold an organism-level measurement for the same organism**, and they disagree. Categories (b) and (c) are separate classes. This is the study lead's definition, which was not enforced until now (provenance note).
 
@@ -65,18 +130,6 @@ DBAASP's value-vs-bound pairs are therefore its documented curation policy. **Th
 - **dbAMP Targets granularity.** A segment such as `Gram-positive bacteria: A (MIC…), B (MIC…)` was parsed as one assertion carrying only its first measurement: 587 multi-measurement segments, 1,734 measurements dropped. The flip validation confirmed that the parser implements the first-parenthetical rule *as written*. It did not test whether that rule is right for conflict detection, and it is not. One assertion per measurement turns **1** (c) cell into (a) and creates 29 new same-organism cells. The bias toward our own finding is therefore real but negligible.
 - **Genus fallback.** The config says species-level matching, but the code fell back to the genus, which would pair hepatitis B with hepatitis C. Named viruses now match on their whole name, and a genus-only name matches nothing. This adds 23 same-organism cells, almost all dbAMP (c) cells on antiviral axes, because virus names that were previously an unmatchable group now resolve. Type A (a) changes by +1.
 
-### Curation depth: absent from DRAMP, present in the article DRAMP cites
-
-> *Population:* DRAMP (c) cells in the ref-3 candidate: DRAMP labels the axis, its record holds no measurement for the organism, and DBAASP holds a negative for it. Denominator **133**. *Join key:* (sequence, shared PMID, organism matched with `org_match`); an article can be checked only where DRAMP and DBAASP cite the same PMID (`type_a_partition.py`). *Scope:* these databases, at these snapshot dates, as our parser extracts them.
-
-- **Where the cited article can be checked, it holds the measurement every time: 76 of 76.** DRAMP cites the article and labels the peptide active on the axis, but records no measurement for this organism. DBAASP curated one from the same article, and it is an inactive reading: the conflict's negative side.
-- 0 checkable cells have no such measurement in the article.
-- The other **57** cells have no shared PMID, so their article cannot be checked by this route.
-
-This answers directly the objection that absence from a database is not absence from the literature. For every (c) cell where the literature can be reached through a shared PMID, the measurement exists in the article, and DRAMP did not curate it. It is a measurement of curation depth, not an inference.
-
-### The separate classes
-
 > *Scope of every absence below:* in these three databases, at these snapshot dates, as our parser extracts them.
 
 | Class (ref-3 candidate) | Cells |
@@ -92,49 +145,21 @@ This answers directly the objection that absence from a database is not absence 
 
 *The measured floor on curation disagreement* (§27, at the previously quoted configuration). Of the 895 same-organism cells then, 351 could be partitioned by a shared PMID. The other 544 have **no PMID join**: 387 lack a PMID on at least one side, including every dbAMP cell, and 157 cite different PMIDs on the two sides. Among the 351, in 28 cells two curation teams read a single recorded result oppositely. Those 28 are Type A (a) cells. "Single" means single as recorded: salt, pH and assay method are rarely or never recorded (§8).
 
-### Downstream consequence: QMAP's released test labels
+### 5. Limitations and the known-error list
 
-QMAP releases its benchmark (`huggingface.co/datasets/anthol42/qmap_benchmark_2025`, the link in its data-availability statement). It is built from DBAASP v3, with every MIC converted to µM and one consensus label per peptide × species. No released label is 0 or ∞.
-
-> *Population:* QMAP's complete released MIC label set, **62,729** peptide × species labels (`qmap_label_audit.py`). *Join key:* DBAASP numeric id, sequence checked, species on canonical name, against our DBAASP snapshot (V4, August 2026). *Joined:* **61,416 labels, 97.9% of the complete set**; 1,313 have a different sequence in our snapshot and are not joined. *Test splits:* QMAP's five overlapping test splits contain 36,443 labels (35,361 joined).
-
-**Test-split contamination comes first, because it invalidates a reported metric; training contamination only degrades a model.**
-- **8,405 of the 35,361 joined test-split labels (23.8%) rest on DBAASP evidence that is only `>X` bounds** for that peptide and species. Per split (bound-only labels / all labels in the split): 2,608 / 12,282; 2,994 / 13,498; 2,788 / 12,479; 3,147 / 13,485; 2,914 / 12,163. Every split carries roughly a fifth to a quarter.
-- **Across the complete set, 13,528 of 61,416 joined labels (22.0%) are bound-only.** A further 1,928 labels (1,080 in test splits) average a value with a bound at or above it.
-
-**How the released labels encode the bound.** Each bound-only label's released value was compared with our `>X` bounds for that pair, converted to µM by sequence molecular weight:
-
-| Bound-only labels | All (13,528) | Test splits (8,405) |
-|---|---|---|
-| label equals one of our bounds within 5% | **13,432 (99.3%)** | **8,327 (99.1%)** |
-| label within 2-fold of a bound | 19 | 17 |
-| label more than 2-fold from every bound | 0 | 0 |
-| not convertible (non-standard residue or unit) | 77 | 61 |
-
-The released label *is* the bound. DBAASP peptide 14 against *S. mutans* reads `>100 µM` and is labelled 100. Peptide 15 against *S. aureus* reads `>400 µg/ml` and is labelled 132 µM, which is the same bound converted. This is the strong form of the claim: "no inhibition up to X" released as "inhibits at X". It rests on 99.3% of the distribution, not on one example.
-
-**The snapshot caveat, bounded.** QMAP used DBAASP v3; we compare against V4.
-- *How much drift there is at all.* Record-level drift indicators, a changed sequence (1,313) or a vanished MIC row (508), affect 2.9% of the complete label set.
-- *Why drift cannot produce these labels.* A label made from a value that existed in v3 but not in V4 would not equal our bound. Only labels that do not equal a bound could be drift artefacts: at most 96 of the 13,528 (0.7%: the 19 within 2-fold and the 77 not convertible). DBAASP V4's stated policy points the same way: values "are not inferred, averaged … or converted", and inactive observations are retained.
-- *Bound.* At least 13,432 of the 13,528 (99.3%) are bounds released as potencies, whatever the snapshot difference.
-
-No model is trained; the released-artefact route made the ablation unnecessary. What published benchmark rules do to these records in general is in §30.
-
-**Condition-dependence, at its measured scope only.**
-
-> *Population:* the 3,398 coexisting pairs. *Denominator:* **1,896** pairs where a value and a bound sit on the same named strain. *Join key:* raw strain string; conditions as recorded by DBAASP.
-
-- **941 of the 1,896 (49.6%)** carry a recorded difference in medium, salt, pH or inoculum. For these, peptide × species averaging erases condition-dependent activity.
-- **955 (50.4%) have identical recorded conditions. Their cause is unresolved.** The leading candidate is salt and pH that were never recorded.
-
-The coverage figures support that candidate. In this snapshot (138,596 MIC rows) the fill rates are:
-- medium 98.5% and inoculum 80.2%;
-- salt type 5.0%, salt concentration 4.3% and pH 0.9%;
-- serum 1.0%: it has no field, so this counts mentions in the medium or note.
-
-- assay method 0%: our activity rows carry no assay-method field.
-
-Salt, pH and assay method are three dimensions of absent metadata, measured in our snapshot (§8). The assay-method explanation in particular is unfalsifiable in our data. No claim is made about what V4 intended to record. The V4 paper mentions neither ionic strength nor serum; an earlier instruction saying it advertises both came from a third-party summary, not the paper. So about half of the same-strain coexisting pairs cannot be explained from the metadata recorded: the determining metadata was not captured (`condition_coverage.py`).
+- **Absence scope.** Every absence holds *in these three databases, at these snapshot dates, as our parser extracts them*.
+- **Known parser errors shipping in ref-3**, each measured (§8):
+  - three DRAMP rule gaps (DRAMP29134, DRAMP32029, DRAMP30627), with zero effect on any conflict figure;
+  - DRAMP33019, deferred, affecting no headline figure.
+- **Defects fixed for ref-3**, each measured:
+  - dbAMP Targets granularity: 1 cell moves (c) → (a), a real but negligible bias;
+  - genus fallback: +23 same-organism cells, +1 Type A;
+  - the 4-unit floor, which never ran in ref-1 or ref-2 (§31);
+  - two config texts that contradicted the code's behaviour (§32).
+- **The floor.** If its validation sheet comes back clean, ref-3 reports Type A 393 with the floor. If the sheet is not run, ref-3 reports **399**, with the floor clause recorded as unenforced.
+- **Human validation.** The only human-validated figures are the hemolytic and cytotoxic audit bounds (0.886 each), on axes that contribute no Type A cell. The organism-measurement audit (§34, 120 rows, one auditor) will bound sections 3 and 4.
+- **Supporting work, not blockers.** The floor sheet and the human audit bound sections 3 and 4. ref-3 is frozen when they land, but the paper's spine (sections 1 and 2) waits on neither.
+- **Model consensus.** The flip validation (111 / 111, three models) is model consensus, scoped to the clauses it exercised (§7c).
 
 *Snapshot: V4, verified by counts and schema, not by date* (`dbaasp_version_check.py`). The policy quotes apply only if our pull is V4 data. Against the paper's "August 2026 release snapshot":
 
@@ -171,6 +196,9 @@ Supporting findings outside this structure (evidence depth, the ESCAPE consequen
 - **"The other 544 cells have no shared article".** They have no PMID join; dbAMP carries no PMIDs in its bulk file.
 - **"Verified against publisher pages"** for the eight duplicated IC50 values. They were checked against DRAMP's bulk file and record pages only.
 - **"57 (c) cells with no measurement found".** Those 57 have no shared PMID, so no article check was possible. Every checkable cell (76 / 76) holds the measurement in the cited article.
+- **Per-split range "21.2–23.3%".** Split 4 carries 2,914 of 12,163 (24.0%); the range is 21.2–24.0%.
+- **"76 of 133" for curation depth.** The 57 have no shared PMID and could not be checked. The finding is 76 of 76 checkable cells.
+- **GRAMPA, BATTLE-AMP, AMPBench-MT or PathoMIC described as treating bounds as measurements.** Only QMAP documents that rule; the others document different ones (§30).
 ---
 
 ## 1. Two separate claims: agreement measures consistency, the audit measures validity
