@@ -61,6 +61,8 @@ CONFIGS = [
     ("C4_floor", dict(notes=True, tokens=True, floor=True, split=False, strict=False)),
     ("C5_dbamp_split", dict(notes=True, tokens=True, floor=True, split=True, strict=False)),
     ("C6_species_match", dict(notes=True, tokens=True, floor=True, split=True, strict=True)),
+    # The floor waits on its own validation sheet: the candidate without it.
+    ("C6_without_floor", dict(notes=True, tokens=True, floor=False, split=True, strict=True)),
 ]
 
 
@@ -112,7 +114,8 @@ def main() -> None:
                                                      "class_b_label_vs_own_bounds",
                                                      "class_c_no_organism_level_measurement",
                                                      "unassessed_u")}, flush=True)
-        final = (src, kept, kind)
+        if name == "C6_species_match":
+            final = (src, kept, kind)
 
     # Granularity fix: C4 -> C5 transitions.
     a4, a5 = keyed["C4_floor"], keyed["C5_dbamp_split"]
