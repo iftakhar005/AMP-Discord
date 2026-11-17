@@ -140,6 +140,18 @@ def arxiv(aid):
             "year": int(e.findtext("a:published", "0000", ns)[:4])}
 
 
+def doi_target(doi: str) -> dict:
+    """Where doi.org sends the identifier (the registrant's landing host)."""
+    try:
+        r = requests.head(f"https://doi.org/{doi}", headers=UA, timeout=60, allow_redirects=False)
+        time.sleep(PAUSE)
+        loc = r.headers.get("Location", "")
+        return {"http": r.status_code, "location": loc,
+                "host": re.sub(r"^https?://([^/]+).*$", r"\1", loc) if loc else ""}
+    except requests.RequestException as e:
+        return {"error": str(e)}
+
+
 def check(c, rec) -> dict:
     if not rec.get("resolved"):
         return {"admitted": False, "why": "identifier does not resolve"}
@@ -206,6 +218,11 @@ def main() -> None:
         rec = arxiv(c["arxiv"]) if c.get("arxiv") else crossref(c["doi"])
         v = check(c, rec)
         entry = {"stated": c, "registry": rec, **v}
+        if c.get("doi"):
+            entry["doi_org"] = doi_target(c["doi"])
+            if entry["doi_org"].get("http") not in (301, 302, 303, 307, 308):
+                entry["admitted"] = False
+                entry.setdefault("mismatches", []).append(f"doi.org did not redirect: {entry['doi_org']}")
         if c["key"] in PHRASES or c["key"].startswith(("ampbench", "pathomic", "battle", "grampa", "yan_")):
             if c.get("arxiv"):
                 text, info = arxiv_fulltext(c)

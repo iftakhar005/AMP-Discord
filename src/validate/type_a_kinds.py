@@ -40,14 +40,13 @@ from .type_a_sensitivity import b2_checker, distinct_type_a
 OUT = resolve_path("tables")
 
 
-def main() -> None:
+def make_kind(sources):
+    """A function cell -> kind ('a', 'b', 'c', 'u'), as headline_split.main."""
     claims = defaultdict(list)
     for rec in load_primary():
         for axis, st in dramp_activity_states(rec["activity_raw"]).items():
             if st == "positive":
                 claims[(rec["sequence"], axis)].append(parse(rec["target_organism_raw"]))
-    sources = {"dramp": tc.assertions_dramp(), "dbamp": tc.assertions_dbamp(),
-               "dbaasp": tc.assertions_dbaasp()}
 
     def kind(c) -> str:
         if c.positive_db == "dbaasp":
@@ -66,6 +65,14 @@ def main() -> None:
                    if e.kingdom == c.activity and org_match(e.organism, c.matched_organism)
                    for m in e.measurements]
         return {"value": "a", "bound": "b", "none": "c"}[classify_measurements(for_org)]
+
+    return kind
+
+
+def main() -> None:
+    sources = {"dramp": tc.assertions_dramp(), "dbamp": tc.assertions_dbamp(),
+               "dbaasp": tc.assertions_dbaasp()}
+    kind = make_kind(sources)
 
     b2 = b2_checker()
     cells = distinct_type_a(sources)

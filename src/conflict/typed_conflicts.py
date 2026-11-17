@@ -111,6 +111,43 @@ _LEADING_NUM = re.compile(r">?\s*=?\s*(\d+(?:\.\d+)?)")
 _UNIT = re.compile(r"(µg/ml|ug/ml|µM|uM|nM|mM|mg/ml|µg/g)", re.I)
 
 
+# A measurement parenthetical, with or without '=': "(MIC=2 uM)", "(MIC>128ug/ml)",
+# "(IC50 = 15 uM)", "(Not active up to 100 uM)". "(ATCC 29213)" is not one.
+_MEAS_PAREN = re.compile(
+    r"\(\s*(?:[A-Za-z][A-Za-z0-9]{1,8}\s*(?:=|[<>\u2264\u2265\uff1c\uff1e])[^()]*|not\s+active[^()]*)\)",
+    re.I)
+_SEG_HEADER = re.compile(r"^\s*([A-Za-z][^:()]{1,60}?)\s*:\s*")
+_HEADER_WORDS = re.compile(r"bacteri|gram|fung|yeast|mou?ld|virus|parasit", re.I)
+
+
+def split_dbamp_segment(part: str) -> list[str]:
+    """ref-3: a Targets segment "Gram-positive bacteria: A (MIC=..), B (MIC=..)"
+    holds one measurement per organism. ref-2 parses it as ONE assertion with
+    the FIRST measurement, silently dropping the rest. Split it into one piece
+    per measurement, carrying a section header onto every piece."""
+    ms = list(_MEAS_PAREN.finditer(part))
+    if len(ms) < 2:
+        return [part]
+    h = _SEG_HEADER.match(part)
+    prefix = h.group(0) if h and _HEADER_WORDS.search(h.group(1)) else ""
+    pieces, start = [], 0
+    for m in ms:
+        piece = part[start:m.end()].strip(" ,;.")
+        start = m.end()
+        if pieces and prefix:
+            piece = prefix + piece
+        pieces.append(piece)
+    return pieces
+
+
+def strip_segment_header(part: str) -> str:
+    """ref-3: drop a section header ("Gram-negative bacteria:") before naming
+    the organism. normalise() reads a header-led string as the group itself,
+    so no header-led dbAMP segment could ever match an organism in ref-2."""
+    h = _SEG_HEADER.match(part)
+    return part[h.end():] if h and _HEADER_WORDS.search(h.group(1)) else part
+
+
 def parse_dbamp_measurement(part: str):
     """-> (measure, value_string, unit) or (None, None, None) if unmeasured."""
     m = _DBAMP_MEASURE.search(part)
@@ -317,10 +354,14 @@ def assertions_dbamp() -> dict[str, list[Assertion]]:
             out.setdefault(seq, [])
             if not row[i_tgt]:
                 continue
-            for part in str(row[i_tgt]).split("&&"):
+            segments = [p for seg in str(row[i_tgt]).split("&&")
+                        for p in (split_dbamp_segment(seg)
+                                  if os.environ.get("AMP_DBAMP_SPLIT") == "include" else [seg])]
+            for part in segments:
                 if not part.strip():
                     continue
-                org = normalise(part)
+                org = normalise(strip_segment_header(part)
+                                if os.environ.get("AMP_DBAMP_SPLIT") == "include" else part)
                 axis = target_axis(part)
                 if axis in {"mammalian", "unknown"}:
                     continue

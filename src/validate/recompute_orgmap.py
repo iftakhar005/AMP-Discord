@@ -58,6 +58,9 @@ PRODUCERS = [
     ("src.validate.condition_coverage", "condition_coverage.json"),
     ("src.validate.ecoff_audit", "ecoff_audit.json"),
     ("src.validate.type_a_kinds", "type_a_kinds.json"),
+    ("src.validate.type_a_partition", "type_a_partition.json"),
+    ("src.validate.intra_record_lead", "intra_record_lead.json"),
+    ("src.validate.qmap_label_audit", "qmap_label_audit.json"),
 ]
 
 # ref-2 columns, written to outputs/tables/ with the candidate map and note rows OFF.
@@ -203,6 +206,9 @@ def patch() -> None:
     # An environment switch read inside assertions_dbaasp, so producers that
     # reload typed_conflicts keep it.
     os.environ.setdefault("AMP_NOTE_ROWS", "include")
+    # ref-3: one dbAMP assertion per measurement; species-level organism match.
+    os.environ.setdefault("AMP_DBAMP_SPLIT", "include")
+    os.environ.setdefault("AMP_SPECIES_MATCH", "strict")
     for name in ("src.conflict.typed_conflicts", "src.conflict.dbamp_self_contradiction",
                  "src.validate.coverage_table"):
         importlib.import_module(name).target_axis = organism_map.target_axis

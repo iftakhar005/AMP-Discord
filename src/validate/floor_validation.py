@@ -44,6 +44,8 @@ N_SUB, N_CONTROL = 15, 5
 SHEET = LOGS / "floor_validation_sheet.csv"
 MANIFEST = LOGS / "floor_validation_manifest.json"
 LABEL_DIR = REPO_ROOT / "data" / "external" / "floor_labels"
+ADJ_SHEET = LOGS / "floor_adjudication_sheet.csv"
+ADJ_HUMAN = LOGS / "floor_adjudication_human.csv"
 INTENDED = load_config()["dramp_activity_terms"]["negative_assertion_min_concentration"]
 
 HEADER = """# FLOOR VALIDATION SHEET  config amp-discord-ref-2  seed {seed}
@@ -184,11 +186,59 @@ def score() -> None:
         cell["agree_fixed"] += lab == it["fixed"]
         if lab != it["fixed"]:
             cell["disagree"].append({"item_id": iid, "label": lab, "fixed": it["fixed"]})
+    disputed = sorted({d["item_id"] for v in res.values() for d in v["split"] + v["disagree"]})
     for k, v in sorted(res.items()):
         print(f"  {k:<28} {v['agree_fixed']}/{v['n']}  splits {len(v['split'])}  {v['disagree']}")
+    if disputed:
+        # Same path as the flip validation: disputed items to a human, no model
+        # labels and no verdicts shown; never discarded.
+        with open(SHEET, encoding="utf-8-sig") as fh:
+            lines = fh.readlines()
+        header = [l for l in lines if l.startswith("#")]
+        body = "".join(l for l in lines if not l.startswith("#"))
+        rows = {r["item_id"]: r for r in csv.DictReader(io.StringIO(body))}
+        with open(ADJ_SHEET, "w", encoding="utf-8-sig", newline="") as fh:
+            fh.write("# HUMAN ADJUDICATION of disputed floor-validation items\n")
+            fh.writelines(header)
+            w = csv.DictWriter(fh, fieldnames=["item_id", "source", "label", "note", "text"],
+                               quoting=csv.QUOTE_ALL)
+            w.writeheader()
+            for iid in disputed:
+                w.writerow({"item_id": iid, "source": rows[iid]["source"], "label": "", "note": "",
+                            "text": rows[iid]["text"]})
+        print(f"  {len(disputed)} disputed -> {ADJ_SHEET.name}; fill as {ADJ_HUMAN.name}, then `adjudicate`")
     with open(OUT / "floor_validation.json", "w", encoding="utf-8") as fh:
-        json.dump(stamped({"runs": list(runs), "cells": dict(res)}), fh, indent=2, ensure_ascii=False)
+        json.dump(stamped({"runs": list(runs), "cells": dict(res), "disputed_items": disputed,
+                           "label_provenance": "model consensus with human adjudication of disagreements",
+                           "final": not disputed}), fh, indent=2, ensure_ascii=False)
+
+
+def adjudicate() -> None:
+    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    report = json.loads((OUT / "floor_validation.json").read_text(encoding="utf-8"))
+    runs = {p.stem: read_labels(p) for p in sorted(LABEL_DIR.glob("*.csv"))}
+    human = read_labels(ADJ_HUMAN)
+    gap = set(report["disputed_items"]) - set(human)
+    if gap:
+        raise SystemExit(f"adjudication missing items: {sorted(gap)}")
+    cells = defaultdict(lambda: {"n": 0, "wrong": [], "adjudicated": 0})
+    for iid, it in manifest["items"].items():
+        if iid in human:
+            lab, by = human[iid], "human"
+        else:
+            lab, by = next(iter({r[iid] for r in runs.values()})), "models"
+        c = cells[f"{it['source']}|{it['stratum']}"]
+        c["n"] += 1
+        c["adjudicated"] += by == "human"
+        if lab != it["fixed"]:
+            c["wrong"].append({"item_id": iid, "final": lab, "by": by, "fixed": it["fixed"]})
+    out = {k: {**v, "status": "admitted" if not v["wrong"] else "rejected"} for k, v in cells.items()}
+    for k, v in sorted(out.items()):
+        print(f"  {k:<28} {v['n'] - len(v['wrong'])}/{v['n']}  adjudicated {v['adjudicated']}  {v['status']}")
+    with open(OUT / "floor_validation.json", "w", encoding="utf-8") as fh:
+        json.dump(stamped({**{k: v for k, v in report.items() if k != "provenance"},
+                           "after_adjudication": out, "final": True}), fh, indent=2, ensure_ascii=False)
 
 
 if __name__ == "__main__":
-    {"draw": draw, "score": score}[sys.argv[1] if len(sys.argv) > 1 else "draw"]()
+    {"draw": draw, "score": score, "adjudicate": adjudicate}[sys.argv[1] if len(sys.argv) > 1 else "draw"]()

@@ -17,6 +17,7 @@ conflict typer treats those as undetermined rather than guessing.
 
 from __future__ import annotations
 
+import os
 import re
 from dataclasses import dataclass
 
@@ -99,6 +100,12 @@ def normalise(raw: str | None) -> Organism:
     text = re.sub(r"\s+", " ", text).strip(" .,;:")
 
     low = text.lower()
+    if os.environ.get("AMP_SPECIES_MATCH") == "strict":
+        # ref-3: a named virus is identified by its whole name ("hepatitis c
+        # virus"), not by its first word, so hepatitis B and C never match.
+        mv = re.match(r"^(.*?\bvirus(?:es)?)\b", low)
+        if mv and mv.group(1).strip() not in ("virus", "viruses"):
+            return Organism(original, re.sub(r"\s+", " ", mv.group(1)).strip(), "species")
     for term, key in GROUP_TERMS.items():
         if low == term or low.startswith(term + " ") or low.endswith(" " + term):
             return Organism(original, key, "group")
@@ -135,6 +142,10 @@ def same_organism(a: Organism, b: Organism) -> bool:
         return False
     if a.rank == "species" and b.rank == "species":
         return a.canonical == b.canonical
+    if os.environ.get("AMP_SPECIES_MATCH") == "strict":
+        # ref-3: config conflict_typing.organism_match_level is "species". A
+        # genus-only name never counts as the same organism as anything.
+        return False
     # genus-level comparison when either side lacks an epithet
     return a.canonical.split()[0] == b.canonical.split()[0]
 
