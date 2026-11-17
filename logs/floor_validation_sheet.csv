@@ -1,0 +1,67 @@
+﻿# FLOOR VALIDATION SHEET  config amp-discord-ref-2  seed 20261117
+# Supplementary to the flip validation: bounds only.
+#
+# Label each row against the PINNED rules below. Do not use outside knowledge.
+# Allowed values: positive | negative | no_verdict
+#
+# Unicode and full-width forms mean the same as ASCII: ≥ is >=, ≤ is <=.
+# The 4-unit floor: a '>X' bound is a negative only if X >= 4 µM or
+#   X >= 4 µg/ml. Below that, no_verdict. Any other unit, or none: negative.
+#
+# DBAASP ACTIVITY (concentration = an activity measurement such as an MIC)
+#   note says not active / no activity / inactive      -> negative
+#   '>X', '>=X', '≥X'                                   -> negative (floor)
+#   'not active up to X', 'inactive up to X'            -> negative (floor)
+#   '<X', '<=X', '≤X'                                   -> positive
+#   a number, a range, or mean ± error                  -> positive
+#   anything else or empty                              -> no_verdict
+#
+# dbAMP TARGETS SEGMENT
+#   Judge ONLY the FIRST parenthetical measurement, e.g. '(MIC=>64µg/ml)'.
+#   '=' is a separator: 'MIC=>64' means MIC >64, and 'MIC=<=1' means MIC <=1.
+#   The '=' may be missing: '(MIC > 100 μM)' is a measurement too.
+#   '(Not active up to X)' is a measurement.
+#   Apply the DBAASP ACTIVITY rules to that measurement.
+#   No parenthetical measurement at all -> positive (a bare listing).
+#
+"item_id","source","label","note","text"
+"L001","dbaasp_activity","","","concentration: >1 | unit: µM | note: "
+"L002","dbamp","","","Targets segment: Acidipropionibacterium thoenii ATCC 4872 (MIC=>0.320µM)"
+"L003","dbamp","","","Targets segment: Pediococcus pentosaceus FBB63B (MIC50=>0.250µM)"
+"L004","dbamp","","","Targets segment: Escherichia coli (MIC=>0.416µM)"
+"L005","dbaasp_activity","","","concentration: >50 | unit: µM | note: MDR clinical isolate MREF0321"
+"L006","dbaasp_activity","","","concentration: >0.640 | unit: µM | note: "
+"L007","dbaasp_activity","","","concentration: >0.07 | unit: µM | note: "
+"L008","dbamp","","","Targets segment: Candida parapsilosis ATCC 22019 (MIC=>71.9µg/ml)"
+"L009","dbaasp_activity","","","concentration: >1.2 | unit: µM | note: "
+"L010","dbaasp_activity","","","concentration: >1.2 | unit: µg/ml | note: "
+"L011","dbaasp_activity","","","concentration: >2.322 | unit: µM | note: in CEM4 cells"
+"L012","dbaasp_activity","","","concentration: >64 | unit: µM | note: In the presence of 1-4 mg/ml Chymotrypsin"
+"L013","dbamp","","","Targets segment: Staphylococcus aureus ATCC 6538 (MIC=>1.24µM)"
+"L014","dbamp","","","Targets segment: Pediococcus acidilactici CH (MIC=>=0.50µM)"
+"L015","dbamp","","","Targets segment: Escherichia coli NCIMB 12210 (IC50=>1.2µM)"
+"L016","dbamp","","","Targets segment: Gram-negetive bacteria: Escherichia coli (EC50>0.3 μM, MBC>0.3 μM), Listonella anguillarum (EC50>0.3 μM, MBC>0.3 μM) ;"
+"L017","dbaasp_activity","","","concentration: >0.5 | unit: µM | note: R5 strain; Inhibition of HIV infection in MT-2 cells"
+"L018","dbamp","","","Targets segment: Aeromonas hydrophila NCIMB 1134 (MIC=>0.5µM)"
+"L019","dbaasp_activity","","","concentration: >1 | unit: µM | note: 8 clinical isolates; Inhibition of HIV infection in MT-2 cells"
+"L020","dbamp","","","Targets segment: Aeromonas salmonicida MT004 (IC50=>1.2µM)"
+"L021","dbaasp_activity","","","concentration: >0.3 | unit: µM | note: "
+"L022","dbaasp_activity","","","concentration: >697 | unit: µM | note: "
+"L023","dbamp","","","Targets segment: Brucella melitensis 16M (MIC=>500µg/ml)"
+"L024","dbamp","","","Targets segment: Aeromonas hydrophila NCIMB 1134 (IC50=>1.2µM)"
+"L025","dbaasp_activity","","","concentration: >1.024 | unit: µM | note: "
+"L026","dbamp","","","Targets segment: Latilactobacillus sakei 706 (MIC=>=1µM)"
+"L027","dbaasp_activity","","","concentration: >0.600 | unit: µM | note: "
+"L028","dbaasp_activity","","","concentration: >1 | unit: µM | note: 12 PsV strains; Inhibition of PsV infection in U87 CD4+ CCR5+ cells"
+"L029","dbaasp_activity","","","concentration: >128 | unit: µg/ml | note: Clinical isolates 6053, 6054"
+"L030","dbaasp_activity","","","concentration: >2.321 | unit: µM | note: in CEM4 cells"
+"L031","dbamp","","","Targets segment: Staphylococcus aureus NCIMB 6571 (IC50=>1.2µM)"
+"L032","dbamp","","","Targets segment: Acidipropionibacterium thoenii ATCC 4874 (MIC=>0.320µM)"
+"L033","dbamp","","","Targets segment: Escherichia coli (MIC=>0.600µM)"
+"L034","dbamp","","","Targets segment: Staphylococcus aureus ATCC 25923 (MIC=>160µM)"
+"L035","dbamp","","","Targets segment: Escherichia coli K-12 (MIC=>32µg/ml)"
+"L036","dbaasp_activity","","","concentration: >0.600 | unit: µM | note: Clinical isolates: FVEC 964, PUTI 379"
+"L037","dbamp","","","Targets segment: Pediococcus acidilactici NCDO 1859 (MIC50=>=0.10µM)"
+"L038","dbaasp_activity","","","concentration: >16-400 | unit: µg/ml | note: "
+"L039","dbaasp_activity","","","concentration: >0.025 | unit: µM | note: L. lactis IL1403 mutants IL1, IL2, IL4, IL11, IL12"
+"L040","dbamp","","","Targets segment: Salmonella enterica subsp. enterica serovar Enteritidis CICC 21527 (MIC=>58.64µM)"

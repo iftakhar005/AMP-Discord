@@ -1,0 +1,348 @@
+{
+  "provenance": {
+    "generated_at": "2026-11-17T06:12:31+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "e42efe33015c4c7fa6f3f6723473165cb42111d9",
+    "git_describe": "config/ref-2-48-ge42efe3-dirty",
+    "git_branch": "main",
+    "git_dirty": true
+  },
+  "seed": 20261117,
+  "population_distinct_texts": {
+    "dbaasp_activity": {
+      "sub": 88,
+      "control": 2413
+    },
+    "dbamp": {
+      "sub": 69,
+      "control": 5753
+    }
+  },
+  "items": {
+    "L001": {
+      "source": "dbaasp_activity",
+      "stratum": "sub",
+      "text": "concentration: >1 | unit: µM | note: ",
+      "fixed": "no_verdict",
+      "stock": "negative",
+      "occurrences": 37
+    },
+    "L002": {
+      "source": "dbamp",
+      "stratum": "sub",
+      "text": "Targets segment: Acidipropionibacterium thoenii ATCC 4872 (MIC=>0.320µM)",
+      "fixed": "no_verdict",
+      "stock": "negative",
+      "occurrences": 1
+    },
+    "L003": {
+      "source": "dbamp",
+      "stratum": "sub",
+      "text": "Targets segment: Pediococcus pentosaceus FBB63B (MIC50=>0.250µM)",
+      "fixed": "no_verdict",
+      "stock": "negative",
+      "occurrences": 1
+    },
+    "L004": {
+      "source": "dbamp",
+      "stratum": "sub",
+      "text": "Targets segment: Escherichia coli (MIC=>0.416µM)",
+      "fixed": "no_verdict",
+      "stock": "negative",
+      "occurrences": 1
+    },
+    "L005": {
+      "source": "dbaasp_activity",
+      "stratum": "control",
+      "text": "concentration: >50 | unit: µM | note: MDR clinical isolate MREF0321",
+      "fixed": "negative",
+      "stock": "negative",
+      "occurrences": 1
+    },
+    "L006": {
+      "source": "dbaasp_activity",
+      "stratum": "sub",
+      "text": "concentration: >0.640 | unit: µM | note: ",
+      "fixed": "no_verdict",
+      "stock": "negative",
+      "occurrences": 2
+    },
+    "L007": {
+      "source": "dbaasp_activity",
+      "stratum": "sub",
+      "text": "concentration: >0.07 | unit: µM | note: ",
+      "fixed": "no_verdict",
+      "stock": "negative",
+      "occurrences": 4
+    },
+    "L008": {
+      "source": "dbamp",
+      "stratum": "control",
+      "text": "Targets segment: Candida parapsilosis ATCC 22019 (MIC=>71.9µg/ml)",
+      "fixed": "negative",
+      "stock": "negative",
+      "occurrences": 1
+    },
+    "L009": {
+      "source": "dbaasp_activity",
+      "stratum": "sub",
+      "text": "concentration: >1.2 | unit: µM | note: ",
+      "fixed": "no_verdict",
+      "stock": "negative",
+      "occurrences": 8
+    },
+    "L010": {
+      "source": "dbaasp_activity",
+      "stratum": "sub",
+      "text": "concentration: >1.2 | unit: µg/ml | note: ",
+      "fixed": "no_verdict",
+      "stock": "negative",
+      "occurrences": 1
+    },
+    "L011": {
+      "source": "dbaasp_activity",
+      "stratum": "sub",
+      "text": "concentration: >2.322 | unit: µM | note: in CEM4 cells",
+      "fixed": "no_verdict",
+      "stock": "negative",
+      "occurrences": 2
+    },
+    "L012": {
+      "source": "dbaasp_activity",
+      "stratum": "control",
+      "text": "concentration: >64 | unit: µM | note: In the presence of 1-4 mg/ml Chymotrypsin",
+      "fixed": "negative",
+      "stock": "negative",
+      "occurrences": 1
+    },
+    "L013": {
+      "source": "dbamp",
+      "stratum": "sub",
+      "text": "Targets segment: Staphylococcus aureus ATCC 6538 (MIC=>1.24µM)",
+      "fixed": "no_verdict",
+      "stock": "negative",
+      "occurrences": 1
+    },
+    "L014": {
+      "source": "dbamp",
+      "stratum": "sub",
+      "text": "Targets segment: Pediococcus acidilactici CH (MIC=>=0.50µM)",
+      "fixed": "no_verdict",
+      "stock": "negative",
+      "occurrences": 1
+    },
+    "L015": {
+      "source": "dbamp",
+      "stratum": "sub",
+      "text": "Targets segment: Escherichia coli NCIMB 12210 (IC50=>1.2µM)",
+      "fixed": "no_verdict",
+      "stock": "negative",
+      "occurrences": 1
+    },
+    "L016": {
+      "source": "dbamp",
+      "stratum": "sub",
+      "text": "Targets segment: Gram-negetive bacteria: Escherichia coli (EC50>0.3 μM, MBC>0.3 μM), Listonella anguillarum (EC50>0.3 μM, MBC>0.3 μM) ;",
+      "fixed": "no_verdict",
+      "stock": "negative",
+      "occurrences": 1
+    },
+    "L017": {
+      "source": "dbaasp_activity",
+      "stratum": "sub",
+      "text": "concentration: >0.5 | unit: µM | note: R5 strain; Inhibition of HIV infection in MT-2 cells",
+      "fixed": "no_verdict",
+      "stock": "negative",
+      "occurrences": 1
+    },
+    "L018": {
+      "source": "dbamp",
+      "stratum": "sub",
+      "text": "Targets segment: Aeromonas hydrophila NCIMB 1134 (MIC=>0.5µM)",
+      "fixed": "no_verdict",
+      "stock": "negative",
+      "occurrences": 1
+    },
+    "L019": {
+      "source": "dbaasp_activity",
+      "stratum": "sub",
+      "text": "concentration: >1 | unit: µM | note: 8 clinical isolates; Inhibition of HIV infection in MT-2 cells",
+      "fixed": "no_verdict",
+      "stock": "negative",
+      "occurrences": 1
+    },
+    "L020": {
+      "source": "dbamp",
+      "stratum": "sub",
+      "text": "Targets segment: Aeromonas salmonicida MT004 (IC50=>1.2µM)",
+      "fixed": "no_verdict",
+      "stock": "negative",
+      "occurrences": 1
+    },
+    "L021": {
+      "source": "dbaasp_activity",
+      "stratum": "sub",
+      "text": "concentration: >0.3 | unit: µM | note: ",
+      "fixed": "no_verdict",
+      "stock": "negative",
+      "occurrences": 7
+    },
+    "L022": {
+      "source": "dbaasp_activity",
+      "stratum": "control",
+      "text": "concentration: >697 | unit: µM | note: ",
+      "fixed": "negative",
+      "stock": "negative",
+      "occurrences": 2
+    },
+    "L023": {
+      "source": "dbamp",
+      "stratum": "control",
+      "text": "Targets segment: Brucella melitensis 16M (MIC=>500µg/ml)",
+      "fixed": "negative",
+      "stock": "negative",
+      "occurrences": 7
+    },
+    "L024": {
+      "source": "dbamp",
+      "stratum": "sub",
+      "text": "Targets segment: Aeromonas hydrophila NCIMB 1134 (IC50=>1.2µM)",
+      "fixed": "no_verdict",
+      "stock": "negative",
+      "occurrences": 1
+    },
+    "L025": {
+      "source": "dbaasp_activity",
+      "stratum": "sub",
+      "text": "concentration: >1.024 | unit: µM | note: ",
+      "fixed": "no_verdict",
+      "stock": "negative",
+      "occurrences": 2
+    },
+    "L026": {
+      "source": "dbamp",
+      "stratum": "sub",
+      "text": "Targets segment: Latilactobacillus sakei 706 (MIC=>=1µM)",
+      "fixed": "no_verdict",
+      "stock": "negative",
+      "occurrences": 1
+    },
+    "L027": {
+      "source": "dbaasp_activity",
+      "stratum": "sub",
+      "text": "concentration: >0.600 | unit: µM | note: ",
+      "fixed": "no_verdict",
+      "stock": "negative",
+      "occurrences": 1
+    },
+    "L028": {
+      "source": "dbaasp_activity",
+      "stratum": "sub",
+      "text": "concentration: >1 | unit: µM | note: 12 PsV strains; Inhibition of PsV infection in U87 CD4+ CCR5+ cells",
+      "fixed": "no_verdict",
+      "stock": "negative",
+      "occurrences": 1
+    },
+    "L029": {
+      "source": "dbaasp_activity",
+      "stratum": "control",
+      "text": "concentration: >128 | unit: µg/ml | note: Clinical isolates 6053, 6054",
+      "fixed": "negative",
+      "stock": "negative",
+      "occurrences": 1
+    },
+    "L030": {
+      "source": "dbaasp_activity",
+      "stratum": "sub",
+      "text": "concentration: >2.321 | unit: µM | note: in CEM4 cells",
+      "fixed": "no_verdict",
+      "stock": "negative",
+      "occurrences": 2
+    },
+    "L031": {
+      "source": "dbamp",
+      "stratum": "sub",
+      "text": "Targets segment: Staphylococcus aureus NCIMB 6571 (IC50=>1.2µM)",
+      "fixed": "no_verdict",
+      "stock": "negative",
+      "occurrences": 1
+    },
+    "L032": {
+      "source": "dbamp",
+      "stratum": "sub",
+      "text": "Targets segment: Acidipropionibacterium thoenii ATCC 4874 (MIC=>0.320µM)",
+      "fixed": "no_verdict",
+      "stock": "negative",
+      "occurrences": 1
+    },
+    "L033": {
+      "source": "dbamp",
+      "stratum": "sub",
+      "text": "Targets segment: Escherichia coli (MIC=>0.600µM)",
+      "fixed": "no_verdict",
+      "stock": "negative",
+      "occurrences": 1
+    },
+    "L034": {
+      "source": "dbamp",
+      "stratum": "control",
+      "text": "Targets segment: Staphylococcus aureus ATCC 25923 (MIC=>160µM)",
+      "fixed": "negative",
+      "stock": "negative",
+      "occurrences": 4
+    },
+    "L035": {
+      "source": "dbamp",
+      "stratum": "control",
+      "text": "Targets segment: Escherichia coli K-12 (MIC=>32µg/ml)",
+      "fixed": "negative",
+      "stock": "negative",
+      "occurrences": 7
+    },
+    "L036": {
+      "source": "dbaasp_activity",
+      "stratum": "sub",
+      "text": "concentration: >0.600 | unit: µM | note: Clinical isolates: FVEC 964, PUTI 379",
+      "fixed": "no_verdict",
+      "stock": "negative",
+      "occurrences": 1
+    },
+    "L037": {
+      "source": "dbamp",
+      "stratum": "sub",
+      "text": "Targets segment: Pediococcus acidilactici NCDO 1859 (MIC50=>=0.10µM)",
+      "fixed": "no_verdict",
+      "stock": "negative",
+      "occurrences": 2
+    },
+    "L038": {
+      "source": "dbaasp_activity",
+      "stratum": "control",
+      "text": "concentration: >16-400 | unit: µg/ml | note: ",
+      "fixed": "negative",
+      "stock": "negative",
+      "occurrences": 1
+    },
+    "L039": {
+      "source": "dbaasp_activity",
+      "stratum": "sub",
+      "text": "concentration: >0.025 | unit: µM | note: L. lactis IL1403 mutants IL1, IL2, IL4, IL11, IL12",
+      "fixed": "no_verdict",
+      "stock": "negative",
+      "occurrences": 1
+    },
+    "L040": {
+      "source": "dbamp",
+      "stratum": "control",
+      "text": "Targets segment: Salmonella enterica subsp. enterica serovar Enteritidis CICC 21527 (MIC=>58.64µM)",
+      "fixed": "negative",
+      "stock": "negative",
+      "occurrences": 1
+    }
+  }
+}
