@@ -29,6 +29,7 @@ import re
 from collections import Counter
 
 from ..utils.config import REPO_ROOT, resolve_path
+from ..utils.atomic import atomic_open
 from ..utils.provenance import stamped
 from .build_organism_map import axis_of_lineage
 
@@ -97,7 +98,7 @@ def main() -> None:
     print("\nresidue (top disagreements by occurrences):")
     for k, n in residue.most_common(30):
         print(f"  {n:>5}  {k}")
-    with open(TABLES / "ref3_orgmap" / "ete_validation.json", "w", encoding="utf-8") as fh:
+    with atomic_open(TABLES / "ref3_orgmap" / "ete_validation.json") as fh:
         json.dump(stamped({
             "tool": "ete3 NCBITaxa (ete4 not installable on this platform)",
             "names_queried": len(names), "names_translated": len(trans),

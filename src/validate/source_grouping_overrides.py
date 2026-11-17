@@ -28,6 +28,7 @@ from collections import Counter, defaultdict
 
 from ..conflict import organism_map as om
 from ..utils.config import resolve_path
+from ..utils.atomic import atomic_open
 from ..utils.provenance import stamped
 
 RAW = resolve_path("raw")
@@ -100,7 +101,7 @@ def main() -> None:
                 if ax == "oomycete" and "Fungus" in groups:
                     dbaasp[ax]["record_grouped_as_Fungus"] += 1
 
-    with open(OUT / "source_grouping_overrides.csv", "w", encoding="utf-8", newline="") as fh:
+    with atomic_open(OUT / "source_grouping_overrides.csv", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(["source", "header", "string", "occurrences", "header_axis", "map_axis", "rule"])
         w.writerows(sorted(listing, key=lambda x: (x[0], -x[3])))
@@ -111,7 +112,7 @@ def main() -> None:
         print(f"  {s}: {c.most_common()}")
     print("DBAASP record groups :", {k: dict(v) for k, v in dbaasp.items()})
     print("oomycetes            :", {k: dict(v) for k, v in oomycete.items()})
-    with open(OUT / "source_grouping_overrides.json", "w", encoding="utf-8") as fh:
+    with atomic_open(OUT / "source_grouping_overrides.json") as fh:
         json.dump(stamped({"header_overrides_totals": totals,
                            "header_overrides_matrix": {s: dict(c) for s, c in matrix.items()},
                            "dbaasp_record_groups": {k: dict(v) for k, v in dbaasp.items()},

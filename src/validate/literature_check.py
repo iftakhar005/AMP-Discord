@@ -75,15 +75,15 @@ CITATIONS = [
 PHRASES = {
     "dbaasp_v4": [
         ("preserved as published", r"preserved\s+as\s+published"),
-        ("may coexist under different conditions", r"may\s+coexist"),
-        ("not inferred / averaged / synthetic labels", r"not\s+inferred|synthetic\s+labels|averaged\s+across"),
+        ("may coexist ... different conditions", r"may\s+coexist\s+when\s+they\s+were\s+ob-?\s*tained\s+under\s+different\s+conditions"),
+        ("not inferred, averaged ..., or converted into synthetic labels", r"not\s+inferred,\s+averaged\s+across\s+experimental\s+conditions,\s+or\s+converted\s+into\s+synthetic\s+labels"),
+        ("inactive observations are retained", r"inactive\s+observations\s+are\s+retained"),
+        ("August 2026 release snapshot", r"August\s+2026\s+release\s+snapshot"),
+        ("field list: medium; inoculum; pH; salt concentration", r"growth\s+medium;\s+inoculum;\s+pH;\s+salt\s+concentration"),
+        ("v3 entry count", r"15\s?700\s+entries"),
         ("ionic strength", r"ionic\s+strength"),
-        ("pH", r"\bpH\b"),
         ("serum", r"\bserum\b"),
-        ("inoculum / CFU", r"inocul|\bCFU\b"),
-        ("medium", r"\bmedi(?:um|a)\b"),
-        ("release / version 4", r"DBAASP\s*v?\.?\s*4|version\s*4|v4\.\d"),
-        ("released / launched", r"releas|launch"),
+        ("CC BY licence", r"Creative\s+Commons\s+Attribution\s+License"),
     ],
     "ventura_2026": [
         ("pooling condition-specific values", r"pool"),
@@ -93,7 +93,9 @@ PHRASES = {
     ],
     "puxeddu_2025": [
         ("off-scale / on-scale", r"off-scale|on-scale|off\s+scale|on\s+scale"),
-        ("method changes MIC", r"broth\s+microdilution|agar\s+dilution|method"),
+        ("inactive at highest concentration by disk diffusion", r"even\s+at\s+the\s+highest\s+concentration\s+tested"),
+        ("over 20-fold higher by disk diffusion", r"over\s+20-fold\s+higher"),
+        ("discrepancies likely not artifacts", r"likely\s+not\s+artifacts"),
     ],
 }
 
@@ -209,6 +211,15 @@ def main() -> None:
                 text, info = arxiv_fulltext(c)
             else:
                 text, info = europepmc_fulltext(c)
+            pdf = LIT / f"{c['key']}.pdf"
+            if text is None and pdf.exists():
+                # Supplied by the study lead: the publisher page is behind a bot check.
+                import hashlib
+                from pypdf import PdfReader
+                raw = "\n".join(pg.extract_text() or "" for pg in PdfReader(pdf).pages)
+                text = re.sub(r"\s+", " ", re.sub(r"-\n", "", raw))
+                info["local_pdf"] = {"file": pdf.name,
+                                     "sha256": hashlib.sha256(pdf.read_bytes()).hexdigest()}
             entry["fulltext"] = info
             entry["fulltext_read"] = text is not None
             if text is not None:

@@ -30,9 +30,12 @@ import importlib
 import json
 import os
 from collections import Counter, defaultdict
+from datetime import datetime, timezone
+from pathlib import Path
 
 from ..conflict import axes, dramp_evidence, organism_map
 from ..utils.config import resolve_path
+from ..utils.atomic import atomic_open
 from ..utils.provenance import stamped
 
 TABLES = resolve_path("tables")
@@ -51,7 +54,18 @@ PRODUCERS = [
     ("src.validate.silent_resolution", "silent_resolution.json"),
     ("src.validate.type_a_sensitivity", "type_a_sensitivity.json"),
     ("src.validate.same_paper_partition", "same_paper_partition.json"),
+    ("src.validate.benchmark_rules", "benchmark_rules.json"),
+    ("src.validate.condition_coverage", "condition_coverage.json"),
+    ("src.validate.ecoff_audit", "ecoff_audit.json"),
 ]
+
+# ref-2 columns, written to outputs/tables/ with the candidate map and note rows OFF.
+REF2_STEPS = [("src.validate.silent_resolution", "silent_resolution.json"),
+              ("src.validate.type_a_sensitivity", "type_a_sensitivity.json"),
+              ("src.validate.same_paper_partition", "same_paper_partition.json")]
+POST_OUTPUTS = {"src.validate.ete_validation": "ete_validation.json",
+                "src.validate.source_grouping_overrides": "source_grouping_overrides.json",
+                "src.validate.cell_rule_validation": "cell_rule_validation.json"}
 
 # Re-run with oomycetes counted as antifungal: the stated sensitivity.
 OOMYCETE_SENSITIVITY = ["src.conflict.typed_conflicts", "src.validate.intra_record",
@@ -168,7 +182,7 @@ def string_table() -> dict:
         out.append([r["source"], r["context"], r["string"], n, v2, v3, rule,
                     r["ncbi_kingdom"], r["ncbi_status"]])
     OUT.mkdir(parents=True, exist_ok=True)
-    with open(OUT / "strings.csv", "w", encoding="utf-8", newline="") as fh:
+    with atomic_open(OUT / "strings.csv", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(["source", "context", "string", "occurrences", "ref2_verdict",
                     "candidate_verdict", "candidate_rule", "reference_kingdom", "reference_status"])
@@ -193,47 +207,105 @@ def patch() -> None:
         importlib.import_module(name).target_axis = organism_map.target_axis
 
 
-def run_one(modname: str, subdir: str = "") -> None:
-    """Run one producer under the candidate map, output redirected."""
+def run_one(modname: str, subdir: str = "", staging: str = "") -> None:
+    """Run one producer under the candidate map, output redirected (to a
+    staging directory when given)."""
     patch()
     mod = importlib.import_module(modname)
-    mod.OUT = OUT / subdir if subdir else OUT
+    mod.OUT = Path(staging) if staging else (OUT / subdir if subdir else OUT)
     mod.main()
 
 
-def main() -> None:
-    strings = string_table()
-    print("=" * 78)
-    print("CANDIDATE MAP - verdict changes, occurrence-weighted (ref-2 -> candidate)")
-    print("=" * 78)
-    for k, v in sorted(strings["moved_occurrences"].items(), key=lambda x: -x[1])[:40]:
-        print(f"  {v:>7,}  {k}")
-    print(f"  unknown occurrences by source: {strings['unknown_occurrences']}")
-    print(f"  candidate vs reference: {strings['candidate_vs_reference_occurrences']}")
+def run_plain(modname: str, staging: str) -> None:
+    """Run one producer as ref-2 (no map patch, note rows off) into staging."""
+    os.environ.pop("AMP_NOTE_ROWS", None)
+    mod = importlib.import_module(modname)
+    mod.OUT = Path(staging)
+    mod.main()
 
-    # Each producer runs in a FRESH process. In one process they leak state:
-    # bare_antimicrobial_sensitivity leaves the bare-term rule switched off,
-    # which silently put every later producer on the strict reading.
+
+# ---------------------------------------------------------------- resumable driver
+def head() -> str:
+    import subprocess
+    return subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True,
+                          cwd=TABLES.parent.parent).stdout.strip()
+
+
+def stamp_clean(path: Path, commit: str) -> bool:
+    """Output present, parseable, and stamped clean at this commit."""
+    try:
+        prov = json.loads(path.read_text(encoding="utf-8")).get("provenance") or {}
+    except (OSError, ValueError):
+        return False
+    return (prov.get("git_commit") == commit and not prov.get("git_dirty")
+            and not prov.get("config_dirty"))
+
+
+def log(msg: str) -> None:
+    line = f"{datetime.now(timezone.utc).isoformat(timespec='seconds')}  {msg}"
+    print(line, flush=True)
+    with open(OUT / "regenerate.log", "a", encoding="utf-8") as fh:
+        fh.write(line + "\n")
+
+
+def run_step(label: str, code: str, target_dir: Path, main_file: str, commit: str,
+             env: dict | None = None) -> None:
+    """Skip if the output is already stamp-clean at this commit; otherwise run
+    in a fresh process into a staging directory, then move each file into
+    place atomically."""
+    import shutil
+    import subprocess
+    import sys
+    if stamp_clean(target_dir / main_file, commit):
+        log(f"skip  {label} (stamp-clean at {commit[:7]})")
+        return
+    staging = target_dir / ".staging" / label.replace(":", "_").replace("/", "_")
+    shutil.rmtree(staging, ignore_errors=True)
+    staging.mkdir(parents=True)
+    log(f"start {label}")
+    subprocess.run([sys.executable, "-c", code.format(staging=str(staging))], check=True,
+                   stdout=subprocess.DEVNULL, env=env)
+    for f in staging.iterdir():
+        os.replace(f, target_dir / f.name)
+    shutil.rmtree(staging, ignore_errors=True)
+    if not stamp_clean(target_dir / main_file, commit):
+        raise RuntimeError(f"{label}: output not stamp-clean after run")
+    log(f"done  {label}")
+
+
+def main() -> None:
     import subprocess
     import sys
     OUT.mkdir(parents=True, exist_ok=True)
-    for modname, _ in PRODUCERS:
-        print(f"\n  running {modname} (isolated) ...", flush=True)
-        subprocess.run([sys.executable, "-c",
-                        f"from src.validate.recompute_orgmap import run_one; run_one({modname!r})"],
-                       check=True, stdout=subprocess.DEVNULL)
+    commit = head()
+    log(f"regeneration at {commit[:7]}")
+    strings = string_table()
+    print(f"  unknown occurrences by source: {strings['unknown_occurrences']}")
 
+    plain = {k: v for k, v in os.environ.items() if k != "AMP_NOTE_ROWS"}
+    for modname, f in REF2_STEPS:
+        run_step(f"ref2:{modname}", "from src.validate.recompute_orgmap import run_plain; "
+                 f"run_plain({modname!r}, r'{{staging}}')", TABLES, f, commit, env=plain)
+    # Each producer runs in a FRESH process. In one process they leak state:
+    # bare_antimicrobial_sensitivity leaves the bare-term rule switched off.
+    for modname, f in PRODUCERS:
+        run_step(f"candidate:{modname}", "from src.validate.recompute_orgmap import run_one; "
+                 f"run_one({modname!r}, staging=r'{{staging}}')", OUT, f, commit)
     (OUT / OOMYCETE_DIR).mkdir(parents=True, exist_ok=True)
     env = dict(os.environ, AMP_OOMYCETE_AS="antifungal")
     for modname in OOMYCETE_SENSITIVITY:
-        print(f"\n  running {modname} (oomycetes as antifungal) ...", flush=True)
-        subprocess.run([sys.executable, "-c",
-                        "from src.validate.recompute_orgmap import run_one; "
-                        f"run_one({modname!r}, {OOMYCETE_DIR!r})"],
-                       check=True, stdout=subprocess.DEVNULL, env=env)
+        f = dict(PRODUCERS)[modname]
+        run_step(f"oomycete:{modname}", "from src.validate.recompute_orgmap import run_one; "
+                 f"run_one({modname!r}, staging=r'{{staging}}')", OUT / OOMYCETE_DIR, f, commit,
+                 env=env)
     for modname in POST:
-        print(f"\n  running {modname} ...", flush=True)
-        subprocess.run([sys.executable, "-m", modname], check=True)
+        f = POST_OUTPUTS[modname]
+        if stamp_clean(OUT / f, commit):
+            log(f"skip  post:{modname} (stamp-clean at {commit[:7]})")
+            continue
+        log(f"start post:{modname}")
+        subprocess.run([sys.executable, "-m", modname], check=True, stdout=subprocess.DEVNULL)
+        log(f"done  post:{modname}")
 
     # Hard-case stratum populations (S3, S4 depend on the evidence kingdom).
     from .hard_case_sheet import load_primary, strata_for
@@ -259,11 +331,14 @@ def main() -> None:
         table.append({"figure": label, "file": "hard_case_manifest.json",
                       "ref2": v["ref2"], "candidate": v["candidate"]})
         print(f"  {label:<62} {v['ref2']:>9} -> {v['candidate']:>9}")
-    with open(OUT / "figures.json", "w", encoding="utf-8") as fh:
+    with atomic_open(OUT / "figures.json") as fh:
         json.dump(stamped({"strings": strings, "figures": table,
                            "note": "classifier map only; token fixes not applied"}),
                   fh, indent=2, ensure_ascii=False)
-    print(f"\n  -> {OUT.relative_to(resolve_path('tables').parent.parent)}/figures.json")
+    log("regeneration complete")
+    with atomic_open(OUT / "regenerate_status.json") as fh:
+        json.dump({"commit": commit, "status": "complete",
+                   "finished": datetime.now(timezone.utc).isoformat(timespec="seconds")}, fh)
 
 
 if __name__ == "__main__":

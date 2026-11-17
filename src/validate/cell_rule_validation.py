@@ -31,6 +31,7 @@ import requests
 
 from ..conflict import organism_map as om
 from ..utils.config import resolve_path
+from ..utils.atomic import atomic_open
 from ..utils.provenance import stamped
 from .build_organism_map import axis_of_lineage
 from .taxonomy_reference import CACHE, CELLO, PAUSE, _norm_id
@@ -178,7 +179,7 @@ def main() -> None:
     rej_v = Counter()
     for r, _, _ in rej:
         rej_v[r["candidate_verdict"]] += int(r["occurrences"])
-    with open(OUT / "cell_rule_rejected.csv", "w", encoding="utf-8", newline="") as fh:
+    with atomic_open(OUT / "cell_rule_rejected.csv", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(["source", "string", "occurrences", "first_token", "final_verdict", "rule"])
         for r, _, tok in sorted(rej, key=lambda x: -int(x[0]["occurrences"])):
@@ -200,7 +201,7 @@ def main() -> None:
                "controls_failed": failed, "names": verdicts}
     print(json.dumps({k: v for k, v in summary.items() if k not in ("names", "controls")},
                      indent=1, ensure_ascii=False))
-    with open(OUT / "cell_rule_validation.json", "w", encoding="utf-8") as fh:
+    with atomic_open(OUT / "cell_rule_validation.json") as fh:
         json.dump(stamped(summary), fh, indent=2, ensure_ascii=False)
     print("-> ref3_orgmap/cell_rule_validation.json, cell_rule_rejected.csv")
 
