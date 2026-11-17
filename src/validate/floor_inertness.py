@@ -25,13 +25,17 @@ import openpyxl
 
 from ..conflict import axes, bounds
 from ..conflict import typed_conflicts as tc
-from ..utils.config import resolve_path
+from ..utils.config import load_config, resolve_path
 from ..utils.provenance import stamped
 from .type_a_sensitivity import b2_checker, distinct_type_a
 
 OUT = resolve_path("tables")
 RAW = resolve_path("raw")
-STOCK_INFORMATIVE = axes.informative_negative
+# The floor as the config intends it. config.yaml nests the key under
+# dramp_activity_terms, but axes reads it from thresholds, so at runtime the
+# floor table is empty and every bound counts as negative (ref-1 and ref-2).
+INTENDED = load_config()["dramp_activity_terms"]["negative_assertion_min_concentration"]
+AS_RUN = dict(axes._NEG_FLOOR)
 
 
 def use_token_fixes() -> None:
@@ -43,7 +47,8 @@ def use_token_fixes() -> None:
 
 
 def floor(on: bool) -> None:
-    axes.informative_negative = STOCK_INFORMATIVE if on else (lambda c, u: True)
+    """on: the floor as configured and documented; off: as ref-1/ref-2 ran."""
+    axes._NEG_FLOOR = dict(INTENDED) if on else dict(AS_RUN)
 
 
 def verdicts(conc, note, unit):
@@ -115,6 +120,7 @@ def main() -> None:
     without_floor = cells()
     floor(True)
     summary = {"configuration": "fixed organism map, note rows, admitted token fixes",
+               "floor_as_run_in_ref2": AS_RUN, "floor_as_configured": INTENDED,
                "assertions": dict(c), "examples": examples,
                "cells_with_floor": with_floor, "cells_without_floor": without_floor,
                "type_a_moves": without_floor["type_a_b2_removed"] - with_floor["type_a_b2_removed"]}
