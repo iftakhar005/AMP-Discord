@@ -1,0 +1,105 @@
+2026-11-17T03:47:40+00:00  regeneration at d907087
+  unknown occurrences by source: {'dbaasp_species': 57, 'dbamp_segment': 657, 'dramp_entry': 1185}
+2026-11-17T03:47:44+00:00  start ref2:src.validate.silent_resolution
+2026-11-17T03:49:55+00:00  done  ref2:src.validate.silent_resolution
+2026-11-17T03:49:55+00:00  start ref2:src.validate.type_a_sensitivity
+2026-11-17T03:51:12+00:00  done  ref2:src.validate.type_a_sensitivity
+2026-11-17T03:51:12+00:00  start ref2:src.validate.same_paper_partition
+2026-11-17T03:52:42+00:00  done  ref2:src.validate.same_paper_partition
+2026-11-17T03:52:42+00:00  start candidate:src.conflict.typed_conflicts
+2026-11-17T03:53:40+00:00  done  candidate:src.conflict.typed_conflicts
+2026-11-17T03:53:40+00:00  start candidate:src.conflict.dbamp_self_contradiction
+2026-11-17T03:53:53+00:00  done  candidate:src.conflict.dbamp_self_contradiction
+2026-11-17T03:53:53+00:00  start candidate:src.validate.bare_antimicrobial_sensitivity
+2026-11-17T03:55:51+00:00  done  candidate:src.validate.bare_antimicrobial_sensitivity
+2026-11-17T03:55:51+00:00  start candidate:src.validate.intra_record
+2026-11-17T03:56:59+00:00  done  candidate:src.validate.intra_record
+2026-11-17T03:56:59+00:00  start candidate:src.validate.headline_split
+2026-11-17T03:58:11+00:00  done  candidate:src.validate.headline_split
+2026-11-17T03:58:11+00:00  start candidate:src.validate.coverage_table
+2026-11-17T03:58:55+00:00  done  candidate:src.validate.coverage_table
+2026-11-17T03:58:55+00:00  start candidate:src.validate.dbamp_toxicity_provenance
+2026-11-17T03:59:58+00:00  done  candidate:src.validate.dbamp_toxicity_provenance
+2026-11-17T03:59:58+00:00  start candidate:src.validate.dbamp_bound_parsing
+2026-11-17T04:01:52+00:00  done  candidate:src.validate.dbamp_bound_parsing
+2026-11-17T04:01:52+00:00  start candidate:src.validate.activity_term_misspellings
+2026-11-17T04:03:41+00:00  done  candidate:src.validate.activity_term_misspellings
+2026-11-17T04:03:41+00:00  start candidate:src.validate.silent_resolution
+2026-11-17T04:06:03+00:00  done  candidate:src.validate.silent_resolution
+2026-11-17T04:06:03+00:00  start candidate:src.validate.type_a_sensitivity
+2026-11-17T05:19:27+00:00  done  candidate:src.validate.type_a_sensitivity
+2026-11-17T05:19:27+00:00  start candidate:src.validate.same_paper_partition
+2026-11-17T05:21:04+00:00  done  candidate:src.validate.same_paper_partition
+2026-11-17T05:21:04+00:00  start candidate:src.validate.benchmark_rules
+2026-11-17T05:21:26+00:00  done  candidate:src.validate.benchmark_rules
+2026-11-17T05:21:27+00:00  start candidate:src.validate.condition_coverage
+2026-11-17T05:21:43+00:00  done  candidate:src.validate.condition_coverage
+2026-11-17T05:21:43+00:00  start candidate:src.validate.ecoff_audit
+2026-11-17T05:22:09+00:00  done  candidate:src.validate.ecoff_audit
+2026-11-17T05:22:09+00:00  start candidate:src.validate.type_a_kinds
+2026-11-17T05:23:38+00:00  done  candidate:src.validate.type_a_kinds
+2026-11-17T05:23:38+00:00  start oomycete:src.conflict.typed_conflicts
+2026-11-17T05:24:41+00:00  done  oomycete:src.conflict.typed_conflicts
+2026-11-17T05:24:42+00:00  start oomycete:src.validate.intra_record
+2026-11-17T05:25:55+00:00  done  oomycete:src.validate.intra_record
+2026-11-17T05:25:55+00:00  start oomycete:src.validate.headline_split
+2026-11-17T05:27:10+00:00  done  oomycete:src.validate.headline_split
+2026-11-17T05:27:10+00:00  start oomycete:src.validate.silent_resolution
+2026-11-17T05:29:36+00:00  done  oomycete:src.validate.silent_resolution
+2026-11-17T05:29:36+00:00  start oomycete:src.validate.type_a_sensitivity
+2026-11-17T05:31:00+00:00  done  oomycete:src.validate.type_a_sensitivity
+2026-11-17T05:31:00+00:00  start post:src.validate.ete_validation
+2026-11-17T05:31:06+00:00  done  post:src.validate.ete_validation
+2026-11-17T05:31:06+00:00  start post:src.validate.source_grouping_overrides
+2026-11-17T05:31:22+00:00  done  post:src.validate.source_grouping_overrides
+2026-11-17T05:31:22+00:00  start post:src.validate.cell_rule_validation
+2026-11-17T05:31:26+00:00  done  post:src.validate.cell_rule_validation
+
+==============================================================================
+FIGURES THROUGH THE CLASSIFIER: ref-2 vs ref-3 candidate map
+==============================================================================
+  Type A contradictions                                                861 ->      1101
+  Type B contradictions                                                596 ->       675
+  Type U contradictions                                               1654 ->      2247
+  Type A sequences                                                     745 ->       927
+  Type B sequences                                                     576 ->       654
+  Type U sequences                                                    1499 ->      1882
+  sequences in >=2 sources                                           16011 ->     16114
+  Type A rate %                                                  4.65305102741865 -> 5.75276157378677
+  Type A DRAMP(+) vs DBAASP(-) (the 654)                               654 ->       712
+  Type A same-paper                                                    488 ->       527
+  dbAMP self-contradiction sequences (1,720)                          1720 ->      1748
+  strict reading: Type A                                               856 ->      1099
+  strict reading: Type B sequences                                     297 ->       374
+  kind (a) evidence vs evidence                                        326 ->       389
+  kind (b) label vs own evidence, organism level                       292 ->       303
+  kind (b1) axis level                                                  94 ->        99
+  kind (c)                                                             234 ->       400
+  kind (u)                                                               9 ->         9
+  hard-case: DRAMP(+) cells on hard-case records only                    2 ->         2
+  intra-record: antifungal all-bound (49)                               49 ->        50
+  intra-record: antifungal measured claims (937)                       937 ->       940
+  intra-record: antibacterial explicit all-bound (73)                   73 ->        69
+  intra-record: bare-term all-bound (57)                                57 ->         0
+  Type A overlap: antifungal own-evidence contradicted (41)             41 ->        43
+  Type A overlap: antibacterial own-evidence contradicted (53)          53 ->        56
+  coverage: DRAMP antibacterial measured entries                      2670 ->      2427
+  coverage: DBAASP antibacterial measured entries                    22140 ->     21605
+  coverage: dbAMP antibacterial measured entries                     12853 ->     12519
+  coverage: dbAMP antibacterial label-only                            4311 ->      4378
+  coverage: dbAMP non-cancer mammalian values (308)                    308 ->       382
+  coverage: dbAMP cancer-line values (1,530)                          1530 ->      1533
+  dbAMP hemolytic Type U cells (8)                                       8 ->         8
+  dbAMP bound gap: Type A with bounds read (867)                       867 ->      1106
+  misspellings corrected: Type A (863)                                 863 ->      1103
+  Type A headline: note rows included, b2 removed                      909 ->       895
+  Type A headline: no stated ceiling of any kind                         9 ->         9
+  Type A span: ref-2 note filter, b2 removed                           661 ->       659
+  positive wins: false positive by all evidence                        670 ->       976
+  bounds as measurements: pure-bound DBAASP pairs                    16291 ->     16053
+  bounds as measurements: Type A negative side is a bound              789 ->       784
+  hard-case population S1_negated_or_scoped                             13 ->        13
+  hard-case population S2_misspelled                                    41 ->        41
+  hard-case population S3_kingdom_mismatch                             135 ->       135
+  hard-case population S4_claim_elsewhere                              249 ->       249
+2026-11-17T05:31:37+00:00  regeneration complete

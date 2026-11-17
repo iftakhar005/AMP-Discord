@@ -1,14 +1,14 @@
 {
   "provenance": {
-    "generated_at": "2026-11-17T02:07:32+00:00",
+    "generated_at": "2026-11-17T03:52:42+00:00",
     "config_id": "amp-discord-ref-2",
     "config_frozen_on": "2026-10-30",
     "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_dirty": false,
     "config_uncommitted": false,
-    "git_commit": "ad067b3aec327cbb99a8592152de7de0e9329d88",
-    "git_describe": "config/ref-2-36-gad067b3",
+    "git_commit": "d907087bae58b3c70cd7b282fb347310faadfeb5",
+    "git_describe": "config/ref-2-41-gd907087",
     "git_branch": "main",
     "git_dirty": false
   },
@@ -333,40 +333,6 @@
         "pmids": [
           "10430870"
         ],
-        "axis": "antifungal",
-        "organism": "candida kefyr",
-        "dbaasp_rows": [
-          [
-            "Candida kefyr ATCC 37095",
-            [
-              "TSA",
-              "",
-              "",
-              "",
-              "1E6-4E6"
-            ],
-            "21.4"
-          ],
-          [
-            "Candida kefyr ATCC 37095",
-            [
-              "TSA",
-              "",
-              "100",
-              "NaCl",
-              "1E6-4E6"
-            ],
-            ">500"
-          ]
-        ],
-        "dramp_entries": [
-          "Fungi | Candida kefyr"
-        ]
-      },
-      {
-        "pmids": [
-          "10430870"
-        ],
         "axis": "antibacterial",
         "organism": "staphylococcus aureus",
         "dbaasp_rows": [
@@ -413,7 +379,7 @@
               "",
               "1E6-4E6"
             ],
-            "18.6"
+            "21.4"
           ],
           [
             "Candida kefyr ATCC 37095",
@@ -481,7 +447,7 @@
               "",
               "1E6-4E6"
             ],
-            "29.0"
+            "18.6"
           ],
           [
             "Candida kefyr ATCC 37095",
@@ -496,7 +462,41 @@
           ]
         ],
         "dramp_entries": [
-          " | Candida kefyr"
+          "Fungi | Candida kefyr"
+        ]
+      },
+      {
+        "pmids": [
+          "10430870"
+        ],
+        "axis": "antibacterial",
+        "organism": "staphylococcus aureus",
+        "dbaasp_rows": [
+          [
+            "Staphylococcus aureus ATCC 29213",
+            [
+              "TSA",
+              "",
+              "",
+              "",
+              "1E6-4E6"
+            ],
+            "13.5"
+          ],
+          [
+            "Staphylococcus aureus ATCC 29213",
+            [
+              "TSA",
+              "",
+              "100",
+              "NaCl",
+              "1E6-4E6"
+            ],
+            ">500"
+          ]
+        ],
+        "dramp_entries": [
+          "Gram-positive bacterium | Staphylococcus aureus"
         ]
       }
     ],

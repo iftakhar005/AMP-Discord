@@ -1,0 +1,49 @@
+{
+  "provenance": {
+    "generated_at": "2026-11-17T05:21:26+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "d907087bae58b3c70cd7b282fb347310faadfeb5",
+    "git_describe": "config/ref-2-41-gd907087",
+    "git_branch": "main",
+    "git_dirty": false
+  },
+  "population": "DBAASP MIC rows, antibacterial targets resolved to species",
+  "join_key": "(sequence, canonical species, unit)",
+  "counts": {
+    "pairs": 75496,
+    "pure_bound": 16053,
+    "coexisting_value_bound": 3398,
+    "coexisting|bounds_dropped:label_from_active_side_only": 3272,
+    "coexisting|bounds_as_values:enters_as_finite_value": 3398,
+    "coexisting|ampbench_exact_only:sd_ddof0_kept": 3256,
+    "coexisting|ampbench_exact_only:sd_ddof1_kept": 3227,
+    "coexisting|ampbench_exact_only:sd_ddof0_filtered": 16,
+    "coexisting|ampbench_exact_only:sd_ddof1_filtered": 45,
+    "coexisting|battle:ugml_pairs": 1643,
+    "coexisting|battle:rows_on_both_sides_of_binarisation": 500,
+    "coexisting|battle:active_side_only": 688,
+    "pure_bound|bounds_dropped:pair_leaves_benchmark": 16053,
+    "pure_bound|bounds_as_values:enters_as_finite_value": 16053,
+    "pure_bound|bounds_as_values:median_is_a_bound": 15951,
+    "coexisting|bounds_as_values:median_is_a_bound": 432,
+    "pure_bound|battle:ugml_pairs": 7774,
+    "pure_bound|battle:inactive_side_only": 4365,
+    "coexisting|battle:inactive_side_only": 341,
+    "coexisting|bounds_dropped:pair_leaves_benchmark": 126,
+    "pure_bound|battle:grey_zone_only": 3409,
+    "coexisting|battle:grey_zone_only": 114
+  },
+  "rules_as_stated": {
+    "qmap": "bounds as measurements; mean per peptide-species (Sci Rep 2026)",
+    "grampa": "mean of log10 MIC per sequence and species; '>X' dropped by float() in MIC_Prediction.ipynb (github zswitten/Antimicrobial-Peptides)",
+    "yan_2023": "average MIC when multiple entries exist; bound handling unstated",
+    "ampbench_mt": "median pMIC of exact sequence-species evidence; strict pairs SD(pMIC) <= 1.0 and median 0-12",
+    "pathomic": "median MIC per peptide-pathogen pair across conditions; bound handling unstated",
+    "battle_amp": "active <= 32 ug/ml, inactive >= 128 ug/ml, grey zone excluded (config/config.yaml, szczurek-lab/battleamp-snakemake)"
+  }
+}

@@ -1,0 +1,740 @@
+{
+  "provenance": {
+    "generated_at": "2026-11-17T03:01:26+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "428ae253e3a3db5aa3f2eb5a6c7fd28be0dfd92a",
+    "git_describe": "config/ref-2-39-g428ae25",
+    "git_branch": "main",
+    "git_dirty": false
+  },
+  "citations": {
+    "dbaasp_v4": {
+      "stated": {
+        "key": "dbaasp_v4",
+        "doi": "10.1093/nar/gkag1050",
+        "pmid": "42963942",
+        "first_author": "Pirtskhalava",
+        "journal": "Nucleic Acids",
+        "year": 2026
+      },
+      "registry": {
+        "resolved": true,
+        "title": "DBAASP V4: condition-resolved bioactivity and chemical structures for data-driven peptide and peptidomimetic discovery",
+        "journal": "Nucleic Acids Research",
+        "publisher": "Oxford University Press (OUP)",
+        "type": "journal-article",
+        "year": 2026,
+        "online_date": "2026-10-31",
+        "volume": "",
+        "issue": "",
+        "page": "gkag1050",
+        "authors": [
+          "Pirtskhalava",
+          "Alimbarashvili",
+          "Grigolava",
+          "Chubinidze",
+          "Vishnepolsky",
+          "Zaalishvili"
+        ]
+      },
+      "admitted": true,
+      "mismatches": [],
+      "fulltext": {
+        "pmid": "42963942",
+        "pmcid": null,
+        "isOpenAccess": "N",
+        "firstPublicationDate": "2026-10-31",
+        "title": "DBAASP V4: condition-resolved bioactivity and chemical structures for data-driven peptide and peptidomimetic discovery.",
+        "local_pdf": {
+          "file": "dbaasp_v4.pdf",
+          "sha256": "c9ec3d3ade299f972e58a316a22e0056e7ea15c439f7b9e51b08d73b7955d755"
+        }
+      },
+      "fulltext_read": true,
+      "fulltext_chars": 46863,
+      "phrases": {
+        "preserved as published": {
+          "hits": 1,
+          "snippets": [
+            "are standardized in the database. Activity values are preserved as published; consequently, Downloaded from a"
+          ]
+        },
+        "may coexist ... different conditions": {
+          "hits": 1,
+          "snippets": [
+            "er 2026 8 Pirtskhalava et al. conflicting measurements may coexist when they were ob- tained under different c"
+          ]
+        },
+        "not inferred, averaged ..., or converted into synthetic labels": {
+          "hits": 1,
+          "snippets": [
+            "ored as reported in the source publi- cation. They are not inferred, averaged across experimental conditions,"
+          ]
+        },
+        "inactive observations are retained": {
+          "hits": 1,
+          "snippets": [
+            "nverted into synthetic labels. Experimentally reported inactive observations are retained, and conflicting mea"
+          ]
+        },
+        "August 2026 release snapshot": {
+          "hits": 1,
+          "snippets": [
+            "nloaded for further analysis. Database content For the August 2026 release snapshot used in this manuscript, D"
+          ]
+        },
+        "field list: medium; inoculum; pH; salt concentration": {
+          "hits": 1,
+          "snippets": [
+            "oncentration index (FICI); target organism and strain; growth medium; inoculum; pH; salt concentration; as- sa"
+          ]
+        },
+        "v3 entry count": {
+          "hits": 1,
+          "snippets": [
+            "nthetic peptides and peptidomimetics. Relative to the ∼15 700 entries reported for DBAASP v3 [ 20 ], this repr"
+          ]
+        },
+        "ionic strength": {
+          "hits": 0,
+          "snippets": []
+        },
+        "serum": {
+          "hits": 0,
+          "snippets": []
+        },
+        "CC BY licence": {
+          "hits": 2,
+          "snippets": [
+            "Open Access article distributed under the terms of the Creative Commons Attribution License (https://creativec",
+            "Open Access article distributed under the terms of the Creative Commons Attribution License ( https://creative"
+          ]
+        }
+      }
+    },
+    "ventura_2026": {
+      "stated": {
+        "key": "ventura_2026",
+        "doi": "10.3390/biom16101445",
+        "first_author": "Ventura",
+        "journal": "Biomolecules",
+        "year": 2026,
+        "volume": "16",
+        "issue": "10",
+        "page": "1445"
+      },
+      "registry": {
+        "resolved": true,
+        "title": "Artificial Intelligence for Therapeutic Peptide Discovery and Development",
+        "journal": "Biomolecules",
+        "publisher": "MDPI AG",
+        "type": "journal-article",
+        "year": 2026,
+        "online_date": "2026-10-3",
+        "volume": "16",
+        "issue": "10",
+        "page": "1445",
+        "authors": [
+          "Ventura"
+        ]
+      },
+      "admitted": true,
+      "mismatches": [],
+      "fulltext": {
+        "pmid": "42939699",
+        "pmcid": "PMC13702101",
+        "isOpenAccess": "Y",
+        "firstPublicationDate": "2026-10-03",
+        "title": "Artificial Intelligence for Therapeutic Peptide Discovery and Development.",
+        "fulltext_http": 200
+      },
+      "fulltext_read": true,
+      "fulltext_chars": 173611,
+      "phrases": {
+        "pooling condition-specific values": {
+          "hits": 8,
+          "snippets": [
+            "target-specific class of Section 2.2 and should not be pooled with epitope prediction. The evidential requirem",
+            "nits, thresholds, controls, and reporting conventions. Pooling them increases sample size but can create label",
+            "thogen sampling bias; assay type must be modelled, not pooled [ 36 ] CyclicPepedia Version not stated URL: htt"
+          ]
+        },
+        "arbitrary point value / sensitivity analysis": {
+          "hits": 3,
+          "snippets": [
+            "interval information and should not be converted to an arbitrary point value without sensitivity analysis. Rep",
+            "d not be converted to an arbitrary point value without sensitivity analysis. Replicates, assay precision, spec",
+            "t the evaluation at two less stringent thresholds as a sensitivity analysis, and report the nearest training n"
+          ]
+        },
+        "no universal inactive peptide": {
+          "hits": 1,
+          "snippets": [
+            "ng. Negative data require particular care. There is no universal inactive peptide: inactivity is conditional o"
+          ]
+        },
+        "critical narrative, not a systematic review": {
+          "hits": 5,
+          "snippets": [
+            "experimentally, and that collapsing them into a single narrative is a recurrent source of overstatement in the",
+            "overinterpretation. This is intended to be a critical narrative, not a systematic review. The comparative tab",
+            "on. This is intended to be a critical narrative, not a systematic review. The comparative tables are represent"
+          ]
+        }
+      }
+    },
+    "puxeddu_2025": {
+      "stated": {
+        "key": "puxeddu_2025",
+        "doi": "10.3390/antibiotics14080848",
+        "first_author": "Puxeddu",
+        "journal": "Antibiotics",
+        "year": 2025,
+        "volume": "14",
+        "issue": "8",
+        "page": "848"
+      },
+      "registry": {
+        "resolved": true,
+        "title": "Beyond One-Size-Fits-All: Addressing Methodological Constraints in Novel Antimicrobials Discovery",
+        "journal": "Antibiotics",
+        "publisher": "MDPI AG",
+        "type": "journal-article",
+        "year": 2025,
+        "online_date": "2025-8-21",
+        "volume": "14",
+        "issue": "8",
+        "page": "848",
+        "authors": [
+          "Puxeddu",
+          "Canton",
+          "Scano",
+          "Delogu",
+          "Pibiri",
+          "Cabriolu"
+        ]
+      },
+      "admitted": true,
+      "mismatches": [],
+      "fulltext": {
+        "pmid": "40868042",
+        "pmcid": "PMC12382792",
+        "isOpenAccess": "Y",
+        "firstPublicationDate": "2025-08-21",
+        "title": "Beyond One-Size-Fits-All: Addressing Methodological Constraints in Novel Antimicrobials Discovery.",
+        "fulltext_http": 200
+      },
+      "fulltext_read": true,
+      "fulltext_chars": 66181,
+      "phrases": {
+        "off-scale / on-scale": {
+          "hits": 0,
+          "snippets": []
+        },
+        "inactive at highest concentration by disk diffusion": {
+          "hits": 1,
+          "snippets": [
+            "nt antimicrobial activity with inhibition halos absent even at the highest concentration tested (200 mg/mL), w"
+          ]
+        },
+        "over 20-fold higher by disk diffusion": {
+          "hits": 1,
+          "snippets": [
+            "by disk diffusion compared to broth and agar dilution (over 20-fold higher for RF against S. aureus ) ( Table"
+          ]
+        },
+        "discrepancies likely not artifacts": {
+          "hits": 1,
+          "snippets": [
+            "Conclusions Method-dependent discrepancies in AST are likely not artifacts but reflections of the complex int"
+          ]
+        }
+      }
+    },
+    "cisterna_garcia_2026": {
+      "stated": {
+        "key": "cisterna_garcia_2026",
+        "doi": "10.1021/acs.jcim.6c02141",
+        "first_author": "Cisterna",
+        "journal": "Chemical Information",
+        "year": 2026
+      },
+      "registry": {
+        "resolved": true,
+        "title": "Antimicrobial Peptide Databases and Prediction Tools:\nToward a Standard Evaluation Framework",
+        "journal": "Journal of Chemical Information and Modeling",
+        "publisher": "American Chemical Society (ACS)",
+        "type": "journal-article",
+        "year": 2026,
+        "online_date": "2026-10-27",
+        "volume": "66",
+        "issue": "21",
+        "page": "13708-13726",
+        "authors": [
+          "Cisterna-García",
+          "González-López",
+          "Vozi",
+          "Esteban",
+          "Egli",
+          "Jutzeler"
+        ]
+      },
+      "admitted": true,
+      "mismatches": []
+    },
+    "wan_2024": {
+      "stated": {
+        "key": "wan_2024",
+        "doi": "10.1038/s44222-024-00152-x",
+        "first_author": "Wan",
+        "journal": "Bioengineering",
+        "year": 2024,
+        "volume": "2",
+        "issue": "5",
+        "page": "392"
+      },
+      "registry": {
+        "resolved": true,
+        "title": "Machine learning for antimicrobial peptide identification and design",
+        "journal": "Nature Reviews Bioengineering",
+        "publisher": "Springer Science and Business Media LLC",
+        "type": "journal-article",
+        "year": 2024,
+        "online_date": "2024-2-26",
+        "volume": "2",
+        "issue": "5",
+        "page": "392-407",
+        "authors": [
+          "Wan",
+          "Wong",
+          "Collins",
+          "de la Fuente-Nunez"
+        ]
+      },
+      "admitted": true,
+      "mismatches": []
+    },
+    "sidorczuk_2022": {
+      "stated": {
+        "key": "sidorczuk_2022",
+        "doi": "10.1093/bib/bbac343",
+        "first_author": "Sidorczuk",
+        "journal": "Briefings in Bioinformatics",
+        "year": 2022,
+        "volume": "23",
+        "issue": "5"
+      },
+      "registry": {
+        "resolved": true,
+        "title": "Benchmarks in antimicrobial peptide prediction are biased due to the selection of negative data",
+        "journal": "Briefings in Bioinformatics",
+        "publisher": "Oxford University Press (OUP)",
+        "type": "journal-article",
+        "year": 2022,
+        "online_date": "2022-8-21",
+        "volume": "23",
+        "issue": "5",
+        "page": "bbac343",
+        "authors": [
+          "Sidorczuk",
+          "Gagat",
+          "Pietluch",
+          "Kała",
+          "Rafacz",
+          "Bąkała"
+        ]
+      },
+      "admitted": true,
+      "mismatches": []
+    },
+    "wiegand_2008": {
+      "stated": {
+        "key": "wiegand_2008",
+        "doi": "10.1038/nprot.2007.521",
+        "first_author": "Wiegand",
+        "journal": "Nature Protocols",
+        "year": 2008,
+        "volume": "3",
+        "issue": "2",
+        "page": "163"
+      },
+      "registry": {
+        "resolved": true,
+        "title": "Agar and broth dilution methods to determine the minimal inhibitory concentration (MIC) of antimicrobial substances",
+        "journal": "Nature Protocols",
+        "publisher": "Springer Science and Business Media LLC",
+        "type": "journal-article",
+        "year": 2008,
+        "online_date": "2008-1-17",
+        "volume": "3",
+        "issue": "2",
+        "page": "163-175",
+        "authors": [
+          "Wiegand",
+          "Hilpert",
+          "Hancock"
+        ]
+      },
+      "admitted": true,
+      "mismatches": []
+    },
+    "hammel_2006": {
+      "stated": {
+        "key": "hammel_2006",
+        "doi": "10.1128/AAC.50.1.62-67.2006",
+        "first_author": "Hammel",
+        "journal": "Antimicrobial Agents",
+        "year": 2006,
+        "volume": "50",
+        "issue": "1",
+        "page": "62"
+      },
+      "registry": {
+        "resolved": true,
+        "title": "Comparison of Censored Regression and Standard Regression Analyses for Modeling Relationships between Antimicrobial Susceptibility and Patient- and Institution-Specific Variables",
+        "journal": "Antimicrobial Agents and Chemotherapy",
+        "publisher": "American Society for Microbiology",
+        "type": "journal-article",
+        "year": 2006,
+        "online_date": "",
+        "volume": "50",
+        "issue": "1",
+        "page": "62-67",
+        "authors": [
+          "Hammel",
+          "Bhavnani",
+          "Jones",
+          "Forrest",
+          "Ambrose"
+        ]
+      },
+      "admitted": true,
+      "mismatches": []
+    },
+    "annis_craig_2005": {
+      "stated": {
+        "key": "annis_craig_2005",
+        "doi": "10.1002/sim.2207",
+        "first_author": "Annis",
+        "journal": "Statistics in Medicine",
+        "year": 2005
+      },
+      "registry": {
+        "resolved": true,
+        "title": "Statistical properties and inference of the antimicrobial MIC test",
+        "journal": "Statistics in Medicine",
+        "publisher": "Wiley",
+        "type": "journal-article",
+        "year": 2005,
+        "online_date": "2005-10-11",
+        "volume": "24",
+        "issue": "23",
+        "page": "3631-3644",
+        "authors": [
+          "Annis",
+          "Craig"
+        ]
+      },
+      "admitted": true,
+      "mismatches": []
+    },
+    "apd6_2026": {
+      "stated": {
+        "key": "apd6_2026",
+        "doi": "10.1093/nar/gkaf860",
+        "first_author": "Wang",
+        "journal": "Nucleic Acids",
+        "year": 2026,
+        "volume": "54",
+        "page": "D363"
+      },
+      "registry": {
+        "resolved": true,
+        "title": "APD6: the antimicrobial peptide database is expanded to promote research and development by deploying an unprecedented information pipeline",
+        "journal": "Nucleic Acids Research",
+        "publisher": "Oxford University Press (OUP)",
+        "type": "journal-article",
+        "year": 2026,
+        "online_date": "2025-9-10",
+        "volume": "54",
+        "issue": "D1",
+        "page": "D363-D374",
+        "authors": [
+          "Wang",
+          "Schmidt",
+          "Li",
+          "Wang"
+        ]
+      },
+      "admitted": true,
+      "mismatches": []
+    },
+    "grampa_2019": {
+      "stated": {
+        "key": "grampa_2019",
+        "doi": "10.1101/692681",
+        "first_author": "Witten",
+        "journal": "bioRxiv",
+        "year": 2019
+      },
+      "registry": {
+        "resolved": true,
+        "title": "Deep learning regression model for antimicrobial peptide design",
+        "journal": "bioRxiv",
+        "publisher": "openRxiv",
+        "type": "posted-content",
+        "year": 2019,
+        "online_date": "2019-7-12",
+        "volume": "",
+        "issue": "",
+        "page": "",
+        "authors": [
+          "Witten",
+          "Witten"
+        ]
+      },
+      "admitted": true,
+      "mismatches": [],
+      "fulltext": {
+        "pmid": null,
+        "pmcid": null,
+        "isOpenAccess": "N",
+        "firstPublicationDate": "2019-07-12",
+        "title": "Deep learning regression model for antimicrobial peptide design"
+      },
+      "fulltext_read": false
+    },
+    "yan_2023": {
+      "stated": {
+        "key": "yan_2023",
+        "doi": "10.1128/msystems.00345-23",
+        "first_author": "Yan",
+        "journal": "mSystems",
+        "year": 2023,
+        "volume": "8"
+      },
+      "registry": {
+        "resolved": true,
+        "title": "A deep learning method for predicting the minimum inhibitory concentration of antimicrobial peptides against\n                    <i>Escherichia coli</i>\n                    using Multi-Branch-CNN and Attention",
+        "journal": "mSystems",
+        "publisher": "American Society for Microbiology",
+        "type": "journal-article",
+        "year": 2023,
+        "online_date": "2023-7-11",
+        "volume": "",
+        "issue": "",
+        "page": "e00345-23",
+        "authors": [
+          "Yan",
+          "Zhang",
+          "Zhou",
+          "Campbell-Valois",
+          "Siu"
+        ]
+      },
+      "admitted": true,
+      "mismatches": [],
+      "fulltext": {
+        "pmid": "37431995",
+        "pmcid": "PMC10506472",
+        "isOpenAccess": "Y",
+        "firstPublicationDate": "2023-07-11",
+        "title": "A deep learning method for predicting the minimum inhibitory concentration of antimicrobial peptides against <i>Escherichia coli</i> using Multi-Branch-CNN and Attention.",
+        "fulltext_http": 200
+      },
+      "fulltext_read": true,
+      "fulltext_chars": 58748,
+      "phrases": {}
+    },
+    "ampbench_mt": {
+      "stated": {
+        "key": "ampbench_mt",
+        "arxiv": "2607.25518",
+        "title_words": [
+          "AMPBench"
+        ]
+      },
+      "registry": {
+        "resolved": true,
+        "title": "AMPBench-MT: A Homology-Controlled Benchmark for Antimicrobial Peptide Potency, Spectrum, and Safety Prediction",
+        "authors": [
+          "Ziheng Zhou",
+          "Huiyu Luo",
+          "Xiaohu Zhu",
+          "Nan Wang",
+          "Xuebiao Qin",
+          "Chaoyan Zhang"
+        ],
+        "online_date": "2026-07-28",
+        "year": 2026
+      },
+      "admitted": true,
+      "mismatches": [],
+      "fulltext": {
+        "html_http": 200
+      },
+      "fulltext_read": true,
+      "fulltext_chars": 59719,
+      "phrases": {}
+    },
+    "pathomic": {
+      "stated": {
+        "key": "pathomic",
+        "arxiv": "2608.26228",
+        "title_words": [
+          "PathoMIC"
+        ]
+      },
+      "registry": {
+        "resolved": true,
+        "title": "PathoMIC: A Benchmark for Cross-Species Antimicrobial Peptide Activity Prediction",
+        "authors": [
+          "Yeqing Lu",
+          "Xiaoyan Zhao",
+          "Fuli Feng"
+        ],
+        "online_date": "2026-08-26",
+        "year": 2026
+      },
+      "admitted": true,
+      "mismatches": [],
+      "fulltext": {
+        "html_http": 200
+      },
+      "fulltext_read": true,
+      "fulltext_chars": 75634,
+      "phrases": {}
+    },
+    "battle_amp": {
+      "stated": {
+        "key": "battle_amp",
+        "doi": "10.64898/2026.06.19.733349",
+        "title_words": [
+          "BATTLE"
+        ],
+        "journal": "bioRxiv",
+        "year": 2026
+      },
+      "registry": {
+        "resolved": true,
+        "title": "BATTLE-AMP: Benchmarking Antimicrobial Peptide Predictors",
+        "journal": "bioRxiv",
+        "publisher": "openRxiv",
+        "type": "posted-content",
+        "year": 2026,
+        "online_date": "2026-6-24",
+        "volume": "",
+        "issue": "",
+        "page": "",
+        "authors": [
+          "Szymczak",
+          "Bukała",
+          "Zarzecki",
+          "Sala",
+          "Borišek",
+          "Fadavi"
+        ]
+      },
+      "admitted": true,
+      "mismatches": [],
+      "fulltext": {
+        "pmid": null,
+        "pmcid": null,
+        "isOpenAccess": "Y",
+        "firstPublicationDate": "2026-06-24",
+        "title": "BATTLE-AMP: Benchmarking Antimicrobial Peptide Predictors"
+      },
+      "fulltext_read": false
+    },
+    "qmap_2026": {
+      "stated": {
+        "key": "qmap_2026",
+        "doi": "10.1038/s41598-026-56004-8",
+        "first_author": "Lavertu",
+        "journal": "Scientific Reports",
+        "year": 2026
+      },
+      "registry": {
+        "resolved": true,
+        "title": "QMAP: a benchmark for standardized evaluation of antimicrobial peptide MIC and hemolytic activity regression",
+        "journal": "Scientific Reports",
+        "publisher": "Springer Science and Business Media LLC",
+        "type": "journal-article",
+        "year": 2026,
+        "online_date": "2026-6-3",
+        "volume": "16",
+        "issue": "1",
+        "page": "25387",
+        "authors": [
+          "Lavertu",
+          "Corbeil",
+          "Germain"
+        ]
+      },
+      "admitted": true,
+      "mismatches": []
+    },
+    "escape_2025": {
+      "stated": {
+        "key": "escape_2025",
+        "arxiv": "2511.04814",
+        "title_words": [
+          "Multilabel",
+          "Antimicrobial"
+        ]
+      },
+      "registry": {
+        "resolved": true,
+        "title": "A Standardized Benchmark for Multilabel Antimicrobial Peptide Classification",
+        "authors": [
+          "Sebastian Ojeda",
+          "Rafael Velasquez",
+          "Nicolás Aparicio",
+          "Juanita Puentes",
+          "Paula Cárdenas",
+          "Nicolás Andrade"
+        ],
+        "online_date": "2025-11-06",
+        "year": 2025
+      },
+      "admitted": true,
+      "mismatches": []
+    },
+    "dramp5_2026": {
+      "stated": {
+        "key": "dramp5_2026",
+        "doi": "10.1093/nar/gkag989",
+        "first_author": "Ma",
+        "journal": "Nucleic Acids",
+        "year": 2026
+      },
+      "registry": {
+        "resolved": true,
+        "title": "DRAMP 5.0: an update integrating sequence and structure in a novel FASTS format for AI-driven design of antimicrobial peptides",
+        "journal": "Nucleic Acids Research",
+        "publisher": "Oxford University Press (OUP)",
+        "type": "journal-article",
+        "year": 2026,
+        "online_date": "2026-10-15",
+        "volume": "",
+        "issue": "",
+        "page": "gkag989",
+        "authors": [
+          "Ma",
+          "Huang",
+          "Liu",
+          "Wu",
+          "Ren",
+          "Akhtar"
+        ]
+      },
+      "admitted": true,
+      "mismatches": []
+    }
+  }
+}

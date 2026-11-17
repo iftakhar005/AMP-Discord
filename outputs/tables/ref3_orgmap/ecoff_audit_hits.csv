@@ -1,0 +1,619 @@
+source,id,field,strength,term,gt_in_same_field,text
+dbaasp,DBAASPR_18,concentration+note+medium,weak,Wild type,True,>3 | Wild type | M17-G
+dbaasp,DBAASPS_265,concentration+note+medium,weak,Wild type,False,2.5 | Wild type strain | LBB
+dbaasp,DBAASPS_265,concentration+note+medium,weak,Wild type,False,4.0 | Wild type strain | LBB
+dbaasp,DBAASPS_265,concentration+note+medium,weak,Wild type,False,8.0 | Wild type strain | LBB
+dbaasp,DBAASPS_265,concentration+note+medium,weak,Wild type,False,5.0 | Wild type strain | LBB
+dbaasp,DBAASPS_265,concentration+note+medium,weak,Wild type,False,1.6 | Wild type strain | LBB
+dbaasp,DBAASPS_265,concentration+note+medium,weak,Wild type,False,64.0 | Wild type strain | LBB
+dbaasp,DBAASPS_265,concentration+note+medium,weak,Wild type,False,1.3 | Wild type strain | LBB
+dbaasp,DBAASPS_276,concentration+note+medium,weak,Wild-type,False,125 | Wild-type Streptococcus mutans | MHB
+dbaasp,DBAASPS_277,concentration+note+medium,weak,Wild-type,False,125 | Wild-type Streptococcus mutans | MHB
+dbaasp,DBAASPS_278,concentration+note+medium,weak,Wild-type,True,>500 | Wild-type Streptococcus mutans | MHB
+dbaasp,DBAASPS_279,concentration+note+medium,weak,Wild-type,True,>500 | Wild-type Streptococcus mutans | MHB
+dbaasp,DBAASPS_280,concentration+note+medium,weak,Wild-type,True,>500 | Wild-type Streptococcus mutans | MHB
+dbaasp,DBAASPS_281,concentration+note+medium,weak,Wild-type,False,125 | Wild-type Streptococcus mutans | MHB
+dbaasp,DBAASPS_282,concentration+note+medium,weak,Wild-type,False,125 | Wild-type Streptococcus mutans | MHB
+dbaasp,DBAASPS_283,concentration+note+medium,weak,Wild-type,True,>500 | Wild-type Streptococcus mutans | MHB
+dbaasp,DBAASPS_284,concentration+note+medium,weak,Wild-type,False,32 | Wild-type Streptococcus mutans | MHB
+dbaasp,DBAASPS_285,concentration+note+medium,weak,Wild-type,False,16 | Wild-type Streptococcus mutans | MHB
+dbaasp,DBAASPS_286,concentration+note+medium,weak,Wild-type,False,32 | Wild-type Streptococcus mutans | MHB
+dbaasp,DBAASPS_287,concentration+note+medium,weak,Wild-type,False,62.5 | Wild-type Streptococcus mutans | MHB
+dbaasp,DBAASPS_288,concentration+note+medium,weak,Wild-type,False,32 | Wild-type Streptococcus mutans | MHB
+dbaasp,DBAASPS_289,concentration+note+medium,weak,Wild-type,False,16 | Wild-type Streptococcus mutans | MHB
+dbaasp,DBAASPS_290,concentration+note+medium,weak,Wild-type,False,16 | Wild-type Streptococcus mutans | MHB
+dbaasp,DBAASPS_291,concentration+note+medium,weak,Wild-type,False,8 | Wild-type Streptococcus mutans | MHB
+dbaasp,DBAASPS_293,concentration+note+medium,weak,Wild-type,False,16 | Wild-type Streptococcus mutans | MHB
+dbaasp,DBAASPS_294,concentration+note+medium,weak,Wild-type,False,16 | Wild-type Streptococcus mutans | MHB
+dbaasp,DBAASPS_295,concentration+note+medium,weak,Wild-type,False,8 | Wild-type Streptococcus mutans | MHB
+dbaasp,DBAASPS_296,concentration+note+medium,weak,Wild-type,False,8 | Wild-type Streptococcus mutans | MHB
+dbaasp,DBAASPS_297,concentration+note+medium,weak,Wild-type,False,8 | Wild-type Streptococcus mutans | MHB
+dbaasp,DBAASPS_298,concentration+note+medium,weak,Wild-type,False,16 | Wild-type Streptococcus mutans | MHB
+dbaasp,DBAASPS_299,concentration+note+medium,weak,Wild-type,False,16 | Wild-type Streptococcus mutans | MHB
+dbaasp,DBAASPS_300,concentration+note+medium,weak,Wild-type,False,8 | Wild-type Streptococcus mutans | MHB
+dbaasp,DBAASPS_301,concentration+note+medium,weak,Wild-type,False,8 | Wild-type Streptococcus mutans | MHB
+dbaasp,DBAASPS_302,concentration+note+medium,weak,Wild-type,False,8 | Wild-type Streptococcus mutans | MHB
+dbaasp,DBAASPS_303,concentration+note+medium,weak,Wild-type,False,8 | Wild-type Streptococcus mutans | MHB
+dbaasp,DBAASPS_305,concentration+note+medium,weak,Wild-type,False,8 | Wild-type Streptococcus mutans | MHB
+dbaasp,DBAASPS_306,concentration+note+medium,weak,Wild-type,False,8 | Wild-type Streptococcus mutans | MHB
+dbaasp,DBAASPS_307,concentration+note+medium,weak,Wild-type,False,8 | Wild-type Streptococcus mutans | MHB
+dbaasp,DBAASPS_308,concentration+note+medium,weak,Wild-type,False,8 | Wild-type Streptococcus mutans | MHB
+dbaasp,DBAASPS_309,concentration+note+medium,weak,Wild-type,False,8 | Wild-type Streptococcus mutans | MHB
+dbaasp,DBAASPS_311,concentration+note+medium,weak,Wild-type,False,8 | Wild-type Streptococcus mutans | MHB
+dbaasp,DBAASPS_312,concentration+note+medium,weak,Wild-type,False,8 | Wild-type Streptococcus mutans | MHB
+dbaasp,DBAASPS_314,concentration+note+medium,weak,Wild-type,False,4 | Wild-type Streptococcus mutans | MHB
+dbaasp,DBAASPS_315,concentration+note+medium,weak,Wild-type,False,8 | Wild-type Streptococcus mutans | MHB
+dbaasp,DBAASPS_327,concentration+note+medium,weak,Wild-type,False,50.8±9.3 | Wild-type clinical isolate | THB
+dbaasp,DBAASPS_327,concentration+note+medium,weak,Wild-type,True,>60 | Wild-type clinical isolate | THB
+dbaasp,DBAASPS_327,concentration+note+medium,weak,Wild-type,True,>60 | Wild-type clinical isolate | THB
+dbaasp,DBAASPS_328,concentration+note+medium,weak,Wild-type,True,>60 | Wild-type clinical isolate | THB
+dbaasp,DBAASPS_328,concentration+note+medium,weak,Wild-type,True,>60 | Wild-type clinical isolate | THB
+dbaasp,DBAASPS_328,concentration+note+medium,weak,Wild-type,True,>60 | Wild-type clinical isolate | THB
+dbaasp,DBAASPS_329,concentration+note+medium,weak,Wild-type,False,12.1±4.5 | Wild-type clinical isolate | THB
+dbaasp,DBAASPS_329,concentration+note+medium,weak,Wild-type,False,14.8±2.0 | Wild-type clinical isolate | THB
+dbaasp,DBAASPS_329,concentration+note+medium,weak,Wild-type,False,14.2±1.5 | Wild-type clinical isolate | THB
+dbaasp,DBAASPS_330,concentration+note+medium,weak,Wild-type,False,3.0±1.6 | Wild-type clinical isolate | THB
+dbaasp,DBAASPS_330,concentration+note+medium,weak,Wild-type,False,3.8±0.3 | Wild-type clinical isolate | THB
+dbaasp,DBAASPS_330,concentration+note+medium,weak,Wild-type,False,3.7±0.2 | Wild-type clinical isolate | THB
+dbaasp,DBAASPS_331,concentration+note+medium,weak,Wild-type,True,>60 | Wild-type clinical isolate | THB
+dbaasp,DBAASPS_331,concentration+note+medium,weak,Wild-type,True,>60 | Wild-type clinical isolate | THB
+dbaasp,DBAASPS_331,concentration+note+medium,weak,Wild-type,True,>60 | Wild-type clinical isolate | THB
+dbaasp,DBAASPS_332,concentration+note+medium,weak,Wild-type,False,3.25±1.9 | Wild-type clinical isolate | THB
+dbaasp,DBAASPS_332,concentration+note+medium,weak,Wild-type,False,3.5±0.5 | Wild-type clinical isolate | THB
+dbaasp,DBAASPS_333,concentration+note+medium,weak,Wild-type,False,7.0±3.0 | Wild-type clinical isolate | THB
+dbaasp,DBAASPS_334,concentration+note+medium,weak,Wild-type,False,2.5±2.1 | Wild-type clinical isolate | THB
+dbaasp,DBAASPS_335,concentration+note+medium,weak,Wild-type,False,2.5±2.0 | Wild-type clinical isolate | THB
+dbaasp,DBAASPS_494,concentration+note+medium,weak,Wild type,False,50 | Wild type | MHB
+dbaasp,DBAASPS_494,concentration+note+medium,weak,Wild type,False,34 | Wild type | MHB
+dbaasp,DBAASPR_569,concentration+note+medium,weak,wild type,False,1.6 | Colistin-susceptible wild type | MHB
+dbaasp,DBAASPR_572,concentration+note+medium,weak,wild type,False,32 | Colistin-susceptible wild type | MHB
+dbaasp,DBAASPS_737,concentration+note+medium,weak,wild type,False,32 | Colistin-susceptible wild type | MHB
+dbaasp,DBAASPR_806,concentration+note+medium,weak,Wild type,False,4 | Wild type | LBA
+dbaasp,DBAASPR_806,concentration+note+medium,weak,Wild type,False,16 | Wild type | LBA
+dbaasp,DBAASPR_806,concentration+note+medium,weak,Wild type,False,16 | Wild type | LBA
+dbaasp,DBAASPR_806,concentration+note+medium,weak,Wild type,False,64 | Wild type | LBA
+dbaasp,DBAASPR_1059,concentration+note+medium,weak,wild type,False,64 | Colistin-susceptible wild type | MHB
+dbaasp,DBAASPR_1163,concentration+note+medium,weak,wild type,False,"195.2 | wild type, resistant to amphotericin B; for Fluconazole, Ketoconazole,  Nystatin MICs are 209.0, 4.0, 1.3 µM | BHIB"
+dbaasp,DBAASPS_1198,concentration+note+medium,weak,Wild type,False,7.1 | Wild type strain | LBB
+dbaasp,DBAASPS_1198,concentration+note+medium,weak,Wild type,False,20.2 | Wild type strain | LBB
+dbaasp,DBAASPS_1198,concentration+note+medium,weak,Wild type,False,6.4 | Wild type strain | LBB
+dbaasp,DBAASPS_1198,concentration+note+medium,weak,Wild type,False,5.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1198,concentration+note+medium,weak,Wild type,False,2.2 | Wild type strain | LBB
+dbaasp,DBAASPS_1198,concentration+note+medium,weak,Wild type,False,16.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1198,concentration+note+medium,weak,Wild type,False,2.5 | Wild type strain | LBB
+dbaasp,DBAASPS_1200,concentration+note+medium,weak,Wild-type,False,8 | Wild-type | MHB
+dbaasp,DBAASPS_1200,concentration+note+medium,weak,Wild-type,False,8 | Wild-type | MHB
+dbaasp,DBAASPS_1201,concentration+note+medium,weak,Wild-type,False,31 | Wild-type | MHB
+dbaasp,DBAASPS_1201,concentration+note+medium,weak,Wild-type,False,63 | Wild-type | MHB
+dbaasp,DBAASPS_1202,concentration+note+medium,weak,Wild-type,True,>250 | Wild-type | MHB
+dbaasp,DBAASPS_1202,concentration+note+medium,weak,Wild-type,True,>250 | Wild-type | MHB
+dbaasp,DBAASPS_1203,concentration+note+medium,weak,Wild-type,False,63 | Wild-type | MHB
+dbaasp,DBAASPS_1203,concentration+note+medium,weak,Wild-type,False,63 | Wild-type | MHB
+dbaasp,DBAASPS_1204,concentration+note+medium,weak,Wild-type,False,2 | Wild-type | MHB
+dbaasp,DBAASPS_1204,concentration+note+medium,weak,Wild-type,False,4 | Wild-type | MHB
+dbaasp,DBAASPS_1440,concentration+note+medium,weak,Wild type,False,6.4 | Wild type strain | LBB
+dbaasp,DBAASPS_1440,concentration+note+medium,weak,Wild type,False,32.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1440,concentration+note+medium,weak,Wild type,False,12.7 | Wild type strain | LBB
+dbaasp,DBAASPS_1440,concentration+note+medium,weak,Wild type,False,32.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1440,concentration+note+medium,weak,Wild type,False,8.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1440,concentration+note+medium,weak,Wild type,False,3.2 | Wild type strain | LBB
+dbaasp,DBAASPS_1440,concentration+note+medium,weak,Wild type,False,32.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1440,concentration+note+medium,weak,Wild type,False,2.5 | Wild type strain | LBB
+dbaasp,DBAASPS_1441,concentration+note+medium,weak,Wild type,False,2.5 | Wild type strain | LBB
+dbaasp,DBAASPS_1441,concentration+note+medium,weak,Wild type,False,6.4 | Wild type strain | LBB
+dbaasp,DBAASPS_1441,concentration+note+medium,weak,Wild type,False,5.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1441,concentration+note+medium,weak,Wild type,False,3.2 | Wild type strain | LBB
+dbaasp,DBAASPS_1441,concentration+note+medium,weak,Wild type,False,2.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1441,concentration+note+medium,weak,Wild type,False,16.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1441,concentration+note+medium,weak,Wild type,False,2.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1442,concentration+note+medium,weak,Wild type,False,2.5 | Wild type strain | LBB
+dbaasp,DBAASPS_1442,concentration+note+medium,weak,Wild type,False,5.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1442,concentration+note+medium,weak,Wild type,False,6.4 | Wild type strain | LBB
+dbaasp,DBAASPS_1442,concentration+note+medium,weak,Wild type,False,3.2 | Wild type strain | LBB
+dbaasp,DBAASPS_1442,concentration+note+medium,weak,Wild type,False,2.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1442,concentration+note+medium,weak,Wild type,False,50.8 | Wild type strain | LBB
+dbaasp,DBAASPS_1442,concentration+note+medium,weak,Wild type,False,2.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1443,concentration+note+medium,weak,Wild type,False,2.5 | Wild type strain | LBB
+dbaasp,DBAASPS_1443,concentration+note+medium,weak,Wild type,False,6.4 | Wild type strain | LBB
+dbaasp,DBAASPS_1443,concentration+note+medium,weak,Wild type,False,6.4 | Wild type strain | LBB
+dbaasp,DBAASPS_1443,concentration+note+medium,weak,Wild type,False,4.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1443,concentration+note+medium,weak,Wild type,False,2.5 | Wild type strain | LBB
+dbaasp,DBAASPS_1443,concentration+note+medium,weak,Wild type,False,50.8 | Wild type strain | LBB
+dbaasp,DBAASPS_1443,concentration+note+medium,weak,Wild type,False,1.6 | Wild type strain | LBB
+dbaasp,DBAASPS_1444,concentration+note+medium,weak,Wild type,False,3.2 | Wild type strain | LBB
+dbaasp,DBAASPS_1444,concentration+note+medium,weak,Wild type,False,16.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1444,concentration+note+medium,weak,Wild type,False,6.4 | Wild type strain | LBB
+dbaasp,DBAASPS_1444,concentration+note+medium,weak,Wild type,False,2.5 | Wild type strain | LBB
+dbaasp,DBAASPS_1444,concentration+note+medium,weak,Wild type,False,2.5 | Wild type strain | LBB
+dbaasp,DBAASPS_1444,concentration+note+medium,weak,Wild type,False,6.4 | Wild type strain | LBB
+dbaasp,DBAASPS_1444,concentration+note+medium,weak,Wild type,False,1.6 | Wild type strain | LBB
+dbaasp,DBAASPS_1445,concentration+note+medium,weak,Wild type,False,2.5 | Wild type strain | LBB
+dbaasp,DBAASPS_1445,concentration+note+medium,weak,Wild type,False,5.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1445,concentration+note+medium,weak,Wild type,False,4.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1445,concentration+note+medium,weak,Wild type,False,1.6 | Wild type strain | LBB
+dbaasp,DBAASPS_1445,concentration+note+medium,weak,Wild type,False,1.3 | Wild type strain | LBB
+dbaasp,DBAASPS_1445,concentration+note+medium,weak,Wild type,False,12.7 | Wild type strain | LBB
+dbaasp,DBAASPS_1445,concentration+note+medium,weak,Wild type,False,1.3 | Wild type strain | LBB
+dbaasp,DBAASPS_1446,concentration+note+medium,weak,Wild type,False,1.6 | Wild type strain | LBB
+dbaasp,DBAASPS_1446,concentration+note+medium,weak,Wild type,False,5.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1446,concentration+note+medium,weak,Wild type,False,4.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1446,concentration+note+medium,weak,Wild type,False,2.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1446,concentration+note+medium,weak,Wild type,False,1.6 | Wild type strain | LBB
+dbaasp,DBAASPS_1446,concentration+note+medium,weak,Wild type,False,32.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1446,concentration+note+medium,weak,Wild type,False,1.6 | Wild type strain | LBB
+dbaasp,DBAASPS_1447,concentration+note+medium,weak,Wild type,False,3.2 | Wild type strain | LBB
+dbaasp,DBAASPS_1447,concentration+note+medium,weak,Wild type,False,12.7 | Wild type strain | LBB
+dbaasp,DBAASPS_1447,concentration+note+medium,weak,Wild type,False,18.3 | Wild type strain | LBB
+dbaasp,DBAASPS_1447,concentration+note+medium,weak,Wild type,False,12.7 | Wild type strain | LBB
+dbaasp,DBAASPS_1447,concentration+note+medium,weak,Wild type,False,2.5 | Wild type strain | LBB
+dbaasp,DBAASPS_1447,concentration+note+medium,weak,Wild type,False,64.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1447,concentration+note+medium,weak,Wild type,False,2.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1448,concentration+note+medium,weak,Wild type,False,3.2 | Wild type strain | LBB
+dbaasp,DBAASPS_1448,concentration+note+medium,weak,Wild type,False,32.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1448,concentration+note+medium,weak,Wild type,False,32.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1448,concentration+note+medium,weak,Wild type,False,25.4 | Wild type strain | LBB
+dbaasp,DBAASPS_1448,concentration+note+medium,weak,Wild type,False,3.2 | Wild type strain | LBB
+dbaasp,DBAASPS_1448,concentration+note+medium,weak,Wild type,False,64.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1448,concentration+note+medium,weak,Wild type,False,2.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1449,concentration+note+medium,weak,Wild type,False,16.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1449,concentration+note+medium,weak,Wild type,False,32.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1449,concentration+note+medium,weak,Wild type,False,20.2 | Wild type strain | LBB
+dbaasp,DBAASPS_1449,concentration+note+medium,weak,Wild type,False,16.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1449,concentration+note+medium,weak,Wild type,False,5.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1449,concentration+note+medium,weak,Wild type,False,50.8 | Wild type strain | LBB
+dbaasp,DBAASPS_1449,concentration+note+medium,weak,Wild type,False,2.5 | Wild type strain | LBB
+dbaasp,DBAASPS_1450,concentration+note+medium,weak,Wild type,False,6.4 | Wild type strain | LBB
+dbaasp,DBAASPS_1450,concentration+note+medium,weak,Wild type,False,32.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1450,concentration+note+medium,weak,Wild type,False,10.1 | Wild type strain | LBB
+dbaasp,DBAASPS_1450,concentration+note+medium,weak,Wild type,False,8.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1450,concentration+note+medium,weak,Wild type,False,2.5 | Wild type strain | LBB
+dbaasp,DBAASPS_1450,concentration+note+medium,weak,Wild type,False,20.2 | Wild type strain | LBB
+dbaasp,DBAASPS_1450,concentration+note+medium,weak,Wild type,False,1.3 | Wild type strain | LBB
+dbaasp,DBAASPS_1451,concentration+note+medium,weak,Wild type,False,6.4 | Wild type strain | LBB
+dbaasp,DBAASPS_1451,concentration+note+medium,weak,Wild type,False,20.2 | Wild type strain | LBB
+dbaasp,DBAASPS_1451,concentration+note+medium,weak,Wild type,False,10.1 | Wild type strain | LBB
+dbaasp,DBAASPS_1451,concentration+note+medium,weak,Wild type,False,4.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1451,concentration+note+medium,weak,Wild type,False,2.5 | Wild type strain | LBB
+dbaasp,DBAASPS_1451,concentration+note+medium,weak,Wild type,False,20.2 | Wild type strain | LBB
+dbaasp,DBAASPS_1451,concentration+note+medium,weak,Wild type,False,2.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1452,concentration+note+medium,weak,Wild type,False,5.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1452,concentration+note+medium,weak,Wild type,False,12.7 | Wild type strain | LBB
+dbaasp,DBAASPS_1452,concentration+note+medium,weak,Wild type,False,4.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1452,concentration+note+medium,weak,Wild type,False,4.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1452,concentration+note+medium,weak,Wild type,False,2.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1452,concentration+note+medium,weak,Wild type,False,12.7 | Wild type strain | LBB
+dbaasp,DBAASPS_1452,concentration+note+medium,weak,Wild type,False,2.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1453,concentration+note+medium,weak,Wild type,False,10.1 | Wild type strain | LBB
+dbaasp,DBAASPS_1453,concentration+note+medium,weak,Wild type,False,25.4 | Wild type strain | LBB
+dbaasp,DBAASPS_1453,concentration+note+medium,weak,Wild type,False,25.4 | Wild type strain | LBB
+dbaasp,DBAASPS_1453,concentration+note+medium,weak,Wild type,False,6.4 | Wild type strain | LBB
+dbaasp,DBAASPS_1453,concentration+note+medium,weak,Wild type,False,3.2 | Wild type strain | LBB
+dbaasp,DBAASPS_1453,concentration+note+medium,weak,Wild type,False,32.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1453,concentration+note+medium,weak,Wild type,False,4.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1454,concentration+note+medium,weak,Wild type,False,5.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1454,concentration+note+medium,weak,Wild type,False,10.1 | Wild type strain | LBB
+dbaasp,DBAASPS_1454,concentration+note+medium,weak,Wild type,False,4.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1454,concentration+note+medium,weak,Wild type,False,4.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1454,concentration+note+medium,weak,Wild type,False,2.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1454,concentration+note+medium,weak,Wild type,False,16.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1454,concentration+note+medium,weak,Wild type,False,2.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1455,concentration+note+medium,weak,Wild type,False,5.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1455,concentration+note+medium,weak,Wild type,False,10.1 | Wild type strain | LBB
+dbaasp,DBAASPS_1455,concentration+note+medium,weak,Wild type,False,6.4 | Wild type strain | LBB
+dbaasp,DBAASPS_1455,concentration+note+medium,weak,Wild type,False,4.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1455,concentration+note+medium,weak,Wild type,False,2.5 | Wild type strain | LBB
+dbaasp,DBAASPS_1455,concentration+note+medium,weak,Wild type,False,32.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1455,concentration+note+medium,weak,Wild type,False,2.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1456,concentration+note+medium,weak,Wild type,False,4.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1456,concentration+note+medium,weak,Wild type,False,8.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1456,concentration+note+medium,weak,Wild type,False,5.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1456,concentration+note+medium,weak,Wild type,False,2.5 | Wild type strain | LBB
+dbaasp,DBAASPS_1456,concentration+note+medium,weak,Wild type,False,2.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1456,concentration+note+medium,weak,Wild type,False,12.7 | Wild type strain | LBB
+dbaasp,DBAASPS_1456,concentration+note+medium,weak,Wild type,False,1.6 | Wild type strain | LBB
+dbaasp,DBAASPS_1457,concentration+note+medium,weak,Wild type,False,2.5 | Wild type strain | LBB
+dbaasp,DBAASPS_1457,concentration+note+medium,weak,Wild type,False,5.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1457,concentration+note+medium,weak,Wild type,False,2.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1457,concentration+note+medium,weak,Wild type,False,2.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1457,concentration+note+medium,weak,Wild type,False,1.3 | Wild type strain | LBB
+dbaasp,DBAASPS_1457,concentration+note+medium,weak,Wild type,False,6.4 | Wild type strain | LBB
+dbaasp,DBAASPS_1457,concentration+note+medium,weak,Wild type,False,1.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1458,concentration+note+medium,weak,Wild type,False,3.2 | Wild type strain | LBB
+dbaasp,DBAASPS_1458,concentration+note+medium,weak,Wild type,False,3.2 | Wild type strain | LBB
+dbaasp,DBAASPS_1458,concentration+note+medium,weak,Wild type,False,2.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1458,concentration+note+medium,weak,Wild type,False,2.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1458,concentration+note+medium,weak,Wild type,False,2.0 | Wild type strain | LBB
+dbaasp,DBAASPS_1458,concentration+note+medium,weak,Wild type,False,12.7 | Wild type strain | LBB
+dbaasp,DBAASPS_1458,concentration+note+medium,weak,Wild type,False,1.0 | Wild type strain | LBB
+dbaasp,DBAASPR_1546,concentration+note+medium,weak,Wild type,False,6.6 | Wild type | MHB
+dbaasp,DBAASPS_1549,concentration+note+medium,weak,Wild-type,False,125 | Wild-type | MHB
+dbaasp,DBAASPS_1549,concentration+note+medium,weak,Wild-type,False,63 | Wild-type | MHB
+dbaasp,DBAASPS_1550,concentration+note+medium,weak,Wild-type,False,31 | Wild-type | MHB
+dbaasp,DBAASPS_1550,concentration+note+medium,weak,Wild-type,False,31 | Wild-type | MHB
+dbaasp,DBAASPS_1551,concentration+note+medium,weak,Wild-type,False,8 | Wild-type | MHB
+dbaasp,DBAASPS_1551,concentration+note+medium,weak,Wild-type,False,8 | Wild-type | MHB
+dbaasp,DBAASPS_1552,concentration+note+medium,weak,Wild-type,False,8 | Wild-type | MHB
+dbaasp,DBAASPS_1552,concentration+note+medium,weak,Wild-type,False,8 | Wild-type | MHB
+dbaasp,DBAASPS_1553,concentration+note+medium,weak,Wild-type,False,63 | Wild-type | MHB
+dbaasp,DBAASPS_1553,concentration+note+medium,weak,Wild-type,False,31 | Wild-type | MHB
+dbaasp,DBAASPS_1554,concentration+note+medium,weak,Wild-type,False,16 | Wild-type | MHB
+dbaasp,DBAASPS_1554,concentration+note+medium,weak,Wild-type,False,8 | Wild-type | MHB
+dbaasp,DBAASPS_1555,concentration+note+medium,weak,Wild-type,False,16 | Wild-type | MHB
+dbaasp,DBAASPS_1555,concentration+note+medium,weak,Wild-type,False,8 | Wild-type
+dbaasp,DBAASPS_1556,concentration+note+medium,weak,Wild-type,False,8 | Wild-type | MHB
+dbaasp,DBAASPS_1556,concentration+note+medium,weak,Wild-type,False,8 | Wild-type | MHB
+dbaasp,DBAASPS_1557,concentration+note+medium,weak,Wild-type,False,31 | Wild-type | MHB
+dbaasp,DBAASPS_1557,concentration+note+medium,weak,Wild-type,False,16 | Wild-type | MHB
+dbaasp,DBAASPS_1558,concentration+note+medium,weak,Wild-type,False,16 | Wild-type | MHB
+dbaasp,DBAASPS_1558,concentration+note+medium,weak,Wild-type,False,31 | Wild-type | MHB
+dbaasp,DBAASPS_1559,concentration+note+medium,weak,Wild-type,False,16 | Wild-type | MHB
+dbaasp,DBAASPS_1559,concentration+note+medium,weak,Wild-type,False,16 | Wild-type | MHB
+dbaasp,DBAASPS_1560,concentration+note+medium,weak,Wild-type,False,8 | Wild-type | MHB
+dbaasp,DBAASPS_1560,concentration+note+medium,weak,Wild-type,False,8 | Wild-type | MHB
+dbaasp,DBAASPS_1561,concentration+note+medium,weak,Wild-type,False,250 | Wild-type | MHB
+dbaasp,DBAASPS_1561,concentration+note+medium,weak,Wild-type,False,31 | Wild-type | MHB
+dbaasp,DBAASPR_1652,concentration+note+medium,weak,Wild type,False,31.7 | Wild type | MHB
+dbaasp,DBAASPR_1652,concentration+note+medium,weak,Wild type,False,7.9 | Wild type | MHB
+dbaasp,DBAASPR_1652,concentration+note+medium,weak,Wild type,False,15.8 | Wild type | MHB
+dbaasp,DBAASPR_1652,concentration+note+medium,weak,Wild type,False,3.9 | Wild type | MHB
+dbaasp,DBAASPR_1652,concentration+note+medium,weak,Wild type,False,7.9 | Wild type | MHB
+dbaasp,DBAASPN_1688,concentration+note+medium,weak,Wild type,False,19 | Wild type | LBB
+dbaasp,DBAASPN_1688,concentration+note+medium,weak,Wild type,False,6 | Wild type | LBB
+dbaasp,DBAASPS_1712,concentration+note+medium,weak,Wild type,False,21 | Wild type | LBB
+dbaasp,DBAASPS_1712,concentration+note+medium,weak,Wild type,False,58 | Wild type | LBB
+dbaasp,DBAASPS_1712,concentration+note+medium,weak,Wild type,False,400 | Wild type | LBB
+dbaasp,DBAASPS_1713,concentration+note+medium,weak,Wild type,False,17 | Wild type | LBB
+dbaasp,DBAASPS_1713,concentration+note+medium,weak,Wild type,False,38 | Wild type | LBB
+dbaasp,DBAASPS_1713,concentration+note+medium,weak,Wild type,False,150 | Wild type | LBB
+dbaasp,DBAASPS_1714,concentration+note+medium,weak,Wild type,False,22 | Wild type | LBB
+dbaasp,DBAASPS_1714,concentration+note+medium,weak,Wild type,False,50 | Wild type | LBB
+dbaasp,DBAASPS_1714,concentration+note+medium,weak,Wild type,False,75 | Wild type | LBB
+dbaasp,DBAASPS_1715,concentration+note+medium,weak,Wild type,False,16 | Wild type | LBB
+dbaasp,DBAASPS_1715,concentration+note+medium,weak,Wild type,False,63 | Wild type | LBB
+dbaasp,DBAASPS_1715,concentration+note+medium,weak,Wild type,False,38 | Wild type | LBB
+dbaasp,DBAASPS_1722,concentration+note+medium,weak,Wild type,False,23 | Wild type | MHB
+dbaasp,DBAASPS_1722,concentration+note+medium,weak,Wild type,False,11 | Wild type | MHB
+dbaasp,DBAASPS_1723,concentration+note+medium,weak,Wild type,False,11 | Wild type | MHB
+dbaasp,DBAASPS_1723,concentration+note+medium,weak,Wild type,False,23 | Wild type | MHB
+dbaasp,DBAASPS_1724,concentration+note+medium,weak,Wild type,False,250 | Wild type | MHB
+dbaasp,DBAASPS_1724,concentration+note+medium,weak,Wild type,False,250 | Wild type | MHB
+dbaasp,DBAASPS_1725,concentration+note+medium,weak,Wild type,True,>250 | Wild type | MHB
+dbaasp,DBAASPS_1725,concentration+note+medium,weak,Wild type,False,136 | Wild type | MHB
+dbaasp,DBAASPS_1726,concentration+note+medium,weak,Wild type,False,25 | Wild type | MHB
+dbaasp,DBAASPS_1726,concentration+note+medium,weak,Wild type,False,12 | Wild type | MHB
+dbaasp,DBAASPS_1727,concentration+note+medium,weak,Wild type,False,6 | Wild type | MHB
+dbaasp,DBAASPS_1727,concentration+note+medium,weak,Wild type,False,6 | Wild type | MHB
+dbaasp,DBAASPS_1728,concentration+note+medium,weak,Wild type,False,6 | Wild type | MHB
+dbaasp,DBAASPS_1728,concentration+note+medium,weak,Wild type,False,6 | Wild type | MHB
+dbaasp,DBAASPS_1729,concentration+note+medium,weak,Wild type,True,>50 | Wild type | MHB
+dbaasp,DBAASPS_1729,concentration+note+medium,weak,Wild type,True,>50 | Wild type | MHB
+dbaasp,DBAASPS_1730,concentration+note+medium,weak,Wild type,False,12 | Wild type | MHB
+dbaasp,DBAASPS_1730,concentration+note+medium,weak,Wild type,False,6 | Wild type | MHB
+dbaasp,DBAASPS_1731,concentration+note+medium,weak,Wild type,False,6 | Wild type | MHB
+dbaasp,DBAASPS_1731,concentration+note+medium,weak,Wild type,False,6 | Wild type | MHB
+dbaasp,DBAASPS_1732,concentration+note+medium,weak,Wild type,False,6 | Wild type | MHB
+dbaasp,DBAASPS_1732,concentration+note+medium,weak,Wild type,False,6 | Wild type | MHB
+dbaasp,DBAASPS_1733,concentration+note+medium,weak,Wild type,False,3 | Wild type | MHB
+dbaasp,DBAASPS_1733,concentration+note+medium,weak,Wild type,False,6 | Wild type | MHB
+dbaasp,DBAASPS_1734,concentration+note+medium,weak,Wild type,False,6 | Wild type | MHB
+dbaasp,DBAASPS_1734,concentration+note+medium,weak,Wild type,False,6 | Wild type | MHB
+dbaasp,DBAASPS_1735,concentration+note+medium,weak,Wild type,False,6 | Wild type | MHB
+dbaasp,DBAASPS_1735,concentration+note+medium,weak,Wild type,False,3 | Wild type | MHB
+dbaasp,DBAASPS_1736,concentration+note+medium,weak,Wild type,False,3 | Wild type | MHB
+dbaasp,DBAASPS_1736,concentration+note+medium,weak,Wild type,False,3 | Wild type | MHB
+dbaasp,DBAASPS_1755,concentration+note+medium,weak,Wild type,False,0.7 | Wild type | MHB
+dbaasp,DBAASPS_1766,concentration+note+medium,weak,Wild type,False,0.8 | Wild type | MHB
+dbaasp,DBAASPR_1781,concentration+note+medium,weak,wild type,False,64 | Colistin-susceptible wild type | MHB
+dbaasp,DBAASPR_1955,concentration+note+medium,weak,Wild type,False,2.3±0.6 | Wild type | PDB
+dbaasp,DBAASPS_2012,concentration+note+medium,weak,Wild-type,False,4 | Wild-type | MHB
+dbaasp,DBAASPS_2013,concentration+note+medium,weak,Wild-type,False,4 | Wild-type | MHB
+dbaasp,DBAASPS_2014,concentration+note+medium,weak,Wild-type,False,8 | Wild-type | MHB
+dbaasp,DBAASPS_2018,concentration+note+medium,weak,Wild type,False,32 | Wild type | LBA
+dbaasp,DBAASPS_2018,concentration+note+medium,weak,Wild type,True,>256 | Wild type | LBA
+dbaasp,DBAASPS_2018,concentration+note+medium,weak,Wild type,False,256 | Wild type | LBA
+dbaasp,DBAASPS_2018,concentration+note+medium,weak,Wild type,True,>256 | Wild type | LBA
+dbaasp,DBAASPS_2019,concentration+note+medium,weak,Wild type,False,16 | Wild type | LBA
+dbaasp,DBAASPS_2019,concentration+note+medium,weak,Wild type,True,>256 | Wild type | LBA
+dbaasp,DBAASPS_2019,concentration+note+medium,weak,Wild type,False,32 | Wild type | LBA
+dbaasp,DBAASPS_2019,concentration+note+medium,weak,Wild type,True,>256 | Wild type | LBA
+dbaasp,DBAASPS_2020,concentration+note+medium,weak,Wild type,False,32 | Wild type | LBA
+dbaasp,DBAASPS_2020,concentration+note+medium,weak,Wild type,True,>256 | Wild type | LBA
+dbaasp,DBAASPS_2020,concentration+note+medium,weak,Wild type,False,128 | Wild type | LBA
+dbaasp,DBAASPS_2020,concentration+note+medium,weak,Wild type,True,>256 | Wild type | LBA
+dbaasp,DBAASPS_2021,concentration+note+medium,weak,Wild type,False,64 | Wild type | LBA
+dbaasp,DBAASPS_2021,concentration+note+medium,weak,Wild type,True,>256 | Wild type | LBA
+dbaasp,DBAASPS_2021,concentration+note+medium,weak,Wild type,False,128 | Wild type | LBA
+dbaasp,DBAASPS_2021,concentration+note+medium,weak,Wild type,True,>256 | Wild type | LBA
+dbaasp,DBAASPS_2022,concentration+note+medium,weak,Wild type,False,256 | Wild type | LBA
+dbaasp,DBAASPS_2022,concentration+note+medium,weak,Wild type,True,>256 | Wild type | LBA
+dbaasp,DBAASPS_2022,concentration+note+medium,weak,Wild type,False,256 | Wild type | LBA
+dbaasp,DBAASPS_2022,concentration+note+medium,weak,Wild type,True,>256 | Wild type | LBA
+dbaasp,DBAASPS_2023,concentration+note+medium,weak,Wild type,False,32 | Wild type | LBA
+dbaasp,DBAASPS_2023,concentration+note+medium,weak,Wild type,True,>256 | Wild type | LBA
+dbaasp,DBAASPS_2023,concentration+note+medium,weak,Wild type,False,128 | Wild type | LBA
+dbaasp,DBAASPS_2023,concentration+note+medium,weak,Wild type,True,>256 | Wild type | LBA
+dbaasp,DBAASPS_2024,concentration+note+medium,weak,Wild type,True,>256 | Wild type | LBA
+dbaasp,DBAASPS_2024,concentration+note+medium,weak,Wild type,True,>256 | Wild type | LBA
+dbaasp,DBAASPS_2024,concentration+note+medium,weak,Wild type,True,>256 | Wild type | LBA
+dbaasp,DBAASPS_2024,concentration+note+medium,weak,Wild type,True,>256 | Wild type | LBA
+dbaasp,DBAASPR_2025,concentration+note+medium,weak,Wild type,False,16 | Wild type | LBA
+dbaasp,DBAASPR_2025,concentration+note+medium,weak,Wild type,False,128 | Wild type | LBA
+dbaasp,DBAASPR_2025,concentration+note+medium,weak,Wild type,False,64 | Wild type | LBA
+dbaasp,DBAASPR_2025,concentration+note+medium,weak,Wild type,True,>256 | Wild type | LBA
+dbaasp,DBAASPS_2026,concentration+note+medium,weak,Wild type,False,64 | Wild type | LBA
+dbaasp,DBAASPS_2026,concentration+note+medium,weak,Wild type,True,>256 | Wild type | LBA
+dbaasp,DBAASPS_2026,concentration+note+medium,weak,Wild type,False,256 | Wild type | LBA
+dbaasp,DBAASPS_2026,concentration+note+medium,weak,Wild type,True,>256 | Wild type | LBA
+dbaasp,DBAASPS_2027,concentration+note+medium,weak,Wild type,False,32 | Wild type | LBA
+dbaasp,DBAASPS_2027,concentration+note+medium,weak,Wild type,True,>256 | Wild type | LBA
+dbaasp,DBAASPS_2027,concentration+note+medium,weak,Wild type,False,256 | Wild type | LBA
+dbaasp,DBAASPS_2027,concentration+note+medium,weak,Wild type,True,>256 | Wild type | LBA
+dbaasp,DBAASPR_2044,concentration+note+medium,weak,Wild type,False,25.67 | Wild type | MHB
+dbaasp,DBAASPR_2044,concentration+note+medium,weak,wild type,False,6.42 | Methicillin resistant wild type | MHB
+dbaasp,DBAASPR_2049,concentration+note+medium,weak,Wild type,False,30 | Wild type | LBA
+dbaasp,DBAASPR_2158,concentration+note+medium,weak,wild type,True,>256 | Colistin-susceptible wild type | MHB
+dbaasp,DBAASPR_2365,concentration+note+medium,weak,Wild type,False,NA | Not active up to 100 micro M. Wild type | MHA
+dbaasp,DBAASPR_2365,concentration+note+medium,weak,Wild type,False,25 | Wild type | MHA
+dbaasp,DBAASPR_2365,concentration+note+medium,weak,Wild type,False,NA | Not active up to 100 micro M. Wild type | MHA
+dbaasp,DBAASPR_2365,concentration+note+medium,weak,Wild type,False,50 | Wild type | MHA
+dbaasp,DBAASPS_3203,concentration+note+medium,weak,Wild type,False,4.1 | Wild type | MHB
+dbaasp,DBAASPS_3203,concentration+note+medium,weak,Wild type,False,42.3 | Wild type | MHB
+dbaasp,DBAASPS_3203,concentration+note+medium,weak,Wild type,False,10.6 | Wild type | MHB
+dbaasp,DBAASPS_3204,concentration+note+medium,weak,Wild type,False,2.0 | Wild type | MHB
+dbaasp,DBAASPS_3205,concentration+note+medium,weak,Wild type,False,4.1 | Wild type | MHB
+dbaasp,DBAASPS_3206,concentration+note+medium,weak,Wild type,False,16 | Wild type | MHB
+dbaasp,DBAASPS_3207,concentration+note+medium,weak,Wild type,False,16 | Wild type | MHB
+dbaasp,DBAASPS_3209,concentration+note+medium,weak,Wild type,False,9.6 | Wild type | MHB
+dbaasp,DBAASPS_3210,concentration+note+medium,weak,Wild type,False,18 | Wild type | MHB
+dbaasp,DBAASPS_3211,concentration+note+medium,weak,Wild type,False,19 | Wild type | MHB
+dbaasp,DBAASPS_3212,concentration+note+medium,weak,Wild type,False,8.5 | Wild type | MHB
+dbaasp,DBAASPS_3213,concentration+note+medium,weak,Wild type,False,4.4 | Wild type | MHB
+dbaasp,DBAASPS_3214,concentration+note+medium,weak,Wild type,False,4.2 | Wild type | MHB
+dbaasp,DBAASPS_3215,concentration+note+medium,weak,Wild type,False,4.4 | Wild type | MHB
+dbaasp,DBAASPS_3216,concentration+note+medium,weak,Wild type,False,211 | Wild type | MHB
+dbaasp,DBAASPS_3217,concentration+note+medium,weak,Wild type,True,>182 | Wild type | MHB
+dbaasp,DBAASPS_3218,concentration+note+medium,weak,Wild type,True,>226 | Wild type | MHB
+dbaasp,DBAASPS_3219,concentration+note+medium,weak,Wild type,True,>172 | Wild type | MHB
+dbaasp,DBAASPS_3220,concentration+note+medium,weak,Wild type,True,>213 | Wild type | MHB
+dbaasp,DBAASPS_3221,concentration+note+medium,weak,Wild type,False,34 | Wild type | MHB
+dbaasp,DBAASPS_3340,concentration+note+medium,weak,Wild-type,False,0.1 | Wild-type | CAMHB
+dbaasp,DBAASPR_3499,concentration+note+medium,weak,Wild type,False,1.850 | Wild type | M17-G
+dbaasp,DBAASPR_3616,concentration+note+medium,weak,Wild type,False,25 | Wild type | MHA
+dbaasp,DBAASPR_3616,concentration+note+medium,weak,Wild type,False,12 | Wild type | MHA
+dbaasp,DBAASPR_3616,concentration+note+medium,weak,Wild type,False,50 | Wild type | MHA
+dbaasp,DBAASPR_3616,concentration+note+medium,weak,Wild type,False,25 | Wild type | MHA
+dbaasp,DBAASPR_3617,concentration+note+medium,weak,Wild type,False,NA | Not active up to 100 µM. Wild type | MHA
+dbaasp,DBAASPR_3617,concentration+note+medium,weak,Wild type,False,NA | Not active up to 100 µM. Wild type | MHA
+dbaasp,DBAASPR_3617,concentration+note+medium,weak,Wild type,False,NA | Not active up to 100 µM. Wild type | MHA
+dbaasp,DBAASPR_3617,concentration+note+medium,weak,wild type,False,NA | Not active up to 100 µM; wild type | MHA
+dbaasp,DBAASPR_3618,concentration+note+medium,weak,Wild type,False,NA | Not active up to 100 µM. Wild type | MHA
+dbaasp,DBAASPR_3618,concentration+note+medium,weak,Wild type,False,NA | Not active up to 100 µM. Wild type | MHA
+dbaasp,DBAASPR_3618,concentration+note+medium,weak,Wild type,False,NA | Not active up to 100 µM. Wild type | MHA
+dbaasp,DBAASPR_3618,concentration+note+medium,weak,Wild type,False,NA | Not active up to 100 µM. Wild type | MHA
+dbaasp,DBAASPR_3619,concentration+note+medium,weak,Wild type,False,NA | Not active up to 100 micro M. Wild type | MHA
+dbaasp,DBAASPR_3619,concentration+note+medium,weak,Wild type,False,25 | Wild type | MHA
+dbaasp,DBAASPR_3619,concentration+note+medium,weak,Wild type,False,NA | Not active up to 100 micro M. Wild type | MHA
+dbaasp,DBAASPR_3619,concentration+note+medium,weak,Wild type,False,NA | Not active up to 100 micro M. Wild type | MHA
+dbaasp,DBAASPR_3644,concentration+note+medium,weak,Wild type,True,>60 | Wild type | MHB
+dbaasp,DBAASPR_4107,concentration+note+medium,weak,Wild type,False,6.3 | Wild type
+dbaasp,DBAASPR_4107,concentration+note+medium,weak,Wild type,False,1.3 | Wild type
+dbaasp,DBAASPR_4107,concentration+note+medium,weak,wild type,False,17.3 | MDR wild type | SDB
+dbaasp,DBAASPR_4107,concentration+note+medium,weak,wild type,False,24.4 | MDR wild type | SDA
+dbaasp,DBAASPR_4108,concentration+note+medium,weak,Wild type,False,34.01 | Wild type
+dbaasp,DBAASPR_4108,concentration+note+medium,weak,Wild type,False,3 | Wild type
+dbaasp,DBAASPR_4109,concentration+note+medium,weak,Wild type,False,NA | Not active up to 250 µg/ml. Wild type
+dbaasp,DBAASPR_4109,concentration+note+medium,weak,Wild type,False,NA | Not active up to 250 µg/ml. Wild type
+dbaasp,DBAASPR_4110,concentration+note+medium,weak,Wild type,False,NA | Not active up to 250 µg/ml. Wild type
+dbaasp,DBAASPR_4110,concentration+note+medium,weak,Wild type,False,NA | Not active up to 250 µg/ml. Wild type
+dbaasp,DBAASPR_4848,concentration+note+medium,weak,Wild type,False,0.40 | Wild type | TSA
+dbaasp,DBAASPS_4864,concentration+note+medium,weak,Wild type,False,1.0 | Wild type | MHB
+dbaasp,DBAASPS_4872,concentration+note+medium,weak,Wild type,False,1.4±1.0 | Wild type | LBB
+dbaasp,DBAASPR_4999,concentration+note+medium,weak,Wild type,False,0.09-0.24 | Wild type | TSA
+dbaasp,DBAASPR_5002,concentration+note+medium,weak,Wild type,False,3.45-8.88 | Wild type | TSA
+dbaasp,DBAASPR_5006,concentration+note+medium,weak,Wild type,False,0.16-0.27 | Wild type | TSA
+dbaasp,DBAASPS_5520,concentration+note+medium,weak,Wild-type,False,4 | Wild-type | MHB
+dbaasp,DBAASPS_5521,concentration+note+medium,weak,Wild-type,False,16 | Wild-type | MHB
+dbaasp,DBAASPS_5522,concentration+note+medium,weak,Wild-type,False,16 | Wild-type | MHB
+dbaasp,DBAASPS_5523,concentration+note+medium,weak,Wild-type,False,16 | Wild-type | MHB
+dbaasp,DBAASPS_5524,concentration+note+medium,weak,Wild-type,False,32 | Wild-type | MHB
+dbaasp,DBAASPR_5935,concentration+note+medium,weak,Wild type,False,0.4 | Wild type | BHIA
+dbaasp,DBAASPR_5935,concentration+note+medium,weak,Wild type,False,3 | Wild type | BHIA
+dbaasp,DBAASPS_7041,concentration+note+medium,weak,Wild type,False,2.9 | Wild type | MHB
+dbaasp,DBAASPS_7041,concentration+note+medium,weak,Wild type,False,11.5 | Wild type | MHB
+dbaasp,DBAASPS_7042,concentration+note+medium,weak,Wild type,False,5.7 | Wild type | MHB
+dbaasp,DBAASPS_7042,concentration+note+medium,weak,Wild type,False,2.9 | Wild type | MHB
+dbaasp,DBAASPS_7043,concentration+note+medium,weak,Wild type,False,5.7 | Wild type | MHB
+dbaasp,DBAASPS_7043,concentration+note+medium,weak,Wild type,False,5.7 | Wild type | MHB
+dbaasp,DBAASPS_7045,concentration+note+medium,weak,Wild type,False,11.2 | Wild type | MHB
+dbaasp,DBAASPS_7045,concentration+note+medium,weak,Wild type,False,2.8 | Wild type | MHB
+dbaasp,DBAASPS_7046,concentration+note+medium,weak,Wild type,False,6.0 | Wild type | MHB
+dbaasp,DBAASPS_7046,concentration+note+medium,weak,Wild type,False,6.0 | Wild type | MHB
+dbaasp,DBAASPS_7047,concentration+note+medium,weak,Wild type,False,11.1 | Wild type | MHB
+dbaasp,DBAASPS_7047,concentration+note+medium,weak,Wild type,False,5.6 | Wild type | MHB
+dbaasp,DBAASPS_7048,concentration+note+medium,weak,Wild type,False,5.4 | Wild type | MHB
+dbaasp,DBAASPS_7048,concentration+note+medium,weak,Wild type,False,2.7 | Wild type | MHB
+dbaasp,DBAASPS_7049,concentration+note+medium,weak,Wild type,False,16.6 | Wild type | MHB
+dbaasp,DBAASPS_7049,concentration+note+medium,weak,Wild type,False,8.3 | Wild type | MHB
+dbaasp,DBAASPS_7050,concentration+note+medium,weak,Wild type,False,4.6 | Wild type | MHB
+dbaasp,DBAASPS_7050,concentration+note+medium,weak,Wild type,False,4.6 | Wild type | MHB
+dbaasp,DBAASPS_7051,concentration+note+medium,weak,Wild type,False,42.6 | Wild type | MHB
+dbaasp,DBAASPS_7051,concentration+note+medium,weak,Wild type,False,5.3 | Wild type | MHB
+dbaasp,DBAASPS_7052,concentration+note+medium,weak,Wild type,False,9.8 | Wild type | MHB
+dbaasp,DBAASPS_7052,concentration+note+medium,weak,Wild type,False,4.9 | Wild type | MHB
+dbaasp,DBAASPS_7053,concentration+note+medium,weak,Wild type,False,10.3 | Wild type | MHB
+dbaasp,DBAASPS_7053,concentration+note+medium,weak,Wild type,False,5.2 | Wild type | MHB
+dbaasp,DBAASPS_7055,concentration+note+medium,weak,Wild type,False,46.9 | Wild type | MHB
+dbaasp,DBAASPS_7055,concentration+note+medium,weak,Wild type,False,5.9 | Wild type | MHB
+dbaasp,DBAASPS_7057,concentration+note+medium,weak,Wild type,False,43.2 | Wild type | MHB
+dbaasp,DBAASPS_7057,concentration+note+medium,weak,Wild type,False,5.4 | Wild type | MHB
+dbaasp,DBAASPS_7058,concentration+note+medium,weak,Wild type,False,2.6 | Wild type | MHB
+dbaasp,DBAASPS_7058,concentration+note+medium,weak,Wild type,False,2.6 | Wild type | MHB
+dbaasp,DBAASPS_7061,concentration+note+medium,weak,Wild type,False,46.1 | Wild type | MHB
+dbaasp,DBAASPS_7061,concentration+note+medium,weak,Wild type,False,23.1 | Wild type | MHB
+dbaasp,DBAASPS_7063,concentration+note+medium,weak,Wild type,False,4.6 | Wild type | MHB
+dbaasp,DBAASPS_7063,concentration+note+medium,weak,Wild type,False,2.3 | Wild type | MHB
+dbaasp,DBAASPS_7064,concentration+note+medium,weak,Wild type,False,6.0 | Wild type | MHB
+dbaasp,DBAASPS_7064,concentration+note+medium,weak,Wild type,False,1.5 | Wild type | MHB
+dbaasp,DBAASPS_7065,concentration+note+medium,weak,Wild type,False,86.3 | Wild type | MHB
+dbaasp,DBAASPS_7065,concentration+note+medium,weak,Wild type,False,2.7 | Wild type | MHB
+dbaasp,DBAASPS_7066,concentration+note+medium,weak,Wild type,False,13.2 | Wild type | MHB
+dbaasp,DBAASPS_7066,concentration+note+medium,weak,Wild type,False,3.3 | Wild type | MHB
+dbaasp,DBAASPS_7067,concentration+note+medium,weak,Wild type,False,32.0 | Wild type | MHB
+dbaasp,DBAASPS_7067,concentration+note+medium,weak,Wild type,False,4.0 | Wild type | MHB
+dbaasp,DBAASPS_7068,concentration+note+medium,weak,Wild type,False,19.1 | Wild type | MHB
+dbaasp,DBAASPS_7068,concentration+note+medium,weak,Wild type,False,9.6 | Wild type | MHB
+dbaasp,DBAASPS_7069,concentration+note+medium,weak,Wild type,False,38.2 | Wild type | MHB
+dbaasp,DBAASPS_7069,concentration+note+medium,weak,Wild type,False,9.5 | Wild type | MHB
+dbaasp,DBAASPS_7070,concentration+note+medium,weak,Wild type,False,22.5 | Wild type | MHB
+dbaasp,DBAASPS_7070,concentration+note+medium,weak,Wild type,False,11.3 | Wild type | MHB
+dbaasp,DBAASPS_7071,concentration+note+medium,weak,Wild type,False,3.0 | Wild type | MHB
+dbaasp,DBAASPS_7071,concentration+note+medium,weak,Wild type,False,3.0 | Wild type | MHB
+dbaasp,DBAASPS_7072,concentration+note+medium,weak,Wild type,False,15.3 | Wild type | MHB
+dbaasp,DBAASPS_7072,concentration+note+medium,weak,Wild type,False,7.6 | Wild type | MHB
+dbaasp,DBAASPS_7073,concentration+note+medium,weak,Wild type,False,16.0 | Wild type | MHB
+dbaasp,DBAASPS_7073,concentration+note+medium,weak,Wild type,False,4.0 | Wild type | MHB
+dbaasp,DBAASPS_7074,concentration+note+medium,weak,Wild type,False,2.2 | Wild type | MHB
+dbaasp,DBAASPS_7074,concentration+note+medium,weak,Wild type,False,8.8 | Wild type | MHB
+dbaasp,DBAASPS_7075,concentration+note+medium,weak,Wild type,False,25.7 | Wild type | MHB
+dbaasp,DBAASPS_7075,concentration+note+medium,weak,Wild type,False,6.4 | Wild type | MHB
+dbaasp,DBAASPS_7076,concentration+note+medium,weak,Wild type,False,10.7 | Wild type | MHB
+dbaasp,DBAASPS_7076,concentration+note+medium,weak,Wild type,False,2.7 | Wild type | MHB
+dbaasp,DBAASPS_7077,concentration+note+medium,weak,Wild type,False,11.0 | Wild type | MHB
+dbaasp,DBAASPS_7077,concentration+note+medium,weak,Wild type,False,11.0 | Wild type | MHB
+dbaasp,DBAASPS_7078,concentration+note+medium,weak,Wild type,False,21.4 | Wild type | MHB
+dbaasp,DBAASPS_7078,concentration+note+medium,weak,Wild type,False,5.4 | Wild type | MHB
+dbaasp,DBAASPS_7079,concentration+note+medium,weak,Wild type,False,21.9 | Wild type | MHB
+dbaasp,DBAASPS_7079,concentration+note+medium,weak,Wild type,False,5.5 | Wild type | MHB
+dbaasp,DBAASPS_7080,concentration+note+medium,weak,Wild type,False,21.9 | Wild type | MHB
+dbaasp,DBAASPS_7080,concentration+note+medium,weak,Wild type,False,2.7 | Wild type | MHB
+dbaasp,DBAASPS_7081,concentration+note+medium,weak,Wild type,False,10.7 | Wild type | MHB
+dbaasp,DBAASPS_7081,concentration+note+medium,weak,Wild type,False,5.3 | Wild type | MHB
+dbaasp,DBAASPS_7082,concentration+note+medium,weak,Wild type,False,2.7 | Wild type | MHB
+dbaasp,DBAASPS_7082,concentration+note+medium,weak,Wild type,False,2.7 | Wild type | MHB
+dbaasp,DBAASPS_7083,concentration+note+medium,weak,Wild type,False,5.6 | Wild type | MHB
+dbaasp,DBAASPS_7083,concentration+note+medium,weak,Wild type,False,2.8 | Wild type | MHB
+dbaasp,DBAASPS_7084,concentration+note+medium,weak,Wild type,False,7.1 | Wild type | MHB
+dbaasp,DBAASPS_7084,concentration+note+medium,weak,Wild type,False,3.5 | Wild type | MHB
+dbaasp,DBAASPS_7085,concentration+note+medium,weak,Wild type,False,8.0 | Wild type | MHB
+dbaasp,DBAASPS_7085,concentration+note+medium,weak,Wild type,False,4.0 | Wild type | MHB
+dbaasp,DBAASPS_7086,concentration+note+medium,weak,Wild type,False,2.0 | Wild type | MHB
+dbaasp,DBAASPS_7086,concentration+note+medium,weak,Wild type,False,2.0 | Wild type | MHB
+dbaasp,DBAASPS_7087,concentration+note+medium,weak,Wild type,False,12.5 | Wild type | MHB
+dbaasp,DBAASPS_7087,concentration+note+medium,weak,Wild type,False,6.3 | Wild type | MHB
+dbaasp,DBAASPS_7088,concentration+note+medium,weak,Wild type,False,5.2 | Wild type | MHB
+dbaasp,DBAASPS_7088,concentration+note+medium,weak,Wild type,False,2.6 | Wild type | MHB
+dbaasp,DBAASPS_7089,concentration+note+medium,weak,Wild type,False,14.3 | Wild type | MHB
+dbaasp,DBAASPS_7089,concentration+note+medium,weak,Wild type,False,7.1 | Wild type | MHB
+dbaasp,DBAASPS_7090,concentration+note+medium,weak,Wild type,False,5.4 | Wild type | MHB
+dbaasp,DBAASPS_7090,concentration+note+medium,weak,Wild type,False,2.7 | Wild type | MHB
+dbaasp,DBAASPS_7091,concentration+note+medium,weak,Wild type,False,11.6 | Wild type | MHB
+dbaasp,DBAASPS_7091,concentration+note+medium,weak,Wild type,False,5.8 | Wild type | MHB
+dbaasp,DBAASPS_7092,concentration+note+medium,weak,Wild type,True,>86.5 | Wild type | MHB
+dbaasp,DBAASPS_7092,concentration+note+medium,weak,Wild type,True,>86.5 | Wild type | MHB
+dbaasp,DBAASPS_7095,concentration+note+medium,weak,Wild type,True,>92.8 | Wild type | MHB
+dbaasp,DBAASPS_7095,concentration+note+medium,weak,Wild type,True,>92.8 | Wild type | MHB
+dbaasp,DBAASPS_7096,concentration+note+medium,weak,Wild type,False,165-80.3 | Wild type | MHB
+dbaasp,DBAASPS_7096,concentration+note+medium,weak,Wild type,False,20.6 | Wild type | MHB
+dbaasp,DBAASPR_7731,concentration+note+medium,weak,Wild type,False,60.4 | Wild type | MHB
+dbaasp,DBAASPR_7731,concentration+note+medium,weak,Wild type,False,3.7 | Wild type | MHB
+dbaasp,DBAASPR_7731,concentration+note+medium,weak,Wild type,False,7.6 | Wild type | MHB
+dbaasp,DBAASPR_7731,concentration+note+medium,weak,Wild type,False,1.9 | Wild type | MHB
+dbaasp,DBAASPR_7731,concentration+note+medium,weak,Wild type,False,15.1 | Wild type | MHB
+dbaasp,DBAASPR_8173,concentration+note+medium,weak,Wild type,False,NA | Not active at 1000 µg/ml; Wild type; ADA |  
+dbaasp,DBAASPR_8184,concentration+note+medium,weak,Wild type,False,NA | Not active at 1000 µg/ml; Wild type; ADA |  
+dbaasp,DBAASPR_8185,concentration+note+medium,weak,Wild type,False,NA | Not active at 1000 µg/ml; Wild type; ADA
+dbaasp,DBAASPR_8186,concentration+note+medium,weak,Wild type,False,NA | Not active at 1000 µg/ml. Wild type
+dbaasp,DBAASPR_8187,concentration+note+medium,weak,Wild type,False,NA | Not active at 1000 µg/ml; Wild type
+dbaasp,DBAASPR_8191,concentration+note+medium,weak,Wild type,False,NA | Not active at 1000 µg/ml; Wild type
+dbaasp,DBAASPR_8192,concentration+note+medium,weak,Wild type,False,NA | Not active at 1000 µg/ml; Wild type
+dbaasp,DBAASPR_8193,concentration+note+medium,weak,Wild type,False,NA | Not active at 1000 µg/ml; Wild type
+dbaasp,DBAASPR_8194,concentration+note+medium,weak,Wild type,False,NA | Not active at 1000 µg/ml; Wild type
+dbaasp,DBAASPR_8282,concentration+note+medium,weak,wild type,False,256 | Colistin-susceptible wild type | MHB
+dbaasp,DBAASPR_9596,concentration+note+medium,weak,wild type,False,8.1±0.9 | wild type | SMM
+dbaasp,DBAASPR_9596,concentration+note+medium,weak,wild type,False,3.3±0.0 | wild type | SMM
+dbaasp,DBAASPS_10155,concentration+note+medium,weak,wild-type,True,>500 | Both ampicillin resistant and wild-type strains | LBB
+dbaasp,DBAASPS_10155,concentration+note+medium,weak,wild-type,True,>2500 | Both ampicillin resistant and wild-type strains | LBB
+dbaasp,DBAASPS_10157,concentration+note+medium,weak,wild-type,False,100 | wild-type strain | LBB
+dbaasp,DBAASPS_10157,concentration+note+medium,weak,wild-type,False,250 | wild-type strain | LBB
+dbaasp,DBAASPS_10316,concentration+note+medium,weak,wild type,False,32 | wild type | MHB
+dbaasp,DBAASPS_10317,concentration+note+medium,weak,wild type,False,32 | wild type | MHB
+dbaasp,DBAASPS_10318,concentration+note+medium,weak,wild type,False,4 | wild type | MHB
+dbaasp,DBAASPS_10319,concentration+note+medium,weak,wild type,False,32 | wild type | MHB
+dbaasp,DBAASPS_10320,concentration+note+medium,weak,wild type,False,2 | wild type | MHB
+dbaasp,DBAASPS_10321,concentration+note+medium,weak,wild type,False,4 | wild type | MHB
+dbaasp,DBAASPS_10322,concentration+note+medium,weak,wild type,False,2 | wild type | MHB
+dbaasp,DBAASPS_10323,concentration+note+medium,weak,wild type,True,>128 | wild type | MHB
+dbaasp,DBAASPS_10324,concentration+note+medium,weak,wild type,False,64 | wild type | MHB
+dbaasp,DBAASPS_10325,concentration+note+medium,weak,wild type,False,128 | wild type | MHB
+dbaasp,DBAASPS_10326,concentration+note+medium,weak,wild type,False,128 | wild type | MHB
+dbaasp,DBAASPS_10327,concentration+note+medium,weak,wild type,False,32 | wild type | MHB
+dbaasp,DBAASPS_10328,concentration+note+medium,weak,wild type,True,>128 | wild type | MHB
+dbaasp,DBAASPS_10329,concentration+note+medium,weak,wild type,True,>128 | wild type | MHB
+dbaasp,DBAASPS_10359,concentration+note+medium,weak,wild type,False,32.6 | wild type | MHB
+dbaasp,DBAASPS_10359,concentration+note+medium,weak,wild type,False,8.2 | wild type | MHB
+dbaasp,DBAASPR_11359,concentration+note+medium,weak,Wild type,False,32.8 | Wild type | MHB
+dbaasp,DBAASPR_11359,concentration+note+medium,weak,Wild type,False,4.1 | Wild type | MHB
+dbaasp,DBAASPR_11359,concentration+note+medium,weak,Wild type,False,8.2 | Wild type | MHB
+dbaasp,DBAASPR_11359,concentration+note+medium,weak,Wild type,False,4.1 | Wild type | MHB
+dbaasp,DBAASPR_11359,concentration+note+medium,weak,Wild type,False,8.2 | Wild type | MHB
+dbaasp,DBAASPR_12804,concentration+note+medium,weak,wild type,False,NA | Not active up to 68 µM; wild type | MHB
+dbaasp,DBAASPS_15177,concentration+note+medium,weak,Wild type,False,5.5 | Wild type | SDB
+dbaasp,DBAASPS_17706,concentration+note+medium,weak,wild-type,False,8 | wild-type | MHB
+dbaasp,DBAASPS_17707,concentration+note+medium,weak,wild-type,False,8 | wild-type | MHB
+dbaasp,DBAASPS_17708,concentration+note+medium,weak,wild-type,False,8 | wild-type | MHB
+dbaasp,DBAASPS_17709,concentration+note+medium,weak,wild-type,False,4 | wild-type | MHB
+dbaasp,DBAASPS_17710,concentration+note+medium,weak,wild-type,False,64 | wild-type | MHB
+dbaasp,DBAASPS_17711,concentration+note+medium,weak,wild-type,True,>64 | wild-type | MHB
+dbaasp,DBAASPS_17712,concentration+note+medium,weak,wild-type,False,4 | wild-type | MHB
+dbaasp,DBAASPS_17713,concentration+note+medium,weak,wild-type,False,2 | wild-type | MHB
+dbaasp,DBAASPS_17714,concentration+note+medium,weak,wild-type,False,2 | wild-type | MHB
+dbaasp,DBAASPS_17715,concentration+note+medium,weak,wild-type,False,1 | wild-type | MHB
+dbaasp,DBAASPS_17716,concentration+note+medium,weak,wild-type,False,2 | wild-type | MHB
+dbaasp,DBAASPS_17717,concentration+note+medium,weak,wild-type,False,8 | wild-type | MHB
+dbaasp,DBAASPS_21663,concentration+note+medium,weak,(S),True,>100 | 1 clinical isolate (S) | CAMHB
+dbaasp,DBAASPS_21672,concentration+note+medium,weak,(S),False,100 | 1 clinical isolate (S) | CAMHB
+dbaasp,DBAASPS_21698,concentration+note+medium,weak,(S),False,6.25 | 1 clinical isolate (S) | CAMHB
+dbaasp,DBAASPS_21702,concentration+note+medium,weak,(S),False,25 | 1 clinical isolate (S) | CAMHB
+dramp,DRAMP01302,Target_Organism,weak,Wild Type,False,"[Ref.18656510][ATCC Strains]: Gram-positive bacteria: S. aureus (MIC=15.1 µM);##Gram-negative bacteria: Escherichia coli (MIC=60.4 µM), Klebsiella pneumoniae (MIC=60.4 µM), Pseudomonas aeruginosa (MIC=60.4 µM);##[Wild Type]: Gram-positive b"
+dramp,DRAMP01303,Target_Organism,weak,Wild Type,False,"[ATCC Strains]: Gram-positive bacteria: S. aureus (MIC=32.9 µM);##Gram-negative bacteria: Escherichia coli (MIC=65.6 µM), Klebsiella pneumoniae (MIC=65.6 µM), Pseudomonas aeruginosa (MIC=65.6 µM). NOTE: Initial inoculum of 108 cells/Ml.##[W"
+dramp,DRAMP02380,Comments,weak,(s),False,"MOA: Thanks to its amphiphilic alpha-helice(s), it may integrate into membrane phospholipids, leading to lysis of the membrane."
+dramp,DRAMP02802,Target_Organism,weak,wild-type,False,"Gram-negative bacteria: Escherichia coli [ATCC 11775 (MBC=0.4 µM); ATCC 25922 (MBC=0.4 µM); ATCC 35218 (MBC=0.4 µM)], E. coli D31 (MBC=0.8 µM), Pseudomonas aeruginosa ATCC 11440 (MBC=3 µM);##Gram-positive bacteria: Staphylococcus aureus [AT"
+dramp,DRAMP37378,Activity,weak,wild-type,False,[Ref.15790559]HIV-1:the level of peptide binding to HIV integrase is high.##[Ref.16879966]HIV:inhibition of 3′-processing catalyzed by wild-type integrase(IC50=7±1 µM);inhibition of strand transfer ca
+dramp,DRAMP37408,Comments,weak,(s),False,No machanism information found in the reference(s) presented in this entry
+dramp,DRAMP37410,Comments,weak,(s),False,No machanism information found in the reference(s) presented in this entry
+dramp,DRAMP37412,Comments,weak,(s),False,No machanism information found in the reference(s) presented in this entry
+dramp,DRAMP37413,Comments,weak,(s),False,No machanism information found in the reference(s) presented in this entry
+dramp,DRAMP37414,Comments,weak,(s),False,No machanism information found in the reference(s) presented in this entry
+dramp,DRAMP37415,Comments,weak,(s),False,No machanism information found in the reference(s) presented in this entry
+dramp,DRAMP37416,Comments,weak,(s),False,No machanism information found in the reference(s) presented in this entry
+dramp,DRAMP37417,Comments,weak,(s),False,No machanism information found in the reference(s) presented in this entry
+dramp,DRAMP37418,Comments,weak,(s),False,No machanism information found in the reference(s) presented in this entry
+dramp,DRAMP37419,Comments,weak,(s),False,No machanism information found in the reference(s) presented in this entry
+dramp,DRAMP37420,Comments,weak,(s),False,No machanism information found in the reference(s) presented in this entry
+dramp,DRAMP37421,Comments,weak,(s),False,No machanism information found in the reference(s) presented in this entry
+dramp,DRAMP37452,Activity,weak,(s),False,No activity information or data found in the reference(s) presented in this entry
+dramp,DRAMP37453,Activity,weak,(s),False,No activity information or data found in the reference(s) presented in this entry
+dramp,DRAMP37458,Target_Organism,weak,(s),False,No activity information or data found in the reference(s) presented in this entry
+dramp,DRAMP37459,Target_Organism,weak,(s),False,No activity information or data found in the reference(s) presented in this entry
+dramp,DRAMP37460,Target_Organism,weak,(s),False,No activity information or data found in the reference(s) presented in this entry
+dramp,DRAMP37461,Target_Organism,weak,(s),False,No activity information or data found in the reference(s) presented in this entry
+dramp,DRAMP37557,Comments,weak,(s),False,We first determined the stage(s) in viral replication cycle which alstotides could inhibit using a time of drug addition assay. As1 (50 and 100 μm) was introduced to synchronized infected cells at different time points during preincubation 
+dramp,DRAMP30022,Comments,weak,(S),False,"Mechanism: Virus entry into cells is mediated through interactions between spike (S) glycoprotein and angiotensin-converting enzyme 2 (ACE2), peptide derived from ACE2 could bind with spike glycoprotein and inhibits virus entry."
+dramp,DRAMP30023,Comments,weak,(S),False,"Mechanism: Virus entry into cells is mediated through interactions between spike (S) glycoprotein and angiotensin-converting enzyme 2 (ACE2), peptide derived from ACE2 could bind with spike glycoprotein and inhibits virus entry."
+dramp,DRAMP30024,Comments,weak,(S),False,"Mechanism: Virus entry into cells is mediated through interactions between spike (S) glycoprotein and angiotensin-converting enzyme 2 (ACE2), peptide derived from ACE2 could bind with spike glycoprotein and inhibits virus entry."
+dramp,DRAMP30025,Comments,weak,(S),False,"Mechanism: Virus entry into cells is mediated through interactions between spike (S) glycoprotein and angiotensin-converting enzyme 2 (ACE2), peptide derived from ACE2 could bind with spike glycoprotein and inhibits virus entry."
+dramp,DRAMP30026,Comments,weak,(S),False,"Mechanism: Virus entry into cells is mediated through interactions between spike (S) glycoprotein and angiotensin-converting enzyme 2 (ACE2), peptide derived from ACE2 could bind with spike glycoprotein and inhibits virus entry."
+dramp,DRAMP30027,Comments,weak,(S),False,"Mechanism: Virus entry into cells is mediated through interactions between spike (S) glycoprotein and angiotensin-converting enzyme 2 (ACE2), peptide derived from ACE2 could bind with spike glycoprotein and inhibits virus entry."
+dramp,DRAMP30088,Target_Organism,weak,wild-type,True,[Ref.15790559]HIV-1:Inhibition of 3′-processing catalyzed by integrase(IC50=22 µM);inhibition of strand transfer catalyzed by integrase(IC50=54 µM);inhibition of disintegration catalyzed by integrase(IC50>120 µM);##HIV-1:the level of peptid
+dramp,DRAMP30091,Target_Organism,weak,wild-type,False,[Ref.15790559]HIV-1:the level of peptide binding to HIV integrase is high.##[Ref.16879966]HIV:inhibition of 3′-processing catalyzed by wild-type integrase(IC50=7±1 µM);inhibition of strand transfer catalyzed by wild-type integrase(IC50=4±1 
+dramp,DRAMP30093,Target_Organism,weak,wild-type,False,[Ref.16879966]HIV:inhibition of 3′-processing catalyzed by wild-type integrase(IC50=6±1 µM);inhibition of strand transfer catalyzed by wild-type integrase(IC50=2±1 µM);inhibition of 3′-processing catalyzed by soluble mutant integrase(IC50=1
+dramp,DRAMP30097,Target_Organism,weak,wild-type,True,[Ref.16879966]HIV:inhibition of 3′-processing catalyzed by wild-type integrase(IC50=11±1 µM);inhibition of strand transfer catalyzed by wild-type integrase(IC50=2±1 µM);inhibition of 3′-processing catalyzed by soluble mutant integrase(IC50>
+dramp,DRAMP30100,Target_Organism,weak,wild-type,True,[Ref.15790559]HIV-1:Inhibition of 3′-processing catalyzed by integrase(IC50=6.9 µM);inhibition of strand transfer catalyzed by integrase(IC50=5 µM);inhibition of disintegration catalyzed by integrase(IC50>100 µM);##HIV-1:the level of peptid
+dramp,DRAMP31074,Target_Organism,weak,wild-type,False,[Ref.15184046]HIV-luc/SARS pseudotyped virus:inhibition of virus infection in  293T cells(EC50=0.14 μM);##SARS-CoV(wild-type):inhibition of virus infection in 293T cells(EC50=3.68 μM).
+dramp,DRAMP31545,Comments,weak,(s),False,Mechanism: No mechanism information found in the reference(s).
+dramp,DRAMP30440,Comments,weak,(S),False,Mechanism: The peptide inhibits MERS-CoV infection and its spike (S) protein-mediated cell–cell fusion.
+dramp,DRAMP30441,Comments,weak,(S),False,Mechanism: The peptide inhibits MERS-CoV infection and its spike (S) protein-mediated cell–cell fusion.
+dramp,DRAMP18181,Target_Organism,weak,wild-type,False,"EC50=15±3.9 nM against laboratory HIV-1 NL4-3 strain (wild-type).Higher concentrations of enfuvirtide were needed to block infection with cell-free virus, with EC50s ranging from 20 nM(HIV-1LAI in CEM cells) to 240 nM(HIV-1LAI in peripheral"
+dbamp,dbAMP_00503,Targets segment,weak,wild-type,False,"Gram-positive bacteria: Staphylococcus aureus [ATCC 6538 (MBC=0.8 µM); ATCC 12600 (MBC=1.5 µM)], Staphylococcus epidermidis ATCC 14990 (MBC=1.5 µM), Enterococcus faecalis ATCC 29212 (MBC=6.1 µM), E. faecalis PEG 205 (wild-type) (MBC=3 µM), "
+dbamp,dbAMP_32421,Targets segment,weak,wild-type,False,S. aureus 1199 (wild-type clinical isolate) (MIC = 50 microM)
+dbamp,dbAMP_32422,Targets segment,weak,wild-type,False,S. aureus 1199 (wild-type clinical isolate) (MIC = 12.50 microM)

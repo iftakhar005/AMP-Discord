@@ -1,0 +1,8 @@
+INFO    dramp: 10432 sequences with assertions (strata=['general', 'clinical'])
+INFO    dbamp: 35591 sequences with assertions
+INFO    dbaasp: 25069 records -> 20839 sequences with assertions
+INFO    suppressed 8656 (source, activity) comparisons where the positive and negative were the same measurement copied between databases
+INFO    dramp: 10432 sequences with assertions (strata=['general', 'clinical'])
+INFO    dbamp: 35591 sequences with assertions
+INFO    dbaasp: 25069 records -> 20839 sequences with assertions
+INFO    suppressed 8647 (source, activity) comparisons where the positive and negative were the same measurement copied between databases

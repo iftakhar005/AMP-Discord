@@ -1,0 +1,39 @@
+{
+  "provenance": {
+    "generated_at": "2026-11-17T05:22:09+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "d907087bae58b3c70cd7b282fb347310faadfeb5",
+    "git_describe": "config/ref-2-41-gd907087",
+    "git_branch": "main",
+    "git_dirty": false
+  },
+  "counts": {
+    "dbaasp|fields": 216331,
+    "dbaasp|fields_with_gt": 39066,
+    "dbaasp|flagged_weak": 575,
+    "dbaasp|flagged_weak_with_gt": 56,
+    "dramp|fields": 34920,
+    "dramp|fields_with_gt": 1322,
+    "dramp|flagged_weak": 40,
+    "dramp|flagged_weak_with_gt": 3,
+    "dbamp|fields": 105370,
+    "dbamp|fields_with_gt": 20140,
+    "dbamp|flagged_weak": 3,
+    "dbamp|flagged_weak_with_gt": 0
+  },
+  "terms": {
+    "dbaasp|weak|wild type": 454,
+    "dbaasp|weak|wild-type": 117,
+    "dramp|weak|(s)": 29,
+    "dramp|weak|wild-type": 9,
+    "dbaasp|weak|(s)": 4,
+    "dbamp|weak|wild-type": 3,
+    "dramp|weak|wild type": 2
+  },
+  "hits_listed_in": "ecoff_audit_hits.csv"
+}

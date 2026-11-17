@@ -1,0 +1,139 @@
+{
+  "provenance": {
+    "generated_at": "2026-11-17T05:21:43+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "d907087bae58b3c70cd7b282fb347310faadfeb5",
+    "git_describe": "config/ref-2-41-gd907087",
+    "git_branch": "main",
+    "git_dirty": false
+  },
+  "snapshot": "DBAASP August 2026 release (site asset 4.1.2), pulled 2026-08-27",
+  "v4_paper_condition_fields": [
+    "growth medium",
+    "inoculum",
+    "pH",
+    "salt concentration",
+    "assay method"
+  ],
+  "v4_paper_mentions_ionic_strength": false,
+  "v4_paper_mentions_serum": false,
+  "field_map": {
+    "medium": "growth medium",
+    "cfu": "inoculum",
+    "ph": "pH",
+    "ionicStrength": "salt concentration",
+    "saltType": "salt type"
+  },
+  "fill_rates": {
+    "all_rows": {
+      "rows": 193137,
+      "medium": {
+        "filled": 174285,
+        "share": 0.9023905310737974
+      },
+      "cfu": {
+        "filled": 129694,
+        "share": 0.6715129674790433
+      },
+      "saltType": {
+        "filled": 8476,
+        "share": 0.04388594624541129
+      },
+      "ionicStrength": {
+        "filled": 7301,
+        "share": 0.03780218187089993
+      },
+      "ph": {
+        "filled": 1747,
+        "share": 0.009045392648741567
+      },
+      "note": {
+        "filled": 50826,
+        "share": 0.2631603473182249
+      },
+      "salt_type_or_concentration": {
+        "filled": 8486,
+        "share": 0.043937722963492236
+      },
+      "serum_mentioned": {
+        "filled": 1838,
+        "share": 0.009516560783278191
+      }
+    },
+    "mic_rows": {
+      "rows": 138596,
+      "medium": {
+        "filled": 136510,
+        "share": 0.9849490605789489
+      },
+      "cfu": {
+        "filled": 111213,
+        "share": 0.8024257554330573
+      },
+      "saltType": {
+        "filled": 6888,
+        "share": 0.04969840399434327
+      },
+      "ionicStrength": {
+        "filled": 5892,
+        "share": 0.042512049409795374
+      },
+      "ph": {
+        "filled": 1284,
+        "share": 0.009264336633091863
+      },
+      "note": {
+        "filled": 32625,
+        "share": 0.23539640393662153
+      },
+      "salt_type_or_concentration": {
+        "filled": 6897,
+        "share": 0.04976334093336027
+      },
+      "serum_mentioned": {
+        "filled": 1334,
+        "share": 0.009625097405408525
+      }
+    },
+    "mic_antibacterial_rows": {
+      "rows": 124815,
+      "medium": {
+        "filled": 123108,
+        "share": 0.9863237591635621
+      },
+      "cfu": {
+        "filled": 102188,
+        "share": 0.8187156992348676
+      },
+      "saltType": {
+        "filled": 6351,
+        "share": 0.0508833072947963
+      },
+      "ionicStrength": {
+        "filled": 5424,
+        "share": 0.04345631534671313
+      },
+      "ph": {
+        "filled": 1051,
+        "share": 0.008420462284180587
+      },
+      "note": {
+        "filled": 30500,
+        "share": 0.24436165524976966
+      },
+      "salt_type_or_concentration": {
+        "filled": 6360,
+        "share": 0.050955414012738856
+      },
+      "serum_mentioned": {
+        "filled": 1309,
+        "share": 0.010487521531867163
+      }
+    }
+  }
+}

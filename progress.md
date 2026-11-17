@@ -69,6 +69,14 @@ Resume from here. Reference configuration: `amp-discord-ref-2` (tag `config/ref-
   - Same-PMID partition (§27): 351 of 895; 182 multiple results, 169 single (28 opposite readings, 77 DRAMP label vs its own entry, 64 no DRAMP reading).
   - Standing rule added: every §0 figure states population, denominator and join key. Withdrawn list added to §0 and dead_ends.md.
 
+- 2026-11-17 (later) round, outputs clean at d907087:
+  - DBAASP V4 full text read (PDF from the study lead). The three curation-policy quotes are verified. Our snapshot is the V4 August 2026 release; no migration needed.
+  - §0 rewritten to one thesis (final; not to be restructured again). Lead: 28 opposite readings of one result among 351 same-article cells. 497 of 895 (55.5%) have a positive with no supporting measurement.
+  - Value–bound pairs renamed "coexisting" (DBAASP policy). Benchmark rules measured: QMAP, GRAMPA, Yan, AMPBench-MT, PathoMIC, BATTLE-AMP.
+  - Condition coverage (V4 snapshot): salt type 5.0%, salt concentration 4.3%, pH 0.9%, serum 1.0%. ECOFF audit: no ECOFF/EUCAST/breakpoint wording in any source.
+  - 18 citations verified (§29). Puxeddu cited as method-dependence (the authors say not artefact).
+  - Regeneration is resumable, atomic and detached. Unseen commit ad067b3 logged in notes/provenance.md.
+
 ### Running
 - (none)
 

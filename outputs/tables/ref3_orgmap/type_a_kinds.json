@@ -1,0 +1,47 @@
+{
+  "provenance": {
+    "generated_at": "2026-11-17T05:23:37+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "d907087bae58b3c70cd7b282fb347310faadfeb5",
+    "git_describe": "config/ref-2-41-gd907087",
+    "git_branch": "main",
+    "git_dirty": false
+  },
+  "population": "Type A cells, headline configuration",
+  "type_a_before_b2_removal": 1101,
+  "type_a": 895,
+  "by_kind_before_b2_removal": {
+    "a": 389,
+    "c": 400,
+    "b": 303,
+    "u": 9
+  },
+  "headline_split_by_kind_organism_level": {
+    "a": 389,
+    "c": 400,
+    "b": 303,
+    "u": 9
+  },
+  "matches_headline_split": true,
+  "by_kind": {
+    "a": 389,
+    "c": 400,
+    "b": 97,
+    "u": 9
+  },
+  "label_positive_b_plus_c": 497,
+  "by_positive_db_and_kind": {
+    "dramp|a": 322,
+    "dramp|c": 121,
+    "dbamp|a": 45,
+    "dramp|b": 97,
+    "dbamp|c": 279,
+    "dbaasp|a": 22,
+    "dramp|u": 9
+  }
+}

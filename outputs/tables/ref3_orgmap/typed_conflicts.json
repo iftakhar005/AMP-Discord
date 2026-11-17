@@ -1,14 +1,14 @@
 {
   "provenance": {
-    "generated_at": "2026-11-17T02:08:10+00:00",
+    "generated_at": "2026-11-17T03:53:39+00:00",
     "config_id": "amp-discord-ref-2",
     "config_frozen_on": "2026-10-30",
     "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_dirty": false,
     "config_uncommitted": false,
-    "git_commit": "ad067b3aec327cbb99a8592152de7de0e9329d88",
-    "git_describe": "config/ref-2-36-gad067b3",
+    "git_commit": "d907087bae58b3c70cd7b282fb347310faadfeb5",
+    "git_describe": "config/ref-2-41-gd907087",
     "git_branch": "main",
     "git_dirty": false
   },
@@ -1409,20 +1409,6 @@
       },
       {
         "sequence": "GAWKNFWSSLRKGFYDGEAGRAIRR",
-        "activity": "antiviral",
-        "positive_db": "dbamp",
-        "negative_db": "dbaasp",
-        "matched_organism": "",
-        "positive_organisms": [],
-        "negative_organisms": [],
-        "evidence": [
-          "POS member of dbAMP_Antiviral.fasta",
-          "POS dbAMP_02440: Targets = HIV-1 IIIB (IC50 REP=>34.1µM)",
-          "NEG DBAASPR_2299: IC50 REP >34.1 µM vs HIV-1 IIIB"
-        ]
-      },
-      {
-        "sequence": "GAWKNFWSSLRKGFYDGEAGRAIRR",
         "activity": "antibacterial",
         "positive_db": "dbamp",
         "negative_db": "dbaasp",
@@ -1442,6 +1428,20 @@
           "POS member of dbAMP_AntiGram_p.fasta",
           "NEG DBAASPR_3493: MIC >=0.40 µM vs Lacticaseibacillus casei subsp. casei NCDO 161",
           "NEG DBAASPR_3493: MIC >=0.40 µM vs Lacticaseibacillus casei NCDO 2713"
+        ]
+      },
+      {
+        "sequence": "GAWKNFWSSLRKGFYDGEAGRAIRR",
+        "activity": "antiviral",
+        "positive_db": "dbamp",
+        "negative_db": "dbaasp",
+        "matched_organism": "",
+        "positive_organisms": [],
+        "negative_organisms": [],
+        "evidence": [
+          "POS member of dbAMP_Antiviral.fasta",
+          "POS dbAMP_02440: Targets = HIV-1 IIIB (IC50 REP=>34.1µM)",
+          "NEG DBAASPR_2299: IC50 REP >34.1 µM vs HIV-1 IIIB"
         ]
       },
       {
