@@ -1,0 +1,1104 @@
+{
+  "provenance": {
+    "generated_at": "2026-11-17T14:59:58+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "f2955f6535d74b9aae885f36b854b429f5fffed7",
+    "git_describe": "config/ref-2-61-gf2955f6",
+    "git_branch": "main",
+    "git_dirty": false
+  },
+  "seed": 20261117,
+  "population": {
+    "a_antibacterial": 346,
+    "c_dramp": 133,
+    "b": 105,
+    "c_dbamp": 299
+  },
+  "items": {
+    "H001": {
+      "stratum": "b",
+      "parser_kind": "b",
+      "positive_db": "dramp",
+      "record_id": "DRAMP03594",
+      "axis": "antifungal",
+      "organism": "candida albicans",
+      "negative_db": "dbaasp"
+    },
+    "H002": {
+      "stratum": "b",
+      "parser_kind": "b",
+      "positive_db": "dramp",
+      "record_id": "DRAMP21182",
+      "axis": "antifungal",
+      "organism": "candida albicans",
+      "negative_db": "dbaasp"
+    },
+    "H003": {
+      "stratum": "b",
+      "parser_kind": "b",
+      "positive_db": "dramp",
+      "record_id": "DRAMP21335",
+      "axis": "antifungal",
+      "organism": "candida albicans",
+      "negative_db": "dbaasp"
+    },
+    "H004": {
+      "stratum": "c_dbamp",
+      "parser_kind": "c",
+      "positive_db": "dbamp",
+      "record_id": "dbAMP_18110",
+      "axis": "antibacterial",
+      "organism": "escherichia coli",
+      "negative_db": "dbaasp"
+    },
+    "H005": {
+      "stratum": "b",
+      "parser_kind": "b",
+      "positive_db": "dramp",
+      "record_id": "DRAMP01196",
+      "axis": "antibacterial",
+      "organism": "escherichia coli",
+      "negative_db": "dbaasp"
+    },
+    "H006": {
+      "stratum": "c_dbamp",
+      "parser_kind": "c",
+      "positive_db": "dbamp",
+      "record_id": "dbAMP_17943",
+      "axis": "antibacterial",
+      "organism": "vibrio parahaemolyticus",
+      "negative_db": "dbaasp"
+    },
+    "H007": {
+      "stratum": "b",
+      "parser_kind": "b",
+      "positive_db": "dramp",
+      "record_id": "DRAMP02353",
+      "axis": "antibacterial",
+      "organism": "aeromonas salmonicida",
+      "negative_db": "dbaasp"
+    },
+    "H008": {
+      "stratum": "c_dramp",
+      "parser_kind": "c",
+      "positive_db": "dramp",
+      "record_id": "DRAMP18418",
+      "axis": "antifungal",
+      "organism": "candida glabrata",
+      "negative_db": "dbaasp"
+    },
+    "H009": {
+      "stratum": "a_antibacterial",
+      "parser_kind": "a",
+      "positive_db": "dramp",
+      "record_id": "DRAMP20827",
+      "axis": "antibacterial",
+      "organism": "pseudomonas aeruginosa",
+      "negative_db": "dbaasp"
+    },
+    "H010": {
+      "stratum": "c_dramp",
+      "parser_kind": "c",
+      "positive_db": "dramp",
+      "record_id": "DRAMP01758",
+      "axis": "antibacterial",
+      "organism": "staphylococcus aureus",
+      "negative_db": "dbaasp"
+    },
+    "H011": {
+      "stratum": "a_antibacterial",
+      "parser_kind": "a",
+      "positive_db": "dramp",
+      "record_id": "DRAMP02275",
+      "axis": "antibacterial",
+      "organism": "escherichia coli",
+      "negative_db": "dbaasp"
+    },
+    "H012": {
+      "stratum": "a_antibacterial",
+      "parser_kind": "a",
+      "positive_db": "dbamp",
+      "record_id": "dbAMP_17019",
+      "axis": "antibacterial",
+      "organism": "acinetobacter baumannii",
+      "negative_db": "dbaasp"
+    },
+    "H013": {
+      "stratum": "b",
+      "parser_kind": "b",
+      "positive_db": "dramp",
+      "record_id": "DRAMP21183",
+      "axis": "antifungal",
+      "organism": "candida albicans",
+      "negative_db": "dbaasp"
+    },
+    "H014": {
+      "stratum": "c_dbamp",
+      "parser_kind": "c",
+      "positive_db": "dbamp",
+      "record_id": "dbAMP_23066",
+      "axis": "antifungal",
+      "organism": "candida albicans",
+      "negative_db": "dbaasp"
+    },
+    "H015": {
+      "stratum": "c_dramp",
+      "parser_kind": "c",
+      "positive_db": "dramp",
+      "record_id": "DRAMP21290",
+      "axis": "antibacterial",
+      "organism": "staphylococcus aureus",
+      "negative_db": "dbaasp"
+    },
+    "H016": {
+      "stratum": "c_dbamp",
+      "parser_kind": "c",
+      "positive_db": "dbamp",
+      "record_id": "dbAMP_21180",
+      "axis": "antiviral",
+      "organism": "vesicular stomatitis virus",
+      "negative_db": "dbaasp"
+    },
+    "H017": {
+      "stratum": "a_antibacterial",
+      "parser_kind": "a",
+      "positive_db": "dbamp",
+      "record_id": "dbAMP_21647",
+      "axis": "antibacterial",
+      "organism": "escherichia coli",
+      "negative_db": "dbaasp"
+    },
+    "H018": {
+      "stratum": "c_dbamp",
+      "parser_kind": "c",
+      "positive_db": "dbamp",
+      "record_id": "dbAMP_23068",
+      "axis": "antibacterial",
+      "organism": "streptococcus mutans",
+      "negative_db": "dbaasp"
+    },
+    "H019": {
+      "stratum": "c_dramp",
+      "parser_kind": "c",
+      "positive_db": "dramp",
+      "record_id": "DRAMP20838",
+      "axis": "antibacterial",
+      "organism": "staphylococcus aureus",
+      "negative_db": "dbamp"
+    },
+    "H020": {
+      "stratum": "c_dramp",
+      "parser_kind": "c",
+      "positive_db": "dramp",
+      "record_id": "DRAMP21278",
+      "axis": "antibacterial",
+      "organism": "staphylococcus aureus",
+      "negative_db": "dbaasp"
+    },
+    "H021": {
+      "stratum": "a_antibacterial",
+      "parser_kind": "a",
+      "positive_db": "dramp",
+      "record_id": "DRAMP20820",
+      "axis": "antibacterial",
+      "organism": "escherichia coli",
+      "negative_db": "dbaasp"
+    },
+    "H022": {
+      "stratum": "c_dramp",
+      "parser_kind": "c",
+      "positive_db": "dramp",
+      "record_id": "DRAMP20950",
+      "axis": "antibacterial",
+      "organism": "escherichia coli",
+      "negative_db": "dbaasp"
+    },
+    "H023": {
+      "stratum": "c_dramp",
+      "parser_kind": "c",
+      "positive_db": "dramp",
+      "record_id": "DRAMP21293",
+      "axis": "antibacterial",
+      "organism": "staphylococcus aureus",
+      "negative_db": "dbaasp"
+    },
+    "H024": {
+      "stratum": "c_dramp",
+      "parser_kind": "c",
+      "positive_db": "dramp",
+      "record_id": "DRAMP01800",
+      "axis": "antibacterial",
+      "organism": "escherichia coli",
+      "negative_db": "dbaasp"
+    },
+    "H025": {
+      "stratum": "c_dbamp",
+      "parser_kind": "c",
+      "positive_db": "dbamp",
+      "record_id": "dbAMP_14049",
+      "axis": "antiviral",
+      "organism": "hepatitis c virus",
+      "negative_db": "dbaasp"
+    },
+    "H026": {
+      "stratum": "c_dbamp",
+      "parser_kind": "c",
+      "positive_db": "dbamp",
+      "record_id": "dbAMP_19909",
+      "axis": "antiviral",
+      "organism": "human parainfluenza virus",
+      "negative_db": "dbaasp"
+    },
+    "H027": {
+      "stratum": "c_dbamp",
+      "parser_kind": "c",
+      "positive_db": "dbamp",
+      "record_id": "dbAMP_00409",
+      "axis": "antifungal",
+      "organism": "candida glabrata",
+      "negative_db": "dbaasp"
+    },
+    "H028": {
+      "stratum": "c_dbamp",
+      "parser_kind": "c",
+      "positive_db": "dbamp",
+      "record_id": "dbAMP_13685",
+      "axis": "antiviral",
+      "organism": "hepatitis c virus",
+      "negative_db": "dbaasp"
+    },
+    "H029": {
+      "stratum": "c_dbamp",
+      "parser_kind": "c",
+      "positive_db": "dbamp",
+      "record_id": "dbAMP_18731",
+      "axis": "antibacterial",
+      "organism": "staphylococcus aureus",
+      "negative_db": "dbaasp"
+    },
+    "H030": {
+      "stratum": "a_antibacterial",
+      "parser_kind": "a",
+      "positive_db": "dramp",
+      "record_id": "DRAMP21085",
+      "axis": "antibacterial",
+      "organism": "pseudomonas aeruginosa",
+      "negative_db": "dbaasp"
+    },
+    "H031": {
+      "stratum": "a_antibacterial",
+      "parser_kind": "a",
+      "positive_db": "dbamp",
+      "record_id": "dbAMP_11247",
+      "axis": "antibacterial",
+      "organism": "escherichia coli",
+      "negative_db": "dbaasp"
+    },
+    "H032": {
+      "stratum": "c_dbamp",
+      "parser_kind": "c",
+      "positive_db": "dbamp",
+      "record_id": "dbAMP_18898",
+      "axis": "antibacterial",
+      "organism": "vibrio cholerae",
+      "negative_db": "dbaasp"
+    },
+    "H033": {
+      "stratum": "a_antibacterial",
+      "parser_kind": "a",
+      "positive_db": "dramp",
+      "record_id": "DRAMP02473",
+      "axis": "antibacterial",
+      "organism": "staphylococcus aureus",
+      "negative_db": "dbaasp"
+    },
+    "H034": {
+      "stratum": "c_dramp",
+      "parser_kind": "c",
+      "positive_db": "dramp",
+      "record_id": "DRAMP03083",
+      "axis": "antibacterial",
+      "organism": "escherichia coli",
+      "negative_db": "dbamp"
+    },
+    "H035": {
+      "stratum": "c_dbamp",
+      "parser_kind": "c",
+      "positive_db": "dbamp",
+      "record_id": "dbAMP_22553",
+      "axis": "antibacterial",
+      "organism": "staphylococcus aureus",
+      "negative_db": "dbaasp"
+    },
+    "H036": {
+      "stratum": "c_dramp",
+      "parser_kind": "c",
+      "positive_db": "dramp",
+      "record_id": "DRAMP01288",
+      "axis": "antibacterial",
+      "organism": "escherichia coli",
+      "negative_db": "dbaasp"
+    },
+    "H037": {
+      "stratum": "a_antibacterial",
+      "parser_kind": "a",
+      "positive_db": "dramp",
+      "record_id": "DRAMP02016",
+      "axis": "antibacterial",
+      "organism": "escherichia coli",
+      "negative_db": "dbaasp"
+    },
+    "H038": {
+      "stratum": "a_antibacterial",
+      "parser_kind": "a",
+      "positive_db": "dramp",
+      "record_id": "DRAMP21350",
+      "axis": "antibacterial",
+      "organism": "escherichia coli",
+      "negative_db": "dbaasp"
+    },
+    "H039": {
+      "stratum": "c_dramp",
+      "parser_kind": "c",
+      "positive_db": "dramp",
+      "record_id": "DRAMP02136",
+      "axis": "antifungal",
+      "organism": "candida albicans",
+      "negative_db": "dbaasp"
+    },
+    "H040": {
+      "stratum": "b",
+      "parser_kind": "b",
+      "positive_db": "dramp",
+      "record_id": "DRAMP03099",
+      "axis": "antifungal",
+      "organism": "neurospora crassa",
+      "negative_db": "dbamp"
+    },
+    "H041": {
+      "stratum": "a_antibacterial",
+      "parser_kind": "a",
+      "positive_db": "dbaasp",
+      "record_id": "DBAASPS_1783",
+      "axis": "antibacterial",
+      "organism": "escherichia coli",
+      "negative_db": "dbamp"
+    },
+    "H042": {
+      "stratum": "b",
+      "parser_kind": "b",
+      "positive_db": "dramp",
+      "record_id": "DRAMP01801",
+      "axis": "antibacterial",
+      "organism": "staphylococcus aureus",
+      "negative_db": "dbaasp"
+    },
+    "H043": {
+      "stratum": "a_antibacterial",
+      "parser_kind": "a",
+      "positive_db": "dramp",
+      "record_id": "DRAMP18722",
+      "axis": "antibacterial",
+      "organism": "escherichia coli",
+      "negative_db": "dbaasp"
+    },
+    "H044": {
+      "stratum": "b",
+      "parser_kind": "b",
+      "positive_db": "dramp",
+      "record_id": "DRAMP03233",
+      "axis": "antifungal",
+      "organism": "pichia pastoris",
+      "negative_db": "dbaasp"
+    },
+    "H045": {
+      "stratum": "c_dramp",
+      "parser_kind": "c",
+      "positive_db": "dramp",
+      "record_id": "DRAMP04037",
+      "axis": "antifungal",
+      "organism": "candida albicans",
+      "negative_db": "dbaasp"
+    },
+    "H046": {
+      "stratum": "c_dbamp",
+      "parser_kind": "c",
+      "positive_db": "dbamp",
+      "record_id": "dbAMP_17132",
+      "axis": "antibacterial",
+      "organism": "xanthomonas campestris",
+      "negative_db": "dbaasp"
+    },
+    "H047": {
+      "stratum": "b",
+      "parser_kind": "b",
+      "positive_db": "dramp",
+      "record_id": "DRAMP01420",
+      "axis": "antibacterial",
+      "organism": "escherichia coli",
+      "negative_db": "dbaasp"
+    },
+    "H048": {
+      "stratum": "c_dramp",
+      "parser_kind": "c",
+      "positive_db": "dramp",
+      "record_id": "DRAMP01115",
+      "axis": "antifungal",
+      "organism": "candida albicans",
+      "negative_db": "dbaasp"
+    },
+    "H049": {
+      "stratum": "c_dramp",
+      "parser_kind": "c",
+      "positive_db": "dramp",
+      "record_id": "DRAMP02571",
+      "axis": "antibacterial",
+      "organism": "escherichia coli",
+      "negative_db": "dbaasp"
+    },
+    "H050": {
+      "stratum": "a_antibacterial",
+      "parser_kind": "a",
+      "positive_db": "dramp",
+      "record_id": "DRAMP04055",
+      "axis": "antibacterial",
+      "organism": "escherichia coli",
+      "negative_db": "dbaasp"
+    },
+    "H051": {
+      "stratum": "c_dramp",
+      "parser_kind": "c",
+      "positive_db": "dramp",
+      "record_id": "DRAMP02284",
+      "axis": "antibacterial",
+      "organism": "staphylococcus aureus",
+      "negative_db": "dbaasp"
+    },
+    "H052": {
+      "stratum": "b",
+      "parser_kind": "b",
+      "positive_db": "dramp",
+      "record_id": "DRAMP01197",
+      "axis": "antibacterial",
+      "organism": "escherichia coli",
+      "negative_db": "dbaasp"
+    },
+    "H053": {
+      "stratum": "c_dbamp",
+      "parser_kind": "c",
+      "positive_db": "dbamp",
+      "record_id": "dbAMP_17135",
+      "axis": "antibacterial",
+      "organism": "xanthomonas campestris",
+      "negative_db": "dbaasp"
+    },
+    "H054": {
+      "stratum": "c_dramp",
+      "parser_kind": "c",
+      "positive_db": "dramp",
+      "record_id": "DRAMP21280",
+      "axis": "antibacterial",
+      "organism": "staphylococcus aureus",
+      "negative_db": "dbaasp"
+    },
+    "H055": {
+      "stratum": "b",
+      "parser_kind": "b",
+      "positive_db": "dramp",
+      "record_id": "DRAMP02134",
+      "axis": "antifungal",
+      "organism": "candida albicans",
+      "negative_db": "dbaasp"
+    },
+    "H056": {
+      "stratum": "c_dbamp",
+      "parser_kind": "c",
+      "positive_db": "dbamp",
+      "record_id": "dbAMP_17998",
+      "axis": "antibacterial",
+      "organism": "staphylococcus aureus",
+      "negative_db": "dbaasp"
+    },
+    "H057": {
+      "stratum": "b",
+      "parser_kind": "b",
+      "positive_db": "dramp",
+      "record_id": "DRAMP21076",
+      "axis": "antifungal",
+      "organism": "candida albicans",
+      "negative_db": "dbaasp"
+    },
+    "H058": {
+      "stratum": "c_dramp",
+      "parser_kind": "c",
+      "positive_db": "dramp",
+      "record_id": "DRAMP02285",
+      "axis": "antifungal",
+      "organism": "candida albicans",
+      "negative_db": "dbaasp"
+    },
+    "H059": {
+      "stratum": "a_antibacterial",
+      "parser_kind": "a",
+      "positive_db": "dramp",
+      "record_id": "DRAMP03181",
+      "axis": "antibacterial",
+      "organism": "escherichia coli",
+      "negative_db": "dbaasp"
+    },
+    "H060": {
+      "stratum": "c_dramp",
+      "parser_kind": "c",
+      "positive_db": "dramp",
+      "record_id": "DRAMP02597",
+      "axis": "antibacterial",
+      "organism": "escherichia coli",
+      "negative_db": "dbaasp"
+    },
+    "H061": {
+      "stratum": "b",
+      "parser_kind": "b",
+      "positive_db": "dramp",
+      "record_id": "DRAMP02609",
+      "axis": "antifungal",
+      "organism": "candida albicans",
+      "negative_db": "dbaasp"
+    },
+    "H062": {
+      "stratum": "a_antibacterial",
+      "parser_kind": "a",
+      "positive_db": "dramp",
+      "record_id": "DRAMP04054",
+      "axis": "antibacterial",
+      "organism": "escherichia coli",
+      "negative_db": "dbaasp"
+    },
+    "H063": {
+      "stratum": "c_dbamp",
+      "parser_kind": "c",
+      "positive_db": "dbamp",
+      "record_id": "dbAMP_02876",
+      "axis": "antibacterial",
+      "organism": "staphylococcus aureus",
+      "negative_db": "dbaasp"
+    },
+    "H064": {
+      "stratum": "a_antibacterial",
+      "parser_kind": "a",
+      "positive_db": "dramp",
+      "record_id": "DRAMP20907",
+      "axis": "antibacterial",
+      "organism": "pseudomonas aeruginosa",
+      "negative_db": "dbaasp"
+    },
+    "H065": {
+      "stratum": "b",
+      "parser_kind": "b",
+      "positive_db": "dramp",
+      "record_id": "DRAMP21113",
+      "axis": "antibacterial",
+      "organism": "bacillus cereus",
+      "negative_db": "dbaasp"
+    },
+    "H066": {
+      "stratum": "a_antibacterial",
+      "parser_kind": "a",
+      "positive_db": "dbamp",
+      "record_id": "dbAMP_34593",
+      "axis": "antibacterial",
+      "organism": "pseudomonas aeruginosa",
+      "negative_db": "dbaasp"
+    },
+    "H067": {
+      "stratum": "b",
+      "parser_kind": "b",
+      "positive_db": "dramp",
+      "record_id": "DRAMP02357",
+      "axis": "antifungal",
+      "organism": "candida albicans",
+      "negative_db": "dbaasp"
+    },
+    "H068": {
+      "stratum": "a_antibacterial",
+      "parser_kind": "a",
+      "positive_db": "dramp",
+      "record_id": "DRAMP20975",
+      "axis": "antibacterial",
+      "organism": "escherichia coli",
+      "negative_db": "dbaasp"
+    },
+    "H069": {
+      "stratum": "c_dbamp",
+      "parser_kind": "c",
+      "positive_db": "dbamp",
+      "record_id": "dbAMP_22608",
+      "axis": "antifungal",
+      "organism": "neurospora crassa",
+      "negative_db": "dbaasp"
+    },
+    "H070": {
+      "stratum": "a_antibacterial",
+      "parser_kind": "a",
+      "positive_db": "dramp",
+      "record_id": "DRAMP21012",
+      "axis": "antibacterial",
+      "organism": "staphylococcus aureus",
+      "negative_db": "dbaasp"
+    },
+    "H071": {
+      "stratum": "c_dramp",
+      "parser_kind": "c",
+      "positive_db": "dramp",
+      "record_id": "DRAMP03580",
+      "axis": "antifungal",
+      "organism": "candida albicans",
+      "negative_db": "dbaasp"
+    },
+    "H072": {
+      "stratum": "c_dbamp",
+      "parser_kind": "c",
+      "positive_db": "dbamp",
+      "record_id": "dbAMP_11312",
+      "axis": "antiviral",
+      "organism": "hepatitis c virus",
+      "negative_db": "dbaasp"
+    },
+    "H073": {
+      "stratum": "c_dbamp",
+      "parser_kind": "c",
+      "positive_db": "dbamp",
+      "record_id": "dbAMP_02434",
+      "axis": "antifungal",
+      "organism": "candida albicans",
+      "negative_db": "dbaasp"
+    },
+    "H074": {
+      "stratum": "a_antibacterial",
+      "parser_kind": "a",
+      "positive_db": "dramp",
+      "record_id": "DRAMP21354",
+      "axis": "antibacterial",
+      "organism": "escherichia coli",
+      "negative_db": "dbaasp"
+    },
+    "H075": {
+      "stratum": "b",
+      "parser_kind": "b",
+      "positive_db": "dramp",
+      "record_id": "DRAMP21048",
+      "axis": "antibacterial",
+      "organism": "staphylococcus aureus",
+      "negative_db": "dbaasp"
+    },
+    "H076": {
+      "stratum": "c_dramp",
+      "parser_kind": "c",
+      "positive_db": "dramp",
+      "record_id": "DRAMP21300",
+      "axis": "antibacterial",
+      "organism": "staphylococcus aureus",
+      "negative_db": "dbaasp"
+    },
+    "H077": {
+      "stratum": "c_dramp",
+      "parser_kind": "c",
+      "positive_db": "dramp",
+      "record_id": "DRAMP03564",
+      "axis": "antibacterial",
+      "organism": "staphylococcus aureus",
+      "negative_db": "dbaasp"
+    },
+    "H078": {
+      "stratum": "c_dbamp",
+      "parser_kind": "c",
+      "positive_db": "dbamp",
+      "record_id": "dbAMP_00443",
+      "axis": "antibacterial",
+      "organism": "staphylococcus aureus",
+      "negative_db": "dbaasp"
+    },
+    "H079": {
+      "stratum": "c_dramp",
+      "parser_kind": "c",
+      "positive_db": "dramp",
+      "record_id": "DRAMP02766",
+      "axis": "antibacterial",
+      "organism": "proteus mirabilis",
+      "negative_db": "dbaasp"
+    },
+    "H080": {
+      "stratum": "b",
+      "parser_kind": "b",
+      "positive_db": "dramp",
+      "record_id": "DRAMP29142",
+      "axis": "antibacterial",
+      "organism": "escherichia coli",
+      "negative_db": "dbaasp"
+    },
+    "H081": {
+      "stratum": "c_dramp",
+      "parser_kind": "c",
+      "positive_db": "dramp",
+      "record_id": "DRAMP03591",
+      "axis": "antibacterial",
+      "organism": "staphylococcus aureus",
+      "negative_db": "dbaasp"
+    },
+    "H082": {
+      "stratum": "b",
+      "parser_kind": "b",
+      "positive_db": "dramp",
+      "record_id": "DRAMP00769",
+      "axis": "antibacterial",
+      "organism": "escherichia coli",
+      "negative_db": "dbaasp"
+    },
+    "H083": {
+      "stratum": "b",
+      "parser_kind": "b",
+      "positive_db": "dramp",
+      "record_id": "DRAMP00767",
+      "axis": "antibacterial",
+      "organism": "escherichia coli",
+      "negative_db": "dbaasp"
+    },
+    "H084": {
+      "stratum": "b",
+      "parser_kind": "b",
+      "positive_db": "dramp",
+      "record_id": "DRAMP21215",
+      "axis": "antibacterial",
+      "organism": "staphylococcus epidermidis",
+      "negative_db": "dbaasp"
+    },
+    "H085": {
+      "stratum": "a_antibacterial",
+      "parser_kind": "a",
+      "positive_db": "dramp",
+      "record_id": "DRAMP20870",
+      "axis": "antibacterial",
+      "organism": "staphylococcus aureus",
+      "negative_db": "dbaasp"
+    },
+    "H086": {
+      "stratum": "b",
+      "parser_kind": "b",
+      "positive_db": "dramp",
+      "record_id": "DRAMP03099",
+      "axis": "antibacterial",
+      "organism": "agrobacterium tumefaciens",
+      "negative_db": "dbamp"
+    },
+    "H087": {
+      "stratum": "b",
+      "parser_kind": "b",
+      "positive_db": "dramp",
+      "record_id": "DRAMP21090",
+      "axis": "antibacterial",
+      "organism": "staphylococcus aureus",
+      "negative_db": "dbaasp"
+    },
+    "H088": {
+      "stratum": "b",
+      "parser_kind": "b",
+      "positive_db": "dramp",
+      "record_id": "DRAMP01197",
+      "axis": "antifungal",
+      "organism": "candida albicans",
+      "negative_db": "dbaasp"
+    },
+    "H089": {
+      "stratum": "c_dbamp",
+      "parser_kind": "c",
+      "positive_db": "dbamp",
+      "record_id": "dbAMP_22539",
+      "axis": "antibacterial",
+      "organism": "staphylococcus aureus",
+      "negative_db": "dbaasp"
+    },
+    "H090": {
+      "stratum": "a_antibacterial",
+      "parser_kind": "a",
+      "positive_db": "dramp",
+      "record_id": "DRAMP03735",
+      "axis": "antibacterial",
+      "organism": "escherichia coli",
+      "negative_db": "dbaasp"
+    },
+    "H091": {
+      "stratum": "a_antibacterial",
+      "parser_kind": "a",
+      "positive_db": "dramp",
+      "record_id": "DRAMP39215",
+      "axis": "antibacterial",
+      "organism": "staphylococcus aureus",
+      "negative_db": "dbaasp"
+    },
+    "H092": {
+      "stratum": "c_dbamp",
+      "parser_kind": "c",
+      "positive_db": "dbamp",
+      "record_id": "dbAMP_16669",
+      "axis": "antibacterial",
+      "organism": "staphylococcus aureus",
+      "negative_db": "dbaasp"
+    },
+    "H093": {
+      "stratum": "a_antibacterial",
+      "parser_kind": "a",
+      "positive_db": "dramp",
+      "record_id": "DRAMP04170",
+      "axis": "antibacterial",
+      "organism": "bacillus subtilis",
+      "negative_db": "dbaasp"
+    },
+    "H094": {
+      "stratum": "c_dbamp",
+      "parser_kind": "c",
+      "positive_db": "dbamp",
+      "record_id": "dbAMP_19149",
+      "axis": "antibacterial",
+      "organism": "streptococcus pyogenes",
+      "negative_db": "dbaasp"
+    },
+    "H095": {
+      "stratum": "a_antibacterial",
+      "parser_kind": "a",
+      "positive_db": "dramp",
+      "record_id": "DRAMP21335",
+      "axis": "antibacterial",
+      "organism": "staphylococcus aureus",
+      "negative_db": "dbaasp"
+    },
+    "H096": {
+      "stratum": "c_dramp",
+      "parser_kind": "c",
+      "positive_db": "dramp",
+      "record_id": "DRAMP21292",
+      "axis": "antibacterial",
+      "organism": "staphylococcus aureus",
+      "negative_db": "dbaasp"
+    },
+    "H097": {
+      "stratum": "c_dramp",
+      "parser_kind": "c",
+      "positive_db": "dramp",
+      "record_id": "DRAMP02761",
+      "axis": "antibacterial",
+      "organism": "escherichia coli",
+      "negative_db": "dbaasp"
+    },
+    "H098": {
+      "stratum": "c_dramp",
+      "parser_kind": "c",
+      "positive_db": "dramp",
+      "record_id": "DRAMP20852",
+      "axis": "antibacterial",
+      "organism": "pseudomonas aeruginosa",
+      "negative_db": "dbamp"
+    },
+    "H099": {
+      "stratum": "b",
+      "parser_kind": "b",
+      "positive_db": "dramp",
+      "record_id": "DRAMP29127",
+      "axis": "antibacterial",
+      "organism": "staphylococcus aureus",
+      "negative_db": "dbaasp"
+    },
+    "H100": {
+      "stratum": "c_dbamp",
+      "parser_kind": "c",
+      "positive_db": "dbamp",
+      "record_id": "dbAMP_05837",
+      "axis": "antiviral",
+      "organism": "ebola virus",
+      "negative_db": "dbaasp"
+    },
+    "H101": {
+      "stratum": "b",
+      "parser_kind": "b",
+      "positive_db": "dramp",
+      "record_id": "DRAMP21263",
+      "axis": "antibacterial",
+      "organism": "staphylococcus aureus",
+      "negative_db": "dbaasp"
+    },
+    "H102": {
+      "stratum": "a_antibacterial",
+      "parser_kind": "a",
+      "positive_db": "dramp",
+      "record_id": "DRAMP03227",
+      "axis": "antibacterial",
+      "organism": "escherichia coli",
+      "negative_db": "dbaasp"
+    },
+    "H103": {
+      "stratum": "c_dbamp",
+      "parser_kind": "c",
+      "positive_db": "dbamp",
+      "record_id": "dbAMP_21154",
+      "axis": "antibacterial",
+      "organism": "staphylococcus aureus",
+      "negative_db": "dbaasp"
+    },
+    "H104": {
+      "stratum": "b",
+      "parser_kind": "b",
+      "positive_db": "dramp",
+      "record_id": "DRAMP21414",
+      "axis": "antifungal",
+      "organism": "candida albicans",
+      "negative_db": "dbaasp"
+    },
+    "H105": {
+      "stratum": "c_dramp",
+      "parser_kind": "c",
+      "positive_db": "dramp",
+      "record_id": "DRAMP02803",
+      "axis": "antibacterial",
+      "organism": "escherichia coli",
+      "negative_db": "dbaasp"
+    },
+    "H106": {
+      "stratum": "b",
+      "parser_kind": "b",
+      "positive_db": "dramp",
+      "record_id": "DRAMP00421",
+      "axis": "antifungal",
+      "organism": "botrytis cinerea",
+      "negative_db": "dbaasp"
+    },
+    "H107": {
+      "stratum": "c_dbamp",
+      "parser_kind": "c",
+      "positive_db": "dbamp",
+      "record_id": "dbAMP_19998",
+      "axis": "antiviral",
+      "organism": "hepatitis c virus",
+      "negative_db": "dbaasp"
+    },
+    "H108": {
+      "stratum": "b",
+      "parser_kind": "b",
+      "positive_db": "dramp",
+      "record_id": "DRAMP21391",
+      "axis": "antifungal",
+      "organism": "candida albicans",
+      "negative_db": "dbaasp"
+    },
+    "H109": {
+      "stratum": "c_dbamp",
+      "parser_kind": "c",
+      "positive_db": "dbamp",
+      "record_id": "dbAMP_10579",
+      "axis": "antifungal",
+      "organism": "candida albicans",
+      "negative_db": "dbaasp"
+    },
+    "H110": {
+      "stratum": "b",
+      "parser_kind": "b",
+      "positive_db": "dramp",
+      "record_id": "DRAMP01198",
+      "axis": "antibacterial",
+      "organism": "escherichia coli",
+      "negative_db": "dbaasp"
+    },
+    "H111": {
+      "stratum": "c_dbamp",
+      "parser_kind": "c",
+      "positive_db": "dbamp",
+      "record_id": "dbAMP_19999",
+      "axis": "antiviral",
+      "organism": "hepatitis c virus",
+      "negative_db": "dbaasp"
+    },
+    "H112": {
+      "stratum": "c_dramp",
+      "parser_kind": "c",
+      "positive_db": "dramp",
+      "record_id": "DRAMP20854",
+      "axis": "antibacterial",
+      "organism": "pseudomonas aeruginosa",
+      "negative_db": "dbamp"
+    },
+    "H113": {
+      "stratum": "a_antibacterial",
+      "parser_kind": "a",
+      "positive_db": "dbamp",
+      "record_id": "dbAMP_01659",
+      "axis": "antibacterial",
+      "organism": "escherichia coli",
+      "negative_db": "dbaasp"
+    },
+    "H114": {
+      "stratum": "c_dbamp",
+      "parser_kind": "c",
+      "positive_db": "dbamp",
+      "record_id": "dbAMP_21185",
+      "axis": "antiviral",
+      "organism": "vesicular stomatitis virus",
+      "negative_db": "dbaasp"
+    },
+    "H115": {
+      "stratum": "a_antibacterial",
+      "parser_kind": "a",
+      "positive_db": "dramp",
+      "record_id": "DRAMP20869",
+      "axis": "antibacterial",
+      "organism": "staphylococcus aureus",
+      "negative_db": "dbaasp"
+    },
+    "H116": {
+      "stratum": "c_dbamp",
+      "parser_kind": "c",
+      "positive_db": "dbamp",
+      "record_id": "dbAMP_20138",
+      "axis": "antibacterial",
+      "organism": "staphylococcus haemolyticus",
+      "negative_db": "dbaasp"
+    },
+    "H117": {
+      "stratum": "a_antibacterial",
+      "parser_kind": "a",
+      "positive_db": "dramp",
+      "record_id": "DRAMP18618",
+      "axis": "antibacterial",
+      "organism": "escherichia coli",
+      "negative_db": "dbaasp"
+    },
+    "H118": {
+      "stratum": "a_antibacterial",
+      "parser_kind": "a",
+      "positive_db": "dramp",
+      "record_id": "DRAMP21131",
+      "axis": "antibacterial",
+      "organism": "staphylococcus aureus",
+      "negative_db": "dbaasp"
+    },
+    "H119": {
+      "stratum": "c_dramp",
+      "parser_kind": "c",
+      "positive_db": "dramp",
+      "record_id": "DRAMP04199",
+      "axis": "antibacterial",
+      "organism": "staphylococcus aureus",
+      "negative_db": "dbaasp"
+    },
+    "H120": {
+      "stratum": "c_dramp",
+      "parser_kind": "c",
+      "positive_db": "dramp",
+      "record_id": "DRAMP21276",
+      "axis": "antibacterial",
+      "organism": "staphylococcus aureus",
+      "negative_db": "dbaasp"
+    }
+  }
+}
