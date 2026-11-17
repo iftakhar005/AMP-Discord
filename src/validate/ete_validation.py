@@ -38,7 +38,11 @@ TABLES = resolve_path("tables")
 
 def main() -> None:
     from ete3 import NCBITaxa
-    ncbi = NCBITaxa()
+    # update=False: use the database built from the pinned taxdump
+    # (data/raw/ncbi/manifest.json). With the default, ete3 re-downloads
+    # taxdump into the working directory whenever it thinks the DB is stale,
+    # which both changes the reference and dirties the repository.
+    ncbi = NCBITaxa(update=False)
     table = json.loads((REPO_ROOT / "data" / "reference" / "organism_map_table.json")
                        .read_text(encoding="utf-8"))
     rows = list(csv.DictReader(open(TABLES / "ref3_orgmap" / "strings.csv", encoding="utf-8")))
