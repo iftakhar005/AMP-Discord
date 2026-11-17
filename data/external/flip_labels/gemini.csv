@@ -1,0 +1,159 @@
+# FLIP VALIDATION SHEET  config amp-discord-ref-2  seed 20261031
+# config sha256 6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede
+#
+# Label each row against the PINNED rules below. Do not use outside knowledge.
+# Allowed values: positive | negative | no_verdict
+#
+# Mean ± error: read the MEAN. '84 ± 6.9%' is 84%, never 6.9%.
+# Unicode and full-width forms mean the same as ASCII: ≥ is >=, ≤ is <=.
+# The 4-unit floor: a '>X' bound is a negative only if X >= 4 µM or
+#   X >= 4 µg/ml. Below that, no_verdict. Any other unit, or none: negative.
+#
+# DBAASP ACTIVITY (concentration = an activity measurement such as an MIC)
+#   note says not active / no activity / inactive      -> negative
+#   '>X', '>=X', '≥X'                                   -> negative (floor)
+#   'not active up to X', 'inactive up to X'            -> negative (floor)
+#   '<X', '<=X', '≤X'                                   -> positive
+#   a number, a range, or mean ± error                  -> positive
+#   anything else or empty                              -> no_verdict
+#
+# dbAMP TARGETS SEGMENT
+#   Judge ONLY the FIRST parenthetical measurement, e.g. '(MIC=>64µg/ml)'.
+#   '=' is a separator: 'MIC=>64' means MIC >64, and 'MIC=<=1' means MIC <=1.
+#   The '=' may be missing: '(MIC > 100 μM)' is a measurement too.
+#   '(Not active up to X)' is a measurement.
+#   Apply the DBAASP ACTIVITY rules to that measurement.
+#   No parenthetical measurement at all -> positive (a bare listing).
+#
+# DBAASP HEMOLYSIS (dose = concentration tested; lysis reading = outcome)
+#   dose '>X' or '>=X' or '≥X'                         -> negative
+#   note says not active / no hemolysis / non-hemolytic -> negative
+#   lysis 0%                                            -> negative
+#   lysis >= 50% at a numeric dose or a '<X' dose       -> positive
+#   lysis above 0 and below 50%                         -> no_verdict
+#   no lysis reading                                    -> no_verdict
+#
+# DRAMP HEMOLYTIC_ACTIVITY (apply in this order; the first that applies wins)
+#   no hemolysis information found / not tested         -> no_verdict
+#   explicit denial (no / non- / not hemolytic)         -> negative
+#   'not active up to X'                                -> negative
+#   a '>X' or '>=X' or '≥X' bound anywhere              -> negative
+#   percentage readings: the HIGHEST one decides;
+#     0% -> negative, below 50% -> negative, >= 50% -> positive
+#   a sub-threshold endpoint (HC10, MHC10 = number)     -> negative
+#   a numeric HC50 / MHC / LC50 / IC50 / HD50 / EC50     -> positive
+#   words asserting hemolysis (strong/significant...)    -> positive
+#   otherwise                                           -> no_verdict
+#
+"item_id","source","label","note","text"
+"F001","dbaasp_hemolysis","positive","","dose tested: 375 | lysis reading: 86±8% Hemolysis | note: "
+"F002","dbaasp_hemolysis","positive","","dose tested: 375 | lysis reading: 95±13% Hemolysis | note: "
+"F003","dbaasp_hemolysis","positive","","dose tested: 100 | lysis reading: 99.8 ± 17.8% Hemolysis | note: "
+"F004","dbamp","negative","","Targets segment:  Yeast: Candida albicans(MIC>100μM)"
+"F005","dbaasp_hemolysis","positive","","dose tested: 64 | lysis reading: 99.6±0.54% Hemolysis | note: "
+"F006","dbaasp_activity","positive","","concentration: <0.125 | unit: µg/ml | note: carbapenem-resistant clinical isolate"
+"F007","dramp_hemolysis","positive","","DRAMP Hemolytic_activity: Human erythrocytes: 73 ± 1.6% Hemolysis=375 µM; IC50=73 ± 1.6 µM"
+"F008","dbamp","positive","","Targets segment: Salmonella enterica subsp. enterica serovar Typhimurium ATCC 700408 (MIC=<0.25µg/ml)"
+"F009","dramp_hemolysis","negative","","DRAMP Hemolytic_activity: Human erythrocytes: Not active up to 50 µM"
+"F010","dbaasp_hemolysis","positive","","dose tested: 100 | lysis reading: 93.34±2.44% Hemolysis | note: "
+"F011","dbaasp_activity","negative","","concentration: ≥ 800 | unit: µg/ml | note: "
+"F012","dramp_hemolysis","negative","","DRAMP Hemolytic_activity: Horse erythrocytes: Not active up to 160 µM"
+"F013","dbamp","negative","","Targets segment:  Pseudomonas aeroginosa (MIC >100 microM)"
+"F014","dbamp","positive","","Targets segment: Micrococcus luteus CGMCC 1.634 (MBC=<1.6µM)"
+"F015","dbaasp_hemolysis","positive","","dose tested: <6.25 | lysis reading: 50% Hemolysis | note: "
+"F016","dramp_hemolysis","positive","","DRAMP Hemolytic_activity: Human erythrocytes: 57.1±6.34% Hemolysis=256 µg/ml"
+"F017","dbaasp_activity","positive","","concentration: <=0.03-0.12 | unit: µg/ml | note: Clinical isolate"
+"F018","dbamp","positive","","Targets segment: Escherichia coli ML-35 (IC90=<=25µg/ml)"
+"F019","dbaasp_hemolysis","positive","","dose tested: 250 | lysis reading: 83±6% Hemolysis | note: "
+"F020","dbamp","negative","","Targets segment:  Ralstonia syzygii subsp. Syzygii LMG6969 (MIC >32microg/ml)"
+"F021","dbamp","negative","","Targets segment:  E. carotovora (MIC > 32microM)"
+"F022","dbaasp_hemolysis","negative","Mean is 0% (0±1%)","dose tested: 50 | lysis reading: 0±1% Hemolysis | note: "
+"F023","dbamp","positive","","Targets segment: Staphylococcus aureus Cowan 1 (LD50=<1.5µM)"
+"F024","dbamp","negative","","Targets segment: E. coli (MIC > 100microM)"
+"F025","dbaasp_hemolysis","positive","","dose tested: 100 | lysis reading: 67.8 ± 12.9% Hemolysis | note: "
+"F026","dbamp","positive","","Targets segment: Staphylococcus aureus Smith (MIC=<0.78µg/ml)"
+"F027","dbaasp_hemolysis","positive","","dose tested: 375 | lysis reading: 86±2.4% Hemolysis | note: "
+"F028","dbaasp_hemolysis","positive","","dose tested: <5.6 | lysis reading: 50% Hemolysis | note: "
+"F029","dbamp","negative","","Targets segment: K. pneumoniae*(MIC>64microg/ml) "
+"F030","dramp_hemolysis","negative","","DRAMP Hemolytic_activity: Human erythrocytes: Not active up to 1024 µg/ml"
+"F031","dbaasp_activity","positive","","concentration: <=530±20 | unit: µg/ml | note: "
+"F032","dbaasp_hemolysis","positive","","dose tested: <3 | lysis reading: 50% Hemolysis | note: "
+"F033","dramp_hemolysis","positive","","DRAMP Hemolytic_activity: Human erythrocytes: 71 ± 11.7% Hemolysis=375 µM"
+"F034","dbaasp_activity","positive","","concentration: <0.25 | unit: µg/ml | note: Also penicillin-resistant S. pneumoniae"
+"F035","dbamp","positive","","Targets segment: Mycobacterium gordonae (MIC=<2µg/ml)"
+"F036","dbamp","negative","","Targets segment: Adenovirus (EC50 >100 microM)"
+"F037","dramp_hemolysis","positive","","DRAMP Hemolytic_activity: Human erythrocytes: 80±1.12% Hemolysis=256 µg/ml"
+"F038","dbaasp_hemolysis","negative","Mean is 0% (0±0.1%)","dose tested: 375 | lysis reading: 0±0.1% Hemolysis | note: "
+"F039","dbaasp_activity","positive","","concentration: <512 | unit: µg/ml | note: "
+"F040","dbaasp_activity","positive","","concentration: <=16 | unit: µg/ml | note: 10 Clinical isolates"
+"F041","dbaasp_hemolysis","negative","Mean is 0% (0±1.1%)","dose tested: 375 | lysis reading: 0±1.1% Hemolysis | note: "
+"F042","dbamp","negative","","Targets segment: E. faecalis(MIC>64microg/ml)"
+"F043","dbaasp_hemolysis","negative","Mean is 0% (0±2.8%)","dose tested: 10 | lysis reading: 0±2.8% Hemolysis | note: "
+"F044","dramp_hemolysis","negative","","DRAMP Hemolytic_activity: Human erythrocytes: Not active up to 375 µM"
+"F045","dbaasp_hemolysis","negative","Mean is 0% (0±0.02%)","dose tested: 100 | lysis reading: 0±0.02% Hemolysis | note: "
+"F046","dbaasp_hemolysis","positive","","dose tested: <12.5 | lysis reading: 50% Hemolysis | note: "
+"F047","dbaasp_activity","negative","","concentration: ≥100 | unit: µg/ml | note: Clinical isolates: 1075 and 2803"
+"F048","dbaasp_hemolysis","positive","","dose tested: <3.1 | lysis reading: 50% Hemolysis | note: "
+"F049","dramp_hemolysis","positive","","DRAMP Hemolytic_activity: Human erythrocytes: 89 ± 5.3% Hemolysis=375 µM; IC50=89 ± 5.3 µM"
+"F050","dbaasp_activity","positive","","concentration: <=0.014 | unit: µM | note: "
+"F051","dramp_hemolysis","positive","","DRAMP Hemolytic_activity: Human erythrocytes: 68.5±7.58% Hemolysis=256 µg/ml"
+"F052","dramp_hemolysis","negative","","DRAMP Hemolytic_activity: Human erythrocytes: Not active up to 512 µg/ml"
+"F053","dbaasp_hemolysis","positive","","dose tested: <1 | lysis reading: 50% Hemolysis | note: "
+"F054","dbaasp_activity","positive","","concentration: <=2 | unit: µM | note: MDR"
+"F055","dbamp","negative","First parenthetical measurement is (MIC>128μg/ml); (ATCC 29213) is strain ID and later (MIC=46μg/ml) is ignored","Targets segment: Gram-positive bacteria:Staphylococcus aureus (ATCC 29213)(MIC>128μg/ml);B. cereus (ATCC 10876)(MIC=46μg/ml)"
+"F056","dbaasp_activity","positive","","concentration: <0.5 | unit: µM | note: "
+"F057","dbaasp_hemolysis","positive","","dose tested: 250 | lysis reading: 54±6% Hemolysis | note: "
+"F058","dbamp","negative","","Targets segment:  Vibrio alginolyticus (MIC >25 microM)"
+"F059","dbaasp_activity","positive","","concentration: <=8 | unit: µg/ml | note: 10 Clinical isolates"
+"F060","dbaasp_activity","negative","","concentration: ≥250 | unit: µg/ml | note: "
+"F061","dbaasp_activity","negative","","concentration: ≥1024 | unit: µg/ml | note: "
+"F062","dbaasp_hemolysis","positive","","dose tested: <5 | lysis reading: 50% Hemolysis | note: "
+"F063","dbamp","negative","First parenthetical measurement is (MIC>128μg/mL); (DSM 1117) is strain ID","Targets segment: Gram-positive bacteria:100% MHB:Pseudomonas aeruginosa(DSM 1117)(MIC>128μg/mL);Pseudomonas aeruginosa(DSM 3227)(MIC>256μg/mL);Pseudomonas aeruginosa(DSM 9644)(MIC>128μg/mL)"
+"F064","dbamp","positive","","Targets segment: Micrococcus luteus NBRC 12708 (MIC=<25µM)"
+"F065","dbaasp_hemolysis","positive","","dose tested: 375 | lysis reading: 52±6% Hemolysis | note: "
+"F066","dbamp","positive","","Targets segment: Listeria monocytogenes EGD (MIC=<2.5µg/ml)"
+"F067","dbamp","negative","First parenthetical measurement is (MIC>100 µM); subsequent positive measurements ignored","Targets segment: Gram-negative bacteria: Alcaligenes faecalis (MIC>100 µM), Escherichia coli 1106 (MIC=0.8-1.6 µM), E. coli D22 (MIC=0.4-0.8 µM), E. coli D31 (MIC=0.8-1.6 µM), E. coli SBS363 (MIC=0.4-0.8 µM), Erwinia carolovora carolovora (MIC=3.15-6.25 µM), Enterobacter cloacae beta 12 (MIC=3.15-6.25 µM), Klebsiella pneumoniae (MIC=3.15-6.25 µM), Pseudomonas aeruginosa (MIC=1.6-3.15 µM), Salmonella typhimurium (MIC=0.8-1.6 µM), Xhantomonas campestris pv. orizae (MIC=3.15-6.25 µM)."
+"F068","dramp_hemolysis","positive","","DRAMP Hemolytic_activity: [Ref:19778602]85.52 ± 3.26% hemolytic activity at 50 µg/ml against rabbit red cells"
+"F069","dbaasp_hemolysis","positive","","dose tested: 40 | lysis reading: 81±9.4% Hemolysis | note: "
+"F070","dbamp","positive","","Targets segment: Pseudomonas aeruginosa (MIC=<=530±20µg/ml)"
+"F071","dramp_hemolysis","negative","","DRAMP Hemolytic_activity: Crab haemocytes: Not active up to 100 µg/ml"
+"F072","dramp_hemolysis","positive","","DRAMP Hemolytic_activity: Human erythrocytes: 87 ± 6.5% Hemolysis=375 µM"
+"F073","dbamp","positive","","Targets segment: Pseudomonas aeruginosa CGMCC 1.0205 (MIC=<6.2µM)"
+"F074","dbaasp_activity","positive","","concentration: <40.0 | unit: µM | note: "
+"F075","dbaasp_hemolysis","positive","","dose tested: <800 | lysis reading: 50% Hemolysis | note: "
+"F076","dbamp","negative","","Targets segment: P. multocida(MIC>64microg/ml)"
+"F077","dbaasp_hemolysis","positive","","dose tested: 128 | lysis reading: 95.02±1.84% Hemolysis | note: "
+"F078","dbaasp_hemolysis","positive","","dose tested: 100 | lysis reading:  66.77±8.13% Hemolysis | note: "
+"F079","dbamp","positive","","Targets segment: Candida albicans (MIC=<=7.4±0.1µg/ml)"
+"F080","dbaasp_hemolysis","negative","Mean is 0% (0±1.1%)","dose tested: 10 | lysis reading: 0±1.1% Hemolysis | note: "
+"F081","dbaasp_hemolysis","negative","Mean is 0% (0±1%)","dose tested: 3.125 | lysis reading: 0±1% Hemolysis | note: "
+"F082","dbaasp_hemolysis","positive","","dose tested: 64 | lysis reading: 54.16±2.02% Hemolysis | note: "
+"F083","dbaasp_hemolysis","positive","","dose tested: <35 | lysis reading: 50% Hemolysis | note: "
+"F084","dramp_hemolysis","positive","","DRAMP Hemolytic_activity: Human erythrocytes: 84 ± 6.9% Hemolysis=375 µM"
+"F085","dramp_hemolysis","positive","","DRAMP Hemolytic_activity: Human erythrocytes: 72 ± 5.5% Hemolysis=375 µM"
+"F086","dbamp","negative","First parenthetical (KOS strain microM) is strain text without measurement; judged on first parenthetical measurement (EC50 >100 microM)","Targets segment:  Herpes simplex virus type 1 (KOS strain microM) (EC50 >100 microM)"
+"F087","dbamp","positive","","Targets segment: Bacillus megaterium (MIC=<6.25µM)"
+"F088","dbaasp_hemolysis","no_verdict","Lysis reading 3% is above 0% and below 50%","dose tested: 375 | lysis reading: 3±0% Hemolysis | note: "
+"F089","dbaasp_activity","positive","","concentration: <0.5 | unit: µg/ml | note: MDR"
+"F090","dbamp","positive","","Targets segment: Pseudomonas stutzeri (MBC=<12.5µM)"
+"F091","dbaasp_hemolysis","negative","Mean is 0% (0±0.4%)","dose tested: 375 | lysis reading: 0±0.4% Hemolysis | note: "
+"F092","dramp_hemolysis","positive","","DRAMP Hemolytic_activity: [Ref.22917879] It has 79.2 ± 6.8% hemolytic activity at 128 μg/mL against rabbit red blood cells"
+"F093","dbaasp_hemolysis","positive","","dose tested: <25 | lysis reading: 50% Hemolysis | note: "
+"F094","dramp_hemolysis","positive","","DRAMP Hemolytic_activity: [Ref:22917879] It has 80.3 ± 5.5% hemolytic activity at 128 μg/ml against rabbit red blood cells"
+"F095","dbaasp_activity","positive","","concentration: <=16 | unit: µg/ml | note: "
+"F096","dbaasp_activity","positive","","concentration: <1 | unit: µM | note: "
+"F097","dbamp","positive","","Targets segment: Escherichia coli (MIC=<=8µg/ml)"
+"F098","dbaasp_hemolysis","negative","Mean is 0% (0±0.2%)","dose tested: 375 | lysis reading: 0±0.2% Hemolysis | note: "
+"F099","dbaasp_hemolysis","no_verdict","Lysis reading 2% is above 0% and below 50%","dose tested: 375 | lysis reading: 2±0% Hemolysis | note: "
+"F100","dramp_hemolysis","positive","","DRAMP Hemolytic_activity: [Ref:22917879] It has 88.4 ± 4.2% hemolytic activity at 128 μg/ml against rabbit red blood cells"
+"F101","dramp_hemolysis","negative","","DRAMP Hemolytic_activity: Human erythrocytes: Not active up to 400 µM"
+"F102","dramp_hemolysis","positive","","DRAMP Hemolytic_activity: Human erythrocytes: 74.2±5.82% Hemolysis=256 µg/ml"
+"F103","dramp_hemolysis","negative","","DRAMP Hemolytic_activity: Human erythrocytes: Not active up to 250 µM"
+"F104","dbamp","positive","","Targets segment: Pseudomonas aeruginosa (MIC50=<=0.03µg/ml)"
+"F105","dbaasp_activity","negative","","concentration: ≥100 | unit: µg/ml | note: "
+"F106","dramp_hemolysis","positive","Multiple percentages (11.7% and 88.4%); highest percentage (88.4% >= 50%) decides","DRAMP Hemolytic_activity: [Ref.22917879] It has 11.7 ± 3.2% hemolytic activity at 64 μg/mL and 88.4 ± 4.2% hemolytic activity at 128 μg/mL against rabbit red blood cells"
+"F107","dbaasp_activity","positive","","concentration: <0.0156 | unit: µM | note: "
+"F108","dramp_hemolysis","negative","","DRAMP Hemolytic_activity: Human erythrocytes: Not active up to 500 µg/ml"
+"F109","dbamp","negative","","Targets segment:  Pseudomonas aeruginosa (MIC > 100microM)"
+"F110","dbaasp_hemolysis","positive","","dose tested: 128 | lysis reading: 58.26±1.84% Hemolysis | note: "
+"F111","dramp_hemolysis","negative","","DRAMP Hemolytic_activity: Human erythrocytes: Not active up to 100 µM"
