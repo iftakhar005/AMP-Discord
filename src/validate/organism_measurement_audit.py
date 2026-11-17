@@ -78,6 +78,7 @@ def record_ids(c) -> str:
 
 
 def main() -> None:
+    prov = stamp()        # before any file is written, so the stamp sees a clean tree
     configure(**dict(CONFIGS)["C6_species_match"])
     src = {"dramp": tc.assertions_dramp(), "dbamp": tc.assertions_dbamp(),
            "dbaasp": tc.assertions_dbaasp()}
@@ -152,7 +153,7 @@ def main() -> None:
         w = csv.DictWriter(fh, fieldnames=list(out[0]), quoting=csv.QUOTE_ALL)
         w.writeheader()
         w.writerows(out)
-    MANIFEST.write_text(json.dumps({"provenance": stamp(), "seed": SEED,
+    MANIFEST.write_text(json.dumps({"provenance": prov, "seed": SEED,
                                     "population": {k: len(v) for k, v in strata.items()},
                                     "items": items}, indent=2, ensure_ascii=False), encoding="utf-8")
     print({k: len(v) for k, v in strata.items()}, f"-> {len(items)} rows, {SHEET.relative_to(REPO_ROOT)}")
