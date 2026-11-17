@@ -1,14 +1,14 @@
 {
   "provenance": {
-    "generated_at": "2026-11-17T03:01:26+00:00",
+    "generated_at": "2026-11-17T11:59:15+00:00",
     "config_id": "amp-discord-ref-2",
     "config_frozen_on": "2026-10-30",
     "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_dirty": false,
     "config_uncommitted": false,
-    "git_commit": "428ae253e3a3db5aa3f2eb5a6c7fd28be0dfd92a",
-    "git_describe": "config/ref-2-39-g428ae25",
+    "git_commit": "7119a6079ff6acb082b16a26df5f08e0f23fc0f4",
+    "git_describe": "config/ref-2-57-g7119a60",
     "git_branch": "main",
     "git_dirty": false
   },
@@ -44,6 +44,11 @@
       },
       "admitted": true,
       "mismatches": [],
+      "doi_org": {
+        "http": 302,
+        "location": "https://academic.oup.com/nar/advance-article/doi/10.1093/nar/gkag1050/9005753",
+        "host": "academic.oup.com"
+      },
       "fulltext": {
         "pmid": "42963942",
         "pmcid": null,
@@ -145,6 +150,11 @@
       },
       "admitted": true,
       "mismatches": [],
+      "doi_org": {
+        "http": 302,
+        "location": "https://www.mdpi.com/2218-273X/16/10/1445",
+        "host": "www.mdpi.com"
+      },
       "fulltext": {
         "pmid": "42939699",
         "pmcid": "PMC13702101",
@@ -221,6 +231,11 @@
       },
       "admitted": true,
       "mismatches": [],
+      "doi_org": {
+        "http": 302,
+        "location": "https://www.mdpi.com/2079-6382/14/8/848",
+        "host": "www.mdpi.com"
+      },
       "fulltext": {
         "pmid": "40868042",
         "pmcid": "PMC12382792",
@@ -285,7 +300,12 @@
         ]
       },
       "admitted": true,
-      "mismatches": []
+      "mismatches": [],
+      "doi_org": {
+        "http": 302,
+        "location": "https://pubs.acs.org/jcisd8/article/66/21/13708/5459546/Antimicrobial-Peptide-Databases-and-Prediction",
+        "host": "pubs.acs.org"
+      }
     },
     "wan_2024": {
       "stated": {
@@ -317,7 +337,12 @@
         ]
       },
       "admitted": true,
-      "mismatches": []
+      "mismatches": [],
+      "doi_org": {
+        "http": 302,
+        "location": "https://www.nature.com/articles/s44222-024-00152-x",
+        "host": "www.nature.com"
+      }
     },
     "sidorczuk_2022": {
       "stated": {
@@ -350,7 +375,12 @@
         ]
       },
       "admitted": true,
-      "mismatches": []
+      "mismatches": [],
+      "doi_org": {
+        "http": 302,
+        "location": "https://academic.oup.com/bib/article/doi/10.1093/bib/bbac343/6672903",
+        "host": "academic.oup.com"
+      }
     },
     "wiegand_2008": {
       "stated": {
@@ -381,7 +411,12 @@
         ]
       },
       "admitted": true,
-      "mismatches": []
+      "mismatches": [],
+      "doi_org": {
+        "http": 302,
+        "location": "https://www.nature.com/articles/nprot.2007.521",
+        "host": "www.nature.com"
+      }
     },
     "hammel_2006": {
       "stated": {
@@ -414,7 +449,12 @@
         ]
       },
       "admitted": true,
-      "mismatches": []
+      "mismatches": [],
+      "doi_org": {
+        "http": 302,
+        "location": "https://journals.asm.org/doi/10.1128/AAC.50.1.62-67.2006",
+        "host": "journals.asm.org"
+      }
     },
     "annis_craig_2005": {
       "stated": {
@@ -441,7 +481,12 @@
         ]
       },
       "admitted": true,
-      "mismatches": []
+      "mismatches": [],
+      "doi_org": {
+        "http": 302,
+        "location": "https://onlinelibrary.wiley.com/doi/10.1002/sim.2207",
+        "host": "onlinelibrary.wiley.com"
+      }
     },
     "apd6_2026": {
       "stated": {
@@ -472,7 +517,12 @@
         ]
       },
       "admitted": true,
-      "mismatches": []
+      "mismatches": [],
+      "doi_org": {
+        "http": 302,
+        "location": "https://academic.oup.com/nar/article/54/D1/D363/8250474",
+        "host": "academic.oup.com"
+      }
     },
     "grampa_2019": {
       "stated": {
@@ -500,6 +550,11 @@
       },
       "admitted": true,
       "mismatches": [],
+      "doi_org": {
+        "http": 302,
+        "location": "http://biorxiv.org/lookup/doi/10.1101/692681",
+        "host": "biorxiv.org"
+      },
       "fulltext": {
         "pmid": null,
         "pmcid": null,
@@ -539,6 +594,11 @@
       },
       "admitted": true,
       "mismatches": [],
+      "doi_org": {
+        "http": 302,
+        "location": "https://journals.asm.org/doi/10.1128/msystems.00345-23",
+        "host": "journals.asm.org"
+      },
       "fulltext": {
         "pmid": "37431995",
         "pmcid": "PMC10506472",
@@ -642,6 +702,11 @@
       },
       "admitted": true,
       "mismatches": [],
+      "doi_org": {
+        "http": 302,
+        "location": "http://biorxiv.org/lookup/doi/10.64898/2026.06.19.733349",
+        "host": "biorxiv.org"
+      },
       "fulltext": {
         "pmid": null,
         "pmcid": null,
@@ -677,7 +742,12 @@
         ]
       },
       "admitted": true,
-      "mismatches": []
+      "mismatches": [],
+      "doi_org": {
+        "http": 302,
+        "location": "https://www.nature.com/articles/s41598-026-56004-8",
+        "host": "www.nature.com"
+      }
     },
     "escape_2025": {
       "stated": {
@@ -734,7 +804,12 @@
         ]
       },
       "admitted": true,
-      "mismatches": []
+      "mismatches": [],
+      "doi_org": {
+        "http": 302,
+        "location": "https://academic.oup.com/nar/advance-article/doi/10.1093/nar/gkag989/8916835",
+        "host": "academic.oup.com"
+      }
     }
   }
 }

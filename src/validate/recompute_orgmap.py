@@ -206,9 +206,11 @@ def patch() -> None:
     # An environment switch read inside assertions_dbaasp, so producers that
     # reload typed_conflicts keep it.
     os.environ.setdefault("AMP_NOTE_ROWS", "include")
-    # ref-3: one dbAMP assertion per measurement; species-level organism match.
-    os.environ.setdefault("AMP_DBAMP_SPLIT", "include")
-    os.environ.setdefault("AMP_SPECIES_MATCH", "strict")
+    # The driver stays at C2 (methods §33): every section quoting a figure from
+    # these outputs is a C2 figure. The ref-3 candidate configuration (token
+    # fixes, dbAMP split, species match, floor) is stated explicitly by the
+    # producers that use it (type_a_partition, floor_inertness, rule_gap_effect)
+    # and is regenerated in full when ref-3 is frozen.
     for name in ("src.conflict.typed_conflicts", "src.conflict.dbamp_self_contradiction",
                  "src.validate.coverage_table"):
         importlib.import_module(name).target_axis = organism_map.target_axis
