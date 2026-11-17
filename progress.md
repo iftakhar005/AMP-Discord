@@ -82,6 +82,10 @@ Resume from here. Reference configuration: `amp-discord-ref-2` (tag `config/ref-
 - 2026-11-17 flip validation scored: 111/111, all 10 cells admitted (gemini + deepseek identical). Token fixes admitted.
 - 4-unit floor never ran (config key under the wrong parent). It touches 314 assertions; Type A 899 -> 887 if enforced. Floor sheet drawn (40 items); ref-3 freeze waits on it, or freezes without the floor.
 
+- 2026-11-17: Qwen third flip labeller, three-way unanimous; flip re-scored with 3 runs (model consensus). External `_analysis/` moved out of the repo.
+- Config audit: one silent default (the floor); two stated rules differ from behaviour (organism match level, lowercase), 0 figures moved. Rule gaps: 0 effect on conflict figures. Hard-case scorer has an n-run + adjudication path.
+- ref-3 waits for the floor sheet (three model runs).
+
 ### Running
 - (none)
 
@@ -92,5 +96,4 @@ Resume from here. Reference configuration: `amp-discord-ref-2` (tag `config/ref-
 
 ### Blocked (on the study lead)
 - Floor validation: model-run labels for `logs/floor_validation_sheet.csv` (-> data/external/floor_labels/).
-- Decision: freeze ref-3 with or without the floor; the two §9 items (DRAMP rule gaps on held-out records, DRAMP33019) deferred or blocking.
-- Hard-case sheet: human labels for `logs/hard_case_sheet.csv`.
+- Hard-case sheet: model-run labels (-> data/external/hard_case_labels/), then `hard_case_sheet consensus`; disagreements to human adjudication.

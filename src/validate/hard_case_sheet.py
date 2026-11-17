@@ -56,6 +56,7 @@ the stratified ratio estimator with linearised variance.
 from __future__ import annotations
 
 import csv
+from pathlib import Path
 import io
 import json
 import random
@@ -322,13 +323,80 @@ def stratified_ratio(units: dict) -> dict | None:
             "ci95_normal": [max(0.0, R - 1.96 * se), min(1.0, R + 1.96 * se)]}
 
 
-def score() -> None:
+MODEL_DIR = REPO_ROOT / "data" / "external" / "hard_case_labels"
+ADJ_SHEET = LOGS / "hard_case_adjudication_sheet.csv"
+ADJ_HUMAN = LOGS / "hard_case_adjudication_human.csv"
+FINAL = LOGS / "hard_case_final_labels.csv"
+LABEL_COLS = ("label_activity_field", "label_record")
+PROVENANCE_MODELS = "model consensus with human adjudication of disagreements"
+
+
+def _read(path: Path) -> list[dict]:
+    with open(path, encoding="utf-8-sig") as fh:
+        body = "".join(l for l in fh if not l.startswith("#"))
+    return list(csv.DictReader(io.StringIO(body)))
+
+
+def consensus() -> None:
+    """n model runs -> unanimous labels; disagreements -> human adjudication.
+
+    Every run in data/external/hard_case_labels/ is read. A row is final when
+    all runs give the same label_activity_field AND label_record. Otherwise
+    the row goes to a blank adjudication sheet (no model labels shown). When
+    logs/hard_case_adjudication_human.csv covers every disputed row, the final
+    label file is written and scored under the provenance label "model
+    consensus with human adjudication of disagreements", never as human
+    ground truth.
+    """
+    runs = {f.stem: {r["idx"]: r for r in _read(f)} for f in sorted(MODEL_DIR.glob("*.csv"))}
+    if len(runs) < 2:
+        raise SystemExit(f"need >= 2 model runs in {MODEL_DIR}")
+    sheet = {r["idx"]: r for r in _read(SHEET)}
+    missing = {n: sorted(set(sheet) - set(r)) for n, r in runs.items() if set(sheet) - set(r)}
+    if missing:
+        raise SystemExit(f"runs missing rows: {missing}")
+    final, disputed = {}, []
+    for idx in sheet:
+        labs = {tuple((runs[n][idx][c] or "").strip().lower() for c in LABEL_COLS) for n in runs}
+        if len(labs) == 1:
+            final[idx] = (*labs.pop(), "models")
+        else:
+            disputed.append(idx)
+    print(f"{len(runs)} runs ({', '.join(runs)}): {len(final)} unanimous, {len(disputed)} disputed")
+    if disputed and not ADJ_HUMAN.exists():
+        with open(ADJ_SHEET, "w", encoding="utf-8-sig", newline="") as fh:
+            fh.write("# HUMAN ADJUDICATION of disputed hard-case rows. Same rules as the sheet.\n")
+            w = csv.DictWriter(fh, fieldnames=list(next(iter(sheet.values())).keys()),
+                               quoting=csv.QUOTE_ALL)
+            w.writeheader()
+            for idx in disputed:
+                w.writerow({**sheet[idx], "label_activity_field": "", "label_record": "", "note": ""})
+        raise SystemExit(f"{len(disputed)} disputed rows -> {ADJ_SHEET.name}; "
+                         f"fill and save as {ADJ_HUMAN.name}, then rerun")
+    if disputed:
+        human = {r["idx"]: r for r in _read(ADJ_HUMAN)}
+        gap = sorted(set(disputed) - set(human))
+        if gap:
+            raise SystemExit(f"adjudication missing rows: {gap}")
+        for idx in disputed:
+            final[idx] = (*(human[idx][c].strip().lower() for c in LABEL_COLS), "human")
+    with open(FINAL, "w", encoding="utf-8-sig", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=["idx", "dramp_id", "axis", *LABEL_COLS, "decided_by", "note"],
+                           quoting=csv.QUOTE_ALL)
+        w.writeheader()
+        for idx, (a, r, by) in final.items():
+            w.writerow({"idx": idx, "dramp_id": sheet[idx]["dramp_id"], "axis": sheet[idx]["axis"],
+                        "label_activity_field": a, "label_record": r, "decided_by": by, "note": ""})
+    score(FINAL, f"{PROVENANCE_MODELS} ({len(runs)} runs: {', '.join(runs)}; "
+                 f"{len(disputed)} adjudicated)")
+
+
+def score(path: Path = HUMAN, provenance: str = "human labels") -> None:
     manifest = json.loads((LOGS / "hard_case_manifest.json").read_text(encoding="utf-8"))
     sizes = manifest["population_sizes_before_draw"]
     meta = {r["idx"]: r for r in manifest["rows"]}
-    with open(HUMAN, encoding="utf-8-sig") as fh:
-        body = "".join(l for l in fh if not l.startswith("#"))
-    rows = list(csv.DictReader(io.StringIO(body)))
+    rows = _read(path)
+    print(f"label provenance: {provenance}")
     ok_a = {"positive", "negative", "unlabelled"}
     bad = [r["idx"] for r in rows
            if (r["label_activity_field"] or "").strip().lower() not in ok_a
@@ -393,11 +461,13 @@ def score() -> None:
     print("  A hard-case figure is a LOWER bound on overall precision, not an")
     print("  estimate of it: hard cases are where errors concentrate by construction.")
     with open(resolve_path("tables") / "hard_case_scores.json", "w", encoding="utf-8") as fh:
-        json.dump(stamped({"per_stratum": out,
+        json.dump(stamped({"label_provenance": provenance, "label_file": path.name,
+                           "per_stratum": out,
                            "combined_stratified": {"agreement": comb_a, "precision": comb_p},
                            "pooled_rows_reported": False}), fh, indent=2, ensure_ascii=False)
     print("\n  report -> outputs/tables/hard_case_scores.json")
 
 
 if __name__ == "__main__":
-    score() if len(sys.argv) > 1 and sys.argv[1] == "score" else main()
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "draw"
+    {"draw": main, "score": score, "consensus": consensus}[cmd]()

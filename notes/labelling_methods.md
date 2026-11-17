@@ -1,7 +1,7 @@
 # Labelling and parser validation — methods record
 
 **Reference configuration:** `amp-discord-ref-2` (tag `config/ref-2`), supersedes `ref-1`.
-**Ground truth status:** model consensus of three runs, audited by a human on 30 records (§6). One-axis sheets halted as circular (§10). Out for labelling: flip-validation sheet (§7c, model runs) and hard-case sheet (§13, human).
+**Ground truth status:** the only human-validated figures in this study are the hemolytic and cytotoxic audit bounds, 0.886 each (§6). Every other labelled figure is **model consensus**: three runs for the DRAMP parser comparison (§4) and three runs for the flip validation (§7c), with human adjudication of disagreements where any arise. It is reported as model consensus, never as human validation. One-axis sheets were halted as circular (§10). Out for labelling: the floor-validation sheet (§31, three model runs) and the hard-case sheet (§13, model runs with human adjudication of disagreements).
 
 ---
 
@@ -218,7 +218,7 @@ The stratum the headline correction uses, `antibacterial_positive`, contains no 
 
 ¹ Not a held-out figure. The `not active up to` hemolysis fix that recovers DRAMP33723/33727 was found on this sample.
 
-Antibacterial positive precision 1.000 (57/57 definition-matched). The headline correction is a no-op *if* the consensus holds. For hemolytic and cytotoxic the audit bounds that (§6). For antibacterial it does not; the one-axis sheet in §10 is designed to.
+Antibacterial positive precision against the model consensus is 1.000 (57/57 definition-matched). The headline correction is a no-op *if* the consensus holds. For hemolytic and cytotoxic the audit bounds that (§6). For antibacterial it does not; the one-axis sheet in §10 is designed to.
 
 **Five genuine parser errors**, each a small rule gap, **deliberately not fixed in ref-2**:
 
@@ -342,17 +342,18 @@ Every parser entry point feeding the conflict table was run on its distinct inpu
 
 dbAMP and DBAASP activity are unaffected: their values lead with the mean. An earlier tally attributed 23 dbAMP flips to `±`; separated properly, those are bound-token effects. Another 30 of the earlier 2,086 changes were a listing becoming a measured positive, not a verdict change.
 
-**Status: HELD.** The fixes were written and spot-checked by their author. That is the circularity ruled out everywhere else in this project, and these fixes move the headline rather than describe it. They are being validated as follows:
+**Status: admitted by model consensus on 2026-11-17 (result below); previously HELD.** The fixes were written and spot-checked by their author. That is the circularity ruled out everywhere else in this project, and these fixes move the headline rather than describe it. They are being validated as follows:
 - **Sample:** a random sample of flipped inputs, stratified by fix × source × direction, up to 15 per cell (111 items, seed 20261031, `logs/flip_validation_sheet.csv`).
 - **Labelled by:** the model runs, against the pinned bound rules stated on the sheet, with no verdicts shown.
 - **Rule:** a cell where every item is unanimous and agrees with the fixed verdict is admitted. A cell with any disagreement or model split is **not discarded**: its disputed items go to human adjudication (`logs/flip_adjudication_sheet.csv`). The cell is then admitted if every final label (the human's where adjudicated, the models' otherwise) equals the fixed verdict, and rejected otherwise. Discarding a demonstrably correct fix on one model error would leave a known-wrong parse in the headline. A rejected fix that is revised needs a fresh draw.
 - **Why direction is stratified:** errors in opposite directions cancel in aggregate and still corrupt Type A.
-- **Result (2026-11-17): 111 / 111, all ten cells admitted.** Two independent model runs (Gemini, DeepSeek; `data/external/flip_labels/`, SHA-256 prefixes ba350ea4250e and 43c27c1dfddc) returned identical labels on every item: 70 positive, 39 negative, 2 no_verdict, with no blanks. Neither file altered any item text. The unanimous label equals the fixed verdict on all 111 items, so no item went to adjudication (`outputs/tables/flip_validation.json`, final). The labels include the trap rows: the first-parenthetical-only rule (F055, F063, F067), the 0% vs sub-50% hemolysis split and the ordered DRAMP rules. The bound- and error-bar fixes are admitted.
-- **What it did not test.** No item carries a `>X` bound below the 4-unit floor, so the floor clause was never exercised by this pass. It turned out never to have run at all (§31).
+- **Result (2026-11-17): 111 / 111, all ten cells admitted, by model consensus.** Three independent model runs returned identical labels on every item: 70 positive, 39 negative, 2 no_verdict, with no blanks. The runs are Gemini, DeepSeek and Qwen (`data/external/flip_labels/`, SHA-256 prefixes ba350ea4250e, 43c27c1dfddc and 60bb8243dc28). No content of any item text was altered; Qwen's file collapses double spaces in 8 items. **This is model consensus, not human validation.** The unanimous label equals the fixed verdict on all 111 items, so no item went to adjudication (`outputs/tables/flip_validation.json`, final). The labels include the trap rows: the first-parenthetical-only rule (F055, F063, F067), the 0% vs sub-50% hemolysis split and the ordered DRAMP rules. The bound- and error-bar fixes are admitted.
+- **Scope: the exercised clauses only.** The result shows agreement between the parser and the readers on the clauses the sheet exercised. It does not validate the pinned rule set as a whole and is not cited as doing so. No item carries a `>X` bound below the 4-unit floor, so the floor clause was never exercised, and it turned out never to have run (§31).
+- **Methods appendix: written rationale.** Qwen wrote per-row rationale on 40 items, covering every trap row (F055, F063, F067, F070, F079, F086, F088, F099, F106; `data/external/flip_labels/qwen.csv`). This is independent written evidence that the pinned rules can be applied without ambiguity by a reader with no access to the parser.
 
 No composed figure is quoted until then.
 
-**Headline reporting, once validated.** The paper reports:
+**Headline reporting, once admitted.** The paper reports:
 - the corrected count from ref-3;
 - ref-2's 861 as superseded, with the delta stated;
 - the span of the count across defensible parsing configurations (spelling, bound and error-bar fixes on or off; bare-term reading broad or strict).
@@ -380,9 +381,19 @@ No composed figure is quoted until then.
 - **The cytotoxic axis is DRAMP + DBAASP** (§16). dbAMP has no cytotoxicity field, and its mammalian-cell values inside Targets are not ingested.
 - **Coverage differs by source and axis** (§15). Only 38% of dbAMP entries carry any measured target value; every count should be read against §15.
 - **The hemolytic and cytotoxic bounds are 0.886, from n = 30.** That rules out a large shared blind spot, not a small one. The hemolytic figure is contingent on DRAMP33019 (§6).
+- **Three known DRAMP rule gaps ship unfixed in ref-3, with a measured effect of zero on every conflict figure** (`rule_gap_effect.py`). Of the five gaps in §4, the admitted token fixes recover DRAMP33723 and DRAMP33727. Three remain known-wrong:
+  - DRAMP29134: the hemolysis value `(LC50=110 µM)` is stripped, so the parser gives no verdict where the consensus says positive;
+  - DRAMP32029: "very low hemolytic activity" gets no verdict where the consensus says negative;
+  - DRAMP30627: "No cytotixic" gets no verdict where the consensus says negative.
+
+  Replacing the two hemolysis verdicts with the consensus verdicts adds DRAMP hemolytic assertions (+9 negative, +1 positive, one per listed organism). Type A, B and U, Type A after (b2) removal, and the 169 hemolytic cells are all unchanged. The cytotoxic axis emits no assertion into the conflict table, so DRAMP30627 cannot move a conflict count. The parser-vs-consensus scores carry them as known errors: hemolytic 163/165 with the token fixes, cytotoxic 162/163.
+- **DRAMP33019 is deferred.** It is one record on the adjudication track (§4) and affects no headline figure.
+- **Two config rules are stated but read by no code** (`config_rule_checks.py`; found by the config audit, §32). Neither moves a figure:
+  - `conflict_typing.organism_match_level: "species"`. The code matches at species level but falls back to the genus when either side lacks an epithet. 41 headline Type A cells, all antiviral, match at that fallback, on the words "hepatitis" and "vesicular". All 41 name the same virus on both rows (hepatitis C virus, 31; vesicular stomatitis virus, 10). The mechanism would pair hepatitis B with hepatitis C if both occurred.
+  - `sequence.lowercase_means_d_form: {dbaasp: true, dramp: false, dbamp: false}`. The code keys sequences case-sensitively for every source. 448 DRAMP and 343 dbAMP sequences contain lowercase; 275 and 140 of them already match another source exactly, and examples such as `ILkWKWkWWkWRR` read as D-residue variants. The config's claim looks wrong and the code's behaviour right: ignoring case would merge 57 DRAMP and 7 dbAMP sequences into their L-form counterparts. The config text is corrected at ref-3.
 - **κ measures consistency of applying our definitions, not their correctness** (§1). No result here validates the thresholds.
 - **One auditor.** There is no inter-human agreement figure.
-- **ref-2 token handling is wrong in identifiable places** (§7, §7b, §7c). The ref-2 headline of 861 is therefore not the reported figure. The corrected figure waits on the flip validation.
+- **ref-2 token handling is wrong in identifiable places** (§7, §7b, §7c). The ref-2 headline of 861 is therefore not the reported figure. The token fixes are admitted by model consensus (§7c); the corrected figure waits on the floor sheet (§31) and the ref-3 freeze.
 - **dbAMP Targets granularity.** A segment such as `Gram-positive bacteria: A (MIC…), B (MIC…)` is parsed as one assertion carrying only its first measurement. Not yet measured.
 - **The organism classifier was unvalidated in ref-2** (§17). An exhaustive audit against NCBI Taxonomy and Cellosaurus found fungi, viruses, nematodes, oomycetes, archaea, erythrocytes and assay prose filed as bacteria by default, and bacteria filed as virus or mammalian cells. ref-2 figures stand as published under ref-2. The fixed map changes Type A by +2 (861 → 863), withdraws the bare-term intra-record rate, and is applied at ref-3.
 
@@ -396,8 +407,9 @@ ref-3 must land before submission.
 - **The 4-unit floor never ran** (§31). `negative_assertion_min_concentration` is nested under `dramp_activity_terms` in `config.yaml` but read from `thresholds`. Moving it is a config change that moves the headline, and it waits on the floor sheet.
 - Misspelled activity terms (§7), moved into config.
 - The `Non-antimicrobial` ruling pinned in config with its justification.
-- The five DRAMP rule gaps (§4), validated on held-out records.
-- DRAMP33019 settled against the full text.
+- The five DRAMP rule gaps (§4): two are recovered by the admitted token fixes. Three are deferred, with a measured effect of zero on every conflict figure (§8).
+- DRAMP33019: deferred. It is one record on the adjudication track and affects no headline figure.
+- Config text corrected to match behaviour: `organism_match_level` (species, with genus fallback) and `lowercase_means_d_form` (case-sensitive keys for every source), alongside moving the floor key (§31, §32).
 - Remove `dbAMP_Hemolytic.fasta`, `dbAMP_Cytotoxin.fasta` and `dbAMP_Cytolytic.fasta` from the dbAMP activity map (§16): Type U −8, nothing else moves.
 - When the cytotoxic axis is emitted, ingest DBAASP non-erythrocyte rows and DRAMP's Cytotoxicity column only: a two-database axis.
 - Fix the mammalian-cell pattern to match the plural `RBCs`: 30 dbAMP erythrocyte segments currently filed as antibacterial (§16); 0 conflict cells move.
@@ -503,7 +515,7 @@ Corpus-wide (`outputs/tables/field_integrity.json`):
 
 ## 13. Hard-case sheet (`logs/hard_case_sheet.csv`)
 
-**Labelling route (2026-11-17, study lead).** The sheet goes to the same two model labellers as the flip validation, under the same protocol, with only disagreements sent to human adjudication. The resulting precision is therefore *model consensus with human adjudication of disagreements*. It is reported under that name and not as a human-validated figure: the standing rule keeps model labels out of the human ground-truth path (§1). The scorer (`hard_case_sheet.py score`) currently reads one human file and needs the two-run / adjudication path before it can score this.
+**Labelling route (2026-11-17, study lead).** The sheet goes to the same two model labellers as the flip validation, under the same protocol, with only disagreements sent to human adjudication. The resulting precision is therefore *model consensus with human adjudication of disagreements*. It is reported under that name and not as a human-validated figure: the standing rule keeps model labels out of the human ground-truth path (§1). The scorer's n-run path (`hard_case_sheet.py consensus`) reads every run in `data/external/hard_case_labels/` and keeps unanimous rows. Disputed rows go to a blank adjudication sheet (`logs/hard_case_adjudication_sheet.csv`, no model labels shown). Once the human file covers them, it scores under that provenance label. It was self-tested on synthetic runs before use.
 
 **Frame:** where the parser's verdict is not a plain term match. DRAMP primary, antibacterial and antifungal axes. Population sizes were recorded before drawing (`logs/hard_case_manifest.json`):
 
@@ -1153,5 +1165,27 @@ The check behind them had been vacuous: it compared against a floor of 0.
 
 **Validation before ref-3 relies on it.** The flip validation contained no sub-floor bound, so the clause has never been checked. A supplementary sheet is drawn: `logs/floor_validation_sheet.csv` (seed 20261117). It holds 40 items, 15 sub-floor bounds and 5 at-or-above-floor controls from each of DBAASP activity and dbAMP Targets, drawn from 88 and 69 distinct sub-floor texts. The pinned header is the flip sheet's, with no verdicts shown. Labels go to `data/external/floor_labels/`, then `floor_validation score`.
 
-Until that sheet is labelled and scored, ref-3 either freezes without the floor, stating that the pinned clause is not applied, or waits.
+**Decision (study lead, 2026-11-17): ref-3 waits for the floor sheet.** Freezing a reference configuration whose `config.yaml` states a rule the code does not apply would reproduce, in our own artefact, the failure this paper documents in databases. The sheet goes to three model labellers (Gemini, DeepSeek, Qwen) under the flip protocol, and is scored before the freeze.
+
+**Erratum, full span.** ref-1 and ref-2 never applied the floor. The token-fixed headline is 899 without it and 887 with it; Type U is 2,278 without it and 2,236 with it.
+
+**Scope of the flip result.** The 111 / 111 flip validation (§7c) shows agreement on the clauses it exercised. The floor was not among them, and is not covered by it.
+
+---
+
+## 32. Config lookup audit: the last sweep before the ref-3 freeze (`config_audit.py`)
+
+**Why.** The floor (§31) was a new bug class: a rule stated in `config.yaml` and read from the wrong section, failing silently to an empty table. The five earlier defects were pattern-matching errors. A rule stated in config but never applied is worse than a missing rule, because this note documented it as active.
+
+**How.** `load_config()` returns a tracking wrapper while every module is imported and nine producers run end to end. The wrapper records every key lookup that fails (a `.get()` default, a false `in` test, a KeyError), and every value defined in `config.yaml` that nothing reads.
+
+**Findings.**
+- *Silent defaults: exactly one.* `thresholds.negative_assertion_min_concentration`, read at `src/conflict/axes.py:116` and defined under `dramp_activity_terms`. That is the floor (§31). No other lookup falls back to a default.
+- *Values nothing reads: 99.* Almost all are acquisition settings read only by the download scripts (`sources.*`, `http.*`), paths, and decision and metadata records (`decisions.*`, `reference_configuration.*`). Rule-like values among them, each checked against behaviour:
+  - `conflict_typing.report_pooled_rate: false` and `strata.dramp.separate: [patent]`: not read, but the code hardcodes the same behaviour.
+  - `conflict_typing.types`, `label_states`, `target_ontology`, `sequence.standard_residues` / `nonstandard_residues` / `modifications_separate_columns`: descriptive only.
+  - `conflict_typing.organism_match_level` and `sequence.lowercase_means_d_form`: **stated rules that differ from behaviour**, measured in §8. Neither moves a figure, and both have their config text corrected at ref-3.
+  - `reference_configuration.deferred_and_NOT_in_this_configuration`: its first item (the genus table) is superseded by the fixed map (§17).
+
+This audit is run once, as the last sweep before the freeze. Full output: `outputs/tables/config_audit.json`.
 

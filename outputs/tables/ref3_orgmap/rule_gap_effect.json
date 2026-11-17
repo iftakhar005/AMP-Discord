@@ -1,0 +1,68 @@
+{
+  "provenance": {
+    "generated_at": "2026-11-17T09:32:19+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "93fabed6d220c66d8972b2a9d8bc0ca67d090c0f",
+    "git_describe": "config/ref-2-54-g93fabed",
+    "git_branch": "main",
+    "git_dirty": false
+  },
+  "configuration": "fixed organism map, note rows, admitted token fixes",
+  "records": {
+    "DRAMP29134": "positive",
+    "DRAMP32029": "negative",
+    "DRAMP30627": "negative (cytotoxic)"
+  },
+  "recovered_by_token_fixes": [
+    "DRAMP33723",
+    "DRAMP33727"
+  ],
+  "as_shipped": {
+    "by_kind": {
+      "U_undetermined": 2278,
+      "A_same_organism": 1108,
+      "B_different_organism": 676
+    },
+    "hemolytic_cells_by_kind": {
+      "U_undetermined": 169
+    },
+    "type_a_b2_removed": 899,
+    "dramp_hemolytic_assertions": {
+      "negative": 1522,
+      "positive": 731
+    },
+    "dramp_cytotoxic_assertions_emitted": 0
+  },
+  "with_consensus_verdicts": {
+    "by_kind": {
+      "U_undetermined": 2278,
+      "A_same_organism": 1108,
+      "B_different_organism": 676
+    },
+    "hemolytic_cells_by_kind": {
+      "U_undetermined": 169
+    },
+    "type_a_b2_removed": 899,
+    "dramp_hemolytic_assertions": {
+      "negative": 1531,
+      "positive": 732
+    },
+    "dramp_cytotoxic_assertions_emitted": 0
+  },
+  "delta": {
+    "by_kind": {
+      "A_same_organism": 0,
+      "B_different_organism": 0,
+      "U_undetermined": 0
+    },
+    "hemolytic_cells_by_kind": {
+      "U_undetermined": 0
+    },
+    "type_a_b2_removed": 0
+  }
+}

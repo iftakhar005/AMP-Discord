@@ -1,0 +1,68 @@
+{
+  "provenance": {
+    "generated_at": "2026-11-17T09:34:30+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "5ee83df6cbddc0d6836c89fbc5e082c6716abb1f",
+    "git_describe": "config/ref-2-55-g5ee83df",
+    "git_branch": "main",
+    "git_dirty": false
+  },
+  "organism_match_level": {
+    "config": "species",
+    "code": "species, genus fallback",
+    "type_a": 895,
+    "genus_level_matches": 41,
+    "by_axis": {
+      "antiviral": 41
+    },
+    "matched_words": {
+      "vesicular": 10,
+      "hepatitis": 31
+    },
+    "evidence_name_pairs": {
+      "hepatitis c virus | hepatitis c virus": 31,
+      "vesicular stomatitis virus | vesicular stomatitis virus": 10
+    },
+    "same_name_on_both_rows": 41,
+    "different_names": 0
+  },
+  "lowercase_means_d_form": {
+    "config": {
+      "dbaasp": true,
+      "dramp": false,
+      "dbamp": false
+    },
+    "code": "case-sensitive exact keys for every source",
+    "dramp": {
+      "sequences_with_lowercase": 448,
+      "currently_shared_with_another_source": 275,
+      "would_newly_match_if_case_ignored": 57,
+      "examples": [
+        "GMWSKILGHLIk",
+        "Gv",
+        "ILkWKWkWWkWRR",
+        "KKKlafa",
+        "KKKlaya",
+        "KKKxafa"
+      ]
+    },
+    "dbamp": {
+      "sequences_with_lowercase": 343,
+      "currently_shared_with_another_source": 140,
+      "would_newly_match_if_case_ignored": 7,
+      "examples": [
+        "KaaaKWaaKaaK",
+        "KgggKWggKggK",
+        "KlllKWllKllK",
+        "KvvvKWvvKvvK",
+        "XKKkK",
+        "rggrlaycrrrfcvavgr"
+      ]
+    }
+  }
+}
