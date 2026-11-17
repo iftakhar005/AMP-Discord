@@ -139,8 +139,13 @@ def main() -> None:
             shared = set(c.positive_pmids) & set(c.negative_pmids) if c.shared_pmid else set()
             in_article = any(org_match(r[0], c.matched_organism)
                              for p in shared for r in rows.get((c.sequence, p), []))
-            c_split["dramp|measurement_in_cited_article_not_curated_by_dramp" if in_article
-                    else "dramp|no_measurement_found_in_record_or_article_join"] += 1
+            if in_article:
+                k = "dramp|shared_pmid|article_holds_dbaasp_measurement_not_curated_by_dramp"
+            elif shared:
+                k = "dramp|shared_pmid|no_dbaasp_measurement_for_organism_in_that_article"
+            else:
+                k = "dramp|no_shared_pmid|article_check_not_possible"
+            c_split[k] += 1
         else:
             c_split[f"{c.positive_db}|no_independent_measurement_no_pmid_join"] += 1
 
