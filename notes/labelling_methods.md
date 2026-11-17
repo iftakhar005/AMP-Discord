@@ -20,32 +20,34 @@ Ventura describes the review as "a critical narrative, not a systematic review",
 
 All figures are from the ref-3 candidate: fixed organism map; (b2) removed; DBAASP's NA-concentration "Not active" rows counted on every class (§26). They are stamped clean at one commit.
 
-### The lead: 28 of 895
+### The lead: 497 of 895
 
-> *Population:* Type A cross-database conflicts. *Unit and join key:* distinct (sequence, class, matched organism, negative measurement), with organisms matched on canonical names. *Denominator:* **895**. *Same-article subset:* both sides carry a PMID and share one; join key (sequence, shared PMID, organism matched with `org_match`); **351** cells. Only DRAMP and DBAASP assertions carry PMIDs, so every same-article cell is DRAMP(+) vs DBAASP(−).
+> *Population:* Type A cross-database conflicts. *Unit and join key:* distinct (sequence, class, matched organism, negative measurement), with organisms matched on canonical names. *Denominator:* **895**. Kinds as `headline_split` (`type_a_kinds.py`, which reproduces `headline_split`'s pre-removal counts exactly).
 
-**In 28 cells, two curation teams read one result oppositely.** DRAMP records a value for the organism, DBAASP records a negative, and the shared article reports a single strain and recorded condition for that organism. That is 28 of the 351 same-article cells (8.0%), and 3.1% of the 895. The other 544 cells have no shared article and cannot be partitioned this way. So 28 is the number *demonstrated*, not a bound on curator disagreement across all 895.
-
-**The evidence, in order:**
-1. **Our own resolution rule manufactured 206 cells, now removed** ((b2), §20). ref-2 copied DRAMP's record-level Activity onto every organism named in Target_Organism. In these cells DRAMP's own entry for the organism is a bound, and the label is supported only by other organisms. Type A was 1,101 before removal and is 895 after; the figure is 204 under the ref-2 note filter and 200 at ref-2.
-2. **In 77 same-article cells, DRAMP's record-level label contradicts DRAMP's own inactive entry** for that organism. Both databases read the article's single result as inactive.
-3. **In 64 same-article cells, DRAMP's label stands against DBAASP's result**, and DRAMP gives no reading for that organism.
-4. **In 28, the two teams read one result oppositely** (above). In 15 of the 169 single-result cells, DBAASP itself holds both a value and a negative under one strain and one recorded condition.
-
-The other 182 same-article cells come from articles reporting more than one result for the organism: 114 where named strains differ, 59 differing in conditions only, and 9 named vs unnamed strain (§27).
-
-**What the positive side is, across all 895** (`type_a_kinds.py`; kinds as `headline_split`, whose pre-removal counts it reproduces exactly):
+**In 497 of the 895 cross-database conflicts (55.5%), the positive side has no measurement for the organism, and it stands against a measured negative.** That states the thesis directly on the whole Type A population.
 
 | Positive side | Cells | Share of 895 |
 |---|---|---|
-| (a) a measurement for the organism | 389 | 43.5% |
 | (b) a label whose own source holds only bounds for the organism | 97 | 10.8% |
 | (c) a label or target listing with no measurement for the organism (DRAMP 121, dbAMP 279) | 400 | 44.7% |
-| (u) a DRAMP label on an axis its organism parser does not resolve | 9 | 1.0% |
+| **(b) + (c): a positive with no organism-level measurement** | **497** | **55.5%** |
+| (a) a measurement for the organism | 389 | 43.5% |
+| (u) a DRAMP label on an antiviral or antiparasitic axis | 9 | 1.0% |
+| **Total** | **895** | 100% |
 
-**497 cells (55.5%) set a positive without a supporting measurement for the organism against a measured negative.** Counting the 206 (b2) cells removed in step 1, 703 of the 1,101 cells before removal (63.9%) had such a positive. This is the measured basis of the thesis.
+*The nine (u) cells* are DRAMP labels on axes where DRAMP's Target_Organism parser does not resolve organisms. Whether a measurement backs their positive side cannot be assessed, so they are counted in neither the 497 nor the 389. 497 + 389 + 9 = 895.
 
-The 389 measurement-vs-measurement cells are not attributed by this analysis. They contain the 28 opposite readings, and the strain and condition differences that the same-article partition exposes.
+Counting the 206 (b2) cells that our own resolution rule manufactured and that have been removed (§20), 703 of the 1,101 cells before removal (63.9%) had a positive with no organism-level measurement.
+
+**The measured floor on genuine curation disagreement: 28 cells.** In these, two curation teams read one result oppositely: DRAMP records a value for the organism and DBAASP a negative, from one article reporting a single strain and recorded condition. Two caveats bound the figure.
+1. *Only 351 cells can be partitioned this way.* Their two sides cite the same article (join key: sequence, shared PMID, organism via `org_match`); only DRAMP and DBAASP carry PMIDs. The other 544 cells have no shared article, so 28 is a floor, not an estimate for the 895.
+2. *"Single result" means single as recorded.* Salt, pH and assay method are rarely or never recorded (§8), so an article that looks like it reports one result may report several the record cannot distinguish. In 15 of the 169 single-result cells, DBAASP itself holds both a value and a negative under one recorded condition.
+
+**How the 351 same-article cells divide** (§27):
+- 182 come from articles reporting more than one strain or condition for the organism (114 named strains differ, 59 conditions only, 9 named vs unnamed);
+- in 77, DRAMP's record-level label contradicts DRAMP's own inactive entry, and both databases read the result as inactive;
+- in 64, DRAMP's label stands against DBAASP's result, with no DRAMP reading for the organism;
+- in 28, the result is read oppositely (the floor above).
 
 ### Scope of the counts
 
@@ -75,20 +77,7 @@ The claim is therefore **inactivity within the tested concentration range**, not
 
 DBAASP's value-vs-bound pairs are therefore its documented curation policy. **This note no longer calls them contradictions: they are coexisting value–bound records.**
 
-**The benchmarks document aggregation.** Each benchmark below aggregates these records by a stated rule.
-
-> *Population:* DBAASP MIC rows on antibacterial targets resolved to species. *Join key:* (sequence, canonical species, unit). *Denominators:* 75,496 pairs; 16,053 pure-bound; **3,398 coexisting value–bound pairs** (a value, range or `<X` at or below a `>X`). `benchmark_rules.py`.
-
-| Benchmark | Stated rule (where verified) | What it does to these records |
-|---|---|---|
-| QMAP (2026) | bounds treated as measurements; mean per peptide–species (full text) | all 16,053 pure-bound pairs enter as finite MICs; all 3,398 coexisting pairs are averaged into one value |
-| GRAMPA (Witten & Witten 2019) | mean of log10 MIC per sequence; `>X` fails `float()` and is dropped (public notebook; bioRxiv full text unreadable here) | the 16,053 pure-bound pairs leave; 3,272 coexisting pairs are labelled from their active rows alone, and 126 leave |
-| Yan *et al.* (2023) | average MIC where several entries exist (full text); bound handling not stated | either QMAP's outcome or GRAMPA's |
-| AMPBench-MT (2026) | median pMIC of exact evidence; strict pairs need pMIC SD ≤ 1.0 (full text) | bounds are excluded as in GRAMPA; the SD filter then removes only 16 (population SD) or 45 (sample SD; the paper does not say which) of the 3,398 |
-| PathoMIC (2026) | median MIC per peptide–pathogen pair, across "repeated assays conducted under different experimental conditions" (full text); bound handling not stated | bounds dropped: as GRAMPA; bounds kept as values: the median is a bound in 432 coexisting pairs |
-| BATTLE-AMP (2026) | active ≤ 32 µg/ml, inactive ≥ 128 µg/ml, grey zone excluded (public configuration; bioRxiv full text unreadable here) | of 1,643 coexisting pairs reported in µg/ml, 500 (30.4%) have rows on both sides of the binarisation |
-
-These figures apply each benchmark's documented rule to our snapshot. They are not counts of errors in the released benchmarks, which used other snapshots and their own filters.
+**The benchmarks document aggregation**, each by a stated rule. What those rules do to these records is the strongest harm evidence in the study, and has its own section (§30).
 
 **Condition-dependence, at its measured scope only.**
 
@@ -102,11 +91,26 @@ The coverage figures support that candidate. In this snapshot (138,596 MIC rows)
 - salt type 5.0%, salt concentration 4.3% and pH 0.9%;
 - serum 1.0%: it has no field, so this counts mentions in the medium or note.
 
-- assay method 0%: V4 lists it among its curated fields, but our rows carry no such field.
+- assay method 0%: our activity rows carry no assay-method field.
 
-V4 lists pH and salt concentration among its curated condition fields; the paper does not mention ionic strength or serum. Salt, pH and assay method are three dimensions of absent metadata (§8). The assay-method explanation in particular is unfalsifiable in our data. So a database whose own description is "condition-resolved" cannot explain about half of its discordant same-strain pairs from the metadata it holds. The determining metadata was not captured (`condition_coverage.py`).
+Salt, pH and assay method are three dimensions of absent metadata, measured in our snapshot (§8). The assay-method explanation in particular is unfalsifiable in our data. No claim is made about what V4 intended to record. The V4 paper mentions neither ionic strength nor serum; an earlier instruction saying it advertises both came from a third-party summary, not the paper. So about half of the same-strain coexisting pairs cannot be explained from the metadata recorded: the determining metadata was not captured (`condition_coverage.py`).
 
-*Snapshot.* The DBAASP data here is V4: the August 2026 release that the V4 paper describes ("the August 2026 release snapshot used in this manuscript"). It was pulled 2026-08-27 from the live site (asset version 4.1.2). The paper was received 14 Sep 2026 and published online 31 Oct 2026. No migration from v3 is needed (§18).
+*Snapshot: V4, verified by counts and schema, not by date* (`dbaasp_version_check.py`). The policy quotes apply only if our pull is V4 data. Against the paper's "August 2026 release snapshot":
+
+| Figure | V4 paper | Our pull | Match |
+|---|---|---|---|
+| entries | > 25,000 | 25,069 | yes |
+| natural entries | ~ 4,100 | 4,163 | yes |
+| synthetic entries | ~ 21,000 | 20,906 | yes |
+| entries with synergy records | > 800 | 820 | yes |
+| pairwise synergy measurements | > 5,000 | 5,543 | yes |
+| entries with MD trajectories | > 9,200 | 9,070 (entries with a structure model) | **no** |
+
+The paper also reports 8,287 chemically modified entries and 5,690 with non-proteinogenic residues. Its definitions cannot be reproduced from our fields, so those are not compared.
+
+Our records also carry all four features that V4's Table 1 lists as absent from v3: SMILES (20,816 entries), dedicated synergy records (820), dedicated antibiofilm records (724) and PubChem links (480). v3 held about 15,700 entries.
+
+**Verdict.** The pull is V4 data: it cannot be v3, so the policy quotes apply. It is not shown to be the identical snapshot the paper describes, because one of six comparable counts falls short (9,070 vs > 9,200). The paper itself notes that the exact total is snapshot-dependent. The pull was made on 2026-08-27 from the live site (asset version 4.1.2); the paper was received on 14 Sep 2026 and published online on 31 Oct 2026.
 
 Supporting findings that are not part of this thesis (evidence depth, the ESCAPE consequence, the gap-size definitions) are in §28.
 
@@ -118,6 +122,8 @@ Supporting findings that are not part of this thesis (evidence depth, the ESCAPE
 - **"One cell has no ceiling"** anywhere outside the 659 configuration. At 895 there are 9.
 - The earlier 527 / 692 same-article figure (before (b2) removal). Superseded by §27.
 - **Calling DBAASP's 3,398 value–bound pairs contradictions.** DBAASP V4 documents that such values coexist by policy.
+- **"Our 27 Aug pull is the V4 August release snapshot" asserted from two dates.** Replaced by the count check: V4 data, not shown to be the identical snapshot.
+- **The 28 as the lead.** It is the measured floor on curation disagreement; the lead is 497 of 895.
 - **"Only 28 of 895" as a statement about all 895.** The 28 are the opposite readings demonstrated among 351 same-article cells; 544 cells cannot be partitioned this way.
 ---
 
@@ -363,7 +369,7 @@ No composed figure is quoted until then.
 - **Three dimensions of absent metadata: salt, pH and assay method** (`condition_coverage.py`; DBAASP V4 snapshot, 138,596 MIC rows). Each could explain a coexisting value and bound on the same strain, and the source rarely or never records it.
   - *Salt:* salt type is filled on 5.0% of MIC rows and salt concentration on 4.3% (5.0% with either).
   - *pH:* 0.9%.
-  - *Assay method:* 0%. V4 lists it among its curated fields, but the activity rows in our pull carry no assay-method field at all. Puxeddu *et al.* (2025, *Antibiotics* 14:848) show why it matters. They tested extracts, ionic liquids and antibiotics, not AMPs. Some showed no inhibition even at the highest concentration tested by disk diffusion, yet gave measurable MICs by agar or broth dilution, with differences above 20-fold. The authors conclude such method-dependent discrepancies "are likely not artifacts".
+  - *Assay method:* 0%. The activity rows in our pull carry no assay-method field at all. Puxeddu *et al.* (2025, *Antibiotics* 14:848) show why it matters. They tested extracts, ionic liquids and antibiotics, not AMPs. Some showed no inhibition even at the highest concentration tested by disk diffusion, yet gave measurable MICs by agar or broth dilution, with differences above 20-fold. The authors conclude such method-dependent discrepancies "are likely not artifacts".
   - So the hypothesis that a bound standing against a value records a change of assay method rather than a disagreement is **unfalsifiable in our data**: the source does not record what a test would need.
   - The same gap leaves the 955 same-strain pairs with identical recorded conditions unresolved (§0).
 - **DRAMP's Activity assignment rule is undocumented** (§11). The mechanism stated here is our inference from the all-bound rates.
@@ -769,7 +775,7 @@ Coverage rows count DBAASP measured entries from the raw file and do not include
 
 | Source | Release | Built / retrieved | Records |
 |---|---|---|---|
-| DBAASP | **V4**, August 2026 release (site asset 4.1.2); V4 paper received 14 Sep 2026, online 31 Oct 2026 (Pirtskhalava *et al.*, gkag1050) | live pull completed 2026-08-27; **no historical snapshot exists**. v3 (~15,700 entries per the V4 paper) is not held; QMAP used v3 | 25,069 |
+| DBAASP | **V4** by counts and schema (5 of 6 comparable counts match the paper's August 2026 snapshot; MD-trajectory entries 9,070 vs > 9,200; `dbaasp_version_check.py`), site asset 4.1.2; V4 paper received 14 Sep 2026, online 31 Oct 2026 (Pirtskhalava *et al.*, gkag1050) | live pull completed 2026-08-27; **no historical snapshot exists**. v3 (~15,700 entries per the V4 paper) is not held; QMAP used v3 | 25,069 |
 | dbAMP | 3.0 | file built **2024-09-02**, retrieved 2026-08-16; the current release (there is no dbAMP 4.0) | 35,518 curated + 82 designed |
 | DRAMP, Phase 1 | 5.0 (homepage) | retrieved **2026-08-16** | general 11,687 / patent 18,715 / clinical 96 |
 | DRAMP, re-pull | 5.0 | retrieved **2026-11-03** 10:59 UTC (`data/raw/dramp_snapshots/2026-11-03/`) | general **12,784** / patent 18,715 / clinical 96 |
@@ -1098,5 +1104,24 @@ Each DOI, arXiv ID or PMID was resolved in Crossref, arXiv or Europe PMC, and au
 | Ojeda S, *et al.* ESCAPE. arXiv 2025 | arXiv:2511.04814 | yes (earlier round) |
 | Ma T, *et al.* DRAMP 5.0. *Nucleic Acids Res* 2026, gkag989 | 10.1093/nar/gkag989 | abstract only (§18) |
 
-Corrections to the citations as supplied: Cisterna-García went online on 27 Oct 2026, not 28 Oct. APD6 is in the 2026 issue but went online on 10 Sep 2025. The supplied description "V4 advertises ionic strength, pH and serum capture" is not borne out by the full text, which lists medium, inoculum, pH and salt concentration and does not mention ionic strength or serum.
+Corrections to the citations as supplied: Cisterna-García went online on 27 Oct 2026, not 28 Oct. APD6 is in the 2026 issue but went online on 10 Sep 2025. An earlier instruction said V4 advertises ionic strength, pH and serum capture. That came from a third-party summary. The paper mentions neither ionic strength nor serum, and the absent-metadata finding makes no claim about what V4 intended to record.
+
+---
+
+## 30. What published benchmark rules do to coexisting value–bound records (`benchmark_rules.py`)
+
+This is the strongest harm evidence in the study. Each row is a published rule applied, as that benchmark states it, to records measured on our snapshot.
+
+> *Population:* DBAASP MIC rows on antibacterial targets resolved to species (V4 snapshot, §0). *Join key:* (sequence, canonical species, unit). *Denominators:* 75,496 pairs; 16,053 pure-bound pairs (only `>X` rows); **3,398 coexisting value–bound pairs** (a value, range or `<X` at or below a `>X`). DBAASP keeps both kinds of record by policy (§0).
+
+| Benchmark | Rule as the benchmark states it | Measured consequence on our snapshot |
+|---|---|---|
+| **GRAMPA** (Witten & Witten 2019) | geometric mean (mean of log10 MIC) per sequence and species; a `>X` value fails `float()` and is dropped (public notebook `MIC_Prediction.ipynb`; the bioRxiv full text was unreadable here) | **all 16,053 pure-bound pairs leave the benchmark, and 3,272 coexisting pairs are labelled from their active rows alone** (126 more leave). Measured inactivity is erased, and the surviving label is the active side's |
+| **AMPBench-MT** (2026) | median pMIC of exact sequence–species evidence; strict pairs need pMIC SD ≤ 1.0 (full text) | exact-only drops the bounds as GRAMPA does. **The SD filter then catches only 16 of 3,398** (45 if the SD is a sample SD; the paper does not say). An explicit quality filter fails against this problem because the discordant evidence was removed before the filter saw it |
+| **BATTLE-AMP** (2026) | MIC ≤ 32 µg/ml active, ≥ 128 µg/ml inactive, grey zone excluded (public `config/config.yaml`; bioRxiv full text unreadable here) | **of 1,643 coexisting pairs reported in µg/ml, 500 (30.4%) have rows on both sides of the cut**, so which row is kept decides the label. 688 have rows on the active side only, 341 on the inactive side only, 114 in the grey zone only |
+| **QMAP** (2026) | definite bounds treated as measurements; mean per peptide–species (full text) | all 16,053 pure-bound pairs enter as finite MICs; all 3,398 coexisting pairs are averaged into one value that neither source reports |
+| **PathoMIC** (2026) | median MIC per peptide–pathogen pair across "repeated assays conducted under different experimental conditions" (full text); bound handling not stated | bounds dropped: as GRAMPA. Bounds kept as values: the median is itself a bound in 432 coexisting pairs |
+| **Yan *et al.*** (2023) | average MIC where several entries exist (full text); bound handling not stated | either GRAMPA's outcome or QMAP's |
+
+**Standing caveat.** These figures apply each benchmark's documented rule to our snapshot. They are not counts of errors in the released benchmark artefacts, which were built from other snapshots with their own filters and may differ in implementation detail. Where a rule was taken from public code rather than the paper (GRAMPA, BATTLE-AMP), that is stated in the row.
 

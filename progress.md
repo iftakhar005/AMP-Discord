@@ -77,6 +77,8 @@ Resume from here. Reference configuration: `amp-discord-ref-2` (tag `config/ref-
   - 18 citations verified (§29). Puxeddu cited as method-dependence (the authors say not artefact).
   - Regeneration is resumable, atomic and detached. Unseen commit ad067b3 logged in notes/provenance.md.
 
+- 2026-11-17 (final) round: §0 now leads with 497 of 895 (55.5%), and the partition sums to 895 (389 + 497 + 9 unassessed). The 28 is the measured floor on curation disagreement, with two caveats. DBAASP version verified by counts: V4 data, 5 of 6 counts match, MD entries 9,070 vs > 9,200, so not shown to be the identical snapshot. Benchmark table moved to §30. V4 does not mention ionic strength or serum; the earlier claim that it did came from a third-party summary.
+
 ### Running
 - (none)
 

@@ -1,0 +1,105 @@
+{
+  "provenance": {
+    "generated_at": "2026-11-17T05:37:37+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "729bfe86e3639bedf0b580f48287695da6985b80",
+    "git_describe": "config/ref-2-43-g729bfe8",
+    "git_branch": "main",
+    "git_dirty": false
+  },
+  "snapshot": "live site, asset version 4.1.2, pulled 2026-08-27, 25,069 records",
+  "paper": "Pirtskhalava et al. 2026, Nucleic Acids Res gkag1050: 'the August 2026 release snapshot used in this manuscript'; Table 1 v3 vs v4",
+  "comparisons": [
+    {
+      "figure": "entries",
+      "paper": "> 25,000",
+      "ours": 25069,
+      "match": true,
+      "note": ""
+    },
+    {
+      "figure": "natural entries (ribosomal + nonribosomal)",
+      "paper": "~ 4,100",
+      "ours": 4163,
+      "match": true,
+      "note": ""
+    },
+    {
+      "figure": "synthetic entries",
+      "paper": "~ 21,000",
+      "ours": 20906,
+      "match": true,
+      "note": ""
+    },
+    {
+      "figure": "entries with synergy (combination-activity) records",
+      "paper": "> 800",
+      "ours": 820,
+      "match": true,
+      "note": ""
+    },
+    {
+      "figure": "pairwise synergy measurements",
+      "paper": "> 5,000",
+      "ours": 5543,
+      "match": true,
+      "note": ""
+    },
+    {
+      "figure": "entries with molecular-dynamics trajectories",
+      "paper": "> 9,200",
+      "ours": 9070,
+      "match": false,
+      "note": "ours counts entries carrying a structureModel block; equivalence to the paper's trajectory count is assumed, not documented"
+    },
+    {
+      "figure": "entries classified as chemically modified",
+      "paper": "8,287",
+      "ours": null,
+      "match": null,
+      "note": "classification rule not reproducible from our fields: not comparable"
+    },
+    {
+      "figure": "entries with nonproteinogenic residues",
+      "paper": "5,690",
+      "ours": 4899,
+      "match": null,
+      "note": "ours = entries with any unusualAminoAcids record; the paper's definition is not stated precisely enough to compare"
+    }
+  ],
+  "v4_only_features_in_our_records": {
+    "SMILES (v3: not systematically available)": 20816,
+    "dedicated synergy records (v3: no dedicated field)": 820,
+    "dedicated antibiofilm records (v3: no dedicated field)": 724,
+    "PubChem CID links (v3: no CID linkage)": 480
+  },
+  "counts": {
+    "entries": 25069,
+    "synthesis|Ribosomal": 3324,
+    "synergy_measurements": 5543,
+    "activity_rows": 193137,
+    "hemolytic_cytotoxic_rows": 23201,
+    "has|pubChem": 480,
+    "synthesis|Synthetic": 20906,
+    "has|smiles": 20816,
+    "has|structureModel": 9070,
+    "has|unusualAminoAcids": 4899,
+    "has|synergies": 820,
+    "has|intrachainBonds": 5485,
+    "has|antibiofilmActivities": 724,
+    "synthesis|Nonribosomal": 839
+  },
+  "verdict": {
+    "comparable_figures": 6,
+    "matching": 5,
+    "not_matching": [
+      "entries with molecular-dynamics trajectories"
+    ],
+    "v4_only_features_present": true
+  }
+}

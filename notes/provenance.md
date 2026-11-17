@@ -19,3 +19,19 @@ Every commit in this repository is made as the study lead. This file records any
 During the regeneration at 4686179, ete3 3.1.3's default `update=True` judged the 2026-11-03 taxonomy database stale. It downloaded a new taxdump and its `*.tab` files into the repository root, which dirtied four stamps. It then failed before replacing `taxa.sqlite`, whose SHA-256 is unchanged (`6703c6ee…`). Those outputs were not used. The stray files were deleted, auto-update was disabled (d907087) and the run repeated. The ete figures are identical across the runs at ad067b3, 4686179 and d907087.
 
 **What prevents a repeat.** Long runs use the resumable driver (`recompute_orgmap.py`). It checkpoints per producer, writes atomically, skips outputs already stamp-clean at the current commit, and is launched as a detached process. Commits are never chained to a run (dead_ends.md).
+
+## DBAASP version: verified by counts and schema, 2026-11-17 (`dbaasp_version_check.py`)
+
+Section 0 quotes DBAASP V4's curation policy, which applies only if our pull is V4 data. Before this check, the claim rested on two August dates.
+- **Counts:** against the V4 paper's "August 2026 release snapshot", 5 of 6 comparable counts match:
+  - entries 25,069 (> 25,000);
+  - natural 4,163 (~ 4,100);
+  - synthetic 20,906 (~ 21,000);
+  - synergy entries 820 (> 800);
+  - synergy measurements 5,543 (> 5,000).
+- **Mismatch:** entries with MD trajectories, 9,070 vs > 9,200.
+- **Not compared:** two modification counts whose definitions cannot be reproduced from our fields.
+- **Schema:** all four features that Table 1 lists as absent from v3 are present (SMILES, synergy, antibiofilm, PubChem).
+
+**Verdict.** V4 data, so the policy quotes apply. Not shown to be the identical snapshot.
+
