@@ -40,9 +40,26 @@ def main() -> None:
     b2 = b2_checker()
     cells = [c for c in distinct_type_a(src) if b2(c) is None]
     genus_level = [c for c in cells if c.matched_organism and " " not in c.matched_organism]
+    # For each genus-level cell: the organism names on the two matched rows, and
+    # whether they name the same organism once lower-cased and stripped of
+    # strain and measurement text.
+    def names(c):
+        out = []
+        for e in c.evidence:
+            tail = e.split(" vs ", 1)[1] if " vs " in e else e.split("Targets = ", 1)[-1]
+            out.append(re.sub(r"\(.*", "", tail).strip().lower())
+        return out
+    pairs = Counter()
+    for c in genus_level:
+        n = names(c)
+        pairs[" | ".join(n)] += 1
+    same = sum(v for k, v in pairs.items() if len(set(k.split(" | "))) == 1)
     org = {"type_a": len(cells), "genus_level_matches": len(genus_level),
            "by_axis": dict(Counter(c.activity for c in genus_level)),
-           "examples": sorted({c.matched_organism for c in genus_level})[:20]}
+           "matched_words": dict(Counter(c.matched_organism for c in genus_level)),
+           "evidence_name_pairs": dict(pairs.most_common()),
+           "same_name_on_both_rows": same,
+           "different_names": len(genus_level) - same}
 
     keys = {db: set(per) for db, per in src.items()}
     case = {}
