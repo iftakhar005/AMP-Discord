@@ -60,11 +60,14 @@ def card(dbamp_id: str) -> str:
 def scan(html_text: str) -> dict:
     t = re.sub(r"\s+", " ", re.sub(r"<script.*?</script>|<style.*?</style>", " ", html_text, flags=re.S))
     plain = re.sub(r"<[^>]+>", " ", t)
-    pmids = set(re.findall(r"(?:pubmed(?:\.ncbi\.nlm\.nih\.gov)?/|list_uids=|PMID[:\s]*)(\d{6,9})", t, re.I))
+    # The card's "PubMed" row: <td>PubMed</td><td><a href='...pubmed/?term=9781840'>9781840</a>...</td>
+    cell = re.search(r"<td>\s*PubMed\s*</td>\s*<td>(.*?)</td>", html_text, re.S | re.I)
+    pmids = set(re.findall(r"\b(\d{6,9})\b", re.sub(r"<[^>]+>", " ", cell.group(1)))) if cell else set()
     dois = set(re.findall(r"\b10\.\d{4,9}/[^\s\"'<>]+", t))
-    ref_section = bool(re.search(r"\bReferences?\b", plain))
+    # A literature field, not the "PPI Reference" column header of the interaction table.
+    ref_section = bool(cell)
     return {"fetched": bool(html_text), "pmids": sorted(pmids), "dois": sorted(dois)[:5],
-            "reference_section": ref_section, "chars": len(plain)}
+            "pubmed_field_present": ref_section, "chars": len(plain)}
 
 
 def main() -> None:
@@ -92,7 +95,7 @@ def main() -> None:
         **{f"{g}_fetched": sum(x["fetched"] for x in v.values()) for g, v in res.items()},
         **{f"{g}_with_pmid": sum(bool(x["pmids"]) for x in v.values()) for g, v in res.items()},
         **{f"{g}_with_doi": sum(bool(x["dois"]) for x in v.values()) for g, v in res.items()},
-        **{f"{g}_with_reference_section": sum(x["reference_section"] for x in v.values()) for g, v in res.items()},
+        **{f"{g}_with_pubmed_field": sum(x["pubmed_field_present"] for x in v.values()) for g, v in res.items()},
         "per_card": res,
     }
     print(json.dumps({k: v for k, v in summary.items() if k != "per_card"}, indent=1))

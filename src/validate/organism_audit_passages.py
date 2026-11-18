@@ -136,9 +136,15 @@ def main() -> None:
     header = [l for l in lines if l.startswith("#")]
     rows = list(csv.DictReader(io.StringIO("".join(l for l in lines if not l.startswith("#")))))
     db = dbaasp_by_pmid()
+    # dbAMP's bulk file carries no PMIDs; its web record does (dbamp_web_references.py).
+    webref = json.loads((resolve_path("tables") / "dbamp_web_references.json").read_text(encoding="utf-8"))
+    dbamp_web = {i: v["pmids"] for g in ("audit", "control") for i, v in webref["per_card"][g].items()}
     manifest, out = {}, []
     for r in rows:
         pmids = [] if r["pmids"] == "no_pmid" else r["pmids"].split(";")
+        pmid_origin = "record"
+        if not pmids and r["source"] == "dbamp" and dbamp_web.get(r["record_id"]):
+            pmids, pmid_origin = dbamp_web[r["record_id"]], "dbamp_web_record"
         parts, sources = [], []
         for pm in pmids:
             a = article(pm)
@@ -157,13 +163,18 @@ def main() -> None:
                 parts.append(f"[DBAASP records citing PMID {pm}] " + " ;; ".join(hits[:12]))
                 sources.append({"pmid": pm, "kind": "dbaasp_same_pmid", "rows": len(hits)})
         if not pmids:
-            passage, src = "unavailable: no PMID (dbAMP's bulk file carries none)", "unavailable"
+            passage, src = ("unavailable: no PMID (dbAMP: none in the bulk file or on the web record)"
+                            if r["source"] == "dbamp" else "unavailable: no PMID in the record"), "unavailable"
         elif not parts:
             passage, src = "unavailable: no open-access text, abstract or DBAASP record found", "unavailable"
         else:
             passage, src = "\n".join(parts), ";".join(sorted({s["kind"] for s in sources}))
-        manifest[r["item_id"]] = {"pmids": pmids, "sources": sources, "article_source": src}
+        if pmid_origin == "dbamp_web_record" and parts:
+            passage = "[PMIDs from dbAMP's web record; the bulk file carries none]\n" + passage
+        manifest[r["item_id"]] = {"pmids": pmids, "pmid_origin": pmid_origin, "sources": sources,
+                                  "article_source": src}
         out.append({**{k: v for k, v in r.items() if k != "record_text"},
+                    "pmids": ";".join(pmids) or r["pmids"],
                     "article_source": src, "article_passage": passage, "record_text": r["record_text"]})
     OUT_SHEET.parent.mkdir(parents=True, exist_ok=True)
     with open(OUT_SHEET, "w", encoding="utf-8-sig", newline="") as fh:
