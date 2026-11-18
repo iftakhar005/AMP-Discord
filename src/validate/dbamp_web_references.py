@@ -27,7 +27,8 @@ import zipfile
 import openpyxl
 import requests
 
-from ..utils.config import resolve_path
+from ..utils.config import load_config, resolve_path
+from ..utils.http import LegacyTLSAdapter
 from ..utils.provenance import stamped
 
 OUT = resolve_path("tables")
@@ -37,6 +38,11 @@ CARDS = RAW / "dbamp" / "web_cards"
 URL = "https://ycclab.cuhk.edu.cn/dbAMP/information.php?db={}"
 UA = {"User-Agent": "amp-discord/0.1 (research audit)"}
 SEED = 20261118
+# The dbAMP server needs OpenSSL SECLEVEL 1 (config sources.dbamp.tls_security_level),
+# as the acquisition step does; certificate verification is unchanged.
+SESSION = requests.Session()
+SESSION.headers.update(UA)
+SESSION.mount("https://", LegacyTLSAdapter(load_config()["sources"]["dbamp"]["tls_security_level"]))
 
 
 def card(dbamp_id: str) -> str:
@@ -44,7 +50,7 @@ def card(dbamp_id: str) -> str:
     f = CARDS / f"{dbamp_id}.html"
     if f.exists():
         return f.read_text(encoding="utf-8", errors="replace")
-    r = requests.get(URL.format(dbamp_id), headers=UA, timeout=60)
+    r = SESSION.get(URL.format(dbamp_id), timeout=60)
     time.sleep(0.4)
     text = r.text if r.status_code == 200 else ""
     f.write_text(text, encoding="utf-8")
