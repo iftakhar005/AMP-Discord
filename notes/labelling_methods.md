@@ -7,6 +7,12 @@
 
 ## 0. Lead: released benchmark labels that encode bounds as potencies (final structure; draft for the introduction)
 
+**Abstract-level statement (draft).** In QMAP's released benchmark, **at least 23.8% of joined test-split labels (8,405 of 35,361) and at least 22.0% of all joined labels (13,528 of 61,416) encode DBAASP evidence that is only `>X` bounds as point potencies**; 99.3% equal the source bound after unit conversion. These are **conservative lower bounds**:
+- The 1,313 labels that could not be joined on sequence are a non-neutral exclusion, and their bound-only rate is higher: 28.9% against 22.0%.
+- Bracketing them, the true share lies between 21.6% and 23.7% for the full set and between 23.1% and 26.0% for the test splits.
+- Joining them by DBAASP id where the only difference is QMAP's O/B encoding of DBAASP's X gives **22.2% and 23.9%**.
+- Only **56 of the 62,729 released labels** remain unjoinable.
+
 **The practice, and the measured instance.** AMP benchmarks routinely collapse the censored, condition-resolved records their sources keep into one label per peptide and target, each by its own documented rule:
 - QMAP treats definite bounds as measurements and averages;
 - GRAMPA drops `>X` values and takes a geometric mean;
@@ -130,6 +136,20 @@ Salt, pH and assay method are three dimensions of absent metadata, measured in o
 **Coverage limit:** 57 further DRAMP (c) cells have no shared PMID, so their article cannot be reached by this route. They are reported separately, not counted as empty.
 
 This answers directly the objection that absence from a database is not absence from the literature. Wherever the literature could be reached, the measurement was there, and DRAMP had not curated it.
+
+### 3b. dbAMP's machine-readable distribution carries no provenance
+
+> *Population:* dbAMP 3.0 (bulk `dbAMP3_pepinfo.xlsx`, 35,600 rows; web records at `ycclab.cuhk.edu.cn/dbAMP/information.php?db=<id>`), checked 2026-11-18 (`dbamp_web_references.py`). *Sample for the web check:* the 35 dbAMP rows of the human audit, plus a seeded random control of 40 other entries.
+
+**The bulk file, which is what dataset builders consume, has no reference or PMID field for any entry.** Its columns are `dbAMP_ID, Name, Source, Tax, Uniprot, PDB, Targets, Seq`. So no activity label distributed in machine-readable form can be traced to its source through dbAMP. This is why 35 of the 36 audit rows first came up without an article passage.
+
+**The web records do carry references, for most entries but not all.** Each card has a PubMed field:
+- populated on 20 of the 35 audit rows and 28 of the 40 random controls: 48 of 75, or 70% of controls (95% CI 0.55–0.82);
+- empty on the web record too for the other 15 audit rows and 12 controls.
+
+**So the claim is scoped to the machine-readable distribution.** For every dbAMP entry, provenance is absent from the file a benchmark builder downloads. For roughly a third of entries, it is absent from the web record as well, so nobody can trace it from dbAMP at all. The web PMIDs are not stated to be the source of the Targets activity values specifically; they may cite the sequence's origin.
+
+This bears directly on the thesis. A benchmark that ingests dbAMP labels from the bulk file inherits activity claims with no machine-readable path back to the evidence.
 
 ### 4. Type A: 393 cross-database contradictions, with the axis-level classes reported separately
 
@@ -1337,9 +1357,9 @@ The floor sheet stays, because the floor moves counts inside (a) (§31). The n-r
 
 **Prepared for one sitting** (`organism_audit_passages.py`). The record-level question is left unaided: the sheet already carries the record's text. For the article-level question, the obtainable evidence is pre-fetched and placed inline: the open-access full-text passage naming the organism, else the abstract, plus the DBAASP records that cite the same PMID and name the organism. The auditor judges a passage instead of searching for one. Parser verdicts and strata stay withheld on both questions.
 
-Coverage: 84 of 120 rows carry a passage (open-access full text on 12; abstract on 72, of which 69 also have DBAASP records citing the same PMID). By stratum: (b) 30 / 30, (c)-DRAMP 30 / 30, (a)-antibacterial 24 / 30, (c)-dbAMP 0 / 30.
+Coverage: 104 of 120 rows carry a passage (open-access full text on 16; abstract on 90, of which 83 also have DBAASP records citing the same PMID). For dbAMP rows the PMIDs come from dbAMP's web record, because the bulk file has none (§0.3b). By stratum: (b) 30 / 30, (c)-DRAMP 30 / 30, (a)-antibacterial 28 / 30, (c)-dbAMP 16 / 30.
 
-**All 36 rows marked "unavailable" lack a PMID**: 35 dbAMP rows (dbAMP's bulk file carries none) and 1 DRAMP row. No row with a PMID came up empty. This is a stated coverage limit, alongside the 57 curation-depth cells.
+**All 16 rows marked "unavailable" lack a PMID anywhere**: 15 dbAMP rows with no reference in either the bulk file or the web record, and 1 DRAMP row. No row with a PMID came up empty. This is a stated coverage limit, alongside the 57 curation-depth cells, and for dbAMP it is a finding in its own right (§0.3b).
 
 Because the passages are copyrighted text, the passage-bearing sheet is kept out of the repository (`data/raw/audit/`, git-ignored); `logs/organism_measurement_audit_passages_manifest.json` records what was found for each row. The existing human audit (0.886 on hemolytic and cytotoxic) bounds axes that contribute no Type A cell, so until this sheet returns, nothing load-bearing in this study has a human bound.
 
@@ -1353,5 +1373,20 @@ Because the passages are copyrighted text, the passage-bearing sheet is kept out
 
 **Decision.** The release includes the raw DBAASP snapshot as pulled (`peptides_detail.jsonl`, `peptides_list.jsonl`, 2026-08-27, hashes in `data/raw/dbaasp/manifest.json`). It carries DBAASP's suggested acknowledgement and the DBAASP v3 citation that the terms request, and the V4 paper is cited as well. Regeneration code and the accession manifest ship alongside. This replaces the Phase 1 working assumption of no redistribution, which was recorded in `config.yaml` as "unclear"; the config text is updated at ref-3.
 
-**Not decided here.** DRAMP's and dbAMP's terms are separate questions with the same reproducibility stake, and they are checked before the release is assembled. Until then, the release plan for those two is regeneration code plus accession manifest.
+**DRAMP: raw records may be published, general and clinical strata only.** DRAMP's home page states that data "is made available under an CCBY 4.0 License". It asks users to cite the original articles for general and clinical AMPs and to obtain authorisation for patent AMPs. The page was retrieved on 2026-11-18; the text is saved as `data/raw/dramp/LICENSE_2026-11-18.txt`, SHA-256 455e536dc348a57c….
+
+*Decision.* The release includes the DRAMP general and clinical files as pulled (both snapshots, hashes in `data/raw/dramp/manifest.json`), under CC BY 4.0. It cites DRAMP 5.0 and points to the original articles through each record's PMID. The patent stratum is not redistributed, since it would need authorisation, and it is dropped from the study anyway (§34).
+
+**dbAMP: not redistributed. Regeneration code plus accession manifest.** dbAMP's licence file (`download/LICENSE` on its download page; saved as `data/raw/dbamp/LICENSE_2026-11-18.txt`, SHA-256 b2f9535a7d53a2ed…) states that dbAMP data are licensed "for academic use free of charge". The rest of the file is a liability and warranty disclaimer. It grants no right to redistribute.
+
+*Decision.* The release ships no dbAMP records. It ships the regeneration code and an accession manifest: dbAMP IDs, the SHA-256 of `dbAMP2024.zip` and the retrieval date. Anyone holding the same dbAMP 3.0 file can then reproduce every figure. Asking the dbAMP team for permission to redistribute remains open to the study lead; until permission is granted, this decision stands.
+
+**Release, summarised:**
+
+| Source | Raw records in the release | Basis |
+|---|---|---|
+| DBAASP | yes, with the required acknowledgement | Terms and Conditions, retrieved 2026-11-17 |
+| DRAMP (general, clinical) | yes, CC BY 4.0, citing DRAMP and the original articles | home-page licence statement, retrieved 2026-11-18 |
+| DRAMP (patent) | no: authorisation required; stratum dropped | same |
+| dbAMP | **no: code plus accession manifest** | licence file: academic use, no redistribution grant, retrieved 2026-11-18 |
 

@@ -89,3 +89,13 @@ The redistribution question had been open since Phase 1 (config `decisions.licen
 
 **Decision.** The raw DBAASP snapshot is published with the required acknowledgement and citation (methods §35). DRAMP and dbAMP terms are checked separately before release.
 
+## DRAMP and dbAMP terms decided (2026-11-18)
+
+Both were captured as dated text with hashes, as for DBAASP.
+- **DRAMP:** data under CC BY 4.0; cite the original articles for general and clinical AMPs; patent AMPs need authorisation. Saved text SHA-256 455e536dc348a57c735985e14346745b4294c4be9d6f44907c94705be64b98eb. Decision: general and clinical files are redistributed with attribution; patent is not.
+- **dbAMP:** licence file grants academic use free of charge and no redistribution right. Saved file SHA-256 b2f9535a7d53a2ed20223fc7d91f253010c01e11bb1885e413617b3290a35cea. Decision: code plus accession manifest. Requesting permission from the dbAMP team is the study lead's call.
+
+## dbAMP web records checked for references (2026-11-18)
+
+The bulk file has no reference column. Web cards (75 fetched with the configured legacy TLS level, certificates verified) carry a PubMed field on 48. A first pass reported every card as having a "Reference" section; that matched the "PPI Reference" column header of an empty interaction table and was corrected before any figure was used.
+

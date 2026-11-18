@@ -1,0 +1,683 @@
+{
+  "provenance": {
+    "generated_at": "2026-11-18T06:12:36+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "87efbef55f16625174bea9a3b793dfb8ea9ed8ae",
+    "git_describe": "config/ref-2-73-g87efbef",
+    "git_branch": "main",
+    "git_dirty": false
+  },
+  "bulk_columns": [
+    "dbAMP_ID",
+    "Name",
+    "Source",
+    "Tax",
+    "Uniprot",
+    "PDB",
+    "Targets",
+    "Seq"
+  ],
+  "bulk_has_reference_column": false,
+  "card_url": "https://ycclab.cuhk.edu.cn/dbAMP/information.php?db=<id>",
+  "audit_cards": 35,
+  "control_cards": 40,
+  "audit_fetched": 35,
+  "control_fetched": 40,
+  "audit_with_pmid": 20,
+  "control_with_pmid": 28,
+  "audit_with_doi": 0,
+  "control_with_doi": 0,
+  "audit_with_pubmed_field": 20,
+  "control_with_pubmed_field": 28,
+  "per_card": {
+    "audit": {
+      "dbAMP_00409": {
+        "fetched": true,
+        "pmids": [],
+        "dois": [],
+        "pubmed_field_present": false,
+        "chars": 3845
+      },
+      "dbAMP_00443": {
+        "fetched": true,
+        "pmids": [],
+        "dois": [],
+        "pubmed_field_present": false,
+        "chars": 3369
+      },
+      "dbAMP_01659": {
+        "fetched": true,
+        "pmids": [
+          "12581207"
+        ],
+        "dois": [],
+        "pubmed_field_present": true,
+        "chars": 4443
+      },
+      "dbAMP_02434": {
+        "fetched": true,
+        "pmids": [],
+        "dois": [],
+        "pubmed_field_present": false,
+        "chars": 3350
+      },
+      "dbAMP_02876": {
+        "fetched": true,
+        "pmids": [],
+        "dois": [],
+        "pubmed_field_present": false,
+        "chars": 3547
+      },
+      "dbAMP_05837": {
+        "fetched": true,
+        "pmids": [
+          "10795591",
+          "15489334",
+          "16637646",
+          "18568863",
+          "18818205",
+          "20399752",
+          "22249992",
+          "23389903",
+          "24587350",
+          "29859288",
+          "8681941"
+        ],
+        "dois": [],
+        "pubmed_field_present": true,
+        "chars": 4835
+      },
+      "dbAMP_10579": {
+        "fetched": true,
+        "pmids": [],
+        "dois": [],
+        "pubmed_field_present": false,
+        "chars": 3423
+      },
+      "dbAMP_11247": {
+        "fetched": true,
+        "pmids": [
+          "15340161",
+          "15489334",
+          "17448443",
+          "19608861",
+          "20510021",
+          "21269460",
+          "23426625"
+        ],
+        "dois": [],
+        "pubmed_field_present": true,
+        "chars": 8678
+      },
+      "dbAMP_11312": {
+        "fetched": true,
+        "pmids": [
+          "21801309"
+        ],
+        "dois": [],
+        "pubmed_field_present": true,
+        "chars": 3508
+      },
+      "dbAMP_13685": {
+        "fetched": true,
+        "pmids": [
+          "18287023"
+        ],
+        "dois": [],
+        "pubmed_field_present": true,
+        "chars": 3315
+      },
+      "dbAMP_14049": {
+        "fetched": true,
+        "pmids": [
+          "22334503"
+        ],
+        "dois": [],
+        "pubmed_field_present": true,
+        "chars": 6655
+      },
+      "dbAMP_16669": {
+        "fetched": true,
+        "pmids": [
+          "26322745"
+        ],
+        "dois": [],
+        "pubmed_field_present": true,
+        "chars": 3274
+      },
+      "dbAMP_17019": {
+        "fetched": true,
+        "pmids": [
+          "24900420"
+        ],
+        "dois": [],
+        "pubmed_field_present": true,
+        "chars": 3413
+      },
+      "dbAMP_17132": {
+        "fetched": true,
+        "pmids": [
+          "29038449"
+        ],
+        "dois": [],
+        "pubmed_field_present": true,
+        "chars": 3982
+      },
+      "dbAMP_17135": {
+        "fetched": true,
+        "pmids": [
+          "29038449"
+        ],
+        "dois": [],
+        "pubmed_field_present": true,
+        "chars": 4027
+      },
+      "dbAMP_17943": {
+        "fetched": true,
+        "pmids": [
+          "30452933"
+        ],
+        "dois": [],
+        "pubmed_field_present": true,
+        "chars": 4049
+      },
+      "dbAMP_17998": {
+        "fetched": true,
+        "pmids": [
+          "30002652"
+        ],
+        "dois": [],
+        "pubmed_field_present": true,
+        "chars": 3256
+      },
+      "dbAMP_18110": {
+        "fetched": true,
+        "pmids": [
+          "30894414"
+        ],
+        "dois": [],
+        "pubmed_field_present": true,
+        "chars": 3203
+      },
+      "dbAMP_18731": {
+        "fetched": true,
+        "pmids": [],
+        "dois": [],
+        "pubmed_field_present": false,
+        "chars": 3667
+      },
+      "dbAMP_18898": {
+        "fetched": true,
+        "pmids": [],
+        "dois": [],
+        "pubmed_field_present": false,
+        "chars": 3550
+      },
+      "dbAMP_19149": {
+        "fetched": true,
+        "pmids": [],
+        "dois": [],
+        "pubmed_field_present": false,
+        "chars": 3078
+      },
+      "dbAMP_19909": {
+        "fetched": true,
+        "pmids": [
+          "26911565",
+          "32843628"
+        ],
+        "dois": [],
+        "pubmed_field_present": true,
+        "chars": 4009
+      },
+      "dbAMP_19998": {
+        "fetched": true,
+        "pmids": [],
+        "dois": [],
+        "pubmed_field_present": false,
+        "chars": 3062
+      },
+      "dbAMP_19999": {
+        "fetched": true,
+        "pmids": [],
+        "dois": [],
+        "pubmed_field_present": false,
+        "chars": 3048
+      },
+      "dbAMP_20138": {
+        "fetched": true,
+        "pmids": [],
+        "dois": [],
+        "pubmed_field_present": false,
+        "chars": 3430
+      },
+      "dbAMP_21154": {
+        "fetched": true,
+        "pmids": [],
+        "dois": [],
+        "pubmed_field_present": false,
+        "chars": 3120
+      },
+      "dbAMP_21180": {
+        "fetched": true,
+        "pmids": [],
+        "dois": [],
+        "pubmed_field_present": false,
+        "chars": 3366
+      },
+      "dbAMP_21185": {
+        "fetched": true,
+        "pmids": [],
+        "dois": [],
+        "pubmed_field_present": false,
+        "chars": 3265
+      },
+      "dbAMP_21647": {
+        "fetched": true,
+        "pmids": [
+          "16914230"
+        ],
+        "dois": [],
+        "pubmed_field_present": true,
+        "chars": 3789
+      },
+      "dbAMP_22539": {
+        "fetched": true,
+        "pmids": [
+          "24530698"
+        ],
+        "dois": [],
+        "pubmed_field_present": true,
+        "chars": 3188
+      },
+      "dbAMP_22553": {
+        "fetched": true,
+        "pmids": [
+          "23195955"
+        ],
+        "dois": [],
+        "pubmed_field_present": true,
+        "chars": 3449
+      },
+      "dbAMP_22608": {
+        "fetched": true,
+        "pmids": [
+          "11580275"
+        ],
+        "dois": [],
+        "pubmed_field_present": true,
+        "chars": 3539
+      },
+      "dbAMP_23066": {
+        "fetched": true,
+        "pmids": [
+          "24254748"
+        ],
+        "dois": [],
+        "pubmed_field_present": true,
+        "chars": 3329
+      },
+      "dbAMP_23068": {
+        "fetched": true,
+        "pmids": [
+          "24254748"
+        ],
+        "dois": [],
+        "pubmed_field_present": true,
+        "chars": 3318
+      },
+      "dbAMP_34593": {
+        "fetched": true,
+        "pmids": [],
+        "dois": [],
+        "pubmed_field_present": false,
+        "chars": 5424
+      }
+    },
+    "control": {
+      "dbAMP_00225": {
+        "fetched": true,
+        "pmids": [
+          "12650671",
+          "9781840"
+        ],
+        "dois": [],
+        "pubmed_field_present": true,
+        "chars": 3445
+      },
+      "dbAMP_00415": {
+        "fetched": true,
+        "pmids": [],
+        "dois": [],
+        "pubmed_field_present": false,
+        "chars": 3003
+      },
+      "dbAMP_01188": {
+        "fetched": true,
+        "pmids": [],
+        "dois": [],
+        "pubmed_field_present": false,
+        "chars": 3306
+      },
+      "dbAMP_02985": {
+        "fetched": true,
+        "pmids": [],
+        "dois": [],
+        "pubmed_field_present": false,
+        "chars": 3058
+      },
+      "dbAMP_03365": {
+        "fetched": true,
+        "pmids": [
+          "11087945"
+        ],
+        "dois": [],
+        "pubmed_field_present": true,
+        "chars": 4035
+      },
+      "dbAMP_03512": {
+        "fetched": true,
+        "pmids": [
+          "18621071"
+        ],
+        "dois": [],
+        "pubmed_field_present": true,
+        "chars": 3997
+      },
+      "dbAMP_03769": {
+        "fetched": true,
+        "pmids": [
+          "22949633"
+        ],
+        "dois": [],
+        "pubmed_field_present": true,
+        "chars": 3639
+      },
+      "dbAMP_04884": {
+        "fetched": true,
+        "pmids": [
+          "8783807"
+        ],
+        "dois": [],
+        "pubmed_field_present": true,
+        "chars": 2927
+      },
+      "dbAMP_06329": {
+        "fetched": true,
+        "pmids": [],
+        "dois": [],
+        "pubmed_field_present": false,
+        "chars": 4153
+      },
+      "dbAMP_07024": {
+        "fetched": true,
+        "pmids": [
+          "17272268"
+        ],
+        "dois": [],
+        "pubmed_field_present": true,
+        "chars": 3453
+      },
+      "dbAMP_09453": {
+        "fetched": true,
+        "pmids": [],
+        "dois": [],
+        "pubmed_field_present": false,
+        "chars": 3189
+      },
+      "dbAMP_10049": {
+        "fetched": true,
+        "pmids": [],
+        "dois": [],
+        "pubmed_field_present": false,
+        "chars": 3000
+      },
+      "dbAMP_10832": {
+        "fetched": true,
+        "pmids": [],
+        "dois": [],
+        "pubmed_field_present": false,
+        "chars": 3001
+      },
+      "dbAMP_11840": {
+        "fetched": true,
+        "pmids": [
+          "11872722"
+        ],
+        "dois": [],
+        "pubmed_field_present": true,
+        "chars": 3416
+      },
+      "dbAMP_13363": {
+        "fetched": true,
+        "pmids": [
+          "14694985"
+        ],
+        "dois": [],
+        "pubmed_field_present": true,
+        "chars": 3378
+      },
+      "dbAMP_13658": {
+        "fetched": true,
+        "pmids": [
+          "16616792"
+        ],
+        "dois": [],
+        "pubmed_field_present": true,
+        "chars": 3416
+      },
+      "dbAMP_13668": {
+        "fetched": true,
+        "pmids": [
+          "17151121"
+        ],
+        "dois": [],
+        "pubmed_field_present": true,
+        "chars": 3087
+      },
+      "dbAMP_14069": {
+        "fetched": true,
+        "pmids": [
+          "22378192"
+        ],
+        "dois": [],
+        "pubmed_field_present": true,
+        "chars": 3309
+      },
+      "dbAMP_14178": {
+        "fetched": true,
+        "pmids": [],
+        "dois": [],
+        "pubmed_field_present": false,
+        "chars": 3007
+      },
+      "dbAMP_14254": {
+        "fetched": true,
+        "pmids": [
+          "17050595"
+        ],
+        "dois": [],
+        "pubmed_field_present": true,
+        "chars": 3253
+      },
+      "dbAMP_14764": {
+        "fetched": true,
+        "pmids": [
+          "11168896"
+        ],
+        "dois": [],
+        "pubmed_field_present": true,
+        "chars": 3440
+      },
+      "dbAMP_15034": {
+        "fetched": true,
+        "pmids": [
+          "15955924"
+        ],
+        "dois": [],
+        "pubmed_field_present": true,
+        "chars": 3487
+      },
+      "dbAMP_15207": {
+        "fetched": true,
+        "pmids": [
+          "11437247",
+          "15955924"
+        ],
+        "dois": [],
+        "pubmed_field_present": true,
+        "chars": 3577
+      },
+      "dbAMP_16753": {
+        "fetched": true,
+        "pmids": [
+          "24393527"
+        ],
+        "dois": [],
+        "pubmed_field_present": true,
+        "chars": 3869
+      },
+      "dbAMP_18066": {
+        "fetched": true,
+        "pmids": [
+          "27742254"
+        ],
+        "dois": [],
+        "pubmed_field_present": true,
+        "chars": 8454
+      },
+      "dbAMP_20741": {
+        "fetched": true,
+        "pmids": [],
+        "dois": [],
+        "pubmed_field_present": false,
+        "chars": 4983
+      },
+      "dbAMP_22501": {
+        "fetched": true,
+        "pmids": [
+          "22965637"
+        ],
+        "dois": [],
+        "pubmed_field_present": true,
+        "chars": 3162
+      },
+      "dbAMP_23337": {
+        "fetched": true,
+        "pmids": [
+          "19735644"
+        ],
+        "dois": [],
+        "pubmed_field_present": true,
+        "chars": 3477
+      },
+      "dbAMP_23486": {
+        "fetched": true,
+        "pmids": [
+          "22130370"
+        ],
+        "dois": [],
+        "pubmed_field_present": true,
+        "chars": 2961
+      },
+      "dbAMP_24286": {
+        "fetched": true,
+        "pmids": [
+          "24803240"
+        ],
+        "dois": [],
+        "pubmed_field_present": true,
+        "chars": 3555
+      },
+      "dbAMP_24664": {
+        "fetched": true,
+        "pmids": [
+          "25898805"
+        ],
+        "dois": [],
+        "pubmed_field_present": true,
+        "chars": 3353
+      },
+      "dbAMP_25023": {
+        "fetched": true,
+        "pmids": [
+          "27167617"
+        ],
+        "dois": [],
+        "pubmed_field_present": true,
+        "chars": 3375
+      },
+      "dbAMP_25610": {
+        "fetched": true,
+        "pmids": [
+          "11487583"
+        ],
+        "dois": [],
+        "pubmed_field_present": true,
+        "chars": 3220
+      },
+      "dbAMP_26353": {
+        "fetched": true,
+        "pmids": [
+          "14718547"
+        ],
+        "dois": [],
+        "pubmed_field_present": true,
+        "chars": 3360
+      },
+      "dbAMP_27790": {
+        "fetched": true,
+        "pmids": [],
+        "dois": [],
+        "pubmed_field_present": false,
+        "chars": 2912
+      },
+      "dbAMP_28029": {
+        "fetched": true,
+        "pmids": [],
+        "dois": [],
+        "pubmed_field_present": false,
+        "chars": 2942
+      },
+      "dbAMP_30500": {
+        "fetched": true,
+        "pmids": [],
+        "dois": [],
+        "pubmed_field_present": false,
+        "chars": 3273
+      },
+      "dbAMP_32417": {
+        "fetched": true,
+        "pmids": [
+          "31216348"
+        ],
+        "dois": [],
+        "pubmed_field_present": true,
+        "chars": 3204
+      },
+      "dbAMP_32454": {
+        "fetched": true,
+        "pmids": [
+          "28825809"
+        ],
+        "dois": [],
+        "pubmed_field_present": true,
+        "chars": 3300
+      },
+      "dbAMP_34000": {
+        "fetched": true,
+        "pmids": [
+          "34780520"
+        ],
+        "dois": [],
+        "pubmed_field_present": true,
+        "chars": 5028
+      }
+    }
+  }
+}

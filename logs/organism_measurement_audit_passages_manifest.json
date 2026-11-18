@@ -1,26 +1,26 @@
 {
   "provenance": {
-    "generated_at": "2026-11-17T18:10:04+00:00",
+    "generated_at": "2026-11-18T06:18:59+00:00",
     "config_id": "amp-discord-ref-2",
     "config_frozen_on": "2026-10-30",
     "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_dirty": false,
     "config_uncommitted": false,
-    "git_commit": "8426c3cce0cb54866f6b5aa7290f6f14fa2189eb",
-    "git_describe": "config/ref-2-69-g8426c3c",
+    "git_commit": "87efbef55f16625174bea9a3b793dfb8ea9ed8ae",
+    "git_describe": "config/ref-2-73-g87efbef",
     "git_branch": "main",
     "git_dirty": false
   },
   "sheet_with_passages": "organism_measurement_audit_sheet_with_passages.csv",
   "location": "data/raw/audit/ (git-ignored: copyrighted text)",
   "coverage": {
-    "abstract;dbaasp_same_pmid": 69,
-    "oa_fulltext": 10,
-    "unavailable": 36,
+    "abstract;dbaasp_same_pmid": 82,
+    "oa_fulltext": 14,
+    "unavailable": 16,
+    "abstract": 6,
     "abstract;oa_fulltext": 1,
-    "abstract;dbaasp_same_pmid;oa_fulltext": 1,
-    "abstract": 3
+    "abstract;dbaasp_same_pmid;oa_fulltext": 1
   },
   "rows": {
     "H001": {
@@ -30,6 +30,7 @@
         "17088326",
         "34206990"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "15616305",
@@ -63,6 +64,7 @@
       "pmids": [
         "28002968"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "28002968",
@@ -81,6 +83,7 @@
       "pmids": [
         "31242693"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "31242693",
@@ -92,14 +95,29 @@
       "article_source": "oa_fulltext"
     },
     "H004": {
-      "pmids": [],
-      "sources": [],
-      "article_source": "unavailable"
+      "pmids": [
+        "30894414"
+      ],
+      "pmid_origin": "dbamp_web_record",
+      "sources": [
+        {
+          "pmid": "30894414",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "30894414",
+          "kind": "dbaasp_same_pmid",
+          "rows": 7
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
     },
     "H005": {
       "pmids": [
         "22029824"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "22029824",
@@ -115,14 +133,29 @@
       "article_source": "abstract;dbaasp_same_pmid"
     },
     "H006": {
-      "pmids": [],
-      "sources": [],
-      "article_source": "unavailable"
+      "pmids": [
+        "30452933"
+      ],
+      "pmid_origin": "dbamp_web_record",
+      "sources": [
+        {
+          "pmid": "30452933",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "30452933",
+          "kind": "dbaasp_same_pmid",
+          "rows": 5
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
     },
     "H007": {
       "pmids": [
         "12950255"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "12950255",
@@ -141,6 +174,7 @@
       "pmids": [
         "27917162"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "27917162",
@@ -155,6 +189,7 @@
       "pmids": [
         "28443279"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "28443279",
@@ -169,6 +204,7 @@
       "pmids": [
         "15556063"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "15556063",
@@ -187,6 +223,7 @@
       "pmids": [
         "14636071"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "14636071",
@@ -202,14 +239,29 @@
       "article_source": "abstract;dbaasp_same_pmid"
     },
     "H012": {
-      "pmids": [],
-      "sources": [],
-      "article_source": "unavailable"
+      "pmids": [
+        "24900420"
+      ],
+      "pmid_origin": "dbamp_web_record",
+      "sources": [
+        {
+          "pmid": "24900420",
+          "kind": "abstract",
+          "organism_named": true
+        },
+        {
+          "pmid": "24900420",
+          "kind": "dbaasp_same_pmid",
+          "rows": 15
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
     },
     "H013": {
       "pmids": [
         "28002968"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "28002968",
@@ -225,14 +277,29 @@
       "article_source": "abstract;dbaasp_same_pmid"
     },
     "H014": {
-      "pmids": [],
-      "sources": [],
-      "article_source": "unavailable"
+      "pmids": [
+        "24254748"
+      ],
+      "pmid_origin": "dbamp_web_record",
+      "sources": [
+        {
+          "pmid": "24254748",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "24254748",
+          "kind": "dbaasp_same_pmid",
+          "rows": 5
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
     },
     "H015": {
       "pmids": [
         "23894079"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "23894079",
@@ -249,23 +316,53 @@
     },
     "H016": {
       "pmids": [],
+      "pmid_origin": "record",
       "sources": [],
       "article_source": "unavailable"
     },
     "H017": {
-      "pmids": [],
-      "sources": [],
-      "article_source": "unavailable"
+      "pmids": [
+        "16914230"
+      ],
+      "pmid_origin": "dbamp_web_record",
+      "sources": [
+        {
+          "pmid": "16914230",
+          "kind": "abstract",
+          "organism_named": true
+        },
+        {
+          "pmid": "16914230",
+          "kind": "dbaasp_same_pmid",
+          "rows": 7
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
     },
     "H018": {
-      "pmids": [],
-      "sources": [],
-      "article_source": "unavailable"
+      "pmids": [
+        "24254748"
+      ],
+      "pmid_origin": "dbamp_web_record",
+      "sources": [
+        {
+          "pmid": "24254748",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "24254748",
+          "kind": "dbaasp_same_pmid",
+          "rows": 5
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
     },
     "H019": {
       "pmids": [
         "28630199"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "28630199",
@@ -284,6 +381,7 @@
       "pmids": [
         "23894079"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "23894079",
@@ -302,6 +400,7 @@
       "pmids": [
         "28178190"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "28178190",
@@ -316,6 +415,7 @@
       "pmids": [
         "27912176"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "27912176",
@@ -334,6 +434,7 @@
       "pmids": [
         "23894079"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "23894079",
@@ -352,6 +453,7 @@
       "pmids": [
         "15003829"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "15003829",
@@ -367,27 +469,74 @@
       "article_source": "abstract;dbaasp_same_pmid"
     },
     "H025": {
-      "pmids": [],
-      "sources": [],
-      "article_source": "unavailable"
+      "pmids": [
+        "22334503"
+      ],
+      "pmid_origin": "dbamp_web_record",
+      "sources": [
+        {
+          "pmid": "22334503",
+          "kind": "abstract",
+          "organism_named": true
+        },
+        {
+          "pmid": "22334503",
+          "kind": "dbaasp_same_pmid",
+          "rows": 14
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
     },
     "H026": {
-      "pmids": [],
-      "sources": [],
-      "article_source": "unavailable"
+      "pmids": [
+        "26911565",
+        "32843628"
+      ],
+      "pmid_origin": "dbamp_web_record",
+      "sources": [
+        {
+          "pmid": "26911565",
+          "kind": "oa_fulltext",
+          "pmcid": "PMC4766503",
+          "snippets": 4
+        },
+        {
+          "pmid": "32843628",
+          "kind": "oa_fulltext",
+          "pmcid": "PMC7447754",
+          "snippets": 1
+        }
+      ],
+      "article_source": "oa_fulltext"
     },
     "H027": {
       "pmids": [],
+      "pmid_origin": "record",
       "sources": [],
       "article_source": "unavailable"
     },
     "H028": {
-      "pmids": [],
-      "sources": [],
-      "article_source": "unavailable"
+      "pmids": [
+        "18287023"
+      ],
+      "pmid_origin": "dbamp_web_record",
+      "sources": [
+        {
+          "pmid": "18287023",
+          "kind": "abstract",
+          "organism_named": true
+        },
+        {
+          "pmid": "18287023",
+          "kind": "dbaasp_same_pmid",
+          "rows": 36
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
     },
     "H029": {
       "pmids": [],
+      "pmid_origin": "record",
       "sources": [],
       "article_source": "unavailable"
     },
@@ -395,6 +544,7 @@
       "pmids": [
         "25818457"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "25818457",
@@ -410,12 +560,58 @@
       "article_source": "abstract;dbaasp_same_pmid"
     },
     "H031": {
-      "pmids": [],
-      "sources": [],
-      "article_source": "unavailable"
+      "pmids": [
+        "15340161",
+        "15489334",
+        "17448443",
+        "19608861",
+        "20510021",
+        "21269460",
+        "23426625"
+      ],
+      "pmid_origin": "dbamp_web_record",
+      "sources": [
+        {
+          "pmid": "15340161",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "15489334",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "17448443",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "19608861",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "20510021",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "21269460",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "23426625",
+          "kind": "abstract",
+          "organism_named": false
+        }
+      ],
+      "article_source": "abstract"
     },
     "H032": {
       "pmids": [],
+      "pmid_origin": "record",
       "sources": [],
       "article_source": "unavailable"
     },
@@ -424,6 +620,7 @@
         "18620012",
         "18795096"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "18620012",
@@ -444,6 +641,7 @@
         "7635204",
         "8471044"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "7635204",
@@ -464,14 +662,29 @@
       "article_source": "abstract;dbaasp_same_pmid"
     },
     "H035": {
-      "pmids": [],
-      "sources": [],
-      "article_source": "unavailable"
+      "pmids": [
+        "23195955"
+      ],
+      "pmid_origin": "dbamp_web_record",
+      "sources": [
+        {
+          "pmid": "23195955",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "23195955",
+          "kind": "dbaasp_same_pmid",
+          "rows": 8
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
     },
     "H036": {
       "pmids": [
         "20451254"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "20451254",
@@ -490,6 +703,7 @@
       "pmids": [
         "17688900"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "17688900",
@@ -508,6 +722,7 @@
       "pmids": [
         "31199117"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "31199117",
@@ -526,6 +741,7 @@
       "pmids": [
         "11738090"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "11738090",
@@ -544,6 +760,7 @@
       "pmids": [
         "14744858"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "14744858",
@@ -568,6 +785,7 @@
         "3410055",
         "9442044"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "14642822",
@@ -642,6 +860,7 @@
       "pmids": [
         "17688900"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "17688900",
@@ -660,6 +879,7 @@
       "pmids": [
         "28178190"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "28178190",
@@ -674,6 +894,7 @@
       "pmids": [
         "16735513"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "16735513",
@@ -692,6 +913,7 @@
       "pmids": [
         "7726486"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "7726486",
@@ -702,14 +924,25 @@
       "article_source": "abstract"
     },
     "H046": {
-      "pmids": [],
-      "sources": [],
-      "article_source": "unavailable"
+      "pmids": [
+        "29038449"
+      ],
+      "pmid_origin": "dbamp_web_record",
+      "sources": [
+        {
+          "pmid": "29038449",
+          "kind": "oa_fulltext",
+          "pmcid": "PMC5643462",
+          "snippets": 1
+        }
+      ],
+      "article_source": "oa_fulltext"
     },
     "H047": {
       "pmids": [
         "17272268"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "17272268",
@@ -728,6 +961,7 @@
       "pmids": [
         "11835991"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "11835991",
@@ -748,6 +982,7 @@
         "11028917",
         "9353298"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "10561573",
@@ -776,6 +1011,7 @@
       "pmids": [
         "10223951"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "10223951",
@@ -794,6 +1030,7 @@
       "pmids": [
         "11689009"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "11689009",
@@ -812,6 +1049,7 @@
       "pmids": [
         "22029824"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "22029824",
@@ -827,14 +1065,25 @@
       "article_source": "abstract;dbaasp_same_pmid"
     },
     "H053": {
-      "pmids": [],
-      "sources": [],
-      "article_source": "unavailable"
+      "pmids": [
+        "29038449"
+      ],
+      "pmid_origin": "dbamp_web_record",
+      "sources": [
+        {
+          "pmid": "29038449",
+          "kind": "oa_fulltext",
+          "pmcid": "PMC5643462",
+          "snippets": 1
+        }
+      ],
+      "article_source": "oa_fulltext"
     },
     "H054": {
       "pmids": [
         "23894079"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "23894079",
@@ -853,6 +1102,7 @@
       "pmids": [
         "11738090"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "11738090",
@@ -868,14 +1118,25 @@
       "article_source": "abstract;dbaasp_same_pmid"
     },
     "H056": {
-      "pmids": [],
-      "sources": [],
-      "article_source": "unavailable"
+      "pmids": [
+        "30002652"
+      ],
+      "pmid_origin": "dbamp_web_record",
+      "sources": [
+        {
+          "pmid": "30002652",
+          "kind": "oa_fulltext",
+          "pmcid": "PMC6031733",
+          "snippets": 2
+        }
+      ],
+      "article_source": "oa_fulltext"
     },
     "H057": {
       "pmids": [
         "28960954"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "28960954",
@@ -894,6 +1155,7 @@
       "pmids": [
         "11689009"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "11689009",
@@ -913,6 +1175,7 @@
         "11053427",
         "16170803"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "11053427",
@@ -937,6 +1200,7 @@
         "9001389",
         "9237689"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "9001389",
@@ -955,6 +1219,7 @@
       "pmids": [
         "16720578"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "16720578",
@@ -973,6 +1238,7 @@
       "pmids": [
         "10223951"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "10223951",
@@ -989,6 +1255,7 @@
     },
     "H063": {
       "pmids": [],
+      "pmid_origin": "record",
       "sources": [],
       "article_source": "unavailable"
     },
@@ -996,6 +1263,7 @@
       "pmids": [
         "29040295"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "29040295",
@@ -1010,6 +1278,7 @@
       "pmids": [
         "25069749"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "25069749",
@@ -1026,6 +1295,7 @@
     },
     "H066": {
       "pmids": [],
+      "pmid_origin": "record",
       "sources": [],
       "article_source": "unavailable"
     },
@@ -1034,6 +1304,7 @@
         "11113283",
         "12878506"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "11113283",
@@ -1057,6 +1328,7 @@
       "pmids": [
         "22491685"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "22491685",
@@ -1072,14 +1344,29 @@
       "article_source": "abstract;dbaasp_same_pmid"
     },
     "H069": {
-      "pmids": [],
-      "sources": [],
-      "article_source": "unavailable"
+      "pmids": [
+        "11580275"
+      ],
+      "pmid_origin": "dbamp_web_record",
+      "sources": [
+        {
+          "pmid": "11580275",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "11580275",
+          "kind": "dbaasp_same_pmid",
+          "rows": 15
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
     },
     "H070": {
       "pmids": [
         "29043494"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "29043494",
@@ -1098,6 +1385,7 @@
       "pmids": [
         "3286634"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "3286634",
@@ -1113,12 +1401,22 @@
       "article_source": "abstract;dbaasp_same_pmid"
     },
     "H072": {
-      "pmids": [],
-      "sources": [],
-      "article_source": "unavailable"
+      "pmids": [
+        "21801309"
+      ],
+      "pmid_origin": "dbamp_web_record",
+      "sources": [
+        {
+          "pmid": "21801309",
+          "kind": "abstract",
+          "organism_named": false
+        }
+      ],
+      "article_source": "abstract"
     },
     "H073": {
       "pmids": [],
+      "pmid_origin": "record",
       "sources": [],
       "article_source": "unavailable"
     },
@@ -1126,6 +1424,7 @@
       "pmids": [
         "31199117"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "31199117",
@@ -1144,6 +1443,7 @@
       "pmids": [
         "28236791"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "28236791",
@@ -1162,6 +1462,7 @@
       "pmids": [
         "23894079"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "23894079",
@@ -1182,6 +1483,7 @@
         "11113131",
         "12138110"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "11034317",
@@ -1203,6 +1505,7 @@
     },
     "H078": {
       "pmids": [],
+      "pmid_origin": "record",
       "sources": [],
       "article_source": "unavailable"
     },
@@ -1210,6 +1513,7 @@
       "pmids": [
         "11279030"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "11279030",
@@ -1228,6 +1532,7 @@
       "pmids": [
         "25312021"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "25312021",
@@ -1249,6 +1554,7 @@
         "19253295",
         "34206990"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "15118082",
@@ -1287,6 +1593,7 @@
       "pmids": [
         "22467870"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "22467870",
@@ -1305,6 +1612,7 @@
       "pmids": [
         "22467870"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "22467870",
@@ -1323,6 +1631,7 @@
       "pmids": [
         "24211081"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "24211081",
@@ -1341,6 +1650,7 @@
       "pmids": [
         "29614317"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "29614317",
@@ -1359,6 +1669,7 @@
       "pmids": [
         "14744858"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "14744858",
@@ -1377,6 +1688,7 @@
       "pmids": [
         "25735802"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "25735802",
@@ -1395,6 +1707,7 @@
       "pmids": [
         "22029824"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "22029824",
@@ -1410,9 +1723,23 @@
       "article_source": "abstract;dbaasp_same_pmid"
     },
     "H089": {
-      "pmids": [],
-      "sources": [],
-      "article_source": "unavailable"
+      "pmids": [
+        "24530698"
+      ],
+      "pmid_origin": "dbamp_web_record",
+      "sources": [
+        {
+          "pmid": "24530698",
+          "kind": "abstract",
+          "organism_named": true
+        },
+        {
+          "pmid": "24530698",
+          "kind": "dbaasp_same_pmid",
+          "rows": 9
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
     },
     "H090": {
       "pmids": [
@@ -1420,6 +1747,7 @@
         "12457879",
         "14575699"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "12354111",
@@ -1448,6 +1776,7 @@
       "pmids": [
         "18676150"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "18676150",
@@ -1463,17 +1792,33 @@
       "article_source": "abstract;dbaasp_same_pmid"
     },
     "H092": {
-      "pmids": [],
-      "sources": [],
-      "article_source": "unavailable"
+      "pmids": [
+        "26322745"
+      ],
+      "pmid_origin": "dbamp_web_record",
+      "sources": [
+        {
+          "pmid": "26322745",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "26322745",
+          "kind": "dbaasp_same_pmid",
+          "rows": 7
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
     },
     "H093": {
       "pmids": [],
+      "pmid_origin": "record",
       "sources": [],
       "article_source": "unavailable"
     },
     "H094": {
       "pmids": [],
+      "pmid_origin": "record",
       "sources": [],
       "article_source": "unavailable"
     },
@@ -1481,6 +1826,7 @@
       "pmids": [
         "31242693"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "31242693",
@@ -1495,6 +1841,7 @@
       "pmids": [
         "23894079"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "23894079",
@@ -1513,6 +1860,7 @@
       "pmids": [
         "11279030"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "11279030",
@@ -1531,6 +1879,7 @@
       "pmids": [
         "27243004"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "27243004",
@@ -1545,6 +1894,7 @@
       "pmids": [
         "33285267"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "33285267",
@@ -1560,14 +1910,84 @@
       "article_source": "abstract;dbaasp_same_pmid"
     },
     "H100": {
-      "pmids": [],
-      "sources": [],
-      "article_source": "unavailable"
+      "pmids": [
+        "10795591",
+        "15489334",
+        "16637646",
+        "18568863",
+        "18818205",
+        "20399752",
+        "22249992",
+        "23389903",
+        "24587350",
+        "29859288",
+        "8681941"
+      ],
+      "pmid_origin": "dbamp_web_record",
+      "sources": [
+        {
+          "pmid": "10795591",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "15489334",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "16637646",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "18568863",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "18818205",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "20399752",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "22249992",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "23389903",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "24587350",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "29859288",
+          "kind": "abstract",
+          "organism_named": false
+        },
+        {
+          "pmid": "8681941",
+          "kind": "abstract",
+          "organism_named": false
+        }
+      ],
+      "article_source": "abstract"
     },
     "H101": {
       "pmids": [
         "26385363"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "26385363",
@@ -1587,6 +2007,7 @@
         "16735513",
         "16939228"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "16735513",
@@ -1608,6 +2029,7 @@
     },
     "H103": {
       "pmids": [],
+      "pmid_origin": "record",
       "sources": [],
       "article_source": "unavailable"
     },
@@ -1615,6 +2037,7 @@
       "pmids": [
         "31045339"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "31045339",
@@ -1633,6 +2056,7 @@
       "pmids": [
         "8702979"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "8702979",
@@ -1651,6 +2075,7 @@
       "pmids": [
         "22032337"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "22032337",
@@ -1663,6 +2088,7 @@
     },
     "H107": {
       "pmids": [],
+      "pmid_origin": "record",
       "sources": [],
       "article_source": "unavailable"
     },
@@ -1670,6 +2096,7 @@
       "pmids": [
         "31145591"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "31145591",
@@ -1686,6 +2113,7 @@
     },
     "H109": {
       "pmids": [],
+      "pmid_origin": "record",
       "sources": [],
       "article_source": "unavailable"
     },
@@ -1693,6 +2121,7 @@
       "pmids": [
         "22029824"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "22029824",
@@ -1709,6 +2138,7 @@
     },
     "H111": {
       "pmids": [],
+      "pmid_origin": "record",
       "sources": [],
       "article_source": "unavailable"
     },
@@ -1716,6 +2146,7 @@
       "pmids": [
         "27243004"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "27243004",
@@ -1727,12 +2158,27 @@
       "article_source": "oa_fulltext"
     },
     "H113": {
-      "pmids": [],
-      "sources": [],
-      "article_source": "unavailable"
+      "pmids": [
+        "12581207"
+      ],
+      "pmid_origin": "dbamp_web_record",
+      "sources": [
+        {
+          "pmid": "12581207",
+          "kind": "abstract",
+          "organism_named": true
+        },
+        {
+          "pmid": "12581207",
+          "kind": "dbaasp_same_pmid",
+          "rows": 6
+        }
+      ],
+      "article_source": "abstract;dbaasp_same_pmid"
     },
     "H114": {
       "pmids": [],
+      "pmid_origin": "record",
       "sources": [],
       "article_source": "unavailable"
     },
@@ -1740,6 +2186,7 @@
       "pmids": [
         "29614317"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "29614317",
@@ -1756,6 +2203,7 @@
     },
     "H116": {
       "pmids": [],
+      "pmid_origin": "record",
       "sources": [],
       "article_source": "unavailable"
     },
@@ -1763,6 +2211,7 @@
       "pmids": [
         "11467858"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "11467858",
@@ -1781,6 +2230,7 @@
       "pmids": [
         "28372989"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "28372989",
@@ -1799,6 +2249,7 @@
       "pmids": [
         "23085001"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "23085001",
@@ -1817,6 +2268,7 @@
       "pmids": [
         "23894079"
       ],
+      "pmid_origin": "record",
       "sources": [
         {
           "pmid": "23894079",

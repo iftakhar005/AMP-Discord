@@ -101,6 +101,11 @@ Resume from here. Reference configuration: `amp-discord-ref-2` (tag `config/ref-
 - DBAASP redistribution decided: raw snapshot publishable with attribution (terms retrieved 2026-11-17). DRAMP/dbAMP terms to check before release.
 - Audit sheet pre-fetched: 84/120 rows with passages; the 36 unavailable all lack a PMID.
 
+- Abstract-level statement leads with the conservative reading (lower bounds; 22.2% / 23.9% after the O/B encoding join; 56 of 62,729 unjoinable).
+- dbAMP provenance finding: bulk file has no reference for any entry; web PubMed field on 48/75 sampled; the claim is scoped to the machine-readable distribution.
+- Terms decided: DRAMP general+clinical CC BY 4.0, redistributed; dbAMP academic-use only, code plus manifest.
+- Audit passages: 104/120; the 16 unavailable have no PMID anywhere.
+
 ### Running
 - (none)
 
