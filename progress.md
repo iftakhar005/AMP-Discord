@@ -106,6 +106,8 @@ Resume from here. Reference configuration: `amp-discord-ref-2` (tag `config/ref-
 - Terms decided: DRAMP general+clinical CC BY 4.0, redistributed; dbAMP academic-use only, code plus manifest.
 - Audit passages: 104/120; the 16 unavailable have no PMID anywhere.
 
+- QMAP releases no per-label predictions (summary metrics per split only; checked 2026-11-22). Limitation stated: label contamination measured, effect on reported performance not; training experiment named as the route.
+
 ### Running
 - (none)
 

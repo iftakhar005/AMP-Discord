@@ -205,6 +205,12 @@ This bears directly on the thesis. A benchmark that ingests dbAMP labels from th
 - **Human validation.** The only human-validated figures are the hemolytic and cytotoxic audit bounds (0.886 each), on axes that contribute no Type A cell. The organism-measurement audit (§34, 120 rows, one auditor) will bound sections 3 and 4.
 - **Supporting work, not blockers.** The floor sheet and the human audit bound sections 3 and 4. ref-3 is frozen when they land, but the paper's spine (sections 1 and 2) waits on neither.
 - **Model consensus.** The flip validation (111 / 111, three models) is model consensus, scoped to the clauses it exercised (§7c).
+- **We measure label contamination, not its effect on reported performance.** QMAP releases its labels and, for each leaderboard method, per-split summary metrics, but no per-label predictions. The repository `github.com/anthol42/QMAP` was checked on 2026-11-22 (last pushed 2026-11-11):
+  - `eval_prev_works/*/results/*.csv` hold one row per split and property: n, RMSE, MSE, MAE, R², Spearman, Kendall's τ, Pearson (e.g. *E. coli*, split 0, n = 971);
+  - the only per-peptide tables there, `AMP_regression_EC_SA/data/*.csv`, are the original Cai *et al.* method's own dataset;
+  - the HuggingFace release holds labels only.
+
+  So the reported metric cannot be recomputed with and without the 8,405 bound-derived test labels. The route a future study would take is a training experiment: re-run the leaderboard methods (QMAP releases the code in `eval_prev_works/`) on QMAP's splits, evaluate each split with and without the bound-derived labels, and report the change in the published metric (Pearson per split for *E. coli*). That is the only way to turn the contamination figure into an effect on a published number.
 
 *Snapshot: V4, verified by counts and schema, not by date* (`dbaasp_version_check.py`). The policy quotes apply only if our pull is V4 data. Against the paper's "August 2026 release snapshot":
 
@@ -510,6 +516,12 @@ No composed figure is quoted until then.
 - **Two config rules are stated but read by no code** (`config_rule_checks.py`; found by the config audit, §32). Neither moves a figure:
   - `conflict_typing.organism_match_level: "species"`. The code matches at species level but falls back to the genus when either side lacks an epithet. 41 headline Type A cells, all antiviral, match at that fallback, on the words "hepatitis" and "vesicular". All 41 name the same virus on both rows (hepatitis C virus, 31; vesicular stomatitis virus, 10). The mechanism would pair hepatitis B with hepatitis C if both occurred.
   - `sequence.lowercase_means_d_form: {dbaasp: true, dramp: false, dbamp: false}`. The code keys sequences case-sensitively for every source. 448 DRAMP and 343 dbAMP sequences contain lowercase; 275 and 140 of them already match another source exactly, and examples such as `ILkWKWkWWkWRR` read as D-residue variants. The config's claim looks wrong and the code's behaviour right: ignoring case would merge 57 DRAMP and 7 dbAMP sequences into their L-form counterparts. The config text is corrected at ref-3.
+- **We measure label contamination, not its effect on reported performance.** QMAP releases its labels and, for each leaderboard method, per-split summary metrics, but no per-label predictions. The repository `github.com/anthol42/QMAP` was checked on 2026-11-22 (last pushed 2026-11-11):
+  - `eval_prev_works/*/results/*.csv` hold one row per split and property: n, RMSE, MSE, MAE, R², Spearman, Kendall's τ, Pearson (e.g. *E. coli*, split 0, n = 971);
+  - the only per-peptide tables there, `AMP_regression_EC_SA/data/*.csv`, are the original Cai *et al.* method's own dataset;
+  - the HuggingFace release holds labels only.
+
+  So the reported metric cannot be recomputed with and without the 8,405 bound-derived test labels. The route a future study would take is a training experiment: re-run the leaderboard methods (QMAP releases the code in `eval_prev_works/`) on QMAP's splits, evaluate each split with and without the bound-derived labels, and report the change in the published metric (Pearson per split for *E. coli*). That is the only way to turn the contamination figure into an effect on a published number.
 - **κ measures consistency of applying our definitions, not their correctness** (§1). No result here validates the thresholds.
 - **One auditor.** There is no inter-human agreement figure.
 - **ref-2 token handling is wrong in identifiable places** (§7, §7b, §7c). The ref-2 headline of 861 is therefore not the reported figure. The token fixes are admitted by model consensus (§7c); the corrected figure waits on the floor sheet (§31) and the ref-3 freeze.
