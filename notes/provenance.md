@@ -99,3 +99,36 @@ Both were captured as dated text with hashes, as for DBAASP.
 
 The bulk file has no reference column. Web cards (75 fetched with the configured legacy TLS level, certificates verified) carry a PubMed field on 48. A first pass reported every card as having a "Reference" section; that matched the "PPI Reference" column header of an empty interaction table and was corrected before any figure was used.
 
+## QMAP's leaderboard baseline re-run locally (2026-11-22)
+
+QMAP publishes per-split summary metrics, not per-label predictions, so the
+contaminated-label scoring had to be produced rather than recomputed. What was
+checked before running anything:
+
+- **No method in `eval_prev_works/` ships trained weights.** The repository
+  (`github.com/anthol42/QMAP`, MIT, commit 76f251a1227bd38cedff518f429bc71c44f460e9,
+  pushed 2026-11-11) contains no checkpoint of any kind. The only pretrained
+  weights any method uses are public: ESM2-650M (`facebook/esm2_t33_650M_UR50D`)
+  for `Linear` and `HemoLinear`, ProtBert for the fine-tuned branch of
+  `AMP_regression_EC_SA`.
+- **`Linear` has no random state.** Frozen ESM2 embeddings plus ordinary least
+  squares in closed form, so the published numbers reproduce and any difference
+  between scorings is not training noise. This is why it was chosen over the
+  neural baselines (20–100 epochs, no seed fixed).
+- **The filter chain reproduces the published test-set sizes exactly** before any
+  model is involved: 971, 1158, 1082, 1100, 1127 for splits 0–4, matching
+  `eval_prev_works/Linear/results/full.csv`. The training pool is 5,014 labels.
+- **Compute: minutes, not a day.** ~10k ESM2-650M forward passes over peptides of
+  mean length 19 on 12 CPU cores, cached once, then five closed-form fits.
+
+Environment: `../AMP-Discord-ext/venv` (outside the repository), Python 3.12,
+torch 2.15.0+cpu, transformers 4.57.6, scikit-learn 1.9.1, scipy 1.18.1,
+qmap-benchmark 0.1.1 (PyPI wheel, SHA-256
+91c85a29ac73e89e09e4710c3cf6815e55dc49566f73c793ffa64ff251016d01, kept in
+`../AMP-Discord-ext/wheels/`); full list in `../AMP-Discord-ext/requirements_frozen.txt`.
+The project venv has neither torch nor scipy and was left alone, so
+`qmap_metric_effect.py` splits into a `classes` step (project venv) and an
+`analyse` step (this one). QMAP's data are read from our hashed
+`data/raw/qmap/` copies, verified against `manifest.json` on every run, not
+re-downloaded, so the labels scored are the ones the audit classified.
+
