@@ -109,6 +109,90 @@ No model is trained; the released-artefact route made the ablation unnecessary. 
 
 This is the strongest available evidence that no convention exists for this data class. That is what makes measuring the consequence worthwhile rather than pedantic: a downstream user cannot know how a benchmark treated inactivity without reading its code.
 
+### 1b. The measured effect of those labels on a published metric
+
+> *Method:* QMAP's own leaderboard baseline, re-run locally. `Linear`
+> (`eval_prev_works/Linear/main.py` at QMAP commit 76f251a, MIT) fits ordinary
+> least squares on mean-pooled ESM2-650M embeddings for *E. coli*, once per
+> test split, on the training labels its own `get_train_mask` allows.
+> `qmap_linear_rerun.py` runs that code path on our hashed copies of QMAP's
+> released data and keeps the per-label predictions QMAP's run discards;
+> `qmap_metric_effect.py` scores each split with and without the bound-derived
+> labels. *Population:* the five test splits' *E. coli* labels, QMAP's filters,
+> n = 971, 1158, 1082, 1100, 1127. *Bound-derived:* 174, 244, 212, 228, 241
+> labels per split, classified by the same rule as §1.
+>
+> *Why this baseline:* it is the only leaderboard method with **no random state**
+> — frozen embeddings and a closed-form fit — so a change in the metric cannot
+> be training noise. No method in `eval_prev_works/` ships trained weights; the
+> only pretrained weights any of them use are public (ESM2-650M, ProtBert).
+
+**The re-run reproduces the published row exactly**, before anything is removed:
+all five test-set sizes match, and Pearson agrees with
+`Linear/results/full.csv` to within 1.6 × 10⁻⁵ on every split. So the numbers
+below are differences within QMAP's published setting, not a near-miss
+reimplementation.
+
+**Removing the bound-derived test labels lowers the published metric.**
+
+| Mean over the five splits | all labels | bound-derived removed |
+|---|---|---|
+| Pearson (the leaderboard metric) | **0.3607** | **0.3094** |
+| Spearman | 0.3549 | 0.2830 |
+| RMSE | 0.9819 | 0.9957 |
+
+The Pearson loss is **−0.0513 on average, −14.2% relative**, and it is negative
+in every split (−0.0333 to −0.0687). Against a null that removes the *same
+number* of labels at random (2,000 draws, seed 20261122), the observed value
+falls below the null distribution in all five splits, in 0.3%, 1.6%, 0.1%, 0.0%, 0.0% of draws.
+**So QMAP's published correlation for this baseline is higher than it would be
+on a bound-free test set, and the gap is not what dropping an arbitrary fifth of
+the labels does.** RMSE barely moves (0.982 → 0.996): the inflation is specific
+to the rank and correlation metrics the leaderboard leads with.
+
+**Why, and the part of it that is range restriction.** Bound-derived labels are
+the inactive end of the benchmark: mean log₁₀ MIC 1.93–2.05 (about 100 µM)
+against 0.89–1.06 for the rest. They are 20.2% of the *E. coli* test labels but
+**60.5% of every label at or above 100 µM**. Removing them therefore shortens the
+label range, and a shorter range lowers a correlation whatever the labels mean.
+The removal was repeated against a comparison group of the same size and the
+same log₁₀-magnitude profile drawn from value-derived labels, so the two sets
+differ only in whether the label came from a bound or from a measurement:
+
+| Mean over splits, matched removal | Pearson |
+|---|---|
+| remove the magnitude-matched bound-derived labels | 0.3402 |
+| remove magnitude-matched value-derived labels | 0.3571 |
+
+**About one third of the raw effect survives magnitude matching** (−0.017 of
+−0.051). Bound removal costs more than matched value removal in all five splits,
+decisively in two (every one of 2,000 draws; −0.037 and −0.027) and weakly in
+three (74–78% of draws; −0.005 to −0.008); on Spearman it is 88–100%. The
+conservative reading is therefore: **most of the drop is range restriction, and a
+smaller bound-specific component is real but clear in only two of five splits.**
+
+**What cannot be matched is the more serious finding.** In each split 37–62 of
+the bound-derived labels, about a quarter, have **no value-derived label anywhere
+at their magnitude**, so no matched comparison exists for them. The ceiling
+region of this benchmark is largely constituted by bound-derived labels: one
+cannot ask what the benchmark would look like without them at the top of the
+range, because there is almost nothing else there. A model's apparent ability to
+rank weak peptides is being scored, in the main, against recorded non-results.
+
+**They also carry the apparent skill.** Refitting with the bound-derived labels
+removed from the *training* set as well drops mean Pearson from 0.3607 to
+**0.2617**. So the baseline's published performance depends on bound-derived
+labels on both sides of the split, and a benchmark that excluded them would
+report a markedly weaker state of the art.
+
+**Scope.** One method, one species, one metric family. `Linear` was chosen for
+determinism, and it is the weakest of the three leaderboard entries
+(Pearson 0.36 against 0.53 and 0.54), so the size of the effect on the stronger
+neural methods is not measured here; those have no fixed seed, so the same
+experiment on them needs repeated fits to separate the effect from training
+variance. The direction, the exact reproduction and the nulls are the result;
+the magnitude is specific to this baseline.
+
 ### 2. The mechanism: sources keep what aggregation flattens
 
 **Inside one record.** A DRAMP record whose Activity field names an axis, while every on-axis measurement in that same record is an unreached bound (`>X`, or "not active up to X").
@@ -232,12 +316,7 @@ This bears directly on the thesis. A benchmark that ingests dbAMP labels from th
 - **Human validation.** The only human-validated figures are the hemolytic and cytotoxic audit bounds (0.886 each), on axes that contribute no Type A cell. The organism-measurement audit (§34, 120 rows, one auditor) will bound sections 3 and 4.
 - **Supporting work, not blockers.** The floor sheet and the human audit bound sections 3 and 4. ref-3 is frozen when they land, but the paper's spine (sections 1 and 2) waits on neither.
 - **Model consensus.** The flip validation (111 / 111, three models) is model consensus, scoped to the clauses it exercised (§7c).
-- **We measure label contamination, not its effect on reported performance.** QMAP releases its labels and, for each leaderboard method, per-split summary metrics, but no per-label predictions. The repository `github.com/anthol42/QMAP` was checked on 2026-11-22 (last pushed 2026-11-11):
-  - `eval_prev_works/*/results/*.csv` hold one row per split and property: n, RMSE, MSE, MAE, R², Spearman, Kendall's τ, Pearson (e.g. *E. coli*, split 0, n = 971);
-  - the only per-peptide tables there, `AMP_regression_EC_SA/data/*.csv`, are the original Cai *et al.* method's own dataset;
-  - the HuggingFace release holds labels only.
-
-  So the reported metric cannot be recomputed with and without the 8,405 bound-derived test labels. The route a future study would take is a training experiment: re-run the leaderboard methods (QMAP releases the code in `eval_prev_works/`) on QMAP's splits, evaluate each split with and without the bound-derived labels, and report the change in the published metric (Pearson per split for *E. coli*). That is the only way to turn the contamination figure into an effect on a published number.
+- **The effect on reported performance is measured for one baseline, not for the leaderboard.** QMAP releases labels and per-split summary metrics but no per-label predictions, so the published metric cannot be *recomputed* with and without the contaminated labels (repository checked 2026-11-22: `eval_prev_works/*/results/*.csv` hold one row per split and property; the only per-peptide tables are the Cai *et al.* method's own dataset; the HuggingFace release holds labels only). One leaderboard method was therefore re-run and the effect measured directly (§1b): `Linear`, *E. coli*, reproduced to 1.6 × 10⁻⁵, mean Pearson **0.3607 → 0.3094** when the bound-derived test labels are removed. What this does **not** cover: the other leaderboard methods, the other species and HC50. `Linear` was chosen because it is the only deterministic entry, and it is also the weakest (Pearson 0.36 against 0.53 and 0.54), so the effect on the stronger neural methods is unmeasured; they fix no seed, so measuring them needs repeated fits to separate the effect from training variance. Nor is the whole −0.051 claimed as contamination: magnitude matching attributes roughly two thirds of it to range restriction (§1b).
 
 *Snapshot: V4, verified by counts and schema, not by date* (`dbaasp_version_check.py`). The policy quotes apply only if our pull is V4 data. Against the paper's "August 2026 release snapshot":
 
@@ -543,12 +622,7 @@ No composed figure is quoted until then.
 - **Two config rules are stated but read by no code** (`config_rule_checks.py`; found by the config audit, §32). Neither moves a figure:
   - `conflict_typing.organism_match_level: "species"`. The code matches at species level but falls back to the genus when either side lacks an epithet. 41 headline Type A cells, all antiviral, match at that fallback, on the words "hepatitis" and "vesicular". All 41 name the same virus on both rows (hepatitis C virus, 31; vesicular stomatitis virus, 10). The mechanism would pair hepatitis B with hepatitis C if both occurred.
   - `sequence.lowercase_means_d_form: {dbaasp: true, dramp: false, dbamp: false}`. The code keys sequences case-sensitively for every source. 448 DRAMP and 343 dbAMP sequences contain lowercase; 275 and 140 of them already match another source exactly, and examples such as `ILkWKWkWWkWRR` read as D-residue variants. The config's claim looks wrong and the code's behaviour right: ignoring case would merge 57 DRAMP and 7 dbAMP sequences into their L-form counterparts. The config text is corrected at ref-3.
-- **We measure label contamination, not its effect on reported performance.** QMAP releases its labels and, for each leaderboard method, per-split summary metrics, but no per-label predictions. The repository `github.com/anthol42/QMAP` was checked on 2026-11-22 (last pushed 2026-11-11):
-  - `eval_prev_works/*/results/*.csv` hold one row per split and property: n, RMSE, MSE, MAE, R², Spearman, Kendall's τ, Pearson (e.g. *E. coli*, split 0, n = 971);
-  - the only per-peptide tables there, `AMP_regression_EC_SA/data/*.csv`, are the original Cai *et al.* method's own dataset;
-  - the HuggingFace release holds labels only.
-
-  So the reported metric cannot be recomputed with and without the 8,405 bound-derived test labels. The route a future study would take is a training experiment: re-run the leaderboard methods (QMAP releases the code in `eval_prev_works/`) on QMAP's splits, evaluate each split with and without the bound-derived labels, and report the change in the published metric (Pearson per split for *E. coli*). That is the only way to turn the contamination figure into an effect on a published number.
+- **The effect on reported performance is measured for one baseline, not for the leaderboard.** QMAP releases labels and per-split summary metrics but no per-label predictions, so the published metric cannot be *recomputed* with and without the contaminated labels (repository checked 2026-11-22: `eval_prev_works/*/results/*.csv` hold one row per split and property; the only per-peptide tables are the Cai *et al.* method's own dataset; the HuggingFace release holds labels only). One leaderboard method was therefore re-run and the effect measured directly (§1b): `Linear`, *E. coli*, reproduced to 1.6 × 10⁻⁵, mean Pearson **0.3607 → 0.3094** when the bound-derived test labels are removed. What this does **not** cover: the other leaderboard methods, the other species and HC50. `Linear` was chosen because it is the only deterministic entry, and it is also the weakest (Pearson 0.36 against 0.53 and 0.54), so the effect on the stronger neural methods is unmeasured; they fix no seed, so measuring them needs repeated fits to separate the effect from training variance. Nor is the whole −0.051 claimed as contamination: magnitude matching attributes roughly two thirds of it to range restriction (§1b).
 - **κ measures consistency of applying our definitions, not their correctness** (§1). No result here validates the thresholds.
 - **One auditor.** There is no inter-human agreement figure.
 - **ref-2 token handling is wrong in identifiable places** (§7, §7b, §7c). The ref-2 headline of 861 is therefore not the reported figure. The token fixes are admitted by model consensus (§7c); the corrected figure waits on the floor sheet (§31) and the ref-3 freeze.

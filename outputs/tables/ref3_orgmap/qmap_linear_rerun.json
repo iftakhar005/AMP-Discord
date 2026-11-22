@@ -1,0 +1,185 @@
+{
+  "provenance": {
+    "generated_at": "2026-11-22T16:53:28+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "994765a1cc706f9f16c0c9e9e0fd142fcc0a9af5",
+    "git_describe": "config/ref-2-78-g994765a",
+    "git_branch": "main",
+    "git_dirty": false
+  },
+  "method": "QMAP eval_prev_works/Linear (ESM2-650M mean embedding + OLS), E. coli",
+  "qmap_commit": "76f251a1227bd38cedff518f429bc71c44f460e9",
+  "source": "github.com/anthol42/QMAP (MIT); data from our hashed data/raw/qmap/ copies",
+  "deterministic": "no random state; ESM2 frozen, OLS closed form",
+  "environment": {
+    "python": "3.12.3",
+    "torch": "2.15.0+cpu",
+    "transformers": "4.57.6",
+    "sklearn": "1.9.1",
+    "qmap_benchmark": "0.1.1",
+    "device": "cpu",
+    "threads": 12
+  },
+  "reproduction": [
+    {
+      "split": 0,
+      "published_pearson": 0.34853131564907436,
+      "published_n": 971,
+      "rerun_pearson": 0.34852712858770213,
+      "rerun_n": 971
+    },
+    {
+      "split": 1,
+      "published_pearson": 0.4091894219476366,
+      "published_n": 1158,
+      "rerun_pearson": 0.4091890187827651,
+      "rerun_n": 1158
+    },
+    {
+      "split": 2,
+      "published_pearson": 0.32756815919901666,
+      "published_n": 1082,
+      "rerun_pearson": 0.32756952079904017,
+      "rerun_n": 1082
+    },
+    {
+      "split": 3,
+      "published_pearson": 0.39792470211928926,
+      "published_n": 1100,
+      "rerun_pearson": 0.39791828944217916,
+      "rerun_n": 1100
+    },
+    {
+      "split": 4,
+      "published_pearson": 0.32044639409101977,
+      "published_n": 1127,
+      "rerun_pearson": 0.3204303564199442,
+      "rerun_n": 1127
+    }
+  ],
+  "variants": {
+    "train_all": {
+      "qmap_computed": [
+        {
+          "property": "Escherichia coli",
+          "n": 971,
+          "rmse": 0.9508155594306741,
+          "mse": 0.9040502280554658,
+          "mae": 0.7437734371761247,
+          "r2": -0.2970764547850422,
+          "spearman": 0.3233286948020295,
+          "kendalls_tau": 0.21988880854377216,
+          "pearson": 0.34852712858770213
+        },
+        {
+          "property": "Escherichia coli",
+          "n": 1158,
+          "rmse": 0.8552419360124038,
+          "mse": 0.7314387691142447,
+          "mae": 0.6650869454871502,
+          "r2": -0.06349569469131011,
+          "spearman": 0.4102353574402681,
+          "kendalls_tau": 0.2847908889144974,
+          "pearson": 0.4091890187827651
+        },
+        {
+          "property": "Escherichia coli",
+          "n": 1082,
+          "rmse": 1.0711915481517453,
+          "mse": 1.147451332831733,
+          "mae": 0.8185673322767848,
+          "r2": -0.4720697804859608,
+          "spearman": 0.31387163794174056,
+          "kendalls_tau": 0.21727557594927158,
+          "pearson": 0.32756952079904017
+        },
+        {
+          "property": "Escherichia coli",
+          "n": 1100,
+          "rmse": 1.0279556355542168,
+          "mse": 1.0566927886676736,
+          "mae": 0.7815202577523588,
+          "r2": -0.2635682012496672,
+          "spearman": 0.3801834306469903,
+          "kendalls_tau": 0.26476854685061246,
+          "pearson": 0.39791828944217916
+        },
+        {
+          "property": "Escherichia coli",
+          "n": 1127,
+          "rmse": 1.0045197583262468,
+          "mse": 1.0090599448678215,
+          "mae": 0.7650825935509553,
+          "r2": -0.45129377223482603,
+          "spearman": 0.3469300387237697,
+          "kendalls_tau": 0.23775877606698395,
+          "pearson": 0.3204303564199442
+        }
+      ]
+    },
+    "train_drop_bound": {
+      "qmap_computed": [
+        {
+          "property": "Escherichia coli",
+          "n": 971,
+          "rmse": 1.0691606314869366,
+          "mse": 1.1431044559215453,
+          "mae": 0.8105552735480817,
+          "r2": -0.6400569671055218,
+          "spearman": 0.24702892573544308,
+          "kendalls_tau": 0.16891261274515113,
+          "pearson": 0.27634168275617305
+        },
+        {
+          "property": "Escherichia coli",
+          "n": 1158,
+          "rmse": 0.9557825059475952,
+          "mse": 0.9135201986754647,
+          "mae": 0.7255318392514721,
+          "r2": -0.3282380416906272,
+          "spearman": 0.3422866759939031,
+          "kendalls_tau": 0.23592788119198732,
+          "pearson": 0.34405391470190694
+        },
+        {
+          "property": "Escherichia coli",
+          "n": 1082,
+          "rmse": 1.2281704257516153,
+          "mse": 1.5084025946909039,
+          "mae": 0.9260372365983661,
+          "r2": -0.9351355590579211,
+          "spearman": 0.22151566981805837,
+          "kendalls_tau": 0.15224805714423847,
+          "pearson": 0.2181736280818356
+        },
+        {
+          "property": "Escherichia coli",
+          "n": 1100,
+          "rmse": 1.1519900556973108,
+          "mse": 1.3270810884254933,
+          "mae": 0.8801733748825792,
+          "r2": -0.5868921239904641,
+          "spearman": 0.2984791160789135,
+          "kendalls_tau": 0.20092921857738716,
+          "pearson": 0.2893296756500108
+        },
+        {
+          "property": "Escherichia coli",
+          "n": 1127,
+          "rmse": 1.1461718899004596,
+          "mse": 1.3137100011979914,
+          "mae": 0.9011868265839438,
+          "r2": -0.8894607331886479,
+          "spearman": 0.19778011544993895,
+          "kendalls_tau": 0.13311536608222577,
+          "pearson": 0.1806712229526302
+        }
+      ]
+    }
+  }
+}

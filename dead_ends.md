@@ -31,3 +31,14 @@ What was tried, why it failed. Do not repeat these.
 - **Trusting a config lookup that falls back to a default** (2026-11-17). `axes._NEG_FLOOR` read `thresholds.negative_assertion_min_concentration`, but the key sat under `dramp_activity_terms`. `.get(...) or {}` silently gave an empty table, and the documented floor never ran. Any config read that has a fallback must assert the key exists; any check against it ("meets the floor") must be shown to be able to fail.
 - **Reporting a kind split inside the class it was meant to separate** (2026-10-31 to 2026-11-17). Kinds (b) and (c) were reported as sub-rows of Type A, so every headline counted them. When a definition excludes a kind, the excluded kind is a separately named class with its own count, never a row under the headline.
 
+## Patch script end-anchors that search for "the next list item" (2026-11-22)
+
+A notes patch replaced from the start of a bullet to the next `
+- ` it could
+find. The next list item was 200 lines away, so the replacement silently removed
+the DBAASP V4 verification table, its verdict, the §28 pointer and the
+withdrawn-list header. Caught by reading `git diff` deletions, restored with
+`git checkout`, re-applied with the old block quoted verbatim as the anchor.
+**Rule:** a patch replaces an exact known string, never a span bounded by a
+pattern search, and every patch is followed by a look at the deleted lines.
+
