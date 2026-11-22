@@ -62,3 +62,18 @@ asserts the published value at the published setting before reporting anything
 else. The assertion `counts[0.0] == 399 and counts[4.0] == 393` is what caught
 both.
 
+## Two files with the same name, one patched process (2026-11-23)
+
+`type_a_partition.py` writes `outputs/tables/type_a_partition.json`; the figures
+the methods quote live in `outputs/tables/ref3_orgmap/type_a_partition.json`,
+written by `recompute_orgmap.py`, which first installs the fixed organism map by
+rebinding `target_axis` in four places. The producer does not install the map
+itself. So running it directly produces a stock-map run that silently disagrees
+with the published figures by about 6 cells per configuration, under the same
+file name in a sibling directory.
+
+**Rule:** a producer that depends on the fixed map installs it itself and asserts
+a known published value, or states in its docstring that it is a stock-map
+diagnostic. "The driver patches the process" is not a property a module can rely
+on when it is also runnable on its own.
+

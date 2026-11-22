@@ -40,6 +40,7 @@ from ..utils.provenance import stamped
 from .floor_validation import LABEL_DIR, MANIFEST, candidates, read_floor_labels
 from .type_a_kinds import make_kind
 from .type_a_partition import FLOOR, configure
+from .recompute_orgmap import patch as fixed_organism_map
 from .type_a_sensitivity import b2_checker, distinct_type_a
 
 OUT = resolve_path("tables") / "ref3_orgmap"
@@ -101,6 +102,14 @@ def type_a(floor_value, b2) -> tuple:
 
 
 def main() -> None:
+    # The published Type A figures are produced under the fixed organism map,
+    # which recompute_orgmap.patch() installs by rebinding target_axis and
+    # dramp_evidence._kingdom. type_a_partition.py does not install it itself
+    # (its docstring assumes the driver has), so a direct run of that module
+    # gives 399/405 where the driver's copy gives 393/399. Install it here, or
+    # every count below is the unpatched variant.
+    fixed_organism_map()
+
     items = json.loads(MANIFEST.read_text(encoding="utf-8"))["items"]
     runs = {p.stem: read_floor_labels(p) for p in sorted(LABEL_DIR.glob("*.csv"))}
     labelled = {i: next(iter(v)) if len(v := {r[i] for r in runs.values()}) == 1 else None
@@ -122,7 +131,8 @@ def main() -> None:
     pop_vals = [(v, u, k) for v, u, k in pop_vals if v is not None]
     pop_window = window(pop_vals)
 
-    # b2_checker() must be built BEFORE any configure() call and reused, exactly
+    # b2_checker() must be built BEFORE any configure() call (and after the map
+    # patch) and reused, exactly
     # as type_a_partition does: it parses DRAMP activity states, so building it
     # under C6 instead of the default state changes what (b2) removes and shifts
     # every count by 6 (405/399 instead of 399/393).
