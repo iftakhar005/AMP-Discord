@@ -27,6 +27,11 @@ venv/
 .pytest_cache/
 *.egg-info/
 
+# Supplied multi-model labelling automation. It is data and proposal, not an
+# input to any figure, and it is not ours to redistribute. Ignored so that it
+# does not mark every provenance stamp dirty (see notes/provenance.md).
+_analysis/
+
 # Notebooks are exploration only, never the pipeline (spec §4)
 .ipynb_checkpoints/
 

@@ -22,6 +22,10 @@ torch, qmap-benchmark) and this classification needs the project's:
               drop_bound    without the bound-derived (pure_bound) labels
               random_drop   null: the same number of labels removed at random,
                             2,000 draws (seed 20261122); 2.5 / 50 / 97.5 pct
+              magnitude_matched  control for range restriction: removing a
+                            value-derived set of the same size and the same
+                            log10-magnitude profile, against removing the
+                            bound-derived one, both over the matched subset
               bound_only    the bound-derived labels alone
             plus signed error on bound-derived vs other labels, and the same
             table for the model trained without bound-derived labels.
@@ -87,6 +91,57 @@ def metrics(pred: np.ndarray, label_um: np.ndarray) -> dict:
             "pearson": float(pearsonr(t, pred).statistic)}
 
 
+def matched_null(pred, lab, bound, rng, width: float = 0.25) -> dict:
+    """Removing bound-derived labels also removes the top of the label range, and
+    restricting a range lowers a correlation on its own. So the removal is repeated
+    against a comparison group with the SAME size and the SAME log10-magnitude
+    profile, drawn from the value-derived labels: the two sets differ only in
+    whether the label came from a bound or from a measurement.
+
+    Where a magnitude bin holds fewer value-derived labels than bound-derived ones,
+    only as many as exist can be matched; both sides are then cut to that number, so
+    the contrast stays like for like, and the shortfall is reported.
+    """
+    import numpy as np
+    lg = np.log10(lab)
+    edges = np.arange(math.floor(lg.min() / width) * width, lg.max() + width, width)
+    b_idx, v_idx = np.flatnonzero(bound), np.flatnonzero(~bound)
+    per_bin, unmatched = [], 0
+    for lo in edges:
+        bb = b_idx[(lg[b_idx] >= lo) & (lg[b_idx] < lo + width)]
+        vv = v_idx[(lg[v_idx] >= lo) & (lg[v_idx] < lo + width)]
+        k = min(len(bb), len(vv))
+        unmatched += len(bb) - k
+        if k:
+            per_bin.append((bb, vv, k))
+    draws = {"bound": {m: [] for m in ("pearson", "spearman", "rmse")},
+             "value_matched": {m: [] for m in ("pearson", "spearman", "rmse")}}
+    for _ in range(DRAWS):
+        for side, pick in (("bound", 0), ("value_matched", 1)):
+            keep = np.ones(len(lab), bool)
+            for triple in per_bin:
+                pool, k = triple[pick], triple[2]
+                keep[rng.choice(pool, k, replace=False)] = False
+            mm = metrics(pred[keep], lab[keep])
+            for m in draws[side]:
+                draws[side][m].append(mm[m])
+    out = {"bin_width_log10": width,
+           "matched_n": sum(k for _, _, k in per_bin),
+           "bound_labels_with_no_value_derived_label_at_their_magnitude": unmatched,
+           "note": "bound-derived labels whose magnitude bin has no value-derived supply cannot be matched"}
+    for m in draws["bound"]:
+        b, v = np.array(draws["bound"][m]), np.array(draws["value_matched"][m])
+        out[m] = {"remove_bound_median": float(np.median(b)),
+                  "remove_value_matched_median": float(np.median(v)),
+                  "difference_of_medians": float(np.median(b) - np.median(v)),
+                  "remove_bound_p2.5": float(np.percentile(b, 2.5)),
+                  "remove_bound_p97.5": float(np.percentile(b, 97.5)),
+                  "remove_value_matched_p2.5": float(np.percentile(v, 2.5)),
+                  "remove_value_matched_p97.5": float(np.percentile(v, 97.5)),
+                  "share_of_draws_bound_removal_lower": float(np.mean(b < v))}
+    return out
+
+
 def analyse() -> None:
     import numpy as np  # analyse runs in the re-run environment (scipy); classes in the project's
     cls = json.loads(CLASSES.read_text(encoding="utf-8"))["test"]
@@ -116,6 +171,7 @@ def analyse() -> None:
                 for m in null:
                     null[m].append(mm[m])
             err = pred - np.log10(lab)
+            matched = matched_null(pred, lab, bound, rng)
             per[split] = {
                 "class_counts": dict(Counter(k)),
                 "all": full,
@@ -127,6 +183,7 @@ def analyse() -> None:
                                              float(np.mean(np.array(v) >= drop[m])) if drop[m] >= np.median(v)
                                              else float(np.mean(np.array(v) <= drop[m]))}
                                      for m, v in null.items()},
+                "magnitude_matched": matched,
                 "bound_only": metrics(pred[bound], lab[bound]) if n_b > 2 else None,
                 "signed_error_log10": {"bound_derived_mean": float(err[bound].mean()),
                                        "other_mean": float(err[~bound].mean()),
