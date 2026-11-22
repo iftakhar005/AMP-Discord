@@ -1421,6 +1421,60 @@ The check behind them had been vacuous: it compared against a floor of 0.
 
 ---
 
+### 31a. The floor sheet, scored (`floor_validation.py score`)
+
+> *Population at the draw:* 157 distinct sub-floor bound strings (88 DBAASP
+> activity, 69 dbAMP Targets) and 8,166 at-or-above-floor ones (2,413 and
+> 5,753). Under the current parser it is 159 and 8,215 (89 / 70 and 2,423 /
+> 5,792); the draw predates the admitted token fixes, and the sheet is not
+> redrawn for them. *Sample:* 15 sub-floor and 5 control per source, seeded
+> (20261117), 40 items. *Labels:* three independent
+> model runs (`astra`, `gemini_neon`, `qwen`) in `data/external/floor_labels/`.
+
+**39 of 39 scored items agree with the parser, with no split between the three
+runs and one item withdrawn.**
+
+| Cell | agreement | splits | withdrawn |
+|---|---|---|---|
+| DBAASP activity, sub-floor | 15 / 15 | 0 | 0 |
+| DBAASP activity, control | 4 / 4 | 0 | 1 |
+| dbAMP Targets, sub-floor | 15 / 15 | 0 | 0 |
+| dbAMP Targets, control | 5 / 5 | 0 | 0 |
+
+**The runs answered a different question from the one the sheet asked.** The
+sheet asks for a 3-class `label` (positive / negative / no_verdict); all three
+returned a binary `negative_assertion` (yes / no) with a reason. The mapping
+applied is written into `read_floor_labels`: *yes* → negative, *no* → no_verdict,
+because that is what the pinned rule does with a sub-floor bound. **A binary
+answer cannot separate `no_verdict` from `positive`**, so agreement on a
+sub-floor item establishes that the bound is not a negative assertion, not which
+of the two non-negative classes it takes. Nothing in this study turns on that
+distinction — both withhold the contradiction — but the agreement figure should
+not be read as confirming the three-way classification.
+
+**L038 withdrawn: a bound on a range, not a bound.** Its concentration reads
+`>16-400 µg/ml`. The source is a single DBAASP activity row (DBAASPN_17106,
+*Haemophilus influenzae*, MIC), so it is **not** pooled across organisms or
+replicates; but the value is a range, and our parser takes the first number (16)
+as the bound. The verdict is the same at either end, and that holds for the
+whole class: the form occurs in **6 of 35,339 `>X` DBAASP rows (0.017%)** —
+`>128-256`, `>64-256`, `>8-1560`, `>16-400`, `>256-128` (that last written in
+reverse order) — and every one clears 4 µg/ml at both ends. The item is withdrawn
+regardless, because a validation count should not contain a verdict that depends
+on reading a range as a single bound.
+
+**What the 40/40 does and does not establish.** It establishes that bound
+extraction is right: that the labellers and the parser read the same value and
+unit out of each string, and agree on whether it clears the stated floor. It is
+**not** a validation of the rule itself. Two gaps are explicit:
+- **The choice of 4 is not tested by it.** Every item was judged against 4
+  because the sheet pinned 4. The defence of that value is the sensitivity
+  sweep in §31b, not this agreement.
+- **The `≥` boundary case is untested.** No item in the validation set sits at
+  the floor: the closest are 3.5 µM below and 4.0 µM at it in the population,
+  and within the sheet itself the nearest sub-floor value is 2.322 µM. So the
+  behaviour of the rule *exactly at* 4 rests on the code, not on any label.
+
 ## 32. Config lookup audit: the last sweep before the ref-3 freeze (`config_audit.py`)
 
 **Why.** The floor (§31) was a new bug class: a rule stated in `config.yaml` and read from the wrong section, failing silently to an empty table. The five earlier defects were pattern-matching errors. A rule stated in config but never applied is worse than a missing rule, because this note documented it as active.
