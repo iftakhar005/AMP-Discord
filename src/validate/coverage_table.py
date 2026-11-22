@@ -40,7 +40,7 @@ from ..conflict.axes import ERYTHROCYTE, MAMMALIAN_CELL, activity_state, hemolys
 from ..conflict.dramp_evidence import axis_measurements, parse
 from ..conflict.typed_conflicts import ACTIVITY_FILE_MAP, _read_fasta_seqs
 from ..utils.config import load_config, resolve_path
-from ..utils.provenance import stamped
+from ..utils.provenance import require_fixed_map, stamped
 
 RAW = resolve_path("raw")
 OUT = resolve_path("tables")
@@ -239,6 +239,7 @@ IN_TABLE = {
 
 
 def main() -> None:
+    require_fixed_map(__name__)
     res = {"dramp": dramp(), "dbaasp": dbaasp(), "dbamp": dbamp()}
     print("=" * 96)
     print("COVERAGE - entries per database and axis")

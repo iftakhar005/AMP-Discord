@@ -226,7 +226,15 @@ def run_one(modname: str, subdir: str = "", staging: str = "") -> None:
 
 
 def run_plain(modname: str, staging: str) -> None:
-    """Run one producer as ref-2 (no map patch, note rows off) into staging."""
+    """Run one producer as ref-2 (no map patch, note rows off) into staging.
+
+    This is a deliberate stock-map run, so it declares itself: the producers
+    refuse to emit figures without the fixed map unless told that the omission
+    is intentional (`provenance.require_fixed_map`). Each step is its own
+    subprocess, so the flag and the missing patch stay inside this run, and the
+    artefact it writes records `fixed_organism_map: false`.
+    """
+    os.environ["AMP_STOCK_MAP"] = "allow"
     os.environ.pop("AMP_NOTE_ROWS", None)
     mod = importlib.import_module(modname)
     mod.OUT = Path(staging)

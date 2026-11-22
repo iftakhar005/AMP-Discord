@@ -46,7 +46,7 @@ from ..conflict import dramp_terms
 from ..conflict.axes import negative_floor
 from ..conflict.dramp_evidence import axis_measurements, kingdoms, parse
 from ..utils.config import load_config, resolve_path
-from ..utils.provenance import stamped
+from ..utils.provenance import require_fixed_map, stamped
 
 RAW = resolve_path("raw")
 OUT = resolve_path("tables")
@@ -80,6 +80,7 @@ def informative(m) -> bool:
 
 
 def main() -> None:
+    require_fixed_map(__name__)
     from ..conflict import typed_conflicts as tc
     per_seq: dict[tuple, list[str]] = defaultdict(list)   # (seq, axis) -> statuses
     tally = defaultdict(lambda: defaultdict(int))

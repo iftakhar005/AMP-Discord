@@ -21,7 +21,7 @@ from collections import Counter
 
 from ..conflict.axes import target_axis
 from ..utils.config import resolve_path
-from ..utils.provenance import stamped
+from ..utils.provenance import require_fixed_map, stamped
 
 OUT = resolve_path("tables")
 RAW = resolve_path("raw")
@@ -37,6 +37,7 @@ def value(a, k) -> str:
 
 
 def main() -> None:
+    require_fixed_map(__name__)
     pops = {"all_rows": Counter(), "mic_rows": Counter(), "mic_antibacterial_rows": Counter()}
     with open(RAW / "dbaasp" / "peptides_detail.jsonl", encoding="utf-8") as fh:
         for line in fh:

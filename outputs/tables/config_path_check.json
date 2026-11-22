@@ -1,0 +1,298 @@
+{
+  "provenance": {
+    "generated_at": "2026-11-22T19:52:23+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "1ccc5b52cae73481413542834c2916041af338a4",
+    "git_describe": "config/ref-2-85-g1ccc5b5-dirty",
+    "git_branch": "main",
+    "git_dirty": true,
+    "fixed_organism_map": false
+  },
+  "criterion": "static: every statically resolvable config key path in src/, checked against config.yaml, whether or not the code runs",
+  "what_this_adds_over_config_audit": "config_audit.py is a RUNTIME sweep: it wraps load_config() and records lookups that fail while the modules import and nine producers run, so it only sees the paths those runs exercise. This pass needs no run, so it covers every module and every branch, including the ~50 producers the runtime sweep never invokes. It also resolves module-level aliases (_THRESHOLDS = load_config()['thresholds'] then _THRESHOLDS.get('x')), which is the shape the floor bug took.",
+  "config_paths_in_source": 31,
+  "missing_from_config": 1,
+  "missing_silently": [
+    "thresholds.negative_assertion_min_concentration"
+  ],
+  "missing_loudly": [],
+  "dynamic_lookups_not_resolved_statically": [],
+  "paths": {
+    "conflict_typing": {
+      "present": true,
+      "silent_on_miss": false,
+      "sites": [
+        "src/conflict/organism.py:74"
+      ]
+    },
+    "conflict_typing.strain_token_patterns": {
+      "present": true,
+      "silent_on_miss": false,
+      "sites": [
+        "src/conflict/organism.py:74"
+      ]
+    },
+    "dramp_activity_terms": {
+      "present": true,
+      "silent_on_miss": false,
+      "sites": [
+        "src/conflict/dramp_terms.py:28",
+        "src/validate/activity_term_misspellings.py:145",
+        "src/validate/activity_term_misspellings.py:207",
+        "src/validate/floor_inertness.py:37",
+        "src/validate/floor_validation.py:49",
+        "src/validate/intra_record_lead.py:51",
+        "src/validate/type_a_partition.py:55"
+      ]
+    },
+    "dramp_activity_terms.bare_antimicrobial_is_antibacterial": {
+      "present": true,
+      "silent_on_miss": false,
+      "sites": [
+        "src/validate/activity_term_misspellings.py:145",
+        "src/validate/activity_term_misspellings.py:207"
+      ]
+    },
+    "dramp_activity_terms.negative_assertion_min_concentration": {
+      "present": true,
+      "silent_on_miss": false,
+      "sites": [
+        "src/validate/floor_inertness.py:37",
+        "src/validate/floor_validation.py:49",
+        "src/validate/intra_record_lead.py:51",
+        "src/validate/type_a_partition.py:55"
+      ]
+    },
+    "http": {
+      "present": true,
+      "silent_on_miss": false,
+      "sites": [
+        "src/utils/http.py:62"
+      ]
+    },
+    "http.backoff_factor": {
+      "present": true,
+      "silent_on_miss": false,
+      "sites": [
+        "src/utils/http.py:66"
+      ]
+    },
+    "http.max_retries": {
+      "present": true,
+      "silent_on_miss": false,
+      "sites": [
+        "src/utils/http.py:65"
+      ]
+    },
+    "http.retry_on_status": {
+      "present": true,
+      "silent_on_miss": false,
+      "sites": [
+        "src/utils/http.py:67"
+      ]
+    },
+    "http.timeout_seconds": {
+      "present": true,
+      "silent_on_miss": false,
+      "sites": [
+        "src/utils/http.py:64"
+      ]
+    },
+    "http.user_agent": {
+      "present": true,
+      "silent_on_miss": false,
+      "sites": [
+        "src/utils/http.py:71"
+      ]
+    },
+    "paths": {
+      "present": true,
+      "silent_on_miss": false,
+      "sites": [
+        "src/utils/config.py:26"
+      ]
+    },
+    "reference_configuration": {
+      "present": true,
+      "silent_on_miss": true,
+      "sites": [
+        "src/utils/provenance.py:91"
+      ]
+    },
+    "sources": {
+      "present": true,
+      "silent_on_miss": false,
+      "sites": [
+        "src/acquire/base.py:70",
+        "src/acquire/dramp_snapshot.py:30",
+        "src/acquire/run_all.py:41",
+        "src/utils/config.py:35",
+        "src/utils/config.py:37",
+        "src/validate/dbamp_web_references.py:45"
+      ]
+    },
+    "sources.dbamp": {
+      "present": true,
+      "silent_on_miss": false,
+      "sites": [
+        "src/validate/dbamp_web_references.py:45"
+      ]
+    },
+    "sources.dbamp.tls_security_level": {
+      "present": true,
+      "silent_on_miss": false,
+      "sites": [
+        "src/validate/dbamp_web_references.py:45"
+      ]
+    },
+    "sources.dramp": {
+      "present": true,
+      "silent_on_miss": false,
+      "sites": [
+        "src/acquire/dramp_snapshot.py:30"
+      ]
+    },
+    "sources.dramp.base_url": {
+      "present": true,
+      "silent_on_miss": false,
+      "sites": [
+        "src/acquire/dramp_snapshot.py:36",
+        "src/acquire/dramp_snapshot.py:41"
+      ]
+    },
+    "sources.dramp.files": {
+      "present": true,
+      "silent_on_miss": false,
+      "sites": [
+        "src/acquire/dramp_snapshot.py:40"
+      ]
+    },
+    "sources.dramp.homepage": {
+      "present": true,
+      "silent_on_miss": false,
+      "sites": [
+        "src/acquire/dramp_snapshot.py:35"
+      ]
+    },
+    "sources.dramp.licence": {
+      "present": true,
+      "silent_on_miss": false,
+      "sites": [
+        "src/acquire/dramp_snapshot.py:35"
+      ]
+    },
+    "sources.dramp.name": {
+      "present": true,
+      "silent_on_miss": false,
+      "sites": [
+        "src/acquire/dramp_snapshot.py:35"
+      ]
+    },
+    "sources.dramp.rate_limit_seconds": {
+      "present": true,
+      "silent_on_miss": false,
+      "sites": [
+        "src/acquire/dramp_snapshot.py:39"
+      ]
+    },
+    "sources.dramp.version_declared": {
+      "present": true,
+      "silent_on_miss": false,
+      "sites": [
+        "src/acquire/dramp_snapshot.py:36",
+        "src/acquire/dramp_snapshot.py:45"
+      ]
+    },
+    "strata": {
+      "present": true,
+      "silent_on_miss": false,
+      "sites": [
+        "src/conflict/typed_conflicts.py:390",
+        "src/validate/axis_sheet.py:97",
+        "src/validate/bare_antimicrobial_sensitivity.py:117",
+        "src/validate/bound_token_audit.py:126",
+        "src/validate/classifier_audit.py:112",
+        "src/validate/coverage_table.py:51",
+        "src/validate/dramp_sample.py:80",
+        "src/validate/dramp_sample.py:201",
+        "src/validate/dramp_sample.py:331",
+        "src/validate/ecoff_audit.py:79",
+        "src/validate/hard_case_sheet.py:135",
+        "src/validate/same_paper_partition.py:91"
+      ]
+    },
+    "strata.dramp": {
+      "present": true,
+      "silent_on_miss": false,
+      "sites": [
+        "src/conflict/typed_conflicts.py:390",
+        "src/validate/axis_sheet.py:97",
+        "src/validate/bare_antimicrobial_sensitivity.py:117",
+        "src/validate/bound_token_audit.py:126",
+        "src/validate/classifier_audit.py:112",
+        "src/validate/coverage_table.py:51",
+        "src/validate/dramp_sample.py:80",
+        "src/validate/dramp_sample.py:201",
+        "src/validate/dramp_sample.py:331",
+        "src/validate/ecoff_audit.py:79",
+        "src/validate/hard_case_sheet.py:135",
+        "src/validate/same_paper_partition.py:91"
+      ]
+    },
+    "strata.dramp.primary": {
+      "present": true,
+      "silent_on_miss": false,
+      "sites": [
+        "src/conflict/typed_conflicts.py:395",
+        "src/conflict/typed_conflicts.py:449",
+        "src/validate/axis_sheet.py:100",
+        "src/validate/bare_antimicrobial_sensitivity.py:120",
+        "src/validate/bound_token_audit.py:128",
+        "src/validate/classifier_audit.py:115",
+        "src/validate/coverage_table.py:55",
+        "src/validate/dramp_sample.py:87",
+        "src/validate/dramp_sample.py:105",
+        "src/validate/dramp_sample.py:205",
+        "src/validate/dramp_sample.py:337",
+        "src/validate/dramp_sample.py:373",
+        "src/validate/ecoff_audit.py:79",
+        "src/validate/hard_case_sheet.py:138",
+        "src/validate/same_paper_partition.py:91"
+      ]
+    },
+    "thresholds": {
+      "present": true,
+      "silent_on_miss": false,
+      "sites": [
+        "src/conflict/axes.py:110",
+        "src/conflict/dramp_terms.py:29"
+      ]
+    },
+    "thresholds.hemolysis_positive_pct": {
+      "present": true,
+      "silent_on_miss": false,
+      "sites": [
+        "src/conflict/axes.py:111"
+      ]
+    },
+    "thresholds.hemolysis_zero_is_negative": {
+      "present": true,
+      "silent_on_miss": false,
+      "sites": [
+        "src/conflict/axes.py:112"
+      ]
+    },
+    "thresholds.negative_assertion_min_concentration": {
+      "present": false,
+      "silent_on_miss": true,
+      "sites": [
+        "src/conflict/axes.py:116"
+      ]
+    }
+  }
+}

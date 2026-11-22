@@ -42,7 +42,7 @@ from collections import Counter
 from ..conflict import axes, bounds
 from ..conflict import typed_conflicts as tc
 from ..utils.config import load_config, resolve_path
-from ..utils.provenance import stamped
+from ..utils.provenance import require_fixed_map, stamped
 from .headline_split import org_match
 from .same_paper_partition import dbaasp_rows, dramp_pmids
 from .type_a_kinds import make_kind
@@ -77,6 +77,7 @@ def configure(notes, tokens, floor, split, strict) -> None:
 
 
 def main() -> None:
+    require_fixed_map(__name__)
     b2 = b2_checker()
     results, keyed = {}, {}
     final = None

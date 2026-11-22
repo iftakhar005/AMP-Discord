@@ -32,7 +32,7 @@ from ..conflict import typed_conflicts as tc
 from ..conflict.dramp_evidence import parse
 from ..conflict.dramp_terms import dramp_activity_states
 from ..utils.config import resolve_path
-from ..utils.provenance import stamped
+from ..utils.provenance import require_fixed_map, stamped
 from .hard_case_sheet import load_primary
 from .headline_split import ASSESSED, classify_measurements, org_match
 from .type_a_sensitivity import b2_checker, distinct_type_a
@@ -70,6 +70,7 @@ def make_kind(sources):
 
 
 def main() -> None:
+    require_fixed_map(__name__)
     sources = {"dramp": tc.assertions_dramp(), "dbamp": tc.assertions_dbamp(),
                "dbaasp": tc.assertions_dbaasp()}
     kind = make_kind(sources)

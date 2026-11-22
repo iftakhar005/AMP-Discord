@@ -28,7 +28,7 @@ from pathlib import Path
 
 from ..conflict import axes
 from ..utils.config import load_config, resolve_path
-from ..utils.provenance import stamped
+from ..utils.provenance import require_fixed_map, stamped
 
 OUT = resolve_path("tables")
 AXES = ("antibacterial", "antifungal")
@@ -45,6 +45,7 @@ def two_prop(a, n, b, m) -> dict:
 
 
 def main() -> None:
+    require_fixed_map(__name__)
     res = json.loads((OUT / "intra_record_contradiction.json").read_text(encoding="utf-8"))["results"]
     from . import intra_record
     axes._NEG_FLOOR = dict(load_config()["dramp_activity_terms"]["negative_assertion_min_concentration"])

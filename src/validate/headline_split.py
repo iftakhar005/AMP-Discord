@@ -43,7 +43,7 @@ from ..conflict.dramp_evidence import parse
 from ..conflict.dramp_terms import dramp_activity_states
 from ..conflict.organism import normalise
 from ..utils.config import resolve_path
-from ..utils.provenance import stamped
+from ..utils.provenance import require_fixed_map, stamped
 from .hard_case_sheet import load_primary, strata_for
 
 OUT = resolve_path("tables")
@@ -67,6 +67,7 @@ def classify_measurements(ms) -> str:
 
 def main() -> None:
     # DRAMP primary records claiming each axis, keyed by (sequence, axis).
+    require_fixed_map(__name__)
     claims: dict[tuple, list[dict]] = defaultdict(list)
     for rec in load_primary():
         states = dramp_activity_states(rec["activity_raw"])

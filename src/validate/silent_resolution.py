@@ -53,7 +53,7 @@ from ..conflict.dramp_evidence import parse
 from ..conflict.dramp_terms import dramp_activity_states
 from ..conflict.organism import normalise
 from ..utils.config import resolve_path
-from ..utils.provenance import stamped
+from ..utils.provenance import require_fixed_map, stamped
 from .hard_case_sheet import load_primary
 
 RAW = resolve_path("raw")
@@ -369,6 +369,7 @@ def rule2(distinct) -> dict:
 
 
 def main() -> None:
+    require_fixed_map(__name__)
     sources = {"dramp": tc.assertions_dramp(), "dbamp": tc.assertions_dbamp(),
                "dbaasp": tc.assertions_dbaasp()}
     seen = {}

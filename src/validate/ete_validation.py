@@ -30,13 +30,14 @@ from collections import Counter
 
 from ..utils.config import REPO_ROOT, resolve_path
 from ..utils.atomic import atomic_open
-from ..utils.provenance import stamped
+from ..utils.provenance import require_fixed_map, stamped
 from .build_organism_map import axis_of_lineage
 
 TABLES = resolve_path("tables")
 
 
 def main() -> None:
+    require_fixed_map(__name__)
     from ete3 import NCBITaxa
     # update=False: use the database built from the pinned taxdump
     # (data/raw/ncbi/manifest.json). With the default, ete3 re-downloads

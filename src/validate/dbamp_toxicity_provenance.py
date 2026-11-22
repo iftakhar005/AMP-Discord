@@ -38,7 +38,7 @@ import openpyxl
 
 from ..conflict import typed_conflicts as tc
 from ..utils.config import resolve_path
-from ..utils.provenance import stamped
+from ..utils.provenance import require_fixed_map, stamped
 
 RAW = resolve_path("raw")
 OUT = resolve_path("tables")
@@ -90,6 +90,7 @@ def erythrocyte_rows() -> dict[str, list[str]]:
 
 
 def main() -> None:
+    require_fixed_map(__name__)
     cards = json.loads(CARDS.read_text(encoding="utf-8"))
     tox, control = cards["toxicity"], cards.get("control", {})
     members = fasta_members()

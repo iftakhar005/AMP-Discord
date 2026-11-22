@@ -26,7 +26,7 @@ import openpyxl
 from ..conflict import axes, bounds
 from ..conflict import typed_conflicts as tc
 from ..utils.config import load_config, resolve_path
-from ..utils.provenance import stamped
+from ..utils.provenance import require_fixed_map, stamped
 from .type_a_sensitivity import b2_checker, distinct_type_a
 
 OUT = resolve_path("tables")
@@ -61,6 +61,7 @@ def verdicts(conc, note, unit):
 
 
 def main() -> None:
+    require_fixed_map(__name__)
     use_token_fixes()
     c, examples = Counter(), []
     with open(RAW / "dbaasp" / "peptides_detail.jsonl", encoding="utf-8") as fh:

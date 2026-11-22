@@ -43,9 +43,50 @@ def config_sha256() -> str:
     return hashlib.sha256(blanked.encode("utf-8")).hexdigest()
 
 
-@lru_cache(maxsize=1)
+def fixed_organism_map_installed() -> bool:
+    """Is the fixed organism map (methods §17) installed in this process?
+
+    `recompute_orgmap.patch()` rebinds `axes.target_axis` (and the `target_axis`
+    attribute of three other modules) to `organism_map.target_axis`. A producer
+    run outside the driver does NOT get that, and its figures then differ from
+    the published ones — about 6 Type A cells per configuration (§33b). Every
+    stamp records which of the two a file came from, so no artefact is
+    ambiguous about it.
+    """
+    from ..conflict import axes, organism_map     # local: avoids an import cycle
+    return getattr(axes, "target_axis", None) is organism_map.target_axis
+
+
+def require_fixed_map(producer: str) -> None:
+    """Refuse to emit figures without the fixed organism map.
+
+    For a producer whose output is published (the driver's PRODUCERS list) this
+    is called first thing in main(). A deliberate stock-map run — the driver's
+    own `run_plain`, or a diagnostic — sets AMP_STOCK_MAP=allow and says so.
+    """
+    import os
+    if fixed_organism_map_installed() or os.environ.get("AMP_STOCK_MAP") == "allow":
+        return
+    raise SystemExit(
+        f"{producer}: the fixed organism map is not installed, so this run would emit\n"
+        f"stock-map figures that differ from the published ones (methods §33b).\n"
+        f"Run it through src.validate.recompute_orgmap, or call\n"
+        f"  from src.validate.recompute_orgmap import patch; patch()\n"
+        f"first, or set AMP_STOCK_MAP=allow to record a deliberate stock-map run.")
+
+
 def stamp() -> dict[str, Any]:
-    """Provenance block to embed in every generated report."""
+    """Provenance block to embed in every generated report.
+
+    The map flag is read live, not cached: the driver patches and unpatches
+    within one process, so a cached value would describe the wrong run.
+    """
+    return {**_static_stamp(), "fixed_organism_map": fixed_organism_map_installed()}
+
+
+@lru_cache(maxsize=1)
+def _static_stamp() -> dict[str, Any]:
+    """The parts that cannot change within a process: git and config state."""
     cfg = load_config()
     ref = cfg.get("reference_configuration") or {}
     sha = config_sha256()

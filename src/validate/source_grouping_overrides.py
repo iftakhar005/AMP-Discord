@@ -29,7 +29,7 @@ from collections import Counter, defaultdict
 from ..conflict import organism_map as om
 from ..utils.config import resolve_path
 from ..utils.atomic import atomic_open
-from ..utils.provenance import stamped
+from ..utils.provenance import require_fixed_map, stamped
 
 RAW = resolve_path("raw")
 OUT = resolve_path("tables") / "ref3_orgmap"
@@ -53,6 +53,7 @@ def header_axis(header: str) -> str | None:
 
 
 def main() -> None:
+    require_fixed_map(__name__)
     rows = list(csv.DictReader(open(OUT / "strings.csv", encoding="utf-8")))
     matrix = defaultdict(lambda: Counter())
     listing = []

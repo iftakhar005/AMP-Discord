@@ -38,7 +38,7 @@ from collections import Counter, defaultdict
 from ..conflict.axes import target_axis
 from ..conflict.organism import normalise
 from ..utils.config import resolve_path
-from ..utils.provenance import stamped
+from ..utils.provenance import require_fixed_map, stamped
 from .silent_resolution import parse_conc
 
 OUT = resolve_path("tables")
@@ -77,6 +77,7 @@ def sd(xs, ddof):
 
 
 def main() -> None:
+    require_fixed_map(__name__)
     P = pairs()
     c = Counter()
     for (seq, sp, unit), rows in P.items():

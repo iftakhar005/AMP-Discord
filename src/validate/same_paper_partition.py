@@ -39,7 +39,7 @@ from collections import Counter, defaultdict
 from ..conflict import typed_conflicts as tc
 from ..conflict.dramp_evidence import parse
 from ..utils.config import resolve_path
-from ..utils.provenance import stamped
+from ..utils.provenance import require_fixed_map, stamped
 from .hard_case_sheet import load_primary
 from .headline_split import org_match
 from .silent_resolution import conditions
@@ -101,6 +101,7 @@ def dramp_pmids() -> dict:
 
 
 def main() -> None:
+    require_fixed_map(__name__)
     b2_ids = b2_checker()
     sources = {"dramp": tc.assertions_dramp(), "dbamp": tc.assertions_dbamp(),
                "dbaasp": tc.assertions_dbaasp()}

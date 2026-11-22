@@ -30,7 +30,7 @@ from collections import Counter, defaultdict
 
 from ..conflict.organism import normalise
 from ..utils.config import resolve_path
-from ..utils.provenance import stamped
+from ..utils.provenance import require_fixed_map, stamped
 from .silent_resolution import parse_conc
 
 OUT = resolve_path("tables")
@@ -122,6 +122,7 @@ def classify(mine, sequence: str, species: str) -> str:
 
 
 def main() -> None:
+    require_fixed_map(__name__)
     q, splits = load_qmap()
     ours = load_snapshot()
 

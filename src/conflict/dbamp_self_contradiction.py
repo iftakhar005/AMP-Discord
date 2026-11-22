@@ -27,7 +27,7 @@ from collections import Counter, defaultdict
 
 import openpyxl
 
-from ..utils.provenance import stamped
+from ..utils.provenance import require_fixed_map, stamped
 from ..utils.config import REPO_ROOT, resolve_path
 from .axes import activity_state, target_axis
 from .typed_conflicts import (
@@ -42,6 +42,7 @@ OUT = resolve_path("tables")
 
 
 def main() -> None:
+    require_fixed_map(__name__)
     base = RAW / "dbamp"
 
     # 1. Which sequences does each activity FASTA claim?

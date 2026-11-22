@@ -27,7 +27,7 @@ from collections import Counter
 import openpyxl
 
 from ..utils.config import load_config, resolve_path
-from ..utils.provenance import stamped
+from ..utils.provenance import require_fixed_map, stamped
 
 OUT = resolve_path("tables")
 RAW = resolve_path("raw")
@@ -42,6 +42,7 @@ GT = re.compile(r"[>≥]\s*=?\s*\d")
 
 
 def main() -> None:
+    require_fixed_map(__name__)
     hits, c = [], Counter()
 
     def check(source, ident, field, text):

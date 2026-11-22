@@ -43,7 +43,7 @@ from pathlib import Path
 
 import openpyxl
 
-from ..utils.provenance import stamped
+from ..utils.provenance import require_fixed_map, stamped
 from ..utils.config import REPO_ROOT, load_config, resolve_path
 from .axes import (
     BACTERIAL_MEASURES,
@@ -567,6 +567,7 @@ def type_conflicts(sources: dict[str, dict[str, list[Assertion]]]) -> list[Typed
 
 
 def main() -> None:
+    require_fixed_map(__name__)
     logging.basicConfig(level=logging.INFO, format="%(levelname)-7s %(message)s")
 
     sources = {

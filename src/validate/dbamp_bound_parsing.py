@@ -25,7 +25,7 @@ from collections import Counter
 
 from ..conflict import typed_conflicts as tc
 from ..utils.config import resolve_path
-from ..utils.provenance import stamped
+from ..utils.provenance import require_fixed_map, stamped
 
 OUT = resolve_path("tables")
 STOCK = tc.parse_dbamp_measurement
@@ -76,6 +76,7 @@ def summary(cs: list) -> dict:
 
 
 def main() -> None:
+    require_fixed_map(__name__)
     src0, cs0 = run(STOCK)
     affected = Counter()
     for rows in src0["dbamp"].values():

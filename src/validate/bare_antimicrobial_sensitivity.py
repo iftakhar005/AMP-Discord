@@ -40,7 +40,7 @@ from collections import Counter
 
 import openpyxl
 
-from ..utils.provenance import stamped
+from ..utils.provenance import require_fixed_map, stamped
 from ..utils.config import REPO_ROOT, load_config, resolve_path
 
 RAW = resolve_path("raw")
@@ -141,6 +141,7 @@ def count_bare_only_dependence() -> dict:
 
 
 def main() -> None:
+    require_fixed_map(__name__)
     print("=" * 78)
     print('SENSITIVITY — does bare "Antimicrobial" assert antibacterial activity?')
     print("=" * 78)

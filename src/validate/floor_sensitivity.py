@@ -36,7 +36,7 @@ from ..conflict import axes, bounds
 from ..conflict import typed_conflicts as tc
 from ..utils.atomic import atomic_open
 from ..utils.config import resolve_path
-from ..utils.provenance import stamped
+from ..utils.provenance import require_fixed_map, stamped
 from .floor_validation import LABEL_DIR, MANIFEST, candidates, read_floor_labels
 from .type_a_kinds import make_kind
 from .type_a_partition import FLOOR, configure
@@ -108,6 +108,7 @@ def main() -> None:
     # (its docstring assumes the driver has), so a direct run of that module
     # gives 399/405 where the driver's copy gives 393/399. Install it here, or
     # every count below is the unpatched variant.
+    require_fixed_map(__name__)
     fixed_organism_map()
 
     items = json.loads(MANIFEST.read_text(encoding="utf-8"))["items"]

@@ -28,7 +28,7 @@ import openpyxl
 
 from ..conflict import typed_conflicts as tc
 from ..utils.config import resolve_path
-from ..utils.provenance import stamped
+from ..utils.provenance import require_fixed_map, stamped
 from .floor_inertness import use_token_fixes
 from .type_a_sensitivity import b2_checker, distinct_type_a
 
@@ -74,6 +74,7 @@ def run(override: dict | None):
 
 
 def main() -> None:
+    require_fixed_map(__name__)
     t = texts()
     override = {t[k]: v for k, v in CONSENSUS.items() if t.get(k)}
     as_shipped, corrected = run(None), run(override)

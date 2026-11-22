@@ -36,7 +36,7 @@ import openpyxl
 
 from ..conflict import dramp_terms
 from ..utils.config import load_config, resolve_path
-from ..utils.provenance import stamped
+from ..utils.provenance import require_fixed_map, stamped
 
 RAW = resolve_path("raw")
 OUT = resolve_path("tables")
@@ -168,6 +168,7 @@ def conflict_table(broad: bool, fix: bool, tc, other_sources) -> dict:
 
 
 def main() -> None:
+    require_fixed_map(__name__)
     records = load_records()
     cand = candidates(records)
     changes = verdict_changes(records)

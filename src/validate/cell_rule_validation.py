@@ -32,7 +32,7 @@ import requests
 from ..conflict import organism_map as om
 from ..utils.config import resolve_path
 from ..utils.atomic import atomic_open
-from ..utils.provenance import stamped
+from ..utils.provenance import require_fixed_map, stamped
 from .build_organism_map import axis_of_lineage
 from .taxonomy_reference import CACHE, CELLO, PAUSE, _norm_id
 
@@ -135,6 +135,7 @@ def extend() -> None:
 
 
 def main() -> None:
+    require_fixed_map(__name__)
     if "--extend" in sys.argv:
         extend()
         return

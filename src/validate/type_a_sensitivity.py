@@ -39,7 +39,7 @@ from ..conflict import typed_conflicts as tc
 from ..conflict.dramp_evidence import parse
 from ..conflict.dramp_terms import dramp_activity_states
 from ..utils.config import resolve_path
-from ..utils.provenance import stamped
+from ..utils.provenance import require_fixed_map, stamped
 from .hard_case_sheet import load_primary
 from .headline_split import org_match
 
@@ -172,6 +172,7 @@ def b2_checker():
 
 
 def main() -> None:
+    require_fixed_map(__name__)
     b2_ids = b2_checker()
 
     def report(cells) -> tuple[dict, list]:

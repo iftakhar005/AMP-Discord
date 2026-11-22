@@ -1499,42 +1499,46 @@ where nothing contradicts them. The 6 cells that do move are driven by
 bound values as the cells the floor removes, so the labelled agreement is not
 disjoint from the headline consequence.
 
-**The invariance window, from the structured values rather than the reason text.**
-Per unit, the gap between the highest sub-floor value and the lowest
-at-or-above-floor value — the range the floor could occupy without changing any
-item's verdict:
+**Why the floor's value does not matter: it is nowhere near the bounds it
+excludes.** The 6 cells are driven by 5 distinct bounds, and every one of them is
+far below 4 µM:
 
-| Unit | highest sub-floor | lowest at-or-above | window | fold |
-|---|---|---|---|---|
-| µM, sheet (n=29 / 5) | 2.322 | 50.0 | [2.322, 50.0] | 21.5× |
-| µg/ml, sheet (n=1 / 5) | 1.2 | 16.0 | [1.2, 16.0] | 13.3× |
-| **µM, whole corpus** (n=149 / 4452) | **3.5** | **4.0** | **[3.5, 4.0]** | **1.14×** |
-| **µg/ml, whole corpus** (n=8 / 3206) | **2.0** | **4.0** | **[2.0, 4.0]** | **2.0×** |
+| Bound | multiple below the 4 µM floor |
+|---|---|
+| MIC >0.025 µM | **160×** |
+| MIC >0.384 µM | 10.4× |
+| MIC >0.4 µM (two cells) | 10.0× |
+| MIC >0.5 µM | 8.0× |
+| MIC >0.64 µM | 6.2× |
 
-**The sheet's window is an artefact of its size.** On the 40 items the gap looks
-wide (22× in µM), but the sheet holds 29 of the corpus's
-149 sub-floor µM bounds. Over the whole corpus the gap closes to
-**3.5 – 4.0 µM, 1.14×**, because real bounds sit at 3.5 µM and
-real at-or-above bounds sit exactly at 4.0. So **no verdict-level invariance
-claim of the "13-fold" kind is available**, and the sheet must not be used to
-make one.
+All six are antibacterial, and in all six the bound is DBAASP's. **The floor is
+not adjudicating close calls: it excludes bounds between 6 and 160 times below
+it, where "no inhibition up to X" cannot carry information about inactivity.**
+A peptide untested above 0.025 µM has not been shown inactive against anything.
+That is the answer to "why 4" — not that 4 is special, but that nothing the rule
+touches is anywhere near it.
 
-**The outcome, however, is invariant over a far wider range than the verdicts
-are.** Type A (category a) recounted in the C6 configuration at a series of
-floor values:
+**The outcome confirms it.** Type A (category a) recounted in the C6
+configuration across floor values:
 
 | Floor (µM and µg/ml) | off | 2 | 2.5 | 3 | 4 | 8 | 16 | 32 |
 |---|---|---|---|---|---|---|---|---|
 | Type A (a) | 399 | 393 | 393 | 393 | **393** | 393 | 387 | 361 |
 
 **The count is 393 at every floor from 2 to 8 — a four-fold range containing the
-configured value — and moves only at 16 (387) and 32 (361).** That is the
-answer to "why 4": within the range where the choice is arguable, the result
-does not depend on it. The claim is about the *outcome*, not about individual
-verdicts: between 2 and 8 the set of bounds reclassified does change, but not
-in a way that reaches a Type A cell. This is a stronger defence of the clause
-than the three-model agreement, which only establishes that the bounds were read
-correctly (§31a).
+configured value — and moves only at 16 (387) and 32 (361).** Between 2 and 8 the
+set of bounds reclassified does change; none of those changes reaches a Type A
+cell. This is a stronger defence of the clause than the three-model agreement,
+which establishes only that the bounds were read correctly (§31a).
+
+**Withdrawn: the verdict-level "invariance window".** An earlier draft argued the
+floor could sit anywhere in a 13- to 21-fold range without changing a verdict.
+That was computed from the 40-item sheet, which holds 29 of the corpus's 149
+sub-floor µM bounds. Over the whole corpus the gap closes to 3.5–4.0 µM (1.14×)
+and 2.0–4.0 µg/ml (2×), because real sub-floor bounds sit at 3.5 µM and real
+at-or-above-floor bounds sit exactly at 4.0. **No verdict-level invariance claim
+is available, and the sheet must not be used to make one.** The mechanism above
+and the outcome sweep are the defence; both are corpus-wide.
 
 ## 32. Config lookup audit: the last sweep before the ref-3 freeze (`config_audit.py`)
 
@@ -1553,6 +1557,86 @@ correctly (§31a).
 This audit is run once, as the last sweep before the freeze. Full output: `outputs/tables/config_audit.json`.
 
 ---
+
+## 32b. Pre-freeze gate: a producer must not be able to default silently
+
+The floor bug and the §33b map mismatch are the same failure: a producer that
+runs standalone, depends on something the regeneration driver installs or on a
+config key it cannot see, and emits a plausible figure instead of refusing. Two
+sweeps close it, and both must pass before ref-3 is frozen.
+
+### Pass 1 — the fixed organism map (25 producers)
+
+`recompute_orgmap.patch()` installs the fixed map (§17) by rebinding
+`axes.target_axis`, the `target_axis` attribute of three further modules, and
+`dramp_evidence._kingdom`. Without it a producer emits stock-map figures that
+differ by about 6 Type A cells per configuration (§33b). Two changes:
+
+- **Every stamp now records it.** `provenance.stamp()` carries
+  `fixed_organism_map: true|false`, read live rather than cached, because the
+  driver patches per step and a cached value would describe the wrong run. No
+  artefact in the release is ambiguous about which map produced it.
+- **Every driver-managed producer refuses without it.**
+  `provenance.require_fixed_map()` is the first statement of `main()` in all 25
+  producers whose outputs are published under `outputs/tables/ref3_orgmap/`
+  (the driver's `PRODUCERS` and `POST_OUTPUTS` lists, plus `floor_inertness`,
+  `rule_gap_effect` and `floor_sensitivity`). A deliberate stock-map run — the
+  driver's own `run_plain`, which produces the ref-2 columns — sets
+  `AMP_STOCK_MAP=allow`, and its artefact then records `fixed_organism_map:
+  false`.
+
+The guard is deliberately over-inclusive: a few of the 25 (for example
+`ecoff_audit`, `qmap_label_audit`) appear not to depend on the map, but they are
+driver-managed, the driver supplies the map anyway, and refusing is the safe
+direction. `floor_sensitivity.py` additionally asserts its own result against the
+published figure (399 without the floor, 393 with it), which is what caught §33b.
+
+### Pass 2 — config keys read from a path they are not written to (`config_path_check.py`)
+
+**What the earlier sweep's criterion was.** `config_audit.py` (§32) is a
+*runtime* sweep: it wraps `load_config()` and records lookups that fail — a
+`.get()` falling back to a default, a false `in` — while every module is
+imported and **nine producers run end to end**. It therefore sees only the code
+paths those nine runs exercise. It found the floor, and reported exactly one
+silent default.
+
+**What this pass adds.** It is *static*: it parses every module under `src/` and
+resolves config key paths without running anything, so it covers all ~59
+modules and every branch, including the producers the runtime sweep never
+invokes. It resolves aliases of a config sub-tree, module-level or
+function-local — `_THRESHOLDS = load_config()["thresholds"]` followed by
+`_THRESHOLDS.get("x")` — which is the exact shape the floor bug took, and it
+classifies each miss by whether it would be **silent** (a `.get`, returning a
+default) or **loud** (a subscript, raising `KeyError`). Paths it cannot resolve
+statically are listed rather than ignored, so it never overstates its coverage.
+
+**Result: 31 config key paths in the source, one missing, and it is the floor.**
+
+| | |
+|---|---|
+| config paths resolved | 31 |
+| missing, would default silently | **1** — `thresholds.negative_assertion_min_concentration` (`src/conflict/axes.py:116`) |
+| missing, would raise | 0 |
+| dynamic lookups unresolved | 0 |
+
+So the bug class has exactly one instance and it is the one already known. The
+check fails on any silent miss, so it is a gate, not a report.
+
+**The remaining instance is a decision, not a mechanical fix, because it changes
+numbers.** `axes.py` reads the floor from `thresholds.`; the key lives under
+`dramp_activity_terms.`. Repointing either side makes `axes._NEG_FLOOR` non-empty
+at import, which turns the floor **on by default in every producer**, where today
+it is off unless a producer sets it (as `type_a_partition`'s C6 and
+`floor_validation` do). Three options, to be settled before the freeze:
+  1. move the key under `thresholds:` — floor on by default, every figure that
+     involves a bound is regenerated;
+  2. repoint the read to `dramp_activity_terms.` — identical effect;
+  3. leave the lookup as it is and correct the config text to say the floor is
+     applied by the producers that state it — preserves today's measured
+     behaviour, and the ref-3 figures already have the floor on where intended.
+
+Options 1 and 2 are what the config currently *claims*; option 3 is what the
+code currently *does*.
 
 ## 33. Type A re-partitioned: category (a) only, every configuration (`type_a_partition.py`)
 
