@@ -108,6 +108,9 @@ Resume from here. Reference configuration: `amp-discord-ref-2` (tag `config/ref-
 
 - QMAP releases no per-label predictions (summary metrics per split only; checked 2026-11-22). Limitation stated: label contamination measured, effect on reported performance not; training experiment named as the route.
 
+- Bound-derived label concentration measured (no model): test-split µM-native bound-derived labels put 60.2% of their mass on five values (24 effective values) against 21.2% for value-derived; on a fixed round-ceiling set, 75.7% vs 22.1%, +53.5 pp [+52.1, +54.9], and +49.9 pp under the one-row-per-label pooling control. µg/ml-native bounds do NOT concentrate (2.2% vs 0.9%): molecular-weight conversion spreads one ceiling over many values. So the "test set rewards the ceiling convention" statement holds for the µM-native portion (4,424 of 35,361 test labels) and is explicitly not claimed for the rest.
+- QMAP's "Linear" baseline is being re-run locally for E. coli (its own code path, splits and filters) to score each split with and without the bound-derived test labels. Deterministic (frozen ESM2 + OLS, no random state). Separate env at ../AMP-Discord-ext (project venv has no torch/scipy).
+
 ### Running
 - (none)
 

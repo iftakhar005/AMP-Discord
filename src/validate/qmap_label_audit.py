@@ -64,14 +64,19 @@ def to_um(x: float, unit: str | None, seq: str):
     return None
 
 
-def main() -> None:
+def load_qmap():
+    """-> (dbaasp.json entries, {peptide id: set of test splits it is in})."""
     qdir = RAW / "qmap"
     q = json.loads((qdir / "dbaasp.json").read_text(encoding="utf-8"))
     splits = {}
     for i in range(5):
         for e in json.loads((qdir / f"benchmark_split_{i}.json").read_text(encoding="utf-8")):
             splits.setdefault(e["id"], set()).add(i)
+    return q, splits
 
+
+def load_snapshot() -> dict:
+    """-> {DBAASP id: (sequence, {canonical species: [(kind, values, unit), ...]})}, MIC rows only."""
     ours = {}
     with open(RAW / "dbaasp" / "peptides_detail.jsonl", encoding="utf-8") as fh:
         for line in fh:
@@ -93,6 +98,32 @@ def main() -> None:
                 if kind:
                     rows[o.canonical].append((kind, vals, (a.get("unit") or {}).get("name")))
             ours[rec.get("id")] = (str(rec.get("sequence") or "").strip(), rows)
+    return ours
+
+
+def classify(mine, sequence: str, species: str) -> str:
+    """Class of one released label against our snapshot rows (module docstring)."""
+    if mine is None:
+        return "peptide_not_in_our_snapshot"
+    if mine[0] != sequence:
+        return "sequence_differs"
+    rows = mine[1].get(species.lower().strip(), [])
+    kinds = {r[0] for r in rows}
+    if not rows:
+        return "no_mic_row"
+    if kinds == {"bound_gt"}:
+        return "pure_bound"
+    if "bound_gt" in kinds and any(min(r[1]) <= max(x[1][0] for x in rows if x[0] == "bound_gt")
+                                   for r in rows if r[0] in ("value", "range", "bound_lt")):
+        return "coexisting"
+    if "bound_gt" in kinds:
+        return "bound_and_higher_values"
+    return "values_only"
+
+
+def main() -> None:
+    q, splits = load_qmap()
+    ours = load_snapshot()
 
     c, ex = Counter(), defaultdict(list)
     for e in q:
@@ -100,24 +131,7 @@ def main() -> None:
         for sp, lab in (e.get("targets") or {}).items():
             c["labels"] += 1
             in_test = e["id"] in splits
-            if mine is None:
-                k = "peptide_not_in_our_snapshot"
-            elif mine[0] != e["sequence"]:
-                k = "sequence_differs"
-            else:
-                rows = mine[1].get(sp.lower().strip(), [])
-                kinds = {r[0] for r in rows}
-                if not rows:
-                    k = "no_mic_row"
-                elif kinds == {"bound_gt"}:
-                    k = "pure_bound"
-                elif "bound_gt" in kinds and any(min(r[1]) <= max(x[1][0] for x in rows if x[0] == "bound_gt")
-                                                 for r in rows if r[0] in ("value", "range", "bound_lt")):
-                    k = "coexisting"
-                elif "bound_gt" in kinds:
-                    k = "bound_and_higher_values"
-                else:
-                    k = "values_only"
+            k = classify(mine, e["sequence"], sp)
             c[k] += 1
             if in_test:
                 c[f"test_split|{k}"] += 1

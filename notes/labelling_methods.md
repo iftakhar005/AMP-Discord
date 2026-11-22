@@ -47,6 +47,33 @@ Across the whole set, **13,528 of 61,416 joined labels (22.0%) are bound-only.**
 
 The released label *is* the bound. DBAASP peptide 14 against *S. mutans* reads `>100 µM` and is labelled 100. Peptide 15 against *S. aureus* reads `>400 µg/ml` and is labelled 132 µM, the same bound converted. "No inhibition up to X" is released as "inhibits at X". This rests on 99.3% of the distribution, not on one example.
 
+**The bound-derived labels are sharply concentrated, and the concentration follows the unit** (`qmap_label_values.py`).
+
+> *Population:* the joined labels of this section, split into **bound-derived** (the 13,528 / 8,405 `pure_bound` labels) and **value-derived** (47,380 / 26,670 labels with at least one measured value row: `values_only`, `coexisting`, `bound_and_higher_values`). *Excluded:* `no_mic_row` and unjoined labels. *Value:* QMAP's released consensus label in µM to 4 significant figures. *Unit:* the original DBAASP unit of the rows behind the label.
+
+| Test-split labels | n | top 5 values | top 10 values | distinct | effective values |
+|---|---|---|---|---|---|
+| bound-derived, µM-native | 4,424 | **60.2%** | 73.6% | 179 | 24 |
+| value-derived, µM-native | 14,514 | 21.2% | 33.7% | 1,772 | 210 |
+| bound-derived, µg/ml-native | 3,968 | 4.3% | 7.6% | 821 | 535 |
+| value-derived, µg/ml-native | 11,652 | 1.2% | 2.2% | 3,614 | 2,285 |
+
+*(Effective values = exp of the Shannon entropy: the number of equally frequent values that would be as spread out. The same table for the whole joined set is in the artefact, and no share there differs from the one above it by more than 4 points.)*
+
+**µM-native bounds pile onto round ceilings; converted µg/ml bounds scatter**, exactly as a molecular-weight conversion predicts. The top five µM-native bound-derived test labels are 100 (825), 50 (688), 128 (526), 64 (425) and 512 (199) — assay ceilings. The top five µg/ml-native ones are 119, 114, 122, 105 and 123 µM, with 39 to 30 labels each: the same handful of ceilings smeared across peptide masses. Reading the bounds in their **native** unit before conversion confirms the single convention behind both: of 9,653 test-split source bounds, 61.6% are one of five numbers (128, 100, 64, 50, 200) and 77.5% one of ten, with 22 effective values, and this holds separately for µM-native (61.0%) and µg/ml-native (72.7%) bounds.
+
+Because top-k is chosen per group, the comparison is repeated against a **fixed set of round ceilings** (the two-fold series 16–1024 and the decimal series 10–1000), fixed in advance rather than read off either distribution:
+
+| Test splits, share of labels on the fixed ceiling set | bound-derived | value-derived | difference (95% CI) |
+|---|---|---|---|
+| µM-native | **75.7%** | 22.1% | **+53.5 pp [+52.1, +54.9]** |
+| µg/ml-native | 2.2% | 0.9% | +1.3 pp [+0.8, +1.8] |
+| either unit | 40.9% | 12.5% | +28.4 pp [+27.3, +29.5] |
+
+**Pooling control.** QMAP's label is the mean of the rows it pooled, so a value-derived label backed by several rows is scattered by averaging alone. Restricting both sides to labels backed by exactly one DBAASP MIC row leaves the gap: µM-native, 75.6% against 25.7%, **+49.9 pp [+48.3, +51.4]**.
+
+**What this licenses, and what it does not.** On the µM-native portion of the test splits — 4,424 of the 35,361 joined test labels — three quarters of the bound-derived labels sit on sixteen round numbers, against a fifth of the value-derived ones. On that portion, a model is partly rewarded for predicting the ceiling convention of the assay rather than the potency of the peptide. It does **not** license the claim for the test set as a whole: the µg/ml-native bounds, 3,968 test labels, are no more concentrated than value-derived labels in the same unit (2.2% against 0.9%), because the conversion by molecular weight spreads one ceiling over many values. Those labels are still bound-derived, and still wrong in the same way; they are simply not *predictable* as a convention. The harm has two distinct forms, and only one of them is a concentration.
+
 **The drift bound is a result, not a caveat.** QMAP built its labels from DBAASP v3; we compare against V4. The argument has four steps:
 1. A label derived from a value that existed in v3 and later changed or disappeared would not equal our V4 bound, except by coincidence.
 2. 13,432 of the 13,528 bound-only labels (99.3%) equal one of our bounds within 5%. Those labels were derived from the bound, not from a value lost to drift.
