@@ -1,0 +1,508 @@
+{
+  "provenance": {
+    "generated_at": "2026-11-22T19:11:58+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "ee0dd65ca24ce0310db5d77e748c567a21089da4",
+    "git_describe": "config/ref-2-84-gee0dd65",
+    "git_branch": "main",
+    "git_dirty": false
+  },
+  "question": "is 4 a free parameter, and how do 40 items become a 6-cell difference",
+  "sheet": {
+    "n_items": 40,
+    "runs": [
+      "astra",
+      "gemini_neon",
+      "qwen"
+    ],
+    "by_item": {
+      "L001": {
+        "value": 1.0,
+        "unit": "µM",
+        "stratum": "sub",
+        "label": "no_verdict"
+      },
+      "L002": {
+        "value": 0.32,
+        "unit": "µM",
+        "stratum": "sub",
+        "label": "no_verdict"
+      },
+      "L003": {
+        "value": 0.25,
+        "unit": "µM",
+        "stratum": "sub",
+        "label": "no_verdict"
+      },
+      "L004": {
+        "value": 0.416,
+        "unit": "µM",
+        "stratum": "sub",
+        "label": "no_verdict"
+      },
+      "L005": {
+        "value": 50.0,
+        "unit": "µM",
+        "stratum": "control",
+        "label": "negative"
+      },
+      "L006": {
+        "value": 0.64,
+        "unit": "µM",
+        "stratum": "sub",
+        "label": "no_verdict"
+      },
+      "L007": {
+        "value": 0.07,
+        "unit": "µM",
+        "stratum": "sub",
+        "label": "no_verdict"
+      },
+      "L008": {
+        "value": 71.9,
+        "unit": "µg/ml",
+        "stratum": "control",
+        "label": "negative"
+      },
+      "L009": {
+        "value": 1.2,
+        "unit": "µM",
+        "stratum": "sub",
+        "label": "no_verdict"
+      },
+      "L010": {
+        "value": 1.2,
+        "unit": "µg/ml",
+        "stratum": "sub",
+        "label": "no_verdict"
+      },
+      "L011": {
+        "value": 2.322,
+        "unit": "µM",
+        "stratum": "sub",
+        "label": "no_verdict"
+      },
+      "L012": {
+        "value": 64.0,
+        "unit": "µM",
+        "stratum": "control",
+        "label": "negative"
+      },
+      "L013": {
+        "value": 1.24,
+        "unit": "µM",
+        "stratum": "sub",
+        "label": "no_verdict"
+      },
+      "L014": {
+        "value": 0.5,
+        "unit": "µM",
+        "stratum": "sub",
+        "label": "no_verdict"
+      },
+      "L015": {
+        "value": 1.2,
+        "unit": "µM",
+        "stratum": "sub",
+        "label": "no_verdict"
+      },
+      "L016": {
+        "value": 0.3,
+        "unit": "µM",
+        "stratum": "sub",
+        "label": "no_verdict"
+      },
+      "L017": {
+        "value": 0.5,
+        "unit": "µM",
+        "stratum": "sub",
+        "label": "no_verdict"
+      },
+      "L018": {
+        "value": 0.5,
+        "unit": "µM",
+        "stratum": "sub",
+        "label": "no_verdict"
+      },
+      "L019": {
+        "value": 1.0,
+        "unit": "µM",
+        "stratum": "sub",
+        "label": "no_verdict"
+      },
+      "L020": {
+        "value": 1.2,
+        "unit": "µM",
+        "stratum": "sub",
+        "label": "no_verdict"
+      },
+      "L021": {
+        "value": 0.3,
+        "unit": "µM",
+        "stratum": "sub",
+        "label": "no_verdict"
+      },
+      "L022": {
+        "value": 697.0,
+        "unit": "µM",
+        "stratum": "control",
+        "label": "negative"
+      },
+      "L023": {
+        "value": 500.0,
+        "unit": "µg/ml",
+        "stratum": "control",
+        "label": "negative"
+      },
+      "L024": {
+        "value": 1.2,
+        "unit": "µM",
+        "stratum": "sub",
+        "label": "no_verdict"
+      },
+      "L025": {
+        "value": 1.024,
+        "unit": "µM",
+        "stratum": "sub",
+        "label": "no_verdict"
+      },
+      "L026": {
+        "value": 1.0,
+        "unit": "µM",
+        "stratum": "sub",
+        "label": "no_verdict"
+      },
+      "L027": {
+        "value": 0.6,
+        "unit": "µM",
+        "stratum": "sub",
+        "label": "no_verdict"
+      },
+      "L028": {
+        "value": 1.0,
+        "unit": "µM",
+        "stratum": "sub",
+        "label": "no_verdict"
+      },
+      "L029": {
+        "value": 128.0,
+        "unit": "µg/ml",
+        "stratum": "control",
+        "label": "negative"
+      },
+      "L030": {
+        "value": 2.321,
+        "unit": "µM",
+        "stratum": "sub",
+        "label": "no_verdict"
+      },
+      "L031": {
+        "value": 1.2,
+        "unit": "µM",
+        "stratum": "sub",
+        "label": "no_verdict"
+      },
+      "L032": {
+        "value": 0.32,
+        "unit": "µM",
+        "stratum": "sub",
+        "label": "no_verdict"
+      },
+      "L033": {
+        "value": 0.6,
+        "unit": "µM",
+        "stratum": "sub",
+        "label": "no_verdict"
+      },
+      "L034": {
+        "value": 160.0,
+        "unit": "µM",
+        "stratum": "control",
+        "label": "negative"
+      },
+      "L035": {
+        "value": 32.0,
+        "unit": "µg/ml",
+        "stratum": "control",
+        "label": "negative"
+      },
+      "L036": {
+        "value": 0.6,
+        "unit": "µM",
+        "stratum": "sub",
+        "label": "no_verdict"
+      },
+      "L037": {
+        "value": 0.1,
+        "unit": "µM",
+        "stratum": "sub",
+        "label": "no_verdict"
+      },
+      "L038": {
+        "value": 16.0,
+        "unit": "µg/ml",
+        "stratum": "control",
+        "label": "negative"
+      },
+      "L039": {
+        "value": 0.025,
+        "unit": "µM",
+        "stratum": "sub",
+        "label": "no_verdict"
+      },
+      "L040": {
+        "value": 58.64,
+        "unit": "µM",
+        "stratum": "control",
+        "label": "negative"
+      }
+    },
+    "window_per_unit": {
+      "µM": {
+        "n_sub_floor": 29,
+        "n_at_or_above_floor": 5,
+        "highest_sub_floor_value": 2.322,
+        "lowest_at_or_above_floor_value": 50.0,
+        "window": [
+          2.322,
+          50.0
+        ],
+        "window_fold": 21.533161068044787
+      },
+      "µg/ml": {
+        "n_sub_floor": 1,
+        "n_at_or_above_floor": 5,
+        "highest_sub_floor_value": 1.2,
+        "lowest_at_or_above_floor_value": 16.0,
+        "window": [
+          1.2,
+          16.0
+        ],
+        "window_fold": 13.333333333333334
+      }
+    }
+  },
+  "population": {
+    "distinct_sub_floor_texts": {
+      "dbaasp_activity": 88,
+      "dbamp": 69
+    },
+    "distinct_at_or_above_floor_texts": {
+      "dbaasp_activity": 2413,
+      "dbamp": 5753
+    },
+    "window_per_unit": {
+      "(none)": {
+        "n_sub_floor": 0,
+        "n_at_or_above_floor": 496,
+        "highest_sub_floor_value": null,
+        "lowest_at_or_above_floor_value": 0.014,
+        "window": null,
+        "window_fold": null
+      },
+      "mM": {
+        "n_sub_floor": 0,
+        "n_at_or_above_floor": 5,
+        "highest_sub_floor_value": null,
+        "lowest_at_or_above_floor_value": 128.0,
+        "window": null,
+        "window_fold": null
+      },
+      "nM": {
+        "n_sub_floor": 0,
+        "n_at_or_above_floor": 5,
+        "highest_sub_floor_value": null,
+        "lowest_at_or_above_floor_value": 650.0,
+        "window": null,
+        "window_fold": null
+      },
+      "µM": {
+        "n_sub_floor": 149,
+        "n_at_or_above_floor": 4452,
+        "highest_sub_floor_value": 3.5,
+        "lowest_at_or_above_floor_value": 4.0,
+        "window": [
+          3.5,
+          4.0
+        ],
+        "window_fold": 1.1428571428571428
+      },
+      "µg/ml": {
+        "n_sub_floor": 8,
+        "n_at_or_above_floor": 3206,
+        "highest_sub_floor_value": 2.0,
+        "lowest_at_or_above_floor_value": 4.0,
+        "window": [
+          2.0,
+          4.0
+        ],
+        "window_fold": 2.0
+      }
+    }
+  },
+  "sweep": {
+    "configuration": "C6 (notes, tokens, dbAMP split, strict species match)",
+    "floor_values": [
+      0.0,
+      2.0,
+      2.5,
+      3.0,
+      4.0,
+      8.0,
+      16.0,
+      32.0
+    ],
+    "note": "0.0 means the floor is off",
+    "type_a_category_a": {
+      "0.0": 399,
+      "2.0": 393,
+      "2.5": 393,
+      "3.0": 393,
+      "4.0": 393,
+      "8.0": 393,
+      "16.0": 387,
+      "32.0": 361
+    },
+    "invariant_over": [
+      "2.0",
+      "2.5",
+      "3.0",
+      "4.0",
+      "8.0"
+    ]
+  },
+  "mapping_40_items_to_6_cells": {
+    "stage_1_distinct_sub_floor_bound_strings_in_population": 157,
+    "stage_2_sheet_sample_of_them": 30,
+    "stage_3_type_a_cells_the_floor_removes": 6,
+    "distinct_bounds_behind_those_cells": {
+      "('MIC', True, 0.4)": 2,
+      "('MIC', True, 0.384)": 1,
+      "('MIC', True, 0.025)": 1,
+      "('MIC', True, 0.5)": 1,
+      "('MIC', True, 0.64)": 1
+    },
+    "sheet_items_among_the_bounds_behind_those_cells": [
+      "L006",
+      "L014",
+      "L017",
+      "L018",
+      "L039"
+    ],
+    "cells": [
+      {
+        "sequence": "GAWKNFWSSLRKGFYDGEAGRAIRR",
+        "activity": "antibacterial",
+        "organism": "pediococcus pentosaceus",
+        "negative_db": "dbaasp",
+        "positive_db": "dramp",
+        "negative_measurement": [
+          "MIC",
+          true,
+          0.4
+        ],
+        "kind_without_floor": "a",
+        "kind_with_floor": "absent",
+        "evidence": [
+          "POS DRAMP00128: Activity = Antimicrobial, Antibacterial, Anti-Gram+",
+          "NEG DBAASPR_3493: MIC >=0.40 µM vs Pediococcus pentosaceus NCDO 990"
+        ]
+      },
+      {
+        "sequence": "GNNRPVYIPQPRPPHPRL",
+        "activity": "antibacterial",
+        "organism": "escherichia coli",
+        "negative_db": "dbaasp",
+        "positive_db": "dramp",
+        "negative_measurement": [
+          "MIC",
+          true,
+          0.384
+        ],
+        "kind_without_floor": "a",
+        "kind_with_floor": "absent",
+        "evidence": [
+          "POS DRAMP02997: Activity = Antimicrobial, Antibacterial, Anti-Gram+, Anti-Gram-",
+          "NEG DBAASPR_1160: MIC >0.384 µM vs Escherichia coli BW25113"
+        ]
+      },
+      {
+        "sequence": "GPGKWLPWLQPAYDFVTGLAKGIGKEGNKNKWKNV",
+        "activity": "antibacterial",
+        "organism": "lactococcus lactis",
+        "negative_db": "dbaasp",
+        "positive_db": "dbamp",
+        "negative_measurement": [
+          "MIC",
+          true,
+          0.025
+        ],
+        "kind_without_floor": "a",
+        "kind_with_floor": "absent",
+        "evidence": [
+          "POS dbAMP_31558: Targets = Lactococcus lactis LMG T-2077(- = NA )",
+          "NEG DBAASPR_3499: MIC >0.025 µM vs Lactococcus lactis IL1"
+        ]
+      },
+      {
+        "sequence": "GTWDDIGQGIGRVAYWVGKAMGNMSDVNQASRINRKKKH",
+        "activity": "antibacterial",
+        "organism": "lactococcus lactis",
+        "negative_db": "dbaasp",
+        "positive_db": "dbamp",
+        "negative_measurement": [
+          "MIC",
+          true,
+          0.5
+        ],
+        "kind_without_floor": "a",
+        "kind_with_floor": "absent",
+        "evidence": [
+          "POS dbAMP_31547: Targets = Lactococcus lactis LMG T-2077(- = NA )",
+          "NEG DBAASPR_9: MIC >0.50 µM vs Lactococcus lactis subsp. lactis ATCC 19435T"
+        ]
+      },
+      {
+        "sequence": "RRSRKNGIGYAIGYAFGAVERAVLGGSRDYNK",
+        "activity": "antibacterial",
+        "organism": "pediococcus pentosaceus",
+        "negative_db": "dbaasp",
+        "positive_db": "dramp",
+        "negative_measurement": [
+          "MIC",
+          true,
+          0.4
+        ],
+        "kind_without_floor": "a",
+        "kind_with_floor": "absent",
+        "evidence": [
+          "POS DRAMP00129: Activity = Antimicrobial, Antibacterial, Anti-Gram+",
+          "NEG DBAASPR_3493: MIC >=0.40 µM vs Pediococcus pentosaceus NCDO 990"
+        ]
+      },
+      {
+        "sequence": "WFYQGMNIAIYANIGGVANIIGYTEAAVATLLGAVVAVAPVVP",
+        "activity": "antibacterial",
+        "organism": "propionibacterium freudenreichii",
+        "negative_db": "dbaasp",
+        "positive_db": "dramp",
+        "negative_measurement": [
+          "MIC",
+          true,
+          0.64
+        ],
+        "kind_without_floor": "a",
+        "kind_with_floor": "absent",
+        "evidence": [
+          "POS DRAMP00254: Activity = Antimicrobial, Antibacterial, Anti-Gram+",
+          "NEG DBAASPR_2136: MIC >0.640 µM vs Propionibacterium freudenreichii LMG T2946 "
+        ]
+      }
+    ]
+  }
+}

@@ -1423,11 +1423,9 @@ The check behind them had been vacuous: it compared against a floor of 0.
 
 ### 31a. The floor sheet, scored (`floor_validation.py score`)
 
-> *Population at the draw:* 157 distinct sub-floor bound strings (88 DBAASP
-> activity, 69 dbAMP Targets) and 8,166 at-or-above-floor ones (2,413 and
-> 5,753). Under the current parser it is 159 and 8,215 (89 / 70 and 2,423 /
-> 5,792); the draw predates the admitted token fixes, and the sheet is not
-> redrawn for them. *Sample:* 15 sub-floor and 5 control per source, seeded
+> *Population:* 157 distinct sub-floor bound strings (88 DBAASP activity, 69
+> dbAMP Targets) and 8,166 at-or-above-floor ones (2,413 and 5,753), unchanged
+> since the draw. *Sample:* 15 sub-floor and 5 control per source, seeded
 > (20261117), 40 items. *Labels:* three independent
 > model runs (`astra`, `gemini_neon`, `qwen`) in `data/external/floor_labels/`.
 
@@ -1474,6 +1472,69 @@ unit out of each string, and agree on whether it clears the stated floor. It is
   the floor: the closest are 3.5 µM below and 4.0 µM at it in the population,
   and within the sheet itself the nearest sub-floor value is 2.322 µM. So the
   behaviour of the rule *exactly at* 4 rests on the code, not on any label.
+
+### 31b. Is 4 a free parameter? The floor's value and the 40 → 6 question (`floor_sensitivity.py`)
+
+**The 40 sheet items and the 6-cell difference are counts of different things.**
+A reader who sees 30 of 40 items failing the floor, and the floor moving Type A
+by only 6, should be able to follow where the rest goes. The stages:
+
+| Stage | Count |
+|---|---|
+| distinct sub-floor bound strings in the corpus | 157 |
+| of those, sampled onto the validation sheet | 30 |
+| Type A cells the floor removes (399 → 393) | **6** |
+
+The sheet samples **the rule's input space**, not the cells the rule changes. A
+sub-floor bound alters a headline figure only if it is the negative side of a
+same-organism contradiction whose positive side carries an organism-level
+measurement, and only if that cell is not already present under another bound
+after deduplication on (sequence, activity, organism, measurement). Most
+sub-floor bounds fail at the first test: they sit on peptide × organism pairs
+where nothing contradicts them. The 6 cells that do move are driven by
+**5 distinct bounds**: MIC >0.4 (×2), MIC >0.384, MIC >0.025, MIC >0.5, MIC >0.64 — all µM.
+
+**The sheet does exercise them.** 5 of the 30 sub-floor items
+(L006, L014, L017, L018, L039) carry the same
+bound values as the cells the floor removes, so the labelled agreement is not
+disjoint from the headline consequence.
+
+**The invariance window, from the structured values rather than the reason text.**
+Per unit, the gap between the highest sub-floor value and the lowest
+at-or-above-floor value — the range the floor could occupy without changing any
+item's verdict:
+
+| Unit | highest sub-floor | lowest at-or-above | window | fold |
+|---|---|---|---|---|
+| µM, sheet (n=29 / 5) | 2.322 | 50.0 | [2.322, 50.0] | 21.5× |
+| µg/ml, sheet (n=1 / 5) | 1.2 | 16.0 | [1.2, 16.0] | 13.3× |
+| **µM, whole corpus** (n=149 / 4452) | **3.5** | **4.0** | **[3.5, 4.0]** | **1.14×** |
+| **µg/ml, whole corpus** (n=8 / 3206) | **2.0** | **4.0** | **[2.0, 4.0]** | **2.0×** |
+
+**The sheet's window is an artefact of its size.** On the 40 items the gap looks
+wide (22× in µM), but the sheet holds 29 of the corpus's
+149 sub-floor µM bounds. Over the whole corpus the gap closes to
+**3.5 – 4.0 µM, 1.14×**, because real bounds sit at 3.5 µM and
+real at-or-above bounds sit exactly at 4.0. So **no verdict-level invariance
+claim of the "13-fold" kind is available**, and the sheet must not be used to
+make one.
+
+**The outcome, however, is invariant over a far wider range than the verdicts
+are.** Type A (category a) recounted in the C6 configuration at a series of
+floor values:
+
+| Floor (µM and µg/ml) | off | 2 | 2.5 | 3 | 4 | 8 | 16 | 32 |
+|---|---|---|---|---|---|---|---|---|
+| Type A (a) | 399 | 393 | 393 | 393 | **393** | 393 | 387 | 361 |
+
+**The count is 393 at every floor from 2 to 8 — a four-fold range containing the
+configured value — and moves only at 16 (387) and 32 (361).** That is the
+answer to "why 4": within the range where the choice is arguable, the result
+does not depend on it. The claim is about the *outcome*, not about individual
+verdicts: between 2 and 8 the set of bounds reclassified does change, but not
+in a way that reaches a Type A cell. This is a stronger defence of the clause
+than the three-model agreement, which only establishes that the bounds were read
+correctly (§31a).
 
 ## 32. Config lookup audit: the last sweep before the ref-3 freeze (`config_audit.py`)
 
