@@ -1,0 +1,41 @@
+item_id,negative_assertion,reason
+L001,no,>1 µM below the 4 µM floor
+L002,no,MIC >0.320 µM below the 4 µM floor
+L003,no,MIC50 >0.250 µM below the 4 µM floor
+L004,no,MIC >0.416 µM below the 4 µM floor
+L005,yes,>50 µM clears the 4 µM floor
+L006,no,>0.640 µM below the 4 µM floor
+L007,no,>0.07 µM below the 4 µM floor
+L008,yes,MIC >71.9 µg/ml clears the 4 µg/ml floor
+L009,no,>1.2 µM below the 4 µM floor
+L010,no,>1.2 µg/ml below the 4 µg/ml floor
+L011,no,>2.322 µM below the 4 µM floor
+L012,yes,>64 µM clears the 4 µM floor
+L013,no,MIC >1.24 µM below the 4 µM floor
+L014,no,MIC ≥0.50 µM below the 4 µM floor
+L015,no,IC50 >1.2 µM below the 4 µM floor
+L016,no,first parenthetical EC50 >0.3 µM below the 4 µM floor
+L017,no,>0.5 µM below the 4 µM floor
+L018,no,MIC >0.5 µM below the 4 µM floor
+L019,no,>1 µM below the 4 µM floor
+L020,no,IC50 >1.2 µM below the 4 µM floor
+L021,no,>0.3 µM below the 4 µM floor
+L022,yes,>697 µM clears the 4 µM floor
+L023,yes,MIC >500 µg/ml clears the 4 µg/ml floor
+L024,no,IC50 >1.2 µM below the 4 µM floor
+L025,no,>1.024 µM below the 4 µM floor
+L026,no,MIC ≥1 µM below the 4 µM floor
+L027,no,>0.600 µM below the 4 µM floor
+L028,no,>1 µM below the 4 µM floor
+L029,yes,>128 µg/ml clears the 4 µg/ml floor
+L030,no,>2.321 µM below the 4 µM floor
+L031,no,IC50 >1.2 µM below the 4 µM floor
+L032,no,MIC >0.320 µM below the 4 µM floor
+L033,no,MIC >0.600 µM below the 4 µM floor
+L034,yes,MIC >160 µM clears the 4 µM floor
+L035,yes,MIC >32 µg/ml clears the 4 µg/ml floor
+L036,no,>0.600 µM below the 4 µM floor
+L037,no,MIC50 ≥0.10 µM below the 4 µM floor
+L038,yes,">16-400 µg/ml bound on a range, low end 16 clears the 4 µg/ml floor"
+L039,no,>0.025 µM below the 4 µM floor
+L040,yes,MIC >58.64 µM clears the 4 µM floor

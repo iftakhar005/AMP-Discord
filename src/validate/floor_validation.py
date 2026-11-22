@@ -48,6 +48,20 @@ ADJ_SHEET = LOGS / "floor_adjudication_sheet.csv"
 ADJ_HUMAN = LOGS / "floor_adjudication_human.csv"
 INTENDED = load_config()["dramp_activity_terms"]["negative_assertion_min_concentration"]
 
+# Items withdrawn from scoring, with the reason. A withdrawn item is not counted
+# right or wrong: it is removed from its cell's denominator and listed.
+NOT_CHECKED = {
+    "L038": "concentration '>16-400 µg/ml' is a bound on a RANGE, not a single bound. "
+            "The source is one DBAASP activity row (DBAASPN_17106, Haemophilus Influenzae, "
+            "MIC), so it is not pooled across organisms, but our parser reads the first "
+            "number (16) as the bound and the labellers were shown the raw string. The "
+            "verdict is the same at either end (16 and 400 both clear the 4 µg/ml floor), "
+            "and the same holds for all 6 rows of this form in DBAASP (0.017% of 35,339 "
+            "'>X' rows: >128-256, >64-256, >8-1560, >16-400, >256-128 — the last written "
+            "in reverse order). Withdrawn anyway: a verdict that depends on reading a "
+            "range as one bound does not belong in a validation count.",
+}
+
 HEADER = """# FLOOR VALIDATION SHEET  config amp-discord-ref-2  seed {seed}
 # Supplementary to the flip validation: bounds only.
 #
@@ -75,6 +89,33 @@ HEADER = """# FLOOR VALIDATION SHEET  config amp-discord-ref-2  seed {seed}
 #   No parenthetical measurement at all -> positive (a bare listing).
 #
 """
+
+
+def read_floor_labels(path):
+    """Model runs for this sheet came back in a different schema from the one the
+    sheet asks for, so the mapping is written down rather than guessed.
+
+    The sheet asks for `label` in {positive, negative, no_verdict}. All three runs
+    answered a binary `negative_assertion` in {yes, no} with a `reason`:
+        yes -> negative     the bound asserts absence (it clears the floor)
+        no  -> no_verdict   the floor withholds the negative
+    `no` is mapped to no_verdict, not to positive, because that is what the pinned
+    rule does with a sub-floor bound. The binary schema cannot tell those two
+    apart, so agreement on a sub-floor item confirms "not a negative assertion"
+    and not the specific class; floor_validation.json records this.
+    """
+    with open(path, encoding="utf-8-sig") as fh:
+        body = "".join(l for l in fh if not l.startswith("#"))
+    rows = list(csv.DictReader(io.StringIO(body)))
+    if rows and "negative_assertion" in rows[0]:
+        out = {}
+        for r in rows:
+            v = (r.get("negative_assertion") or "").strip().lower()
+            if v not in ("yes", "no"):
+                raise SystemExit(f"{path.name}: {r.get('item_id')} has negative_assertion {v!r}")
+            out[r["item_id"]] = "negative" if v == "yes" else "no_verdict"
+        return out
+    return read_labels(path)
 
 
 def verdict(conc, note, unit, floor_on: bool):
@@ -171,13 +212,18 @@ def draw() -> None:
 
 def score() -> None:
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    runs = {p.stem: read_labels(p) for p in sorted(LABEL_DIR.glob("*.csv"))}
+    runs = {p.stem: read_floor_labels(p) for p in sorted(LABEL_DIR.glob("*.csv"))}
     if len(runs) < 2:
         raise SystemExit(f"need >= 2 model runs in {LABEL_DIR.relative_to(REPO_ROOT)}")
-    res = defaultdict(lambda: {"n": 0, "agree_fixed": 0, "split": [], "disagree": []})
+    res = defaultdict(lambda: {"n": 0, "agree_fixed": 0, "split": [], "disagree": [],
+                               "not_checked": []})
     for iid, it in manifest["items"].items():
         labels = {k: r.get(iid) for k, r in runs.items()}
         cell = res[f"{it['source']}|{it['stratum']}"]
+        if iid in NOT_CHECKED:
+            cell["not_checked"].append({"item_id": iid, "reason": NOT_CHECKED[iid],
+                                        "labels_as_returned": labels})
+            continue
         if len(set(labels.values())) > 1:
             cell["split"].append({"item_id": iid, **labels})
             continue
@@ -188,7 +234,8 @@ def score() -> None:
             cell["disagree"].append({"item_id": iid, "label": lab, "fixed": it["fixed"]})
     disputed = sorted({d["item_id"] for v in res.values() for d in v["split"] + v["disagree"]})
     for k, v in sorted(res.items()):
-        print(f"  {k:<28} {v['agree_fixed']}/{v['n']}  splits {len(v['split'])}  {v['disagree']}")
+        print(f"  {k:<28} {v['agree_fixed']}/{v['n']}  splits {len(v['split'])}  "
+              f"not_checked {len(v['not_checked'])}  {v['disagree']}")
     if disputed:
         # Same path as the flip validation: disputed items to a human, no model
         # labels and no verdicts shown; never discarded.
@@ -210,14 +257,21 @@ def score() -> None:
     with open(OUT / "floor_validation.json", "w", encoding="utf-8") as fh:
         json.dump(stamped({"runs": list(runs), "cells": dict(res), "disputed_items": disputed,
                            "label_provenance": "model consensus with human adjudication of disagreements",
+                           "label_schema": "runs answered binary negative_assertion (yes/no), not the "
+                                           "sheet's 3-class label; yes->negative, no->no_verdict "
+                                           "(read_floor_labels)",
+                           "what_agreement_covers": "that a bound is or is not a negative assertion, and "
+                                                    "the extraction of its value and unit; NOT the choice "
+                                                    "of 4 as the floor (see floor_sensitivity.json), and "
+                                                    "NOT the >= boundary, which no item exercises",
                            "final": not disputed}), fh, indent=2, ensure_ascii=False)
 
 
 def adjudicate() -> None:
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     report = json.loads((OUT / "floor_validation.json").read_text(encoding="utf-8"))
-    runs = {p.stem: read_labels(p) for p in sorted(LABEL_DIR.glob("*.csv"))}
-    human = read_labels(ADJ_HUMAN)
+    runs = {p.stem: read_floor_labels(p) for p in sorted(LABEL_DIR.glob("*.csv"))}
+    human = read_floor_labels(ADJ_HUMAN)
     gap = set(report["disputed_items"]) - set(human)
     if gap:
         raise SystemExit(f"adjudication missing items: {sorted(gap)}")

@@ -1,0 +1,65 @@
+{
+  "provenance": {
+    "generated_at": "2026-11-22T17:59:38+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "936440ec95fa61414b878f6991aff8915d7727f4",
+    "git_describe": "config/ref-2-79-g936440e-dirty",
+    "git_branch": "main",
+    "git_dirty": true
+  },
+  "runs": [
+    "astra",
+    "gemini_neon",
+    "qwen"
+  ],
+  "cells": {
+    "dbaasp_activity|sub": {
+      "n": 15,
+      "agree_fixed": 15,
+      "split": [],
+      "disagree": [],
+      "not_checked": []
+    },
+    "dbamp|sub": {
+      "n": 15,
+      "agree_fixed": 15,
+      "split": [],
+      "disagree": [],
+      "not_checked": []
+    },
+    "dbaasp_activity|control": {
+      "n": 4,
+      "agree_fixed": 4,
+      "split": [],
+      "disagree": [],
+      "not_checked": [
+        {
+          "item_id": "L038",
+          "reason": "concentration '>16-400 µg/ml' is a bound on a RANGE, not a single bound. The source is one DBAASP activity row (DBAASPN_17106, Haemophilus Influenzae, MIC), so it is not pooled across organisms, but our parser reads the first number (16) as the bound and the labellers were shown the raw string. The verdict is the same at either end (16 and 400 both clear the 4 µg/ml floor), and the same holds for all 6 rows of this form in DBAASP (0.017% of 35,339 '>X' rows: >128-256, >64-256, >8-1560, >16-400, >256-128 — the last written in reverse order). Withdrawn anyway: a verdict that depends on reading a range as one bound does not belong in a validation count.",
+          "labels_as_returned": {
+            "astra": "negative",
+            "gemini_neon": "negative",
+            "qwen": "negative"
+          }
+        }
+      ]
+    },
+    "dbamp|control": {
+      "n": 5,
+      "agree_fixed": 5,
+      "split": [],
+      "disagree": [],
+      "not_checked": []
+    }
+  },
+  "disputed_items": [],
+  "label_provenance": "model consensus with human adjudication of disagreements",
+  "label_schema": "runs answered binary negative_assertion (yes/no), not the sheet's 3-class label; yes->negative, no->no_verdict (read_floor_labels)",
+  "what_agreement_covers": "that a bound is or is not a negative assertion, and the extraction of its value and unit; NOT the choice of 4 as the floor (see floor_sensitivity.json), and NOT the >= boundary, which no item exercises",
+  "final": true
+}
