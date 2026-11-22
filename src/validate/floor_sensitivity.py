@@ -79,7 +79,14 @@ def window(values) -> dict:
 
 
 def type_a(floor_value) -> tuple:
-    """-> (category-a count, {cell key: kind}, cells). floor_value None disables the floor."""
+    """-> (category-a count, {cell key: kind}, cells). floor_value None disables the floor.
+
+    The cell key must be the same 4-tuple `distinct_type_a` and `type_a_partition`
+    use — (sequence, activity, organism, negative_measurement). Keying on the
+    first three instead merges cells that differ only in which bound is on the
+    negative side, which undercounts: it gave 385/379 where the partition gives
+    399/393, for the same 6-cell difference.
+    """
     configure(**{**C6, "floor": False})
     if floor_value is not None:
         axes._NEG_FLOOR = {k: (floor_value if k != "_default" else v) for k, v in FLOOR.items()}
@@ -88,7 +95,9 @@ def type_a(floor_value) -> tuple:
            "dbaasp": tc.assertions_dbaasp()}
     kind = make_kind(src)
     kept = [c for c in distinct_type_a(src) if b2(c) is None]
-    keyed = {(c.sequence, c.activity, c.matched_organism): (kind(c), c) for c in kept}
+    keyed = {(c.sequence, c.activity, c.matched_organism, c.negative_measurement): (kind(c), c)
+             for c in kept}
+    assert len(keyed) == len(kept), "distinct_type_a already deduplicates on this key"
     return sum(1 for k, _ in keyed.values() if k == "a"), keyed, kept
 
 
@@ -125,8 +134,9 @@ def main() -> None:
     off, on = keyed_at[0.0], keyed_at[4.0]
     moved = {k: (off[k][0], on.get(k, ("absent",))[0]) for k in off
              if off[k][0] == "a" and (k not in on or on[k][0] != "a")}
+    assert counts[0.0] == 399 and counts[4.0] == 393, (counts[0.0], counts[4.0])
     cells = []
-    for k in sorted(moved):
+    for k in sorted(moved, key=str):
         c = off[k][1]
         cells.append({"sequence": c.sequence, "activity": c.activity, "organism": c.matched_organism,
                       "negative_db": c.negative_db, "positive_db": c.positive_db,

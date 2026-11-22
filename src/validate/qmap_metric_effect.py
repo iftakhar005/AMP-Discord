@@ -54,10 +54,16 @@ RERUN = OUT / "qmap_linear_rerun.json"
 SPECIES = "Escherichia coli"
 SEED, DRAWS = 20261122, 2000
 METRICS = ("n", "rmse", "mse", "mae", "r2", "spearman", "kendalls_tau", "pearson")
+# Repeated from qmap_label_values rather than imported: `analyse` runs in the
+# re-run environment, which has scipy but not the pipeline's openpyxl. The
+# `classes` step, which runs in the project venv, asserts the two agree.
+VALUE_DERIVED = ("values_only", "coexisting", "bound_and_higher_values")
 
 
 def classes() -> None:
     from .qmap_label_audit import RAW, classify, load_snapshot
+    from .qmap_label_values import VALUE_DERIVED as SRC
+    assert VALUE_DERIVED == SRC, (VALUE_DERIVED, SRC)
     ours = load_snapshot()
     out = {"dataset": {}, "test": {}}
     tally = Counter()
@@ -172,9 +178,18 @@ def analyse() -> None:
                     null[m].append(mm[m])
             err = pred - np.log10(lab)
             matched = matched_null(pred, lab, bound, rng)
+            # The primary table is three correlations measured on three disjoint
+            # label sets, not a difference: a difference between "all" and
+            # "all minus the bound-derived" mixes the change in what is scored
+            # with the change in the range being scored over. value_only is the
+            # labels backed by a real measurement, so it excludes the unjoined
+            # and no-MIC-row labels that drop_bound still carries.
+            value = np.array([x in VALUE_DERIVED for x in k])
             per[split] = {
                 "class_counts": dict(Counter(k)),
                 "all": full,
+                "bound_only": metrics(pred[bound], lab[bound]) if n_b > 2 else None,
+                "value_only": metrics(pred[value], lab[value]) if value.sum() > 2 else None,
                 "drop_bound": drop,
                 "delta_drop_minus_all": {m: drop[m] - full[m] for m in METRICS if m != "n"},
                 "random_drop_null": {m: {"p2.5": float(np.percentile(v, 2.5)), "p50": float(np.median(v)),
@@ -184,7 +199,6 @@ def analyse() -> None:
                                              else float(np.mean(np.array(v) <= drop[m]))}
                                      for m, v in null.items()},
                 "magnitude_matched": matched,
-                "bound_only": metrics(pred[bound], lab[bound]) if n_b > 2 else None,
                 "signed_error_log10": {"bound_derived_mean": float(err[bound].mean()),
                                        "other_mean": float(err[~bound].mean()),
                                        "bound_derived_mean_abs": float(np.abs(err[bound]).mean()),
@@ -194,9 +208,14 @@ def analyse() -> None:
             }
         result[variant] = {"per_split": per,
                            "mean_over_splits": {f"{g}_{m}": float(np.mean([per[s][g][m] for s in range(5)]))
-                                                for g in ("all", "drop_bound")
+                                                for g in ("all", "bound_only", "value_only", "drop_bound")
                                                 for m in ("pearson", "spearman", "rmse", "r2")}}
         print(variant, json.dumps(result[variant]["mean_over_splits"]))
+        for s in range(5):
+            p = per[s]
+            print(f"   primary split {s}: all r={p['all']['pearson']:.4f} (n={p['all']['n']}) | "
+                  f"bound-only r={p['bound_only']['pearson']:.4f} (n={p['bound_only']['n']}) | "
+                  f"value-only r={p['value_only']['pearson']:.4f} (n={p['value_only']['n']})")
         for s in range(5):
             p = per[s]
             print(f"  split {s}: n={p['all']['n']} bound={p['class_counts'].get('pure_bound', 0)} "
