@@ -78,7 +78,7 @@ def window(values) -> dict:
     return out
 
 
-def type_a(floor_value) -> tuple:
+def type_a(floor_value, b2) -> tuple:
     """-> (category-a count, {cell key: kind}, cells). floor_value None disables the floor.
 
     The cell key must be the same 4-tuple `distinct_type_a` and `type_a_partition`
@@ -90,7 +90,6 @@ def type_a(floor_value) -> tuple:
     configure(**{**C6, "floor": False})
     if floor_value is not None:
         axes._NEG_FLOOR = {k: (floor_value if k != "_default" else v) for k, v in FLOOR.items()}
-    b2 = b2_checker()
     src = {"dramp": tc.assertions_dramp(), "dbamp": tc.assertions_dbamp(),
            "dbaasp": tc.assertions_dbaasp()}
     kind = make_kind(src)
@@ -123,9 +122,14 @@ def main() -> None:
     pop_vals = [(v, u, k) for v, u, k in pop_vals if v is not None]
     pop_window = window(pop_vals)
 
+    # b2_checker() must be built BEFORE any configure() call and reused, exactly
+    # as type_a_partition does: it parses DRAMP activity states, so building it
+    # under C6 instead of the default state changes what (b2) removes and shifts
+    # every count by 6 (405/399 instead of 399/393).
+    b2 = b2_checker()
     counts, keyed_at = {}, {}
     for f in SWEEP:
-        n, keyed, _ = type_a(None if f == 0.0 else f)
+        n, keyed, _ = type_a(None if f == 0.0 else f, b2)
         counts[f] = n
         keyed_at[f] = keyed
         print(f"floor {f:>5} uM/ug-per-ml -> Type A (a) = {n}", flush=True)

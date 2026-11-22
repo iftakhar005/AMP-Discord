@@ -1522,6 +1522,61 @@ All five are same-organism-cell counts, and none is Type A. They are on the with
 
 ---
 
+## 33b. UNRESOLVED: the Type A figures in §33 do not reproduce (2026-11-23)
+
+**The headline 393 cannot be reproduced from the current tree.** Re-running
+`type_a_partition.py` gives different counts from the artefact §33 quotes, for
+every configuration:
+
+| Configuration | §33 as quoted (stale) | re-run 2026-11-23 |
+|---|---|---|
+| C1 ref-2 note filter | 328 | **326** |
+| C2 note rows | 389 | 395 |
+| C3 token fixes | 390 | 396 |
+| C4 floor | 384 | 390 |
+| C5 dbAMP split | 392 | 398 |
+| **C6 species match (ref-3 candidate)** | **393** | **399** |
+| C6 without floor | 399 | 405 |
+
+**How it surfaced.** `floor_sensitivity.py` asserts the published value at the
+published setting before reporting a sweep. The assertion failed. Two earlier
+bugs in that producer had each returned a plausible wrong answer that preserved
+the floor's 6-cell difference (385/379 from a 3-tuple cell key, 405/399 from
+rebuilding `b2_checker` after `configure`), so the mismatch was initially read as
+a third bug in the sweep. It is not.
+
+**What has been ruled out.**
+- *Nondeterminism.* A fresh single-configuration process gives 399 / 954 cells /
+  1,196 before (b2) on three consecutive runs, one with `PYTHONHASHSEED=0`.
+- *Process-order dependence.* The full seven-configuration run in sequence gives
+  the same 399 as a fresh C6 alone.
+- *Code drift.* No commit since the artefact's commit (2d5b06d) touches
+  `src/conflict/` or any `src/validate` module the partition imports.
+- *Input drift.* `config.yaml` and `data/reference/` are unchanged since that
+  commit; `data/reference/organism_map_table.json` is tracked, clean, and dated
+  2026-11-09; no file under `data/` or `logs/` is newer than the artefact.
+- *A cache written during a run.* Nothing outside `outputs/` is touched by a run.
+
+**Where the two numbers live.** The producer writes
+`outputs/tables/type_a_partition.json` (`OUT = resolve_path("tables")`). The file
+§33 was written from is `outputs/tables/ref3_orgmap/type_a_partition.json`, which
+the producer never writes: it is a copy placed there by the resumable
+regeneration driver (`recompute_orgmap.py`), stamped at 2d5b06d. **So §33's
+figures come from the driver's copy and the live producer disagrees with it.**
+Why the driver's run differed is not yet established, and that is the open
+question.
+
+**One piece of evidence favours the re-run.** The 31 October ruling that defined
+Type A as category (a) stated the consequence as "Type A becomes **326**
+(category a)". The re-run gives C1 = 326; the stale artefact gives
+328. The figure in the ruling matches the re-run.
+
+**Until this is settled, nothing downstream of 393 is safe to quote**: §33's
+table, the 393 / 399 headline in §0.4 and §5, and the floor's "6 cells" framing
+all rest on it. The floor's own results are unaffected in form — the floor
+removes 6 cells, and the count is flat from floor 2 to 8 — but the absolute
+levels it is flat at are 399, not 393 (§31b).
+
 ## 34. Dropped and not to be restarted (2026-11-17, study lead)
 
 None of these bears on the reason for the review's rejection:

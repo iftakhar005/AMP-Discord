@@ -42,3 +42,23 @@ withdrawn-list header. Caught by reading `git diff` deletions, restored with
 **Rule:** a patch replaces an exact known string, never a span bounded by a
 pattern search, and every patch is followed by a look at the deleted lines.
 
+## b2_checker() is configuration-sensitive, so it must be built once, first (2026-11-23)
+
+`floor_sensitivity.py` recounted Type A at several floor values and got 405 / 399
+where `type_a_partition.py` reports 399 / 393 — the same 6-cell difference,
+offset by 6. Cause: `type_a_partition.main` builds `b2_checker()` once, before
+any `configure()` call, and reuses it across all seven configurations;
+`floor_sensitivity.type_a` rebuilt it inside the loop, after configuring C6.
+`b2_checker` parses DRAMP activity states, so it reads the env switches
+`configure()` sets, and under C6 it removes a different set of (b2) cells.
+
+Two separate bugs produced two wrong answers in a row here, which is the lesson:
+the first version also keyed cells on `(sequence, activity, organism)` instead of
+the 4-tuple `distinct_type_a` uses, giving 385 / 379. Neither wrong answer looked
+wrong — both preserved the 6-cell difference.
+
+**Rule:** a producer that recounts an existing figure under varied settings
+asserts the published value at the published setting before reporting anything
+else. The assertion `counts[0.0] == 399 and counts[4.0] == 393` is what caught
+both.
+
