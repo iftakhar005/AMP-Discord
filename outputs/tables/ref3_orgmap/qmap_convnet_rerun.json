@@ -1,0 +1,189 @@
+{
+  "provenance": {
+    "generated_at": "2026-11-23T06:38:25+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "330264e1adb3f7f8c12a6f85d8563193d8ad0cb4705bc5487d96d22f51c176ab",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": true,
+    "config_uncommitted": false,
+    "git_commit": "5b88d414b259cae1ad1674079997bc4bc08b8470",
+    "git_describe": "config/ref-2-91-g5b88d41-dirty",
+    "git_branch": "main",
+    "git_dirty": true,
+    "fixed_organism_map": false
+  },
+  "method": "QMAP eval_prev_works/Antimicrobial-Peptides (one-hot sequence CNN), E. coli",
+  "qmap_commit": "76f251a1227bd38cedff518f429bc71c44f460e9",
+  "training_corpus": "the method's own APD/DADP/DBAASP/DRAMP/PEP_LIFE/YADAMP files",
+  "train_bacterium_filter": "E. coli",
+  "epochs": 5,
+  "seeds": 10,
+  "seeding": "tf.keras.utils.set_random_seed(seed) per fit; the published run fixes no seed",
+  "environment": {
+    "python": "3.10.22",
+    "tensorflow": "2.11.1",
+    "numpy": "1.22.0",
+    "biopython": "1.79",
+    "qmap_benchmark": "0.1.1",
+    "scipy": "1.10.1",
+    "pandas": "1.5.3",
+    "device": "cpu",
+    "threads": 12
+  },
+  "reproduction": {
+    "published_mean_pearson": 0.5228,
+    "rerun": {
+      "mean": 0.5099297684871944,
+      "sd": 0.01686108674957478,
+      "min": 0.4807179327132669,
+      "max": 0.5297994822358655,
+      "n": 10
+    },
+    "published_top_two_gap": 0.0044,
+    "seed_sd_exceeds_top_two_gap": true,
+    "per_split": {
+      "0": {
+        "mean": 0.5138167544420775,
+        "sd": 0.023253478197142914,
+        "min": 0.46590757865222066,
+        "max": 0.5429913120532018,
+        "n": 10
+      },
+      "1": {
+        "mean": 0.5513320719572614,
+        "sd": 0.01918205822144933,
+        "min": 0.5197186321952786,
+        "max": 0.581154073614211,
+        "n": 10
+      },
+      "2": {
+        "mean": 0.5625326150781751,
+        "sd": 0.026573087554758415,
+        "min": 0.4987290032511381,
+        "max": 0.5945790202429765,
+        "n": 10
+      },
+      "3": {
+        "mean": 0.4986048535931049,
+        "sd": 0.02129345449879621,
+        "min": 0.4692102128732274,
+        "max": 0.5286884861006105,
+        "n": 10
+      },
+      "4": {
+        "mean": 0.4233625473653526,
+        "sd": 0.030137719958802163,
+        "min": 0.3818325986498759,
+        "max": 0.46696692795007766,
+        "n": 10
+      }
+    }
+  },
+  "decomposition_over_seeds": {
+    "between_group_share_of_covariance": {
+      "mean": 0.25577022166476804,
+      "sd": 0.009900240242563432,
+      "min": 0.2375220242008967,
+      "max": 0.2718760725342572,
+      "n": 10
+    },
+    "r_prediction_label": {
+      "mean": 0.5099297684871944,
+      "sd": 0.0168610867495748,
+      "min": 0.480717932713267,
+      "max": 0.5297994822358656,
+      "n": 10
+    },
+    "partial_r_controlling_for_bound_indicator": {
+      "mean": 0.45155272453284817,
+      "sd": 0.017407754629526873,
+      "min": 0.42259154684231925,
+      "max": 0.47288101535701693,
+      "n": 10
+    },
+    "drop_from_r_to_partial_r": {
+      "mean": 0.058377043954346244,
+      "sd": 0.00430434294928162,
+      "min": 0.05070822086239474,
+      "max": 0.06553709271596847,
+      "n": 10
+    },
+    "r_prediction_bound_indicator": {
+      "mean": 0.26481741571477735,
+      "sd": 0.01170726605088156,
+      "min": 0.24518603171955533,
+      "max": 0.2809840311912424,
+      "n": 10
+    }
+  },
+  "comparison_with_linear": {
+    "linear_between_share": 0.284,
+    "linear_partial_r": 0.295,
+    "linear_r": 0.3607,
+    "linear_drop": 0.0657,
+    "note": "Linear is deterministic, so its figures carry no seed spread"
+  },
+  "per_seed": {
+    "0": {
+      "between_share": 0.24819932435162545,
+      "partial_r": 0.45414289513985706,
+      "r_prediction_label": 0.5097672465953627,
+      "r_prediction_indicator": 0.2587135220769108
+    },
+    "1": {
+      "between_share": 0.2718760725342572,
+      "partial_r": 0.445156459788344,
+      "r_prediction_label": 0.5106935525043125,
+      "r_prediction_indicator": 0.2809840311912424
+    },
+    "2": {
+      "between_share": 0.25774355586197994,
+      "partial_r": 0.4569380286312154,
+      "r_prediction_label": 0.516481861150655,
+      "r_prediction_indicator": 0.26971591212131496
+    },
+    "3": {
+      "between_share": 0.25844261501712074,
+      "partial_r": 0.42259154684231925,
+      "r_prediction_label": 0.480717932713267,
+      "r_prediction_indicator": 0.25413545087391803
+    },
+    "4": {
+      "between_share": 0.2593752099240053,
+      "partial_r": 0.46084430095746864,
+      "r_prediction_label": 0.5221002301374481,
+      "r_prediction_indicator": 0.2765338258566931
+    },
+    "5": {
+      "between_share": 0.2499203307426133,
+      "partial_r": 0.47288101535701693,
+      "r_prediction_label": 0.5297994822358656,
+      "r_prediction_indicator": 0.2701131924964645
+    },
+    "6": {
+      "between_share": 0.2375220242008967,
+      "partial_r": 0.4715162603004835,
+      "r_prediction_label": 0.5222244811628782,
+      "r_prediction_indicator": 0.2516265350000092
+    },
+    "7": {
+      "between_share": 0.25157500985384224,
+      "partial_r": 0.427771944827421,
+      "r_prediction_label": 0.4824002418387311,
+      "r_prediction_indicator": 0.24518603171955533
+    },
+    "8": {
+      "between_share": 0.2548026645030475,
+      "partial_r": 0.4642204286053323,
+      "r_prediction_label": 0.5224567595551789,
+      "r_prediction_indicator": 0.2689044288676199
+    },
+    "9": {
+      "between_share": 0.26824540965829247,
+      "partial_r": 0.43946436487902335,
+      "r_prediction_label": 0.5026558969782448,
+      "r_prediction_indicator": 0.2722612269440456
+    }
+  }
+}

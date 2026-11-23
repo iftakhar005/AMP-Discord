@@ -314,13 +314,81 @@ report a markedly weaker state of the art.
 
 **One observation on the release, not pursued.** For `AMP_regression_EC_SA` the published `full_es.csv` (the early-stopping variant) is numerically identical to `full.csv` across all five splits; whether the two runs were in fact the same cannot be determined from the release, and nothing here rests on it.
 
-**Scope.** One method, one species, one metric family. `Linear` was chosen for
+**Scope.** One species and one metric family; a second method is decomposed in §1c. `Linear` was chosen for
 determinism, and it is the weakest of the three leaderboard entries
 (Pearson 0.36 against 0.53 and 0.54), so the size of the effect on the stronger
 neural methods is not measured here; those have no fixed seed, so the same
 experiment on them needs repeated fits to separate the effect from training
 variance. The direction, the exact reproduction and the nulls are the result;
 the magnitude is specific to this baseline.
+
+### 1c. The top leaderboard entry, and what seed variance does to the ranking
+
+> *Method:* `Antimicrobial-Peptides`, QMAP's top E. coli entry (published mean
+> Pearson 0.5228 against `Linear`'s 0.3607): a one-hot sequence CNN trained for
+> 5 epochs on the method's own APD/DADP/DBAASP/DRAMP/PEP_LIFE/YADAMP corpus
+> (3,401 E. coli sequences after its own `'E. coli'` filter), excluded against
+> each split by the same `get_train_mask`, evaluated with QMAP's
+> `compute_metrics`. *It fixes no seed*, so each split was fitted **10** times
+> under distinct seeds — 50 fits — and every quantity below carries its
+> across-seed spread. *Environment:* Python 3.10.22, TensorFlow
+> 2.11.1, numpy 1.22.0, Biopython 1.79, isolated from the pipeline venv
+> (§34a records two substitutions the pins forced).
+
+**Reproduction: the headline mean reproduces, one split does not.**
+
+| | published | re-run mean | sd | range over seeds | published in range |
+|---|---|---|---|---|---|
+| mean over splits | **0.5228** | **0.5099** | 0.0169 | [0.4807, 0.5298] | **yes** |
+| split 0 | 0.5214 | 0.5138 | 0.0233 | [0.4659, 0.5430] | yes |
+| split 1 | 0.5514 | 0.5513 | 0.0192 | [0.5197, 0.5812] | yes |
+| split 2 | 0.5737 | 0.5625 | 0.0266 | [0.4987, 0.5946] | yes |
+| split 3 | 0.4859 | 0.4986 | 0.0213 | [0.4692, 0.5287] | yes |
+| split 4 | 0.4813 | 0.4234 | 0.0301 | [0.3818, 0.4670] | **no** |
+
+The published mean sits inside the spread of our seeds, and four of the five
+splits reproduce within theirs. **Split 4 does not**: its published 0.4813 is
+above our highest of 10 seeds (0.4670), by 0.014. We cannot say why from the
+release — the published run reports no seed, and our environment differs in two
+pins it forced (§34a) — so it is recorded as a partial reproduction rather than
+explained. The conclusions below do not rest on split 4: the decomposition is
+stable across seeds (sd 0.0099 on the between-group share) and is computed
+on our own fits throughout.
+
+**Seed variance alone exceeds the gap between the top two published entries.**
+The spread of this single method's mean Pearson across seeds is **sd 0.0169**,
+range 0.0491 — against a published gap of **0.0044** between
+`Antimicrobial-Peptides` (0.5228) and `AMP_regression_EC_SA` (0.5184). **The
+spread is 3.8 times the gap.** So the ordering of the top two entries is inside
+the training noise of either one, and that statement needs nothing from this
+study: it follows from re-running a published method with a different seed.
+§4.6 previously carried ranking stability as an open limitation; it is a
+measured result instead.
+
+**The bound-derived contribution is similar in both methods, so it does not
+reorder them.** Applying the §1b decomposition to each fit:
+
+| | `Linear` (deterministic) | `Antimicrobial-Peptides` (mean ± sd over 10 seeds) |
+|---|---|---|
+| Pearson | 0.3607 | 0.5099 ± 0.0169 |
+| between-group share of covariance | 28.4% | **25.6% ± 1.0** |
+| partial r, controlling for the indicator | 0.2950 | 0.4516 ± 0.0174 |
+| drop from r to partial r | 0.0657 | **0.0584 ± 0.0043** |
+| corr(prediction, bound-derived indicator) | 0.2079 | 0.2648 ± 0.0117 |
+
+**This is the result and it is the unexciting one: the contribution is of the
+same size in the weakest and the strongest entry** — between-group share 26%
+against 28%, a drop of 0.058 against 0.066. Because it is similar, it
+does **not** differentially favour either method, and the published gap between
+the top entries would plausibly survive removing the bound-derived labels from
+the test set. What unsettles the ranking is seed variance, not contamination.
+Both facts are reported; neither was the one we expected.
+
+**What this does and does not extend.** Two of the three E. coli MIC entries have
+now been decomposed, at opposite ends of the leaderboard, and they agree. The
+third (`AMP_regression_EC_SA`, 0.5184) is not measured. The drop of
+0.058 is 13 times the top-two gap, so a *differential* effect would not have
+to be large to matter — it simply is not present between these two.
 
 ### 2. The mechanism: sources keep what aggregation flattens
 

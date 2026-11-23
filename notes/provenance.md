@@ -132,3 +132,32 @@ The project venv has neither torch nor scipy and was left alone, so
 `data/raw/qmap/` copies, verified against `manifest.json` on every run, not
 re-downloaded, so the labels scored are the ones the audit classified.
 
+## 34a. The top leaderboard entry re-run (2026-11-23)
+
+`Antimicrobial-Peptides` pins `tensorflow==2.11.1`, `numpy==1.22.0` and
+`biopython==1.75` and declares Python 3.10; only 3.12 was installed here, so
+3.10.22 was fetched with `uv`. Two pins could not be met and the substitutes are
+recorded because they are the likeliest explanation for the split-4 discrepancy
+(methods 1c):
+
+- **biopython 1.79 instead of 1.75.** 1.75 publishes no cp310 wheel and its
+  sdist needs a C++ toolchain. 1.79 is the last release that still carries
+  `Bio.SubsMat`, which the method imports and which was removed in 1.80 — which
+  is presumably why the authors pinned an old version at all.
+- **scipy 1.10.1**, pinned down from 1.11.4, which is incompatible with numpy
+  1.22.
+
+Two things in the method's own code had to be read rather than assumed:
+`get_bacterium_df` and `sequence_to_vector` live in `src/train_model.py`, not in
+`load_data`/`utils` as the import list suggests; and the corpus filter uses the
+method's own label `'E. coli'`, matched as a regex substring, which does **not**
+match `'Escherichia coli'`. Using the benchmark's name would have silently
+changed the training corpus.
+
+The method ships a package also named `src`, so it cannot be imported from
+inside this repository. Fitting therefore runs as
+`../AMP-Discord-ext/antimicrobial_peptides/fit_qmap.py` with that directory as
+the working directory, and `src.validate.qmap_convnet_rerun` stamps and
+decomposes its output. The method's code and data are copied there (13 MB) so
+the run does not depend on a scratch clone.
+
