@@ -47,6 +47,28 @@ RAW = resolve_path("raw")
 OUT = resolve_path("tables")
 
 
+def restore_rule() -> None:
+    """Leave the process as it was found: the configured value, not the last one tried.
+
+    `run_with_rule` rebinds `dramp_terms.BARE_ANTIMICROBIAL_IS_ANTIBACTERIAL` and
+    `typed_conflicts.BARE_ANTIMICROBIAL_IS_ANTIBACTERIAL`, and `main` runs it for
+    True and then False. Without this the process exits with the strict reading
+    installed although config.yaml says true. The driver starts every producer in
+    a fresh subprocess, so the release was never affected; any caller that runs
+    producers in one process was. In the floor delta harness it silently removed
+    two DRAMP(+) vs DBAASP(-) antibacterial cells whose only antibacterial
+    support is the bare term (DRAMP01097, DRAMP21577), and removed the
+    `bare_term` bucket from intra_record's output (methods 32c). It does NOT
+    explain the 16,053 / 16,291 discrepancy in silent_resolution, which is an
+    import-order effect with a different cause.
+    """
+    from ..conflict import dramp_terms
+    from ..conflict import typed_conflicts as tc
+    configured = bool(load_config()["dramp_activity_terms"]["bare_antimicrobial_is_antibacterial"])
+    dramp_terms.BARE_ANTIMICROBIAL_IS_ANTIBACTERIAL = configured
+    tc.BARE_ANTIMICROBIAL_IS_ANTIBACTERIAL = configured
+
+
 def run_with_rule(enabled: bool) -> dict:
     """Re-run typed conflicts with the rule forced on or off.
 
@@ -161,8 +183,11 @@ def main() -> None:
     print(f"\n  DRAMP primary records whose ONLY antibacterial evidence is the")
     print(f"  bare parent term: {bare['dramp_sequences_with_bare_term_only']:,} sequences")
 
-    on = run_with_rule(True)
-    off = run_with_rule(False)
+    try:
+        on = run_with_rule(True)
+        off = run_with_rule(False)
+    finally:
+        restore_rule()
 
     print("\n" + "=" * 78)
     print("  SIDE BY SIDE")

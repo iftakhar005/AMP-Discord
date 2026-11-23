@@ -53,8 +53,35 @@ def fixed_organism_map_installed() -> bool:
     stamp records which of the two a file came from, so no artefact is
     ambiguous about it.
     """
-    from ..conflict import axes, organism_map     # local: avoids an import cycle
-    return getattr(axes, "target_axis", None) is organism_map.target_axis
+    import sys
+    from ..conflict import axes, dramp_evidence, organism_map   # local: avoids an import cycle
+    fixed = organism_map.target_axis
+    if getattr(axes, "target_axis", None) is not fixed:
+        return False
+    if getattr(dramp_evidence, "_kingdom", None) is not organism_map.evidence_kingdom:
+        return False
+    # Rebinding axes.target_axis is not enough. A module that did
+    # `from ..conflict.axes import target_axis` BEFORE patch() ran holds the stock
+    # classifier for good (silent_resolution does), so every loaded module that
+    # carries the name must carry the fixed one. Checked at stamp time, when every
+    # producer module is loaded, as well as at the entry guard. This is the failure
+    # that put 250 fungal and oomycete pairs into an "antibacterial" count (methods 32c).
+    for name, mod in list(sys.modules.items()):
+        if name.startswith("src.") and mod is not None and name != "src.conflict.organism_map":
+            held = getattr(mod, "target_axis", None)
+            if held is not None and held is not fixed:
+                return False
+    return True
+
+
+def stale_target_axis_holders() -> list[str]:
+    """Names of loaded modules still holding a stock target_axis (for the error message)."""
+    import sys
+    from ..conflict import organism_map
+    return sorted(n for n, m in list(sys.modules.items())
+                  if n.startswith("src.") and m is not None
+                  and getattr(m, "target_axis", None) not in (None, organism_map.target_axis)
+                  and n != "src.conflict.axes")
 
 
 def require_fixed_map(producer: str) -> None:
@@ -67,9 +94,13 @@ def require_fixed_map(producer: str) -> None:
     import os
     if fixed_organism_map_installed() or os.environ.get("AMP_STOCK_MAP") == "allow":
         return
+    stale = stale_target_axis_holders()
+    detail = (f"Modules already holding the STOCK classifier (imported before patch()): "
+              f"{', '.join(stale)}.\n" if stale else "")
     raise SystemExit(
         f"{producer}: the fixed organism map is not installed, so this run would emit\n"
         f"stock-map figures that differ from the published ones (methods §33b).\n"
+        f"{detail}"
         f"Run it through src.validate.recompute_orgmap, or call\n"
         f"  from src.validate.recompute_orgmap import patch; patch()\n"
         f"first, or set AMP_STOCK_MAP=allow to record a deliberate stock-map run.")

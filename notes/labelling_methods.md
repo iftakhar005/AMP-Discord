@@ -355,15 +355,39 @@ explained. The conclusions below do not rest on split 4: the decomposition is
 stable across seeds (sd 0.0099 on the between-group share) and is computed
 on our own fits throughout.
 
-**Seed variance alone exceeds the gap between the top two published entries.**
+**Seed variance exceeds the gap between the top two published entries; what
+QMAP itself reports; and how far this claim goes.**
+
 The spread of this single method's mean Pearson across seeds is **sd 0.0169**,
-range 0.0491 — against a published gap of **0.0044** between
+range 0.0491, against a published gap of **0.0044** between
 `Antimicrobial-Peptides` (0.5228) and `AMP_regression_EC_SA` (0.5184). **The
-spread is 3.8 times the gap.** So the ordering of the top two entries is inside
-the training noise of either one, and that statement needs nothing from this
-study: it follows from re-running a published method with a different seed.
-§4.6 previously carried ranking stability as an open limitation; it is a
-measured result instead.
+spread is 3.8 times the gap.**
+
+*What QMAP reports.* The main text (Sci Rep 16:25387, read from the Europe PMC
+full text on 2026-11-23; **the supplement was not read**) gives no training-seed
+variance, interval or seed for any leaderboard figure. Its tool for performance
+variability is the five test splits: Fig. 4 aggregates them as box plots. It
+acknowledges seed sensitivity only for the *dataset-splitting* seed, and it
+describes the gap between the two neural models as "modest" without quantifying
+it. In the repository, `AMP_regression_EC_SA` is run once per split with
+`train(0, …)`, so its published figure is a single seed-0 fit (`max_num_seed =
+1`); `Antimicrobial-Peptides` seeds nothing in TensorFlow and its published
+figure is likewise a single draw.
+
+*QMAP's own split-level data already reverse the order.* The paired per-split
+gap, `Antimicrobial-Peptides` minus `AMP_regression_EC_SA`, is
+-0.0427, +0.0427, +0.0139, +0.0152, -0.0073 for splits 0–4: the first method leads in 3 of 5, the mean
+is +0.0044, and the standard deviation of the paired gap across splits is
+0.0318, 7 times the mean.
+
+**So the claim is the weaker one, and is to be written as one.** The paper
+already says the gap is modest, and its own five splits already show the order
+changing. What this study adds is the *training-seed* component, which the paper
+does not report, and a number for it: 0.0169 in the mean over splits for one
+method. That confirms and quantifies a caveat the paper makes qualitatively. It
+does not disclose something concealed, and it is not independent of the paper's
+own data. §4.6's ranking stability is therefore a measured result **for one
+entry's noise against the gap**, not a demonstration about the pair.
 
 **The bound-derived contribution is similar in both methods, so it does not
 reorder them.** Applying the §1b decomposition to each fit:
@@ -386,9 +410,17 @@ Both facts are reported; neither was the one we expected.
 
 **What this does and does not extend.** Two of the three E. coli MIC entries have
 now been decomposed, at opposite ends of the leaderboard, and they agree. The
-third (`AMP_regression_EC_SA`, 0.5184) is not measured. The drop of
-0.058 is 13 times the top-two gap, so a *differential* effect would not have
-to be large to matter — it simply is not present between these two.
+third, `AMP_regression_EC_SA` (0.5184), is not measured, and **cannot be on the
+machine used here**: it fine-tunes ProtBert (about 420M parameters) with AdamW
+at batch size 12 for 20 epochs, which holds weights, gradients and two moment
+tensors, about 4 × 1.7 GB = 6.7 GB before activations, against 7.3 GB of RAM in
+total. The same protocol and seed count (10 per split, 50 fits of roughly 6,000
+optimizer steps each) needs a GPU, and was not attempted in a reduced form,
+because a different protocol would not measure the same thing. So the ranking
+argument rests on one entry's seed variance plus the paper's own split-level
+reversals, not on the pair's. The drop of 0.058 is 13 times the top-two gap, so
+a *differential* effect would not have to be large to matter; it simply is not
+present between the two methods measured.
 
 ### 2. The mechanism: sources keep what aggregation flattens
 

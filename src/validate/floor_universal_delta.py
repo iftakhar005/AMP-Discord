@@ -28,17 +28,14 @@ believed.
 
 from __future__ import annotations
 
-import importlib
 import json
 import tempfile
 from pathlib import Path
 
-from ..conflict import axes
 from ..utils.atomic import atomic_open
-from ..utils.config import resolve_path
+from ..utils.config import REPO_ROOT, resolve_path
 from ..utils.provenance import require_fixed_map, stamped
 from .recompute_orgmap import FIGURES, OUT as REF3, PRODUCERS, patch
-from .type_a_partition import FLOOR
 
 OUT = resolve_path("tables")
 
@@ -70,11 +67,29 @@ def dig(doc, path):
 
 
 def run(modname: str, staging: Path, floor_on: bool) -> None:
-    patch()                                   # fixed organism map, as the driver installs
-    axes._NEG_FLOOR = dict(FLOOR) if floor_on else {}
-    mod = importlib.import_module(modname)
-    mod.OUT = staging
-    mod.main()
+    """Run ONE producer in a FRESH subprocess, exactly as the driver does.
+
+    An earlier version ran all eleven producers in one process. That leaked state
+    between them (importlib.reload(typed_conflicts) rebinds the patched
+    target_axis; module-level switches persist), and the floor-off column then
+    failed to reproduce four released figures that a fresh subprocess reproduces
+    exactly (0 of 104, 166, 35 and 275 leaves differ). The producer is therefore
+    started the way recompute_orgmap.run_step starts it, so the harness inherits
+    nothing from the producer that ran before.
+    """
+    import subprocess
+    import sys
+    floor = ("from src.conflict import axes; from src.validate.type_a_partition import FLOOR; "
+             "axes._NEG_FLOOR = dict(FLOOR); " if floor_on else "")
+    code = ("from pathlib import Path; import importlib; "
+            "from src.validate.recompute_orgmap import patch; patch(); "
+            f"{floor}"
+            f"m = importlib.import_module({modname!r}); m.OUT = Path(r'{staging}'); m.main()")
+    r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True,
+                       cwd=REPO_ROOT)
+    if r.returncode:
+        raise RuntimeError(f"{modname} (floor {'on' if floor_on else 'off'}) failed:\n"
+                           f"{r.stderr[-1500:]}")
 
 
 def main() -> None:
