@@ -173,6 +173,27 @@ def main() -> None:
                         isinstance(root, ast.Name) and root.id in alias)):
                     unresolved.append(f"{str(p.relative_to(REPO_ROOT))}:{node.lineno}")
 
+    # Reverse direction: keys config.yaml defines that no statically resolvable
+    # path reads. The mirror image of the floor bug — config asserting behaviour
+    # the code never implements. Static resolution covers only part of the
+    # lookups, so this over-reports on its own; the high-confidence orphans are
+    # those the RUNTIME sweep (config_audit.json) also never saw read.
+    read_prefixes = set()
+    for k in found:
+        parts = tuple(k.split("."))
+        for i in range(1, len(parts) + 1):
+            read_prefixes.add(parts[:i])
+    leaves = {p for p in known if not any(q[:len(p)] == p and len(q) > len(p) for q in known)}
+    orphan_static = sorted(".".join(p) for p in leaves
+                           if not any(q[:len(p)] == p for q in read_prefixes))
+    runtime_unread = []
+    ca = OUT / "config_audit.json"
+    if ca.exists():
+        import json as _json
+        runtime_unread = [e["path"] for e in
+                          _json.loads(ca.read_text(encoding="utf-8")).get("unread_leaves", [])]
+    orphan_both = sorted(set(orphan_static) & set(runtime_unread))
+
     missing = {k: v for k, v in found.items() if not v["present"]}
     silent_missing = {k: v for k, v in missing.items() if v["silent_on_miss"]}
     loud_missing = {k: v for k, v in missing.items() if not v["silent_on_miss"]}
@@ -192,6 +213,17 @@ def main() -> None:
         "missing_silently": sorted(silent_missing),
         "missing_loudly": sorted(loud_missing),
         "dynamic_lookups_not_resolved_statically": sorted(set(unresolved)),
+        "orphan_keys": {
+            "note": "keys config.yaml defines that nothing reads. Static resolution is "
+                    "partial, so orphan_static over-reports; orphan_static_and_runtime_unread "
+                    "is the intersection with config_audit.json's runtime sweep and is the "
+                    "list to act on: each is dead config to delete, or a rule we believe we "
+                    "apply and do not.",
+            "config_leaf_keys": len(leaves),
+            "orphan_static": orphan_static,
+            "runtime_unread_leaves": len(runtime_unread),
+            "orphan_static_and_runtime_unread": orphan_both,
+        },
         "paths": {k: v for k, v in sorted(found.items())},
     }
     with atomic_open(OUT / "config_path_check.json") as fh:

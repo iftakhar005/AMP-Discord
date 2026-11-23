@@ -1,0 +1,737 @@
+{
+  "provenance": {
+    "generated_at": "2026-11-23T05:25:20+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "e7adb30a88274e47b41d2632160277263c68ea8e",
+    "git_describe": "config/ref-2-86-ge7adb30-dirty",
+    "git_branch": "main",
+    "git_dirty": true,
+    "fixed_organism_map": false
+  },
+  "checks": "file exists; path resolves; stamp carries fixed_organism_map; flag is true",
+  "why": "AMP_STOCK_MAP=allow is a correct escape for the driver's ref-2 columns (run_plain); this is what stops it becoming the next silent default",
+  "figures_checked": 40,
+  "by_status": {
+    "flag_absent": 40
+  },
+  "failing_figures": [
+    {
+      "figure": "Type A contradictions",
+      "file": "typed_conflicts.json",
+      "status": "flag_absent"
+    },
+    {
+      "figure": "Type B contradictions",
+      "file": "typed_conflicts.json",
+      "status": "flag_absent"
+    },
+    {
+      "figure": "Type U contradictions",
+      "file": "typed_conflicts.json",
+      "status": "flag_absent"
+    },
+    {
+      "figure": "Type A sequences",
+      "file": "typed_conflicts.json",
+      "status": "flag_absent"
+    },
+    {
+      "figure": "Type B sequences",
+      "file": "typed_conflicts.json",
+      "status": "flag_absent"
+    },
+    {
+      "figure": "Type U sequences",
+      "file": "typed_conflicts.json",
+      "status": "flag_absent"
+    },
+    {
+      "figure": "sequences in >=2 sources",
+      "file": "typed_conflicts.json",
+      "status": "flag_absent"
+    },
+    {
+      "figure": "Type A rate %",
+      "file": "typed_conflicts.json",
+      "status": "flag_absent"
+    },
+    {
+      "figure": "Type A DRAMP(+) vs DBAASP(-) (the 654)",
+      "file": "typed_conflicts.json",
+      "status": "flag_absent"
+    },
+    {
+      "figure": "Type A same-paper",
+      "file": "typed_conflicts.json",
+      "status": "flag_absent"
+    },
+    {
+      "figure": "dbAMP self-contradiction sequences (1,720)",
+      "file": "dbamp_self_contradiction.json",
+      "status": "flag_absent"
+    },
+    {
+      "figure": "strict reading: Type A",
+      "file": "bare_antimicrobial_sensitivity.json",
+      "status": "flag_absent"
+    },
+    {
+      "figure": "strict reading: Type B sequences",
+      "file": "bare_antimicrobial_sensitivity.json",
+      "status": "flag_absent"
+    },
+    {
+      "figure": "kind (a) evidence vs evidence",
+      "file": "headline_by_kind.json",
+      "status": "flag_absent"
+    },
+    {
+      "figure": "kind (b) label vs own evidence, organism level",
+      "file": "headline_by_kind.json",
+      "status": "flag_absent"
+    },
+    {
+      "figure": "kind (b1) axis level",
+      "file": "headline_by_kind.json",
+      "status": "flag_absent"
+    },
+    {
+      "figure": "kind (c)",
+      "file": "headline_by_kind.json",
+      "status": "flag_absent"
+    },
+    {
+      "figure": "kind (u)",
+      "file": "headline_by_kind.json",
+      "status": "flag_absent"
+    },
+    {
+      "figure": "hard-case: DRAMP(+) cells on hard-case records only",
+      "file": "headline_by_kind.json",
+      "status": "flag_absent"
+    },
+    {
+      "figure": "intra-record: antifungal all-bound (49)",
+      "file": "intra_record_contradiction.json",
+      "status": "flag_absent"
+    },
+    {
+      "figure": "intra-record: antifungal measured claims (937)",
+      "file": "intra_record_contradiction.json",
+      "status": "flag_absent"
+    },
+    {
+      "figure": "intra-record: antibacterial explicit all-bound (73)",
+      "file": "intra_record_contradiction.json",
+      "status": "flag_absent"
+    },
+    {
+      "figure": "intra-record: bare-term all-bound (57)",
+      "file": "intra_record_contradiction.json",
+      "status": "flag_absent"
+    },
+    {
+      "figure": "Type A overlap: antifungal own-evidence contradicted (41)",
+      "file": "intra_record_contradiction.json",
+      "status": "flag_absent"
+    },
+    {
+      "figure": "Type A overlap: antibacterial own-evidence contradicted (53)",
+      "file": "intra_record_contradiction.json",
+      "status": "flag_absent"
+    },
+    {
+      "figure": "coverage: DRAMP antibacterial measured entries",
+      "file": "coverage_table.json",
+      "status": "flag_absent"
+    },
+    {
+      "figure": "coverage: DBAASP antibacterial measured entries",
+      "file": "coverage_table.json",
+      "status": "flag_absent"
+    },
+    {
+      "figure": "coverage: dbAMP antibacterial measured entries",
+      "file": "coverage_table.json",
+      "status": "flag_absent"
+    },
+    {
+      "figure": "coverage: dbAMP antibacterial label-only",
+      "file": "coverage_table.json",
+      "status": "flag_absent"
+    },
+    {
+      "figure": "coverage: dbAMP non-cancer mammalian values (308)",
+      "file": "coverage_table.json",
+      "status": "flag_absent"
+    },
+    {
+      "figure": "coverage: dbAMP cancer-line values (1,530)",
+      "file": "coverage_table.json",
+      "status": "flag_absent"
+    },
+    {
+      "figure": "dbAMP hemolytic Type U cells (8)",
+      "file": "dbamp_toxicity_provenance.json",
+      "status": "flag_absent"
+    },
+    {
+      "figure": "dbAMP bound gap: Type A with bounds read (867)",
+      "file": "dbamp_bound_parsing.json",
+      "status": "flag_absent"
+    },
+    {
+      "figure": "misspellings corrected: Type A (863)",
+      "file": "activity_term_misspellings.json",
+      "status": "flag_absent"
+    },
+    {
+      "figure": "Type A headline: note rows included, b2 removed",
+      "file": "type_a_sensitivity.json",
+      "status": "flag_absent"
+    },
+    {
+      "figure": "Type A headline: no stated ceiling of any kind",
+      "file": "type_a_sensitivity.json",
+      "status": "flag_absent"
+    },
+    {
+      "figure": "Type A span: ref-2 note filter, b2 removed",
+      "file": "type_a_sensitivity.json",
+      "status": "flag_absent"
+    },
+    {
+      "figure": "positive wins: false positive by all evidence",
+      "file": "silent_resolution.json",
+      "status": "flag_absent"
+    },
+    {
+      "figure": "bounds as measurements: pure-bound DBAASP pairs",
+      "file": "silent_resolution.json",
+      "status": "flag_absent"
+    },
+    {
+      "figure": "bounds as measurements: Type A negative side is a bound",
+      "file": "silent_resolution.json",
+      "status": "flag_absent"
+    }
+  ],
+  "rows": [
+    {
+      "figure": "Type A contradictions",
+      "file": "typed_conflicts.json",
+      "path": [
+        "by_kind",
+        "A_same_organism"
+      ],
+      "value": 1101,
+      "status": "flag_absent",
+      "generated_at": "2026-11-17T14:35:20+00:00",
+      "git_commit": "55184998"
+    },
+    {
+      "figure": "Type B contradictions",
+      "file": "typed_conflicts.json",
+      "path": [
+        "by_kind",
+        "B_different_organism"
+      ],
+      "value": 675,
+      "status": "flag_absent",
+      "generated_at": "2026-11-17T14:35:20+00:00",
+      "git_commit": "55184998"
+    },
+    {
+      "figure": "Type U contradictions",
+      "file": "typed_conflicts.json",
+      "path": [
+        "by_kind",
+        "U_undetermined"
+      ],
+      "value": 2247,
+      "status": "flag_absent",
+      "generated_at": "2026-11-17T14:35:20+00:00",
+      "git_commit": "55184998"
+    },
+    {
+      "figure": "Type A sequences",
+      "file": "typed_conflicts.json",
+      "path": [
+        "distinct_sequences_by_kind",
+        "A_same_organism"
+      ],
+      "value": 927,
+      "status": "flag_absent",
+      "generated_at": "2026-11-17T14:35:20+00:00",
+      "git_commit": "55184998"
+    },
+    {
+      "figure": "Type B sequences",
+      "file": "typed_conflicts.json",
+      "path": [
+        "distinct_sequences_by_kind",
+        "B_different_organism"
+      ],
+      "value": 654,
+      "status": "flag_absent",
+      "generated_at": "2026-11-17T14:35:20+00:00",
+      "git_commit": "55184998"
+    },
+    {
+      "figure": "Type U sequences",
+      "file": "typed_conflicts.json",
+      "path": [
+        "distinct_sequences_by_kind",
+        "U_undetermined"
+      ],
+      "value": 1882,
+      "status": "flag_absent",
+      "generated_at": "2026-11-17T14:35:20+00:00",
+      "git_commit": "55184998"
+    },
+    {
+      "figure": "sequences in >=2 sources",
+      "file": "typed_conflicts.json",
+      "path": [
+        "sequences_in_2plus_sources"
+      ],
+      "value": 16114,
+      "status": "flag_absent",
+      "generated_at": "2026-11-17T14:35:20+00:00",
+      "git_commit": "55184998"
+    },
+    {
+      "figure": "Type A rate %",
+      "file": "typed_conflicts.json",
+      "path": [
+        "rates_pct_of_shared",
+        "A_same_organism"
+      ],
+      "value": 5.75276157378677,
+      "status": "flag_absent",
+      "generated_at": "2026-11-17T14:35:20+00:00",
+      "git_commit": "55184998"
+    },
+    {
+      "figure": "Type A DRAMP(+) vs DBAASP(-) (the 654)",
+      "file": "typed_conflicts.json",
+      "path": [
+        "by_kind_db_pair",
+        "A_same_organism",
+        "dramp(+) vs dbaasp(-)"
+      ],
+      "value": 712,
+      "status": "flag_absent",
+      "generated_at": "2026-11-17T14:35:20+00:00",
+      "git_commit": "55184998"
+    },
+    {
+      "figure": "Type A same-paper",
+      "file": "typed_conflicts.json",
+      "path": [
+        "provenance_type_a",
+        "same_paper"
+      ],
+      "value": 527,
+      "status": "flag_absent",
+      "generated_at": "2026-11-17T14:35:20+00:00",
+      "git_commit": "55184998"
+    },
+    {
+      "figure": "dbAMP self-contradiction sequences (1,720)",
+      "file": "dbamp_self_contradiction.json",
+      "path": [
+        "strict_distinct_sequences"
+      ],
+      "value": 1748,
+      "status": "flag_absent",
+      "generated_at": "2026-11-17T14:35:28+00:00",
+      "git_commit": "55184998"
+    },
+    {
+      "figure": "strict reading: Type A",
+      "file": "bare_antimicrobial_sensitivity.json",
+      "path": [
+        "strict_reading_false",
+        "type_a_total"
+      ],
+      "value": 1099,
+      "status": "flag_absent",
+      "generated_at": "2026-11-17T14:36:36+00:00",
+      "git_commit": "55184998"
+    },
+    {
+      "figure": "strict reading: Type B sequences",
+      "file": "bare_antimicrobial_sensitivity.json",
+      "path": [
+        "strict_reading_false",
+        "distinct_sequences_by_kind",
+        "B_different_organism"
+      ],
+      "value": 374,
+      "status": "flag_absent",
+      "generated_at": "2026-11-17T14:36:36+00:00",
+      "git_commit": "55184998"
+    },
+    {
+      "figure": "kind (a) evidence vs evidence",
+      "file": "headline_by_kind.json",
+      "path": [
+        "by_kind_organism_level",
+        "a"
+      ],
+      "value": 389,
+      "status": "flag_absent",
+      "generated_at": "2026-11-17T14:38:00+00:00",
+      "git_commit": "55184998"
+    },
+    {
+      "figure": "kind (b) label vs own evidence, organism level",
+      "file": "headline_by_kind.json",
+      "path": [
+        "by_kind_organism_level",
+        "b"
+      ],
+      "value": 303,
+      "status": "flag_absent",
+      "generated_at": "2026-11-17T14:38:00+00:00",
+      "git_commit": "55184998"
+    },
+    {
+      "figure": "kind (b1) axis level",
+      "file": "headline_by_kind.json",
+      "path": [
+        "by_kind_axis_level",
+        "b"
+      ],
+      "value": 99,
+      "status": "flag_absent",
+      "generated_at": "2026-11-17T14:38:00+00:00",
+      "git_commit": "55184998"
+    },
+    {
+      "figure": "kind (c)",
+      "file": "headline_by_kind.json",
+      "path": [
+        "by_kind_organism_level",
+        "c"
+      ],
+      "value": 400,
+      "status": "flag_absent",
+      "generated_at": "2026-11-17T14:38:00+00:00",
+      "git_commit": "55184998"
+    },
+    {
+      "figure": "kind (u)",
+      "file": "headline_by_kind.json",
+      "path": [
+        "by_kind_organism_level",
+        "u"
+      ],
+      "value": 9,
+      "status": "flag_absent",
+      "generated_at": "2026-11-17T14:38:00+00:00",
+      "git_commit": "55184998"
+    },
+    {
+      "figure": "hard-case: DRAMP(+) cells on hard-case records only",
+      "file": "headline_by_kind.json",
+      "path": [
+        "hard_case_share",
+        "rests_only_on_hard_case_records"
+      ],
+      "value": 2,
+      "status": "flag_absent",
+      "generated_at": "2026-11-17T14:38:00+00:00",
+      "git_commit": "55184998"
+    },
+    {
+      "figure": "intra-record: antifungal all-bound (49)",
+      "file": "intra_record_contradiction.json",
+      "path": [
+        "results",
+        "general|antifungal|explicit",
+        "all_bound"
+      ],
+      "value": 50,
+      "status": "flag_absent",
+      "generated_at": "2026-11-17T14:37:15+00:00",
+      "git_commit": "55184998"
+    },
+    {
+      "figure": "intra-record: antifungal measured claims (937)",
+      "file": "intra_record_contradiction.json",
+      "path": [
+        "results",
+        "general|antifungal|explicit",
+        "with_axis_measurement"
+      ],
+      "value": 940,
+      "status": "flag_absent",
+      "generated_at": "2026-11-17T14:37:15+00:00",
+      "git_commit": "55184998"
+    },
+    {
+      "figure": "intra-record: antibacterial explicit all-bound (73)",
+      "file": "intra_record_contradiction.json",
+      "path": [
+        "results",
+        "general|antibacterial|explicit",
+        "all_bound"
+      ],
+      "value": 69,
+      "status": "flag_absent",
+      "generated_at": "2026-11-17T14:37:15+00:00",
+      "git_commit": "55184998"
+    },
+    {
+      "figure": "intra-record: bare-term all-bound (57)",
+      "file": "intra_record_contradiction.json",
+      "path": [
+        "results",
+        "general|antibacterial|bare_term",
+        "all_bound"
+      ],
+      "value": 0,
+      "status": "flag_absent",
+      "generated_at": "2026-11-17T14:37:15+00:00",
+      "git_commit": "55184998"
+    },
+    {
+      "figure": "Type A overlap: antifungal own-evidence contradicted (41)",
+      "file": "intra_record_contradiction.json",
+      "path": [
+        "type_a_overlap_ref2",
+        "antifungal",
+        "dramp_contradicted_by_own_evidence"
+      ],
+      "value": 43,
+      "status": "flag_absent",
+      "generated_at": "2026-11-17T14:37:15+00:00",
+      "git_commit": "55184998"
+    },
+    {
+      "figure": "Type A overlap: antibacterial own-evidence contradicted (53)",
+      "file": "intra_record_contradiction.json",
+      "path": [
+        "type_a_overlap_ref2",
+        "antibacterial",
+        "dramp_contradicted_by_own_evidence"
+      ],
+      "value": 56,
+      "status": "flag_absent",
+      "generated_at": "2026-11-17T14:37:15+00:00",
+      "git_commit": "55184998"
+    },
+    {
+      "figure": "coverage: DRAMP antibacterial measured entries",
+      "file": "coverage_table.json",
+      "path": [
+        "counts",
+        "dramp",
+        "axes",
+        "antibacterial",
+        "organism_level_measurement"
+      ],
+      "value": 2427,
+      "status": "flag_absent",
+      "generated_at": "2026-11-17T14:38:24+00:00",
+      "git_commit": "55184998"
+    },
+    {
+      "figure": "coverage: DBAASP antibacterial measured entries",
+      "file": "coverage_table.json",
+      "path": [
+        "counts",
+        "dbaasp",
+        "axes",
+        "antibacterial",
+        "organism_level_measurement"
+      ],
+      "value": 21605,
+      "status": "flag_absent",
+      "generated_at": "2026-11-17T14:38:24+00:00",
+      "git_commit": "55184998"
+    },
+    {
+      "figure": "coverage: dbAMP antibacterial measured entries",
+      "file": "coverage_table.json",
+      "path": [
+        "counts",
+        "dbamp",
+        "axes",
+        "antibacterial",
+        "organism_level_measurement"
+      ],
+      "value": 12519,
+      "status": "flag_absent",
+      "generated_at": "2026-11-17T14:38:24+00:00",
+      "git_commit": "55184998"
+    },
+    {
+      "figure": "coverage: dbAMP antibacterial label-only",
+      "file": "coverage_table.json",
+      "path": [
+        "counts",
+        "dbamp",
+        "axes",
+        "antibacterial",
+        "label_only"
+      ],
+      "value": 4378,
+      "status": "flag_absent",
+      "generated_at": "2026-11-17T14:38:24+00:00",
+      "git_commit": "55184998"
+    },
+    {
+      "figure": "coverage: dbAMP non-cancer mammalian values (308)",
+      "file": "coverage_table.json",
+      "path": [
+        "counts",
+        "dbamp",
+        "axes",
+        "cytotoxic",
+        "targets_noncancer_mammalian_measurement_not_ingested"
+      ],
+      "value": 382,
+      "status": "flag_absent",
+      "generated_at": "2026-11-17T14:38:24+00:00",
+      "git_commit": "55184998"
+    },
+    {
+      "figure": "coverage: dbAMP cancer-line values (1,530)",
+      "file": "coverage_table.json",
+      "path": [
+        "counts",
+        "dbamp",
+        "axes",
+        "cytotoxic",
+        "targets_cancer_line_measurement_not_ingested"
+      ],
+      "value": 1533,
+      "status": "flag_absent",
+      "generated_at": "2026-11-17T14:38:24+00:00",
+      "git_commit": "55184998"
+    },
+    {
+      "figure": "dbAMP hemolytic Type U cells (8)",
+      "file": "dbamp_toxicity_provenance.json",
+      "path": [
+        "conflict_cells"
+      ],
+      "value": {
+        "U_undetermined|dbamp(+) vs dbaasp(-)|hemolytic|label only|flag=NO": 7,
+        "U_undetermined|dbamp(+) vs dramp(-)|hemolytic|label only|flag=NO": 1
+      },
+      "status": "flag_absent",
+      "generated_at": "2026-11-17T14:38:59+00:00",
+      "git_commit": "55184998"
+    },
+    {
+      "figure": "dbAMP bound gap: Type A with bounds read (867)",
+      "file": "dbamp_bound_parsing.json",
+      "path": [
+        "bounds_read",
+        "by_kind",
+        "A_same_organism"
+      ],
+      "value": 1106,
+      "status": "flag_absent",
+      "generated_at": "2026-11-17T14:40:05+00:00",
+      "git_commit": "55184998"
+    },
+    {
+      "figure": "misspellings corrected: Type A (863)",
+      "file": "activity_term_misspellings.json",
+      "path": [
+        "conflict_tables",
+        "broad_corrected",
+        "by_kind",
+        "A_same_organism"
+      ],
+      "value": 1103,
+      "status": "flag_absent",
+      "generated_at": "2026-11-17T14:41:07+00:00",
+      "git_commit": "55184998"
+    },
+    {
+      "figure": "Type A headline: note rows included, b2 removed",
+      "file": "type_a_sensitivity.json",
+      "path": [
+        "headline_note_rows_included",
+        "type_a_b2_removed"
+      ],
+      "value": 895,
+      "status": "flag_absent",
+      "generated_at": "2026-11-17T14:43:15+00:00",
+      "git_commit": "55184998"
+    },
+    {
+      "figure": "Type A headline: no stated ceiling of any kind",
+      "file": "type_a_sensitivity.json",
+      "path": [
+        "headline_no_stated_ceiling",
+        "type_a_b2_removed"
+      ],
+      "value": 9,
+      "status": "flag_absent",
+      "generated_at": "2026-11-17T14:43:15+00:00",
+      "git_commit": "55184998"
+    },
+    {
+      "figure": "Type A span: ref-2 note filter, b2 removed",
+      "file": "type_a_sensitivity.json",
+      "path": [
+        "ref2_note_filter",
+        "type_a_b2_removed"
+      ],
+      "value": 659,
+      "status": "flag_absent",
+      "generated_at": "2026-11-17T14:43:15+00:00",
+      "git_commit": "55184998"
+    },
+    {
+      "figure": "positive wins: false positive by all evidence",
+      "file": "silent_resolution.json",
+      "path": [
+        "rule1_positive_wins",
+        "all_classes",
+        "all_measurements_negative"
+      ],
+      "value": 976,
+      "status": "flag_absent",
+      "generated_at": "2026-11-17T14:42:29+00:00",
+      "git_commit": "55184998"
+    },
+    {
+      "figure": "bounds as measurements: pure-bound DBAASP pairs",
+      "file": "silent_resolution.json",
+      "path": [
+        "rule2_bounds_as_measurements",
+        "by_class",
+        "all_bounds"
+      ],
+      "value": 16053,
+      "status": "flag_absent",
+      "generated_at": "2026-11-17T14:42:29+00:00",
+      "git_commit": "55184998"
+    },
+    {
+      "figure": "bounds as measurements: Type A negative side is a bound",
+      "file": "silent_resolution.json",
+      "path": [
+        "rule2_bounds_as_measurements",
+        "type_a_negative_side_is_bound"
+      ],
+      "value": 784,
+      "status": "flag_absent",
+      "generated_at": "2026-11-17T14:42:29+00:00",
+      "git_commit": "55184998"
+    }
+  ]
+}
