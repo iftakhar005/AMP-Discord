@@ -47,6 +47,56 @@ OUT = resolve_path("tables")
 SRC = REPO_ROOT / "src"
 
 
+# Every orphan key is triaged into one of three buckets, and the check fails if a
+# new orphan appears that no rule covers — so the list cannot drift back into a
+# bare count. Order matters: the first matching prefix wins.
+#   a  stated as a rule somewhere, NOT implemented by the code. Each member is a
+#      rule the paper could claim and the code does not apply. Urgent.
+#   b  dead, vestigial or purely descriptive: delete, or keep as a record.
+#   c  genuinely read, but through a dynamic key this static method cannot see.
+ORPHAN_TRIAGE = [
+    ("dramp_activity_terms.negative_assertion_min_concentration", "a",
+     "the 4-unit floor: defined here, read from thresholds. (methods 31, 32b). "
+     "Settled at the ref-3 freeze by moving the key under thresholds:"),
+    ("conflict_typing.organism_match_level", "a",
+     "states 'species'; genus-level matching happens unless AMP_SPECIES_MATCH=strict "
+     "is set by the producer (methods 8, 32)"),
+    ("sequence.lowercase_means_d_form", "a",
+     "states per-source D-form conventions the sequence key does not apply (methods 8, 32)"),
+    ("sequence.case_sensitive_key", "b",
+     "not read, but the code hardcodes the same behaviour: sequences are keyed with "
+     ".strip() and no case folding (typed_conflicts.py:203), which is what the key "
+     "states. Verified rather than assumed, because the neighbouring "
+     "lowercase_means_d_form IS a real mismatch (methods 8)"),
+    ("conflict_typing.report_pooled_rate", "b",
+     "not read, but the code hardcodes the same behaviour (methods 32)"),
+    ("strata.dramp.separate", "b",
+     "not read, but the code hardcodes the same behaviour (methods 32)"),
+    ("conflict_typing.types", "b", "descriptive only (methods 32)"),
+    ("label_states", "b", "descriptive only (methods 32)"),
+    ("target_ontology", "b", "descriptive only (methods 32)"),
+    ("sequence.standard_residues", "b", "descriptive only (methods 32)"),
+    ("sequence.nonstandard_residues", "b", "descriptive only (methods 32)"),
+    ("sequence.modifications_separate_columns", "b", "descriptive only (methods 32)"),
+    ("decisions.", "b", "decision record, not behaviour"),
+    ("reference_configuration.", "b", "provenance metadata, read by the stamp as a whole"),
+    ("paths.figures", "b", "no resolve_path call names it"),
+    ("paths.interim", "b", "no resolve_path call names it"),
+    ("paths.processed", "b", "no resolve_path call names it"),
+    ("paths.rejects", "b", "no resolve_path call names it"),
+    ("sources.", "c",
+     "read by src/acquire/* as source_config(db)[field] with db a loop variable, so "
+     "neither this static pass nor config_audit's nine producers see it"),
+]
+
+
+def triage(key: str):
+    for prefix, bucket, why in ORPHAN_TRIAGE:
+        if key == prefix or key.startswith(prefix if prefix.endswith(".") else prefix + "."):
+            return bucket, why
+    return None, None
+
+
 def flatten(node, prefix=()) -> set:
     out = {prefix} if prefix else set()
     if isinstance(node, dict):
@@ -81,6 +131,15 @@ def chain(node):
 def is_load_config(node) -> bool:
     return (isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
             and node.func.id == "load_config")
+
+
+def is_resolve_path(node):
+    """resolve_path("tables") reads paths.tables through a dynamic subscript."""
+    if (isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+            and node.func.id == "resolve_path" and node.args
+            and isinstance(node.args[0], ast.Constant)):
+        return ("paths", str(node.args[0].value))
+    return None
 
 
 def is_source_config(node):
@@ -142,6 +201,12 @@ def main() -> None:
         tree = ast.parse(text)
         alias = module_aliases(tree)
         for node in ast.walk(tree):
+            if (rp := is_resolve_path(node)) is not None:
+                rel = str(p.relative_to(REPO_ROOT)).replace("\\", "/")
+                rec = found.setdefault(".".join(rp), {"present": rp in known,
+                                                      "silent_on_miss": False, "sites": []})
+                rec["sites"].append(f"{rel}:{node.lineno}")
+                continue
             if not isinstance(node, (ast.Subscript, ast.Call)):
                 continue
             if isinstance(node, ast.Call) and not (
@@ -167,11 +232,22 @@ def main() -> None:
             rec["silent_on_miss"] = rec["silent_on_miss"] or silent(node)
         # dynamic lookups: counted, not ignored
         for node in ast.walk(tree):
-            if isinstance(node, (ast.Subscript, ast.Call)):
-                root, keys = chain(node)
-                if keys is None and (is_load_config(root) or (
-                        isinstance(root, ast.Name) and root.id in alias)):
+            if not isinstance(node, (ast.Subscript, ast.Call)):
+                continue
+            root, keys = chain(node)
+            if keys is not None:
+                continue
+            # a dynamic key: walk further up to see whether the chain is rooted in
+            # the config at all (cfg["paths"][key] roots at a Subscript, not a Name)
+            seen = root
+            for _ in range(6):
+                if is_load_config(seen) or (isinstance(seen, ast.Name) and seen.id in alias):
                     unresolved.append(f"{str(p.relative_to(REPO_ROOT))}:{node.lineno}")
+                    break
+                nxt, _k = chain(seen)
+                if nxt is seen:
+                    break
+                seen = nxt
 
     # Reverse direction: keys config.yaml defines that no statically resolvable
     # path reads. The mirror image of the floor bug — config asserting behaviour
@@ -214,6 +290,9 @@ def main() -> None:
         "missing_loudly": sorted(loud_missing),
         "dynamic_lookups_not_resolved_statically": sorted(set(unresolved)),
         "orphan_keys": {
+            "triage": {b: sorted(k for k in orphan_both if triage(k)[0] == b) for b in "abc"},
+            "triage_reasons": {k: triage(k)[1] for k in sorted(orphan_both)},
+            "untriaged": sorted(k for k in orphan_both if triage(k)[0] is None),
             "note": "keys config.yaml defines that nothing reads. Static resolution is "
                     "partial, so orphan_static over-reports; orphan_static_and_runtime_unread "
                     "is the intersection with config_audit.json's runtime sweep and is the "
@@ -235,6 +314,13 @@ def main() -> None:
         kind = "SILENT" if v["silent_on_miss"] else "loud"
         print(f"  [{kind}] {k}  <- {', '.join(v['sites'][:3])}")
     print("-> config_path_check.json")
+    bucket = {b: [k for k in orphan_both if triage(k)[0] == b] for b in "abc"}
+    print(f"orphan keys: {len(orphan_both)} -> (a) stated-not-implemented {len(bucket['a'])}, "
+          f"(b) dead/descriptive {len(bucket['b'])}, (c) dynamic reads {len(bucket['c'])}")
+    for k in sorted(bucket["a"]):
+        print(f"  [a] {k}")
+    untriaged = [k for k in orphan_both if triage(k)[0] is None]
+    assert not untriaged, f"orphan keys with no triage rule: {untriaged}"
     assert not silent_missing, f"config paths that would silently default: {sorted(silent_missing)}"
 
 
