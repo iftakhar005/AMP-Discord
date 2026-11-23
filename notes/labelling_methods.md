@@ -232,6 +232,29 @@ the whole test split** — 0.473 with interval [0.352, 0.578] against 0.3607, wh
 interval contains. No claim of being *higher* is made and no test is run for
 separation at n = 183.
 
+**One number for the four ceilings, and the right way to form it.** The
+correlations above are each computed *within* a single ceiling, so they can be
+combined without reintroducing the between-group inflation this section is
+about — but a correlation pooled *across* ceilings cannot, because the ceilings
+have different means, so no such pooled figure is reported. Combining the four
+by Fisher z, weighted by n − 3 (the reciprocal of the variance of z):
+
+**r = 0.4173, 95% CI [0.3363, 0.4922]**, over 442 labels.
+
+The raw n-weighted mean of the four correlations is 0.4122; the Fisher-z form is
+preferred because z, not r, is the quantity with constant variance. Both are
+reported so the difference is visible.
+
+**The identity is verified, not merely derived.** In each of the four rows the
+correlation against the label and the correlation against −log₁₀MW are computed
+on the same labels (n identical in every row) and agree to within **0.0034**:
+0.4730/0.4731, 0.2988/0.2955, 0.5514/0.5510, 0.3056/0.3053. The residual is not
+a failure of the identity but of our reconstruction of the mass: we recompute
+molecular weight from the sequence with average residue masses
+(`qmap_label_audit.mw`), whereas the label carries whatever conversion QMAP
+applied, which it does not publish. So the agreement is as exact as our mass
+estimate allows, and that limit is 0.0034 in correlation units.
+
 **The µM control makes the point by vanishing.** Condition the same way on the
 modal µM ceiling (>100 µM, 90 labels) and the correlation against the label is
 **undefined: the label has zero variance.** With no molecular-weight term there
@@ -288,6 +311,8 @@ removed from the *training* set as well drops mean Pearson from 0.3607 to
 **0.2617**. So the baseline's published performance depends on bound-derived
 labels on both sides of the split, and a benchmark that excluded them would
 report a markedly weaker state of the art.
+
+**One observation on the release, not pursued.** For `AMP_regression_EC_SA` the published `full_es.csv` (the early-stopping variant) is numerically identical to `full.csv` across all five splits; whether the two runs were in fact the same cannot be determined from the release, and nothing here rests on it.
 
 **Scope.** One method, one species, one metric family. `Linear` was chosen for
 determinism, and it is the weakest of the three leaderboard entries

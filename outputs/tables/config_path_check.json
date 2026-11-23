@@ -1,14 +1,14 @@
 {
   "provenance": {
-    "generated_at": "2026-11-23T06:02:19+00:00",
+    "generated_at": "2026-11-23T06:25:09+00:00",
     "config_id": "amp-discord-ref-2",
     "config_frozen_on": "2026-10-30",
-    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256": "330264e1adb3f7f8c12a6f85d8563193d8ad0cb4705bc5487d96d22f51c176ab",
     "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
-    "config_dirty": false,
-    "config_uncommitted": false,
-    "git_commit": "581b24f368ebeb57667d1dedc39de8dcd3cde5c2",
-    "git_describe": "config/ref-2-89-g581b24f-dirty",
+    "config_dirty": true,
+    "config_uncommitted": true,
+    "git_commit": "0ba08cf7725eede7bb7060602b059916e2e73e34",
+    "git_describe": "config/ref-2-90-g0ba08cf-dirty",
     "git_branch": "main",
     "git_dirty": true,
     "fixed_organism_map": false
@@ -27,6 +27,8 @@
     "src\\utils\\config.py:35"
   ],
   "orphan_keys": {
+    "marking_convention": "'# NOT-READ: <reason>' in config.yaml, section-level for whole record sections, key-level otherwise; verified by this check",
+    "bucket_b_unmarked": [],
     "triage": {
       "a": [
         "conflict_typing.organism_match_level",

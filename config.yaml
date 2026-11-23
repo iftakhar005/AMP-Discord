@@ -25,6 +25,7 @@
 # under its own insertion. Recompute with:
 #   .venv\Scripts\python.exe -m src.utils.freeze_config --verify
 # ---------------------------------------------------------------------------
+# NOT-READ: a provenance record. The stamp reads this block as a whole (`id`, `frozen_on`, `sha256`); the remaining keys here are documentation and are read by nothing.
 reference_configuration:
   id: "amp-discord-ref-2"
   frozen_on: "2026-10-30"
@@ -53,10 +54,14 @@ reference_configuration:
 
 paths:
   raw: data/raw
+  # NOT-READ: no resolve_path call names it (only tables, raw, logs are resolved)
   interim: data/interim
+  # NOT-READ: no resolve_path call names it
   processed: data/processed
   logs: logs
+  # NOT-READ: no resolve_path call names it
   rejects: logs/rejects
+  # NOT-READ: no resolve_path call names it
   figures: outputs/figures
   tables: outputs/tables
 
@@ -184,8 +189,10 @@ sources:
 # vocabulary is version-controlled and reviewable, never inferred in code.
 # ---------------------------------------------------------------------------
 
+# NOT-READ: descriptive only; the states are literals in the code
 label_states: [positive, negative, unlabelled, absent]
 
+# NOT-READ: descriptive only; the axis map lives in src/conflict/organism_map.py
 target_ontology:
   - antibacterial
   - antibacterial_gram_positive
@@ -198,8 +205,10 @@ target_ontology:
   - antibiofilm
 
 sequence:
+  # NOT-READ: descriptive only
   standard_residues: "ACDEFGHIKLMNPQRSTVWY"
   # Residues that route a record to the flagged track rather than the canonical one.
+  # NOT-READ: descriptive only
   nonstandard_residues: "BJOUXZ"
 
   # DECISION B2 — the canonical sequence key is CASE-SENSITIVE. Non-negotiable.
@@ -216,6 +225,7 @@ sequence:
   # noting — folding can also MASK real conflicts, because when records merge
   # `positive` overrides `negative`. Either way the resulting number describes a
   # set of molecules that does not exist.
+  # NOT-READ: not read, but the code hardcodes the same behaviour: sequences are keyed with .strip() and no case folding
   case_sensitive_key: true
   lowercase_means_d_form:
     dbaasp: true
@@ -224,6 +234,7 @@ sequence:
 
   # Terminal modifications live in their own columns and are never folded into
   # the sequence string (AMD = amidation, ACT = acetylation, C16 = palmitoyl).
+  # NOT-READ: descriptive only
   modifications_separate_columns: true
 
 # ---------------------------------------------------------------------------
@@ -235,6 +246,7 @@ sequence:
 strata:
   dramp:
     primary: [general, clinical]
+    # NOT-READ: not read, but the code hardcodes the same behaviour
     separate: [patent]
 
 # ---------------------------------------------------------------------------
@@ -489,7 +501,9 @@ dramp_activity_terms:
 #            impossible. Never force these into A or B.
 # ---------------------------------------------------------------------------
 conflict_typing:
+  # NOT-READ: descriptive only; the kinds are literals in src/conflict/typed_conflicts.py
   types: [A_same_organism, B_different_organism, U_undetermined]
+  # NOT-READ: not read, but the code hardcodes the same behaviour
   report_pooled_rate: false          # enforced in code; see src/conflict/
   # Strain designations collapse to species level for MATCHING only; the full
   # original string is always retained in its own column.
@@ -513,6 +527,7 @@ conflict_typing:
     - "\\bvar\\.\\s+\\w+"
     - "\\b(PAO1|DH5alpha|UB1005|K-?12|O157:H7|MRSA|MDR|MYA-[\\w-]+)\\b"
 
+# NOT-READ: every key under `decisions` is a decision record, not behaviour. Nothing reads them; they document rulings and the phase each blocked.
 decisions:
   # Gates from the spec. Each carries the human ruling and the date it was made.
   stereochemistry:

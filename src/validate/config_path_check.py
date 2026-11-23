@@ -270,6 +270,23 @@ def main() -> None:
                           _json.loads(ca.read_text(encoding="utf-8")).get("unread_leaves", [])]
     orphan_both = sorted(set(orphan_static) & set(runtime_unread))
 
+    # Bucket (b) must be marked in config.yaml itself, with one convention, so a
+    # released config explains its own unread keys. Section-level marking counts
+    # for every key under that section.
+    cfg_text = CONFIG_PATH.read_text(encoding="utf-8")
+    marked = set()
+    for line_i, line in enumerate(cfg_text.splitlines()):
+        if "# NOT-READ:" not in line:
+            continue
+        nxt = next((l for l in cfg_text.splitlines()[line_i + 1:] if l.strip()
+                    and not l.strip().startswith("#")), "")
+        name = nxt.strip().split(":")[0]
+        if name:
+            marked.add(name)
+    unmarked = sorted(k for k in orphan_both if triage(k)[0] == "b"
+                      and not ({k.split(".")[0], k.split(".")[-1]} & marked))
+
+
     missing = {k: v for k, v in found.items() if not v["present"]}
     silent_missing = {k: v for k, v in missing.items() if v["silent_on_miss"]}
     loud_missing = {k: v for k, v in missing.items() if not v["silent_on_miss"]}
@@ -290,6 +307,9 @@ def main() -> None:
         "missing_loudly": sorted(loud_missing),
         "dynamic_lookups_not_resolved_statically": sorted(set(unresolved)),
         "orphan_keys": {
+            "marking_convention": "'# NOT-READ: <reason>' in config.yaml, section-level for "
+                                  "whole record sections, key-level otherwise; verified by this check",
+            "bucket_b_unmarked": unmarked,
             "triage": {b: sorted(k for k in orphan_both if triage(k)[0] == b) for b in "abc"},
             "triage_reasons": {k: triage(k)[1] for k in sorted(orphan_both)},
             "untriaged": sorted(k for k in orphan_both if triage(k)[0] is None),
@@ -320,7 +340,11 @@ def main() -> None:
     for k in sorted(bucket["a"]):
         print(f"  [a] {k}")
     untriaged = [k for k in orphan_both if triage(k)[0] is None]
+    print(f"  (b) keys unmarked in config.yaml: {len(unmarked)}")
+    for k in unmarked:
+        print(f"      {k}")
     assert not untriaged, f"orphan keys with no triage rule: {untriaged}"
+    assert not unmarked, f"unread keys with no '# NOT-READ:' marker in config.yaml: {unmarked}"
     assert not silent_missing, f"config paths that would silently default: {sorted(silent_missing)}"
 
 
