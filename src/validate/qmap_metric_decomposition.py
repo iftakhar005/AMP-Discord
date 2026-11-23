@@ -160,21 +160,35 @@ def mw_test(pred, lab_log, cls, meta, ids) -> dict:
         for gname, g in (("bound_derived", bound), ("value_derived", value)):
             m = (unit == u) & g
             out[f"{u}|{gname}|corr_prediction_vs_neg_log10_mw"] = corr(pred[m], neg_log_mw[m])
-        # conditioned on the modal native ceiling: the label is then an exact
-        # affine function of -log10 MW, so any correlation is mass tracking
+        # Conditioned on ONE native ceiling the label is an exact affine function
+        # of -log10 MW, so any correlation there is mass tracking. Reported for
+        # the four most common ceilings, not just the modal one: if the pattern
+        # recurs it is a class of labels, not one lucky cell.
         m = (unit == u) & bound
-        firsts = [(meta.get(i) or {}).get("native_bounds") or [None] for i in np.array(ids)[m]]
-        vals = [f[0] for f in firsts if f and f[0] is not None]
-        if vals:
-            mode, count = Counter(vals).most_common(1)[0]
-            sel = m.copy()
-            idx = np.flatnonzero(m)
-            keep = {j for j, f in zip(idx, firsts) if f and f[0] == mode}
-            sel[[j for j in idx if j not in keep]] = False
-            out[f"{u}|modal_ceiling"] = {
-                "modal_native_bound": mode, "labels_at_it": int(count),
+        # A label is kept for a ceiling only if EVERY bound behind it equals that
+        # ceiling. QMAP's label is the mean of the rows it pooled, so a label
+        # backed by two different bounds is not an exact function of mass and
+        # would blur the identity this test rests on.
+        allb = [(meta.get(i) or {}).get("native_bounds") or [] for i in np.array(ids)[m]]
+        firsts = [(b[0] if len(set(b)) == 1 else None,) for b in allb]
+        vals = [f[0] for f in firsts if f[0] is not None]
+        ladder = []
+        idx = np.flatnonzero(m)
+        for rank, (ceil, count) in enumerate(Counter(vals).most_common(4), start=1):
+            sel = np.zeros(len(pred), bool)
+            sel[[j for j, f in zip(idx, firsts) if f and f[0] == ceil]] = True
+            ladder.append({
+                "rank": rank, "native_bound": ceil, "labels_at_it": int(count),
                 "corr_prediction_vs_log10_label": corr(pred[sel], lab_log[sel]),
                 "corr_prediction_vs_neg_log10_mw": corr(pred[sel], neg_log_mw[sel]),
+            })
+        out[f"{u}|ceiling_ladder"] = ladder
+        if ladder:
+            out[f"{u}|modal_ceiling"] = {
+                "modal_native_bound": ladder[0]["native_bound"],
+                "labels_at_it": ladder[0]["labels_at_it"],
+                "corr_prediction_vs_log10_label": ladder[0]["corr_prediction_vs_log10_label"],
+                "corr_prediction_vs_neg_log10_mw": ladder[0]["corr_prediction_vs_neg_log10_mw"],
             }
     return out
 

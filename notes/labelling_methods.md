@@ -127,6 +127,25 @@ This is the strongest available evidence that no convention exists for this data
 > be training noise. No method in `eval_prev_works/` ships trained weights; the
 > only pretrained weights any of them use are public (ESM2-650M, ProtBert).
 
+**Two E. coli populations, and which one each figure uses.** QMAP's five split
+files hold **11,442** E. coli labels, 11,170 of them joined to our snapshot, of
+which **2,043 (18.3%)** are bound-derived (per split 16.9–20.6%). The `Linear`
+baseline does not score all of them: QMAP's own filter chain (canonical
+residues, L-amino acids only, no terminal modification, length ≤ 100) leaves
+**5,438**, of which **1,099 (20.2%)** are bound-derived (per split 17.9–21.4%).
+Every figure in this section uses the second population, because it is the one
+the published metric is computed on; the earlier per-split counts of 353–473
+were the first. Nothing is lost to the metadata join: all 5,438 scored labels
+carry a class, 4 lack unit or mass metadata, and the 1,099 bound-derived ones
+divide into 486 µM-native, 607 µg/ml-native and 6 mixed. The decomposition below
+therefore runs on the complete scored population, not a subset.
+
+**E. coli is less contaminated than the benchmark as a whole, so this section is
+conservative.** Across all species the test-split rate is 23.8% (per split
+21.5–24.2%); E. coli is 20.2% of the scored labels and 18.3% unfiltered — about
+3.6 and 5.5 points below. Whatever the bound-derived labels contribute here, the
+contribution on the full benchmark is unlikely to be smaller for that reason.
+
 **The re-run reproduces the published row exactly**, before anything is removed:
 all five test-set sizes match, and Pearson agrees with
 `Linear/results/full.csv` to within 1.6 × 10⁻⁵ on every split. So the numbers
@@ -191,17 +210,42 @@ bound-derived group is not distinguishable from its controls on this measure.
 What the model has learned is that smaller peptides are reported as more potent;
 that is not an artefact of censoring.
 
-**Where it does bite, sharply.** Conditioning on the modal native ceiling —
-**>128 µg/ml, 183 test labels** — the label is 3 + log₁₀128 − log₁₀MW exactly, a
-deterministic function of sequence mass carrying **no information about potency
-whatsoever**. On those labels the baseline attains
-**r = +0.473** (95% CI 0.352–0.578) against the label, and
-+0.473 against −log₁₀MW — the same number to three decimals, as the algebra
-requires. **The benchmark credits mass prediction as potency prediction on those
-labels.** This also corrects §1: the µg/ml-native bound labels were called
-"equally wrong but not predictable", which held on the raw scale where molecular
-weight scatters a fixed ceiling. On the log scale QMAP actually scores, a fixed
-ceiling becomes an affine function of mass, and is learnable.
+**Where it does bite, and it is a class of labels rather than one cell.**
+Condition on a single native ceiling, keeping only labels whose every pooled
+bound is that ceiling. The label is then 3 + log₁₀X − log₁₀MW exactly: a
+deterministic function of sequence mass, carrying **no information about potency
+whatsoever**. The four most common µg/ml ceilings, which between them cover
+442 of the 607 µg/ml-native bound-derived test labels:
+
+| Ceiling | n | r(prediction, log₁₀ label) | 95% CI | r(prediction, −log₁₀MW) |
+|---|---|---|---|---|
+| >128 µg/ml | 183 | **+0.473** | [0.352, 0.578] | +0.473 |
+| >256 µg/ml | 143 | +0.299 | [0.142, 0.441] | +0.295 |
+| >200 µg/ml | 71 | +0.551 | [0.365, 0.695] | +0.551 |
+| >100 µg/ml | 45 | +0.306 | [0.013, 0.550] | +0.305 |
+
+Every interval excludes zero, and in each row the correlation against the label
+and the correlation against −log₁₀MW agree (identically in three of four; 0.299
+against 0.295 in the other), as the identity requires. **On the >128 µg/ml
+labels the baseline's correlation is at least as high as its headline figure on
+the whole test split** — 0.473 with interval [0.352, 0.578] against 0.3607, which that
+interval contains. No claim of being *higher* is made and no test is run for
+separation at n = 183.
+
+**The µM control makes the point by vanishing.** Condition the same way on the
+modal µM ceiling (>100 µM, 90 labels) and the correlation against the label is
+**undefined: the label has zero variance.** With no molecular-weight term there
+is literally nothing for a model to score against — while the same conditioning
+in µg/ml leaves variance that is entirely mass. The correlation against
+−log₁₀MW on that µM subset is still +0.305, which is the pervasive
+mass-tracking of the previous paragraph, not an artefact of censoring.
+
+**So the benchmark credits mass prediction as potency prediction on a class of
+labels, and the class is not small.** This also corrects §1: the µg/ml-native
+bound labels were described there as "equally wrong but not predictable", which
+holds on the raw scale, where molecular weight scatters a fixed ceiling across
+many values. On the log scale QMAP actually scores, a fixed ceiling is an affine
+function of mass, and is learnable.
 
 **The removal view, for completeness.** Dropping the bound-derived labels from
 the test set takes mean Pearson from 0.3607 to 0.3094, −0.0513 (−14.2%),

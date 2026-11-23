@@ -1,14 +1,14 @@
 {
   "provenance": {
-    "generated_at": "2026-11-23T05:27:26+00:00",
+    "generated_at": "2026-11-23T05:59:18+00:00",
     "config_id": "amp-discord-ref-2",
     "config_frozen_on": "2026-10-30",
     "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_dirty": false,
     "config_uncommitted": false,
-    "git_commit": "fc649293790cc474076b563bcbf9f1980f23e88b",
-    "git_describe": "config/ref-2-87-gfc64929-dirty",
+    "git_commit": "d67ed2b4c123b1b0fd54fd189768ea3d218a1abc",
+    "git_describe": "config/ref-2-88-gd67ed2b-dirty",
     "git_branch": "main",
     "git_dirty": true,
     "fixed_organism_map": false
@@ -125,6 +125,92 @@
           0.4245425973899252
         ]
       },
+      "ug_per_ml|ceiling_ladder": [
+        {
+          "rank": 1,
+          "native_bound": 128.0,
+          "labels_at_it": 183,
+          "corr_prediction_vs_log10_label": {
+            "n": 183,
+            "r": 0.4729633038869896,
+            "ci95": [
+              0.3520579156640538,
+              0.5783437388238607
+            ]
+          },
+          "corr_prediction_vs_neg_log10_mw": {
+            "n": 183,
+            "r": 0.47306454899464306,
+            "ci95": [
+              0.35217217181672555,
+              0.5784305339704063
+            ]
+          }
+        },
+        {
+          "rank": 2,
+          "native_bound": 256.0,
+          "labels_at_it": 143,
+          "corr_prediction_vs_log10_label": {
+            "n": 143,
+            "r": 0.29884510330464265,
+            "ci95": [
+              0.14164193956186494,
+              0.4413460190453348
+            ]
+          },
+          "corr_prediction_vs_neg_log10_mw": {
+            "n": 143,
+            "r": 0.29546947490429254,
+            "ci95": [
+              0.13801175492620504,
+              0.4383597845599838
+            ]
+          }
+        },
+        {
+          "rank": 3,
+          "native_bound": 200.0,
+          "labels_at_it": 71,
+          "corr_prediction_vs_log10_label": {
+            "n": 71,
+            "r": 0.5514127128724593,
+            "ci95": [
+              0.3650708159998705,
+              0.6952742888718688
+            ]
+          },
+          "corr_prediction_vs_neg_log10_mw": {
+            "n": 71,
+            "r": 0.5509958932802358,
+            "ci95": [
+              0.36455177003213757,
+              0.6949648603711405
+            ]
+          }
+        },
+        {
+          "rank": 4,
+          "native_bound": 100.0,
+          "labels_at_it": 45,
+          "corr_prediction_vs_log10_label": {
+            "n": 45,
+            "r": 0.3056473791565354,
+            "ci95": [
+              0.013301820490402322,
+              0.5498538034615508
+            ]
+          },
+          "corr_prediction_vs_neg_log10_mw": {
+            "n": 45,
+            "r": 0.3052730479170575,
+            "ci95": [
+              0.012889038424040598,
+              0.54956570681431
+            ]
+          }
+        }
+      ],
       "ug_per_ml|modal_ceiling": {
         "modal_native_bound": 128.0,
         "labels_at_it": 183,
@@ -161,6 +247,92 @@
           0.41565433509401134
         ]
       },
+      "uM|ceiling_ladder": [
+        {
+          "rank": 1,
+          "native_bound": 100.0,
+          "labels_at_it": 90,
+          "corr_prediction_vs_log10_label": {
+            "n": 90,
+            "r": null,
+            "ci95": [
+              null,
+              null
+            ]
+          },
+          "corr_prediction_vs_neg_log10_mw": {
+            "n": 90,
+            "r": 0.3053880766040862,
+            "ci95": [
+              0.10492945436009274,
+              0.48199919252322654
+            ]
+          }
+        },
+        {
+          "rank": 2,
+          "native_bound": 64.0,
+          "labels_at_it": 57,
+          "corr_prediction_vs_log10_label": {
+            "n": 57,
+            "r": NaN,
+            "ci95": [
+              null,
+              null
+            ]
+          },
+          "corr_prediction_vs_neg_log10_mw": {
+            "n": 57,
+            "r": 0.1356672760437636,
+            "ci95": [
+              -0.12948229319243929,
+              0.3827102627585428
+            ]
+          }
+        },
+        {
+          "rank": 3,
+          "native_bound": 128.0,
+          "labels_at_it": 49,
+          "corr_prediction_vs_log10_label": {
+            "n": 49,
+            "r": null,
+            "ci95": [
+              null,
+              null
+            ]
+          },
+          "corr_prediction_vs_neg_log10_mw": {
+            "n": 49,
+            "r": 0.18730651203036372,
+            "ci95": [
+              -0.09911546123156276,
+              0.4450659768013598
+            ]
+          }
+        },
+        {
+          "rank": 4,
+          "native_bound": 50.0,
+          "labels_at_it": 41,
+          "corr_prediction_vs_log10_label": {
+            "n": 41,
+            "r": null,
+            "ci95": [
+              null,
+              null
+            ]
+          },
+          "corr_prediction_vs_neg_log10_mw": {
+            "n": 41,
+            "r": 0.48507574675079324,
+            "ci95": [
+              0.2085420664693882,
+              0.6897897818197757
+            ]
+          }
+        }
+      ],
       "uM|modal_ceiling": {
         "modal_native_bound": 100.0,
         "labels_at_it": 90,
@@ -274,6 +446,92 @@
             0.45084708673815616
           ]
         },
+        "ug_per_ml|ceiling_ladder": [
+          {
+            "rank": 1,
+            "native_bound": 128.0,
+            "labels_at_it": 29,
+            "corr_prediction_vs_log10_label": {
+              "n": 29,
+              "r": 0.5051436328472348,
+              "ci95": [
+                0.1701298719120562,
+                0.7354866238415707
+              ]
+            },
+            "corr_prediction_vs_neg_log10_mw": {
+              "n": 29,
+              "r": 0.5054776145925809,
+              "ci95": [
+                0.17056535878140566,
+                0.7356924448382612
+              ]
+            }
+          },
+          {
+            "rank": 2,
+            "native_bound": 256.0,
+            "labels_at_it": 21,
+            "corr_prediction_vs_log10_label": {
+              "n": 21,
+              "r": 0.5066797289906927,
+              "ci95": [
+                0.09597973143384635,
+                0.7699597750232751
+              ]
+            },
+            "corr_prediction_vs_neg_log10_mw": {
+              "n": 21,
+              "r": 0.5038158118509639,
+              "ci95": [
+                0.0921681560125608,
+                0.7683893452745876
+              ]
+            }
+          },
+          {
+            "rank": 3,
+            "native_bound": 200.0,
+            "labels_at_it": 10,
+            "corr_prediction_vs_log10_label": {
+              "n": 10,
+              "r": 0.8220033056225625,
+              "ci95": [
+                0.39874274236538254,
+                0.9565593716650155
+              ]
+            },
+            "corr_prediction_vs_neg_log10_mw": {
+              "n": 10,
+              "r": 0.8220775801114122,
+              "ci95": [
+                0.39893537011583924,
+                0.9565788366610868
+              ]
+            }
+          },
+          {
+            "rank": 4,
+            "native_bound": 100.0,
+            "labels_at_it": 8,
+            "corr_prediction_vs_log10_label": {
+              "n": 8,
+              "r": 0.4644559192029563,
+              "ci95": [
+                -0.3571023006134216,
+                0.8808429718463225
+              ]
+            },
+            "corr_prediction_vs_neg_log10_mw": {
+              "n": 8,
+              "r": 0.4633278363276221,
+              "ci95": [
+                -0.35835576221428245,
+                0.8805204182672056
+              ]
+            }
+          }
+        ],
         "ug_per_ml|modal_ceiling": {
           "modal_native_bound": 128.0,
           "labels_at_it": 29,
@@ -310,6 +568,92 @@
             0.5224459129783039
           ]
         },
+        "uM|ceiling_ladder": [
+          {
+            "rank": 1,
+            "native_bound": 100.0,
+            "labels_at_it": 17,
+            "corr_prediction_vs_log10_label": {
+              "n": 17,
+              "r": null,
+              "ci95": [
+                null,
+                null
+              ]
+            },
+            "corr_prediction_vs_neg_log10_mw": {
+              "n": 17,
+              "r": 0.20454496936512778,
+              "ci95": [
+                -0.3062124725650617,
+                0.6238621414653961
+              ]
+            }
+          },
+          {
+            "rank": 2,
+            "native_bound": 128.0,
+            "labels_at_it": 8,
+            "corr_prediction_vs_log10_label": {
+              "n": 8,
+              "r": null,
+              "ci95": [
+                null,
+                null
+              ]
+            },
+            "corr_prediction_vs_neg_log10_mw": {
+              "n": 8,
+              "r": 0.40749329799436046,
+              "ci95": [
+                -0.4169024426409517,
+                0.8640577367029929
+              ]
+            }
+          },
+          {
+            "rank": 3,
+            "native_bound": 25.0,
+            "labels_at_it": 7,
+            "corr_prediction_vs_log10_label": {
+              "n": 7,
+              "r": null,
+              "ci95": [
+                null,
+                null
+              ]
+            },
+            "corr_prediction_vs_neg_log10_mw": {
+              "n": 7,
+              "r": 0.5464082837987618,
+              "ci95": [
+                -0.35114886455619054,
+                0.9206456024593249
+              ]
+            }
+          },
+          {
+            "rank": 4,
+            "native_bound": 160.0,
+            "labels_at_it": 5,
+            "corr_prediction_vs_log10_label": {
+              "n": 5,
+              "r": null,
+              "ci95": [
+                null,
+                null
+              ]
+            },
+            "corr_prediction_vs_neg_log10_mw": {
+              "n": 5,
+              "r": -0.9820915413558853,
+              "ci95": [
+                -0.998870421923127,
+                -0.7475542550552327
+              ]
+            }
+          }
+        ],
         "uM|modal_ceiling": {
           "modal_native_bound": 100.0,
           "labels_at_it": 17,
@@ -422,23 +766,109 @@
             0.5395919385862337
           ]
         },
+        "ug_per_ml|ceiling_ladder": [
+          {
+            "rank": 1,
+            "native_bound": 256.0,
+            "labels_at_it": 49,
+            "corr_prediction_vs_log10_label": {
+              "n": 49,
+              "r": 0.11258633953604562,
+              "ci95": [
+                -0.1741279299824574,
+                0.38170330085790355
+              ]
+            },
+            "corr_prediction_vs_neg_log10_mw": {
+              "n": 49,
+              "r": 0.10865977746254944,
+              "ci95": [
+                -0.17797992669860785,
+                0.37830212240506683
+              ]
+            }
+          },
+          {
+            "rank": 2,
+            "native_bound": 128.0,
+            "labels_at_it": 28,
+            "corr_prediction_vs_log10_label": {
+              "n": 28,
+              "r": 0.4387504257433122,
+              "ci95": [
+                0.07852031735783953,
+                0.6976370756296011
+              ]
+            },
+            "corr_prediction_vs_neg_log10_mw": {
+              "n": 28,
+              "r": 0.4388826649973322,
+              "ci95": [
+                0.07868308145622971,
+                0.6977211326279354
+              ]
+            }
+          },
+          {
+            "rank": 3,
+            "native_bound": 200.0,
+            "labels_at_it": 20,
+            "corr_prediction_vs_log10_label": {
+              "n": 20,
+              "r": 0.7598233736731568,
+              "ci95": [
+                0.4780296903457699,
+                0.8997998166611719
+              ]
+            },
+            "corr_prediction_vs_neg_log10_mw": {
+              "n": 20,
+              "r": 0.7597969800536025,
+              "ci95": [
+                0.4779815154873339,
+                0.8997879294689838
+              ]
+            }
+          },
+          {
+            "rank": 4,
+            "native_bound": 100.0,
+            "labels_at_it": 10,
+            "corr_prediction_vs_log10_label": {
+              "n": 10,
+              "r": 0.41272661481933637,
+              "ci95": [
+                -0.29306608264574974,
+                0.8273581222134694
+              ]
+            },
+            "corr_prediction_vs_neg_log10_mw": {
+              "n": 10,
+              "r": 0.4122460588282019,
+              "ci95": [
+                -0.2935953408275217,
+                0.8271753459970173
+              ]
+            }
+          }
+        ],
         "ug_per_ml|modal_ceiling": {
           "modal_native_bound": 256.0,
-          "labels_at_it": 50,
+          "labels_at_it": 49,
           "corr_prediction_vs_log10_label": {
-            "n": 50,
-            "r": 0.22050726749805893,
+            "n": 49,
+            "r": 0.11258633953604562,
             "ci95": [
-              -0.06162794442342953,
-              0.4700111303866417
+              -0.1741279299824574,
+              0.38170330085790355
             ]
           },
           "corr_prediction_vs_neg_log10_mw": {
-            "n": 50,
-            "r": 0.3700798427491138,
+            "n": 49,
+            "r": 0.10865977746254944,
             "ci95": [
-              0.10226150931798696,
-              0.5878739413029815
+              -0.17797992669860785,
+              0.37830212240506683
             ]
           }
         },
@@ -458,6 +888,92 @@
             0.4742181010911188
           ]
         },
+        "uM|ceiling_ladder": [
+          {
+            "rank": 1,
+            "native_bound": 100.0,
+            "labels_at_it": 20,
+            "corr_prediction_vs_log10_label": {
+              "n": 20,
+              "r": null,
+              "ci95": [
+                null,
+                null
+              ]
+            },
+            "corr_prediction_vs_neg_log10_mw": {
+              "n": 20,
+              "r": 0.1526819442374777,
+              "ci95": [
+                -0.31084866512441417,
+                0.5575390632271369
+              ]
+            }
+          },
+          {
+            "rank": 2,
+            "native_bound": 64.0,
+            "labels_at_it": 15,
+            "corr_prediction_vs_log10_label": {
+              "n": 15,
+              "r": NaN,
+              "ci95": [
+                null,
+                null
+              ]
+            },
+            "corr_prediction_vs_neg_log10_mw": {
+              "n": 15,
+              "r": 0.1877912781580674,
+              "ci95": [
+                -0.3590166083861876,
+                0.6386260103381238
+              ]
+            }
+          },
+          {
+            "rank": 3,
+            "native_bound": 128.0,
+            "labels_at_it": 10,
+            "corr_prediction_vs_log10_label": {
+              "n": 10,
+              "r": null,
+              "ci95": [
+                null,
+                null
+              ]
+            },
+            "corr_prediction_vs_neg_log10_mw": {
+              "n": 10,
+              "r": 0.009441830648597493,
+              "ci95": [
+                -0.6239017206981052,
+                0.6352995532254828
+              ]
+            }
+          },
+          {
+            "rank": 4,
+            "native_bound": 160.0,
+            "labels_at_it": 7,
+            "corr_prediction_vs_log10_label": {
+              "n": 7,
+              "r": null,
+              "ci95": [
+                null,
+                null
+              ]
+            },
+            "corr_prediction_vs_neg_log10_mw": {
+              "n": 7,
+              "r": 0.5543904861435066,
+              "ci95": [
+                -0.3410693315670281,
+                0.9223726570608227
+              ]
+            }
+          }
+        ],
         "uM|modal_ceiling": {
           "modal_native_bound": 100.0,
           "labels_at_it": 20,
@@ -570,6 +1086,92 @@
             0.5472745240532144
           ]
         },
+        "ug_per_ml|ceiling_ladder": [
+          {
+            "rank": 1,
+            "native_bound": 128.0,
+            "labels_at_it": 42,
+            "corr_prediction_vs_log10_label": {
+              "n": 42,
+              "r": 0.5584376889376452,
+              "ci95": [
+                0.30652798054694297,
+                0.7372423912390693
+              ]
+            },
+            "corr_prediction_vs_neg_log10_mw": {
+              "n": 42,
+              "r": 0.5583984873472423,
+              "ci95": [
+                0.3064763670039924,
+                0.7372163871054322
+              ]
+            }
+          },
+          {
+            "rank": 2,
+            "native_bound": 200.0,
+            "labels_at_it": 16,
+            "corr_prediction_vs_log10_label": {
+              "n": 16,
+              "r": -0.1721659805884248,
+              "ci95": [
+                -0.6153609328064995,
+                0.35373648550286635
+              ]
+            },
+            "corr_prediction_vs_neg_log10_mw": {
+              "n": 16,
+              "r": -0.17398188450652446,
+              "ci95": [
+                -0.6165227114910947,
+                0.3520976631417114
+              ]
+            }
+          },
+          {
+            "rank": 3,
+            "native_bound": 100.0,
+            "labels_at_it": 11,
+            "corr_prediction_vs_log10_label": {
+              "n": 11,
+              "r": 0.5091808286112305,
+              "ci95": [
+                -0.13059132749147995,
+                0.8495651592164608
+              ]
+            },
+            "corr_prediction_vs_neg_log10_mw": {
+              "n": 11,
+              "r": 0.5096260062746558,
+              "ci95": [
+                -0.13000035508404112,
+                0.8497323451754099
+              ]
+            }
+          },
+          {
+            "rank": 4,
+            "native_bound": 256.0,
+            "labels_at_it": 9,
+            "corr_prediction_vs_log10_label": {
+              "n": 9,
+              "r": 0.004613128186749485,
+              "ci95": [
+                -0.6615435798981659,
+                0.6667004730746815
+              ]
+            },
+            "corr_prediction_vs_neg_log10_mw": {
+              "n": 9,
+              "r": -0.005003544193930856,
+              "ci95": [
+                -0.6669173018242865,
+                0.6613239637254605
+              ]
+            }
+          }
+        ],
         "ug_per_ml|modal_ceiling": {
           "modal_native_bound": 128.0,
           "labels_at_it": 42,
@@ -606,6 +1208,92 @@
             0.49192941217944036
           ]
         },
+        "uM|ceiling_ladder": [
+          {
+            "rank": 1,
+            "native_bound": 100.0,
+            "labels_at_it": 16,
+            "corr_prediction_vs_log10_label": {
+              "n": 16,
+              "r": null,
+              "ci95": [
+                null,
+                null
+              ]
+            },
+            "corr_prediction_vs_neg_log10_mw": {
+              "n": 16,
+              "r": 0.37321893681688456,
+              "ci95": [
+                -0.15030103608662196,
+                0.7332699473592268
+              ]
+            }
+          },
+          {
+            "rank": 2,
+            "native_bound": 64.0,
+            "labels_at_it": 14,
+            "corr_prediction_vs_log10_label": {
+              "n": 14,
+              "r": NaN,
+              "ci95": [
+                null,
+                null
+              ]
+            },
+            "corr_prediction_vs_neg_log10_mw": {
+              "n": 14,
+              "r": 0.34294647426518887,
+              "ci95": [
+                -0.2293794054510238,
+                0.7390533758452639
+              ]
+            }
+          },
+          {
+            "rank": 3,
+            "native_bound": 128.0,
+            "labels_at_it": 10,
+            "corr_prediction_vs_log10_label": {
+              "n": 10,
+              "r": null,
+              "ci95": [
+                null,
+                null
+              ]
+            },
+            "corr_prediction_vs_neg_log10_mw": {
+              "n": 10,
+              "r": 0.15823063097266374,
+              "ci95": [
+                -0.5235653777961362,
+                0.7164836921659875
+              ]
+            }
+          },
+          {
+            "rank": 4,
+            "native_bound": 25.0,
+            "labels_at_it": 9,
+            "corr_prediction_vs_log10_label": {
+              "n": 9,
+              "r": null,
+              "ci95": [
+                null,
+                null
+              ]
+            },
+            "corr_prediction_vs_neg_log10_mw": {
+              "n": 9,
+              "r": 0.4462459230816885,
+              "ci95": [
+                -0.3096549876529608,
+                0.856530079325568
+              ]
+            }
+          }
+        ],
         "uM|modal_ceiling": {
           "modal_native_bound": 100.0,
           "labels_at_it": 16,
@@ -718,6 +1406,92 @@
             0.4266881074757935
           ]
         },
+        "ug_per_ml|ceiling_ladder": [
+          {
+            "rank": 1,
+            "native_bound": 128.0,
+            "labels_at_it": 31,
+            "corr_prediction_vs_log10_label": {
+              "n": 31,
+              "r": -0.005309599128181259,
+              "ci95": [
+                -0.35898027244270403,
+                0.34969439993861556
+              ]
+            },
+            "corr_prediction_vs_neg_log10_mw": {
+              "n": 31,
+              "r": -0.005237917244505643,
+              "ci95": [
+                -0.3589178246328944,
+                0.34975731629171125
+              ]
+            }
+          },
+          {
+            "rank": 2,
+            "native_bound": 256.0,
+            "labels_at_it": 20,
+            "corr_prediction_vs_log10_label": {
+              "n": 20,
+              "r": 0.3803942423298206,
+              "ci95": [
+                -0.0747098489315932,
+                0.7043545113563123
+              ]
+            },
+            "corr_prediction_vs_neg_log10_mw": {
+              "n": 20,
+              "r": 0.3786208726742465,
+              "ci95": [
+                -0.07676972099209567,
+                0.7033090603343861
+              ]
+            }
+          },
+          {
+            "rank": 3,
+            "native_bound": 200.0,
+            "labels_at_it": 9,
+            "corr_prediction_vs_log10_label": {
+              "n": 9,
+              "r": -0.3676772525407007,
+              "ci95": [
+                -0.8293033525826973,
+                0.39222939022811204
+              ]
+            },
+            "corr_prediction_vs_neg_log10_mw": {
+              "n": 9,
+              "r": -0.3684091101290372,
+              "ci95": [
+                -0.8295674993171276,
+                0.39151286082117476
+              ]
+            }
+          },
+          {
+            "rank": 4,
+            "native_bound": 32.0,
+            "labels_at_it": 9,
+            "corr_prediction_vs_log10_label": {
+              "n": 9,
+              "r": 0.19857053798392482,
+              "ci95": [
+                -0.5362825236874351,
+                0.7621859451040609
+              ]
+            },
+            "corr_prediction_vs_neg_log10_mw": {
+              "n": 9,
+              "r": 0.19656212268949347,
+              "ci95": [
+                -0.5377697682912745,
+                0.7613086898846497
+              ]
+            }
+          }
+        ],
         "ug_per_ml|modal_ceiling": {
           "modal_native_bound": 128.0,
           "labels_at_it": 31,
@@ -754,6 +1528,92 @@
             0.473463388252794
           ]
         },
+        "uM|ceiling_ladder": [
+          {
+            "rank": 1,
+            "native_bound": 100.0,
+            "labels_at_it": 22,
+            "corr_prediction_vs_log10_label": {
+              "n": 22,
+              "r": null,
+              "ci95": [
+                null,
+                null
+              ]
+            },
+            "corr_prediction_vs_neg_log10_mw": {
+              "n": 22,
+              "r": 0.4239015757182436,
+              "ci95": [
+                0.002783879332122554,
+                0.7173157346229307
+              ]
+            }
+          },
+          {
+            "rank": 2,
+            "native_bound": 50.0,
+            "labels_at_it": 17,
+            "corr_prediction_vs_log10_label": {
+              "n": 17,
+              "r": null,
+              "ci95": [
+                null,
+                null
+              ]
+            },
+            "corr_prediction_vs_neg_log10_mw": {
+              "n": 17,
+              "r": 0.27821232960429426,
+              "ci95": [
+                -0.23368959614871151,
+                0.6693559687598756
+              ]
+            }
+          },
+          {
+            "rank": 3,
+            "native_bound": 128.0,
+            "labels_at_it": 14,
+            "corr_prediction_vs_log10_label": {
+              "n": 14,
+              "r": null,
+              "ci95": [
+                null,
+                null
+              ]
+            },
+            "corr_prediction_vs_neg_log10_mw": {
+              "n": 14,
+              "r": 0.03368878423496054,
+              "ci95": [
+                -0.5059421560224275,
+                0.5543668690246022
+              ]
+            }
+          },
+          {
+            "rank": 4,
+            "native_bound": 64.0,
+            "labels_at_it": 10,
+            "corr_prediction_vs_log10_label": {
+              "n": 10,
+              "r": null,
+              "ci95": [
+                null,
+                null
+              ]
+            },
+            "corr_prediction_vs_neg_log10_mw": {
+              "n": 10,
+              "r": 0.20707583196226262,
+              "ci95": [
+                -0.4859130432888625,
+                0.7402013485916941
+              ]
+            }
+          }
+        ],
         "uM|modal_ceiling": {
           "modal_native_bound": 100.0,
           "labels_at_it": 22,
@@ -866,6 +1726,92 @@
             0.43162129314126535
           ]
         },
+        "ug_per_ml|ceiling_ladder": [
+          {
+            "rank": 1,
+            "native_bound": 128.0,
+            "labels_at_it": 53,
+            "corr_prediction_vs_log10_label": {
+              "n": 53,
+              "r": 0.5977532688849291,
+              "ci95": [
+                0.3905578892690183,
+                0.747307896360215
+              ]
+            },
+            "corr_prediction_vs_neg_log10_mw": {
+              "n": 53,
+              "r": 0.5977980318712408,
+              "ci95": [
+                0.39061691544036864,
+                0.7473386483626776
+              ]
+            }
+          },
+          {
+            "rank": 2,
+            "native_bound": 256.0,
+            "labels_at_it": 44,
+            "corr_prediction_vs_log10_label": {
+              "n": 44,
+              "r": 0.3277823008335998,
+              "ci95": [
+                0.03422762174048269,
+                0.5692699694414297
+              ]
+            },
+            "corr_prediction_vs_neg_log10_mw": {
+              "n": 44,
+              "r": 0.324052705022019,
+              "ci95": [
+                0.030059086568670835,
+                0.5664427063786568
+              ]
+            }
+          },
+          {
+            "rank": 3,
+            "native_bound": 200.0,
+            "labels_at_it": 16,
+            "corr_prediction_vs_log10_label": {
+              "n": 16,
+              "r": 0.6910623793246646,
+              "ci95": [
+                0.2971404907356592,
+                0.8839587949808856
+              ]
+            },
+            "corr_prediction_vs_neg_log10_mw": {
+              "n": 16,
+              "r": 0.6884690388351385,
+              "ci95": [
+                0.2926236345911551,
+                0.8828725474676128
+              ]
+            }
+          },
+          {
+            "rank": 4,
+            "native_bound": 32.0,
+            "labels_at_it": 9,
+            "corr_prediction_vs_log10_label": {
+              "n": 9,
+              "r": 0.09047454707379761,
+              "ci95": [
+                -0.6103280730182943,
+                0.7118326863074
+              ]
+            },
+            "corr_prediction_vs_neg_log10_mw": {
+              "n": 9,
+              "r": 0.0870310192034142,
+              "ci95": [
+                -0.6125014310428822,
+                0.7101162915857431
+              ]
+            }
+          }
+        ],
         "ug_per_ml|modal_ceiling": {
           "modal_native_bound": 128.0,
           "labels_at_it": 53,
@@ -902,6 +1848,92 @@
             0.30218797524459606
           ]
         },
+        "uM|ceiling_ladder": [
+          {
+            "rank": 1,
+            "native_bound": 100.0,
+            "labels_at_it": 15,
+            "corr_prediction_vs_log10_label": {
+              "n": 15,
+              "r": null,
+              "ci95": [
+                null,
+                null
+              ]
+            },
+            "corr_prediction_vs_neg_log10_mw": {
+              "n": 15,
+              "r": 0.2766187797645873,
+              "ci95": [
+                -0.2745575359973823,
+                0.6909755401795379
+              ]
+            }
+          },
+          {
+            "rank": 2,
+            "native_bound": 64.0,
+            "labels_at_it": 14,
+            "corr_prediction_vs_log10_label": {
+              "n": 14,
+              "r": NaN,
+              "ci95": [
+                null,
+                null
+              ]
+            },
+            "corr_prediction_vs_neg_log10_mw": {
+              "n": 14,
+              "r": 0.09856417109399505,
+              "ci95": [
+                -0.4558633737557702,
+                0.5978839973028158
+              ]
+            }
+          },
+          {
+            "rank": 3,
+            "native_bound": 50.0,
+            "labels_at_it": 9,
+            "corr_prediction_vs_log10_label": {
+              "n": 9,
+              "r": null,
+              "ci95": [
+                null,
+                null
+              ]
+            },
+            "corr_prediction_vs_neg_log10_mw": {
+              "n": 9,
+              "r": 0.5288418676590879,
+              "ci95": [
+                -0.20852677038005682,
+                0.8828851329718216
+              ]
+            }
+          },
+          {
+            "rank": 4,
+            "native_bound": 500.0,
+            "labels_at_it": 7,
+            "corr_prediction_vs_log10_label": {
+              "n": 7,
+              "r": null,
+              "ci95": [
+                null,
+                null
+              ]
+            },
+            "corr_prediction_vs_neg_log10_mw": {
+              "n": 7,
+              "r": 0.5694494297699549,
+              "ci95": [
+                -0.3214759589756568,
+                0.9255912908085715
+              ]
+            }
+          }
+        ],
         "uM|modal_ceiling": {
           "modal_native_bound": 100.0,
           "labels_at_it": 15,
