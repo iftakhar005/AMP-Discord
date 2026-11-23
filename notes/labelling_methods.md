@@ -133,34 +133,82 @@ all five test-set sizes match, and Pearson agrees with
 below are differences within QMAP's published setting, not a near-miss
 reimplementation.
 
-**The three correlations, measured separately.** The primary comparison is not a
-difference but three Pearson correlations on three label sets, so that nothing is
-removed and no range is restricted by the act of measuring:
+**What the reported correlation is made of.** Three raw correlations would not
+carry a claim: both subsets have compressed label variance, so both are
+attenuated by construction, and a pooled value above both is what any
+mean-difference split produces. The quantities below are computed on the pooled
+test labels (`qmap_metric_decomposition.py`); per-split values and intervals are
+in the artefact.
 
-| Mean over the five splits | n per split | Pearson |
+*The two groups, with their spreads* (log₁₀ MIC in µM, QMAP's target — its
+`compute_metrics` defaults to `log=True`):
+
+| | n | label mean | label SD | prediction mean | Pearson |
+|---|---|---|---|---|---|
+| bound-derived | 1,099 | 1.985 | **0.482** | 1.572 | 0.3003 |
+| value-derived | 4,339 | 0.949 | **0.810** | 1.124 | 0.2988 |
+
+The bound-derived mean sits **1.28 SD above the value-derived mean**, measured in
+that group's own SD, and the bound-derived group's spread is only 60% of it.
+**The two subsets' own correlations are 0.3003 and 0.2988 — indistinguishable.** The
+earlier reading, which contrasted 0.2947 with 0.3087 as per-split means, was
+inside noise and is withdrawn.
+
+*Covariance decomposition.* cov(prediction, label) splits exactly into a
+within-group and a between-group term (residual 6e-17):
+
+| | value | share |
 |---|---|---|
-| all labels (**the published row**) | 971–1,158 | **0.3607** |
-| bound-derived labels only | 174–244 | **0.2947** |
-| value-derived labels only | 796–913 | **0.3087** |
+| total | 0.2634 | |
+| within groups | 0.1886 | 71.6% |
+| **between groups** | **0.0748** | **28.4%** (bootstrap 95% CI 24.9–32.2%) |
 
-**The published correlation is higher than either subset measured on its own**,
-and in four of the five splits it is above both. A pooled correlation that
-exceeds every part it is pooled from is not measuring skill within either group;
-it is measuring the separation between them. The bound-derived labels sit at the
-inactive end (mean log₁₀ MIC 1.93–2.05, about 100 µM) and the value-derived ones
-near 0.9–1.06, so placing the two groups side by side lengthens the lever arm of
-the fit. Within the bound-derived group the baseline is erratic and weak
-(0.16–0.43 across splits, on 174–244 labels); within the value-derived group it
-is 0.26–0.38.
+**About 28% of the reported association comes from separating the two
+populations rather than from ranking within either** (per split 23.6–33.0%).
+
+*Partial correlation.* Controlling for the binary bound-derived indicator,
+Pearson falls from the published **0.3607** to **0.295** (95% CI 0.271–0.319;
+mean over splits 0.303). **That drop, 0.3607 → 0.295, is the one
+interpretable figure for this result.** The model also partly predicts censoring
+status itself: corr(prediction, bound-derived indicator) = **+0.208**.
+
+**The log transform makes a censored µg/ml label learnable, and it is learned —
+but not only there.** On a log₁₀ target a label from a fixed bound of X µg/ml is
+3 + log₁₀X − log₁₀MW, additively separable, with a term that is a function of
+sequence mass alone. Testing it:
+
+| Subset | corr(prediction, −log₁₀ MW) | n |
+|---|---|---|
+| µg/ml-native, bound-derived | +0.453 [0.387, 0.514] | 607 |
+| µg/ml-native, value-derived (control) | +0.387 [0.349, 0.425] | 1,938 |
+| µM-native, bound-derived (control: no MW term) | +0.433 [0.358, 0.503] | 486 |
+| µM-native, value-derived (control) | +0.381 [0.345, 0.416] | 2,271 |
+
+**The mechanism is real but it is not specific**, and the claim is stated at that
+strength. The model tracks −log₁₀MW at 0.38–0.45 in *every* group, including
+µM-native labels where no MW term enters the label at all, so the µg/ml
+bound-derived group is not distinguishable from its controls on this measure.
+What the model has learned is that smaller peptides are reported as more potent;
+that is not an artefact of censoring.
+
+**Where it does bite, sharply.** Conditioning on the modal native ceiling —
+**>128 µg/ml, 183 test labels** — the label is 3 + log₁₀128 − log₁₀MW exactly, a
+deterministic function of sequence mass carrying **no information about potency
+whatsoever**. On those labels the baseline attains
+**r = +0.473** (95% CI 0.352–0.578) against the label, and
++0.473 against −log₁₀MW — the same number to three decimals, as the algebra
+requires. **The benchmark credits mass prediction as potency prediction on those
+labels.** This also corrects §1: the µg/ml-native bound labels were called
+"equally wrong but not predictable", which held on the raw scale where molecular
+weight scatters a fixed ceiling. On the log scale QMAP actually scores, a fixed
+ceiling becomes an affine function of mass, and is learnable.
 
 **The removal view, for completeness.** Dropping the bound-derived labels from
 the test set takes mean Pearson from 0.3607 to 0.3094, −0.0513 (−14.2%),
 negative in every split, and below a null that removes the same number of labels
 at random (2,000 draws, seed 20261122) in all five splits. RMSE barely moves
-(0.982 → 0.996). This view is reported second because the removal changes the
-range as well as the label set, and the next paragraph measures how much of it
-that accounts for.
-
+(0.982 → 0.996). This view is reported after the decomposition because the
+removal changes the range as well as the label set.
 
 **Why, and the part of it that is range restriction.** Bound-derived labels are
 the inactive end of the benchmark: mean log₁₀ MIC 1.93–2.05 (about 100 µM)
@@ -328,7 +376,7 @@ This bears directly on the thesis. A benchmark that ingests dbAMP labels from th
 - **Human validation.** The only human-validated figures are the hemolytic and cytotoxic audit bounds (0.886 each), on axes that contribute no Type A cell. The organism-measurement audit (§34, 120 rows, one auditor) will bound sections 3 and 4.
 - **Supporting work, not blockers.** The floor sheet and the human audit bound sections 3 and 4. ref-3 is frozen when they land, but the paper's spine (sections 1 and 2) waits on neither.
 - **Model consensus.** The flip validation (111 / 111, three models) is model consensus, scoped to the clauses it exercised (§7c).
-- **The effect on reported performance is measured for one baseline, not for the leaderboard.** QMAP releases labels and per-split summary metrics but no per-label predictions, so the published metric cannot be *recomputed* with and without the contaminated labels (repository checked 2026-11-22: `eval_prev_works/*/results/*.csv` hold one row per split and property; the only per-peptide tables are the Cai *et al.* method's own dataset; the HuggingFace release holds labels only). One leaderboard method was therefore re-run and the effect measured directly (§1b): `Linear`, *E. coli*, reproduced to 1.6 × 10⁻⁵. Measured on three label sets separately, mean Pearson is **0.3607 for the published row, 0.2947 for the bound-derived labels alone and 0.3087 for the value-derived ones** — the published figure is higher than either part. What this does **not** cover: the other leaderboard methods, the other species and HC50. `Linear` was chosen because it is the only deterministic entry, and it is also the weakest (Pearson 0.36 against 0.53 and 0.54), so the effect on the stronger neural methods is unmeasured; they fix no seed, so measuring them needs repeated fits to separate the effect from training variance. Nor is the whole −0.051 claimed as contamination: magnitude matching attributes roughly two thirds of it to range restriction (§1b).
+- **The effect on reported performance is measured for one baseline, not for the leaderboard.** QMAP releases labels and per-split summary metrics but no per-label predictions, so the published metric cannot be *recomputed* with and without the contaminated labels (repository checked 2026-11-22: `eval_prev_works/*/results/*.csv` hold one row per split and property; the only per-peptide tables are the Cai *et al.* method's own dataset; the HuggingFace release holds labels only). One leaderboard method was therefore re-run and the effect measured directly (§1b): `Linear`, *E. coli*, reproduced to 1.6 × 10⁻⁵. Controlling for the binary bound-derived indicator, Pearson falls from the published **0.3607 to 0.295**, and **28.4%** of the prediction-label covariance is between-group rather than within either group (§1b). The two subsets' own correlations are indistinguishable (0.300 and 0.299), so no claim rests on comparing them. What this does **not** cover: the other leaderboard methods, the other species and HC50. `Linear` was chosen because it is the only deterministic entry, and it is also the weakest (Pearson 0.36 against 0.53 and 0.54), so the effect on the stronger neural methods is unmeasured; they fix no seed, so measuring them needs repeated fits to separate the effect from training variance. Nor is the whole −0.051 claimed as contamination: magnitude matching attributes roughly two thirds of it to range restriction (§1b).
 
 *Snapshot: V4, verified by counts and schema, not by date* (`dbaasp_version_check.py`). The policy quotes apply only if our pull is V4 data. Against the paper's "August 2026 release snapshot":
 
@@ -634,7 +682,7 @@ No composed figure is quoted until then.
 - **Two config rules are stated but read by no code** (`config_rule_checks.py`; found by the config audit, §32). Neither moves a figure:
   - `conflict_typing.organism_match_level: "species"`. The code matches at species level but falls back to the genus when either side lacks an epithet. 41 headline Type A cells, all antiviral, match at that fallback, on the words "hepatitis" and "vesicular". All 41 name the same virus on both rows (hepatitis C virus, 31; vesicular stomatitis virus, 10). The mechanism would pair hepatitis B with hepatitis C if both occurred.
   - `sequence.lowercase_means_d_form: {dbaasp: true, dramp: false, dbamp: false}`. The code keys sequences case-sensitively for every source. 448 DRAMP and 343 dbAMP sequences contain lowercase; 275 and 140 of them already match another source exactly, and examples such as `ILkWKWkWWkWRR` read as D-residue variants. The config's claim looks wrong and the code's behaviour right: ignoring case would merge 57 DRAMP and 7 dbAMP sequences into their L-form counterparts. The config text is corrected at ref-3.
-- **The effect on reported performance is measured for one baseline, not for the leaderboard.** QMAP releases labels and per-split summary metrics but no per-label predictions, so the published metric cannot be *recomputed* with and without the contaminated labels (repository checked 2026-11-22: `eval_prev_works/*/results/*.csv` hold one row per split and property; the only per-peptide tables are the Cai *et al.* method's own dataset; the HuggingFace release holds labels only). One leaderboard method was therefore re-run and the effect measured directly (§1b): `Linear`, *E. coli*, reproduced to 1.6 × 10⁻⁵. Measured on three label sets separately, mean Pearson is **0.3607 for the published row, 0.2947 for the bound-derived labels alone and 0.3087 for the value-derived ones** — the published figure is higher than either part. What this does **not** cover: the other leaderboard methods, the other species and HC50. `Linear` was chosen because it is the only deterministic entry, and it is also the weakest (Pearson 0.36 against 0.53 and 0.54), so the effect on the stronger neural methods is unmeasured; they fix no seed, so measuring them needs repeated fits to separate the effect from training variance. Nor is the whole −0.051 claimed as contamination: magnitude matching attributes roughly two thirds of it to range restriction (§1b).
+- **The effect on reported performance is measured for one baseline, not for the leaderboard.** QMAP releases labels and per-split summary metrics but no per-label predictions, so the published metric cannot be *recomputed* with and without the contaminated labels (repository checked 2026-11-22: `eval_prev_works/*/results/*.csv` hold one row per split and property; the only per-peptide tables are the Cai *et al.* method's own dataset; the HuggingFace release holds labels only). One leaderboard method was therefore re-run and the effect measured directly (§1b): `Linear`, *E. coli*, reproduced to 1.6 × 10⁻⁵. Controlling for the binary bound-derived indicator, Pearson falls from the published **0.3607 to 0.295**, and **28.4%** of the prediction-label covariance is between-group rather than within either group (§1b). The two subsets' own correlations are indistinguishable (0.300 and 0.299), so no claim rests on comparing them. What this does **not** cover: the other leaderboard methods, the other species and HC50. `Linear` was chosen because it is the only deterministic entry, and it is also the weakest (Pearson 0.36 against 0.53 and 0.54), so the effect on the stronger neural methods is unmeasured; they fix no seed, so measuring them needs repeated fits to separate the effect from training variance. Nor is the whole −0.051 claimed as contamination: magnitude matching attributes roughly two thirds of it to range restriction (§1b).
 - **κ measures consistency of applying our definitions, not their correctness** (§1). No result here validates the thresholds.
 - **One auditor.** There is no inter-human agreement figure.
 - **ref-2 token handling is wrong in identifiable places** (§7, §7b, §7c). The ref-2 headline of 861 is therefore not the reported figure. The token fixes are admitted by model consensus (§7c); the corrected figure waits on the floor sheet (§31) and the ref-3 freeze.

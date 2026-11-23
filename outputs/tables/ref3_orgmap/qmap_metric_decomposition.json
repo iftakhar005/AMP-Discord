@@ -1,0 +1,928 @@
+{
+  "provenance": {
+    "generated_at": "2026-11-23T05:27:26+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "fc649293790cc474076b563bcbf9f1980f23e88b",
+    "git_describe": "config/ref-2-87-gfc64929-dirty",
+    "git_branch": "main",
+    "git_dirty": true,
+    "fixed_organism_map": false
+  },
+  "method": "QMAP 'Linear' baseline, E. coli, train_all variant (qmap_linear_rerun)",
+  "target": "log10(MIC in uM): QMAP's compute_metrics defaults to log=True",
+  "groups": {
+    "bound_derived": "pure_bound",
+    "value_derived": [
+      "values_only",
+      "coexisting",
+      "bound_and_higher_values"
+    ]
+  },
+  "mean_over_splits": {
+    "between_group_share_of_covariance": 0.28164292239353783,
+    "partial_r_controlling_for_bound_indicator": 0.30265117057849467,
+    "r_prediction_label": 0.36072686280632615,
+    "r_prediction_bound_indicator": 0.21052167632337043,
+    "bound_mean_in_sds_of_value_group": 1.2820494422058857
+  },
+  "pooled": {
+    "note": "splits overlap, so the pooled figure is descriptive; the per-split values and their intervals are the inferential ones",
+    "groups": {
+      "bound_derived": {
+        "n": 1099,
+        "label_log10_mean": 1.9845401817384445,
+        "label_log10_sd": 0.4820181983897066,
+        "prediction_mean": 1.5721017175419316,
+        "prediction_sd": 0.8255132191224379,
+        "pearson": {
+          "n": 1099,
+          "r": 0.3003052129898028,
+          "ci95": [
+            0.24553058181617918,
+            0.35316835704259336
+          ]
+        }
+      },
+      "value_derived": {
+        "n": 4339,
+        "label_log10_mean": 0.9491958461709203,
+        "label_log10_sd": 0.8101143367310683,
+        "prediction_mean": 1.124057665347064,
+        "prediction_sd": 0.851730738173728,
+        "pearson": {
+          "n": 4339,
+          "r": 0.2987700362147836,
+          "ci95": [
+            0.2714265278873108,
+            0.32563164058337046
+          ]
+        }
+      },
+      "bound_mean_in_sds_of_value_group": 1.278022482289713,
+      "value_group_label_log10_sd": 0.8101143367310683
+    },
+    "covariance_decomposition": {
+      "cov_total": 0.2633805922948737,
+      "cov_within": 0.18857837623971047,
+      "cov_between": 0.07480221605516321,
+      "between_share": 0.2840080789681599,
+      "identity_residual": 5.551115123125783e-17,
+      "groups": {
+        "bound_derived": {
+          "n": 1099,
+          "weight": 0.20209635895549835,
+          "cov_within_group": 0.11938643560446055
+        },
+        "value_derived": {
+          "n": 4339,
+          "weight": 0.7979036410445016,
+          "cov_within_group": 0.206103599276848
+        }
+      }
+    },
+    "between_share_bootstrap_ci95": [
+      0.24919251206588905,
+      0.3224320628579185
+    ],
+    "partial_correlation": {
+      "r_prediction_label": 0.3530668877475744,
+      "r_prediction_label_ci95": [
+        0.3295798894436515,
+        0.3761171572217976
+      ],
+      "r_prediction_bound_indicator": 0.207936096429498,
+      "r_prediction_bound_indicator_ci95": [
+        0.18236407003227736,
+        0.23322700699085427
+      ],
+      "r_label_bound_indicator": 0.48223396638810173,
+      "partial_r_controlling_for_bound_indicator": 0.295010763671989,
+      "partial_r_ci95": [
+        0.2705500573298976,
+        0.3190908090977324
+      ],
+      "drop_from_reported": -0.058056124075585414
+    },
+    "molecular_weight_test": {
+      "ug_per_ml|bound_derived|corr_prediction_vs_neg_log10_mw": {
+        "n": 607,
+        "r": 0.4528567080917713,
+        "ci95": [
+          0.3872296619401009,
+          0.5139179681758863
+        ]
+      },
+      "ug_per_ml|value_derived|corr_prediction_vs_neg_log10_mw": {
+        "n": 1938,
+        "r": 0.38733725104589045,
+        "ci95": [
+          0.34882600861508317,
+          0.4245425973899252
+        ]
+      },
+      "ug_per_ml|modal_ceiling": {
+        "modal_native_bound": 128.0,
+        "labels_at_it": 183,
+        "corr_prediction_vs_log10_label": {
+          "n": 183,
+          "r": 0.4729633038869896,
+          "ci95": [
+            0.3520579156640538,
+            0.5783437388238607
+          ]
+        },
+        "corr_prediction_vs_neg_log10_mw": {
+          "n": 183,
+          "r": 0.47306454899464306,
+          "ci95": [
+            0.35217217181672555,
+            0.5784305339704063
+          ]
+        }
+      },
+      "uM|bound_derived|corr_prediction_vs_neg_log10_mw": {
+        "n": 486,
+        "r": 0.4332917992415469,
+        "ci95": [
+          0.3581474711549128,
+          0.5028589224127887
+        ]
+      },
+      "uM|value_derived|corr_prediction_vs_neg_log10_mw": {
+        "n": 2271,
+        "r": 0.3810360254963585,
+        "ci95": [
+          0.3453152834604805,
+          0.41565433509401134
+        ]
+      },
+      "uM|modal_ceiling": {
+        "modal_native_bound": 100.0,
+        "labels_at_it": 90,
+        "corr_prediction_vs_log10_label": {
+          "n": 90,
+          "r": null,
+          "ci95": [
+            null,
+            null
+          ]
+        },
+        "corr_prediction_vs_neg_log10_mw": {
+          "n": 90,
+          "r": 0.3053880766040862,
+          "ci95": [
+            0.10492945436009274,
+            0.48199919252322654
+          ]
+        }
+      }
+    }
+  },
+  "per_split": {
+    "0": {
+      "groups": {
+        "bound_derived": {
+          "n": 174,
+          "label_log10_mean": 1.9801932882747246,
+          "label_log10_sd": 0.5101639375858261,
+          "prediction_mean": 1.5235235828092728,
+          "prediction_sd": 0.7590760121018507,
+          "pearson": {
+            "n": 174,
+            "r": 0.28127041529447094,
+            "ci95": [
+              0.13828444257531808,
+              0.41277043629872684
+            ]
+          }
+        },
+        "value_derived": {
+          "n": 797,
+          "label_log10_mean": 0.9985811432885952,
+          "label_log10_sd": 0.787892020894158,
+          "prediction_mean": 1.1277998860836627,
+          "prediction_sd": 0.8295340276097783,
+          "pearson": {
+            "n": 797,
+            "r": 0.30818517183329197,
+            "ci95": [
+              0.24396062644665575,
+              0.369718230813879
+            ]
+          }
+        },
+        "bound_mean_in_sds_of_value_group": 1.245871412521888,
+        "value_group_label_log10_sd": 0.787892020894158
+      },
+      "covariance_decomposition": {
+        "cov_total": 0.2416638805182842,
+        "cov_within": 0.18452903066963477,
+        "cov_between": 0.05713484984864941,
+        "between_share": 0.23642279403159136,
+        "identity_residual": 0.0,
+        "groups": {
+          "bound_derived": {
+            "n": 174,
+            "weight": 0.1791967044284243,
+            "cov_within_group": 0.10829687692214797
+          },
+          "value_derived": {
+            "n": 797,
+            "weight": 0.8208032955715757,
+            "cov_within_group": 0.20117193500095562
+          }
+        }
+      },
+      "partial_correlation": {
+        "r_prediction_label": 0.34852712858770213,
+        "r_prediction_label_ci95": [
+          0.292016621538142,
+          0.4026125879272607
+        ],
+        "r_prediction_bound_indicator": 0.18273214318345155,
+        "r_prediction_bound_indicator_ci95": [
+          0.12121205562057538,
+          0.24285379670664542
+        ],
+        "r_label_bound_indicator": 0.45093192747040745,
+        "partial_r_controlling_for_bound_indicator": 0.30326865176829093,
+        "partial_r_ci95": [
+          0.24499956647723575,
+          0.3593547476608918
+        ],
+        "drop_from_reported": -0.0452584768194112
+      },
+      "molecular_weight_test": {
+        "ug_per_ml|bound_derived|corr_prediction_vs_neg_log10_mw": {
+          "n": 91,
+          "r": 0.4396617932919823,
+          "ci95": [
+            0.2569824366421528,
+            0.592005576008159
+          ]
+        },
+        "ug_per_ml|value_derived|corr_prediction_vs_neg_log10_mw": {
+          "n": 366,
+          "r": 0.3652143251017678,
+          "ci95": [
+            0.27292018806457896,
+            0.45084708673815616
+          ]
+        },
+        "ug_per_ml|modal_ceiling": {
+          "modal_native_bound": 128.0,
+          "labels_at_it": 29,
+          "corr_prediction_vs_log10_label": {
+            "n": 29,
+            "r": 0.5051436328472348,
+            "ci95": [
+              0.1701298719120562,
+              0.7354866238415707
+            ]
+          },
+          "corr_prediction_vs_neg_log10_mw": {
+            "n": 29,
+            "r": 0.5054776145925809,
+            "ci95": [
+              0.17056535878140566,
+              0.7356924448382612
+            ]
+          }
+        },
+        "uM|bound_derived|corr_prediction_vs_neg_log10_mw": {
+          "n": 82,
+          "r": 0.46216085033510795,
+          "ci95": [
+            0.272477740958576,
+            0.6172639752222261
+          ]
+        },
+        "uM|value_derived|corr_prediction_vs_neg_log10_mw": {
+          "n": 403,
+          "r": 0.44760247049055824,
+          "ci95": [
+            0.36591467572652403,
+            0.5224459129783039
+          ]
+        },
+        "uM|modal_ceiling": {
+          "modal_native_bound": 100.0,
+          "labels_at_it": 17,
+          "corr_prediction_vs_log10_label": {
+            "n": 17,
+            "r": null,
+            "ci95": [
+              null,
+              null
+            ]
+          },
+          "corr_prediction_vs_neg_log10_mw": {
+            "n": 17,
+            "r": 0.20454496936512778,
+            "ci95": [
+              -0.3062124725650617,
+              0.6238621414653961
+            ]
+          }
+        }
+      }
+    },
+    "1": {
+      "groups": {
+        "bound_derived": {
+          "n": 244,
+          "label_log10_mean": 2.0485558397100845,
+          "label_log10_sd": 0.4348328678523273,
+          "prediction_mean": 1.4983841620507787,
+          "prediction_sd": 0.7444836657131725,
+          "pearson": {
+            "n": 244,
+            "r": 0.16164822303801443,
+            "ci95": [
+              0.03680734751602503,
+              0.28152114083893526
+            ]
+          }
+        },
+        "value_derived": {
+          "n": 914,
+          "label_log10_mean": 1.0641940707776427,
+          "label_log10_sd": 0.7858821571368958,
+          "prediction_mean": 1.04577832383713,
+          "prediction_sd": 0.6777550397513364,
+          "pearson": {
+            "n": 914,
+            "r": 0.375928386146601,
+            "ci95": [
+              0.3188547490176729,
+              0.4302855990975714
+            ]
+          }
+        },
+        "bound_mean_in_sds_of_value_group": 1.252556455179796,
+        "value_group_label_log10_sd": 0.7858821571368958
+      },
+      "covariance_decomposition": {
+        "cov_total": 0.2429461845964546,
+        "cov_within": 0.16885035020117914,
+        "cov_between": 0.07409583439527552,
+        "between_share": 0.30498867277274716,
+        "identity_residual": -8.326672684688674e-17,
+        "groups": {
+          "bound_derived": {
+            "n": 244,
+            "weight": 0.21070811744386875,
+            "cov_within_group": 0.05211526129068085
+          },
+          "value_derived": {
+            "n": 914,
+            "weight": 0.7892918825561313,
+            "cov_within_group": 0.20001376562148723
+          }
+        }
+      },
+      "partial_correlation": {
+        "r_prediction_label": 0.4091890187827651,
+        "r_prediction_label_ci95": [
+          0.36006862748396795,
+          0.4560469492056962
+        ],
+        "r_prediction_bound_indicator": 0.2578188165037942,
+        "r_prediction_bound_indicator_ci95": [
+          0.2032291164276293,
+          0.31081066528482976
+        ],
+        "r_label_bound_indicator": 0.48405317130878106,
+        "partial_r_controlling_for_bound_indicator": 0.33637571601519517,
+        "partial_r_ci95": [
+          0.2842532995416029,
+          0.3865156380301884
+        ],
+        "drop_from_reported": -0.07281330276756992
+      },
+      "molecular_weight_test": {
+        "ug_per_ml|bound_derived|corr_prediction_vs_neg_log10_mw": {
+          "n": 136,
+          "r": 0.4512175624516963,
+          "ci95": [
+            0.306134430146237,
+            0.5758166771394055
+          ]
+        },
+        "ug_per_ml|value_derived|corr_prediction_vs_neg_log10_mw": {
+          "n": 440,
+          "r": 0.4698051224475005,
+          "ci95": [
+            0.39360661977276673,
+            0.5395919385862337
+          ]
+        },
+        "ug_per_ml|modal_ceiling": {
+          "modal_native_bound": 256.0,
+          "labels_at_it": 50,
+          "corr_prediction_vs_log10_label": {
+            "n": 50,
+            "r": 0.22050726749805893,
+            "ci95": [
+              -0.06162794442342953,
+              0.4700111303866417
+            ]
+          },
+          "corr_prediction_vs_neg_log10_mw": {
+            "n": 50,
+            "r": 0.3700798427491138,
+            "ci95": [
+              0.10226150931798696,
+              0.5878739413029815
+            ]
+          }
+        },
+        "uM|bound_derived|corr_prediction_vs_neg_log10_mw": {
+          "n": 108,
+          "r": 0.433352092484473,
+          "ci95": [
+            0.2661726271508872,
+            0.5752223274206619
+          ]
+        },
+        "uM|value_derived|corr_prediction_vs_neg_log10_mw": {
+          "n": 445,
+          "r": 0.3988415460468818,
+          "ci95": [
+            0.3176605044488319,
+            0.4742181010911188
+          ]
+        },
+        "uM|modal_ceiling": {
+          "modal_native_bound": 100.0,
+          "labels_at_it": 20,
+          "corr_prediction_vs_log10_label": {
+            "n": 20,
+            "r": null,
+            "ci95": [
+              null,
+              null
+            ]
+          },
+          "corr_prediction_vs_neg_log10_mw": {
+            "n": 20,
+            "r": 0.1526819442374777,
+            "ci95": [
+              -0.31084866512441417,
+              0.5575390632271369
+            ]
+          }
+        }
+      }
+    },
+    "2": {
+      "groups": {
+        "bound_derived": {
+          "n": 212,
+          "label_log10_mean": 1.9570149759073427,
+          "label_log10_sd": 0.4986364079204719,
+          "prediction_mean": 1.651244652721117,
+          "prediction_sd": 0.8971743965154403,
+          "pearson": {
+            "n": 212,
+            "r": 0.4260830975368049,
+            "ci95": [
+              0.30907744461088305,
+              0.5303824554782185
+            ]
+          }
+        },
+        "value_derived": {
+          "n": 870,
+          "label_log10_mean": 0.8899527865949375,
+          "label_log10_sd": 0.8287446509189278,
+          "prediction_mean": 1.263520914110644,
+          "prediction_sd": 0.9063400596042261,
+          "pearson": {
+            "n": 870,
+            "r": 0.26982068756541083,
+            "ci95": [
+              0.20706731638658513,
+              0.3303628570478523
+            ]
+          }
+        },
+        "bound_mean_in_sds_of_value_group": 1.2875644966507191,
+        "value_group_label_log10_sd": 0.8287446509189278
+      },
+      "covariance_decomposition": {
+        "cov_total": 0.2651232674128122,
+        "cov_within": 0.19994351371997102,
+        "cov_between": 0.06517975369284132,
+        "between_share": 0.245846976498493,
+        "identity_residual": -1.1102230246251565e-16,
+        "groups": {
+          "bound_derived": {
+            "n": 212,
+            "weight": 0.19593345656192238,
+            "cov_within_group": 0.18971503804823295
+          },
+          "value_derived": {
+            "n": 870,
+            "weight": 0.8040665434380776,
+            "cov_within_group": 0.20243596986067042
+          }
+        }
+      },
+      "partial_correlation": {
+        "r_prediction_label": 0.32756952079904017,
+        "r_prediction_label_ci95": [
+          0.27330732479759867,
+          0.37975362643908267
+        ],
+        "r_prediction_bound_indicator": 0.16787316111453215,
+        "r_prediction_bound_indicator_ci95": [
+          0.10936957108637214,
+          0.2252177051302955
+        ],
+        "r_label_bound_indicator": 0.4797191864788971,
+        "partial_r_controlling_for_bound_indicator": 0.2856023655340109,
+        "partial_r_ci95": [
+          0.22989183901580432,
+          0.33944725616454685
+        ],
+        "drop_from_reported": -0.041967155265029255
+      },
+      "molecular_weight_test": {
+        "ug_per_ml|bound_derived|corr_prediction_vs_neg_log10_mw": {
+          "n": 115,
+          "r": 0.5551059429732319,
+          "ci95": [
+            0.41408266336906874,
+            0.6701051655555276
+          ]
+        },
+        "ug_per_ml|value_derived|corr_prediction_vs_neg_log10_mw": {
+          "n": 354,
+          "r": 0.469840100780875,
+          "ci95": [
+            0.3844304288723246,
+            0.5472745240532144
+          ]
+        },
+        "ug_per_ml|modal_ceiling": {
+          "modal_native_bound": 128.0,
+          "labels_at_it": 42,
+          "corr_prediction_vs_log10_label": {
+            "n": 42,
+            "r": 0.5584376889376452,
+            "ci95": [
+              0.30652798054694297,
+              0.7372423912390693
+            ]
+          },
+          "corr_prediction_vs_neg_log10_mw": {
+            "n": 42,
+            "r": 0.5583984873472423,
+            "ci95": [
+              0.3064763670039924,
+              0.7372163871054322
+            ]
+          }
+        },
+        "uM|bound_derived|corr_prediction_vs_neg_log10_mw": {
+          "n": 96,
+          "r": 0.48853520308619003,
+          "ci95": [
+            0.3193220534769309,
+            0.6275578317378645
+          ]
+        },
+        "uM|value_derived|corr_prediction_vs_neg_log10_mw": {
+          "n": 493,
+          "r": 0.42194730873893577,
+          "ci95": [
+            0.3465477803008469,
+            0.49192941217944036
+          ]
+        },
+        "uM|modal_ceiling": {
+          "modal_native_bound": 100.0,
+          "labels_at_it": 16,
+          "corr_prediction_vs_log10_label": {
+            "n": 16,
+            "r": null,
+            "ci95": [
+              null,
+              null
+            ]
+          },
+          "corr_prediction_vs_neg_log10_mw": {
+            "n": 16,
+            "r": 0.37321893681688456,
+            "ci95": [
+              -0.15030103608662196,
+              0.7332699473592268
+            ]
+          }
+        }
+      }
+    },
+    "3": {
+      "groups": {
+        "bound_derived": {
+          "n": 228,
+          "label_log10_mean": 2.0022795536240783,
+          "label_log10_sd": 0.534274997446258,
+          "prediction_mean": 1.674415908361736,
+          "prediction_sd": 0.8818522997937598,
+          "pearson": {
+            "n": 228,
+            "r": 0.3837600793217368,
+            "ci95": [
+              0.2671525744703433,
+              0.489291472203186
+            ]
+          }
+        },
+        "value_derived": {
+          "n": 872,
+          "label_log10_mean": 0.8934435281684059,
+          "label_log10_sd": 0.8524175104619713,
+          "prediction_mean": 1.1234657276387607,
+          "prediction_sd": 0.9307918097011941,
+          "pearson": {
+            "n": 872,
+            "r": 0.3292112808852692,
+            "ci95": [
+              0.2686933465541696,
+              0.387140372022799
+            ]
+          }
+        },
+        "bound_mean_in_sds_of_value_group": 1.3008132890826398,
+        "value_group_label_log10_sd": 0.8524175104619713
+      },
+      "covariance_decomposition": {
+        "cov_total": 0.3445180597803821,
+        "cov_within": 0.24413842321212825,
+        "cov_between": 0.10037963656825388,
+        "between_share": 0.2913624807716678,
+        "identity_residual": -5.551115123125783e-17,
+        "groups": {
+          "bound_derived": {
+            "n": 228,
+            "weight": 0.20727272727272728,
+            "cov_within_group": 0.18001616614634966
+          },
+          "value_derived": {
+            "n": 872,
+            "weight": 0.7927272727272727,
+            "cov_within_group": 0.2609043344632722
+          }
+        }
+      },
+      "partial_correlation": {
+        "r_prediction_label": 0.39791828944217916,
+        "r_prediction_label_ci95": [
+          0.3469711089920195,
+          0.4465239714655539
+        ],
+        "r_prediction_bound_indicator": 0.23588604387340067,
+        "r_prediction_bound_indicator_ci95": [
+          0.17927767423625895,
+          0.29093756744917343
+        ],
+        "r_label_bound_indicator": 0.4915019899121956,
+        "partial_r_controlling_for_bound_indicator": 0.33319096490059186,
+        "partial_r_ci95": [
+          0.2795643912281245,
+          0.38474514008381977
+        ],
+        "drop_from_reported": -0.0647273245415873
+      },
+      "molecular_weight_test": {
+        "ug_per_ml|bound_derived|corr_prediction_vs_neg_log10_mw": {
+          "n": 112,
+          "r": 0.2658332447465948,
+          "ci95": [
+            0.08443934392622128,
+            0.43017287810422405
+          ]
+        },
+        "ug_per_ml|value_derived|corr_prediction_vs_neg_log10_mw": {
+          "n": 390,
+          "r": 0.34186972793350934,
+          "ci95": [
+            0.25108995940273493,
+            0.4266881074757935
+          ]
+        },
+        "ug_per_ml|modal_ceiling": {
+          "modal_native_bound": 128.0,
+          "labels_at_it": 31,
+          "corr_prediction_vs_log10_label": {
+            "n": 31,
+            "r": -0.005309599128181259,
+            "ci95": [
+              -0.35898027244270403,
+              0.34969439993861556
+            ]
+          },
+          "corr_prediction_vs_neg_log10_mw": {
+            "n": 31,
+            "r": -0.005237917244505643,
+            "ci95": [
+              -0.3589178246328944,
+              0.34975731629171125
+            ]
+          }
+        },
+        "uM|bound_derived|corr_prediction_vs_neg_log10_mw": {
+          "n": 114,
+          "r": 0.3757832705399633,
+          "ci95": [
+            0.20611012582941188,
+            0.5235192109598626
+          ]
+        },
+        "uM|value_derived|corr_prediction_vs_neg_log10_mw": {
+          "n": 453,
+          "r": 0.3987231203312779,
+          "ci95": [
+            0.3182821678379382,
+            0.473463388252794
+          ]
+        },
+        "uM|modal_ceiling": {
+          "modal_native_bound": 100.0,
+          "labels_at_it": 22,
+          "corr_prediction_vs_log10_label": {
+            "n": 22,
+            "r": null,
+            "ci95": [
+              null,
+              null
+            ]
+          },
+          "corr_prediction_vs_neg_log10_mw": {
+            "n": 22,
+            "r": 0.4239015757182436,
+            "ci95": [
+              0.002783879332122554,
+              0.7173157346229307
+            ]
+          }
+        }
+      }
+    },
+    "4": {
+      "groups": {
+        "bound_derived": {
+          "n": 241,
+          "label_log10_mean": 1.9302966371902126,
+          "label_log10_sd": 0.4326949612723957,
+          "prediction_mean": 1.5153952495685752,
+          "prediction_sd": 0.8197963900780002,
+          "pearson": {
+            "n": 241,
+            "r": 0.22087796383285338,
+            "ci95": [
+              0.09722290972290992,
+              0.337817523867509
+            ]
+          }
+        },
+        "value_derived": {
+          "n": 886,
+          "label_log10_mean": 0.8991834579496644,
+          "label_log10_sd": 0.7791150076281406,
+          "prediction_mean": 1.065082396126224,
+          "prediction_sd": 0.8802772170312559,
+          "pearson": {
+            "n": 886,
+            "r": 0.2638297423310196,
+            "ci95": [
+              0.20146683194198575,
+              0.32406233280871644
+            ]
+          }
+        },
+        "bound_mean_in_sds_of_value_group": 1.3234415575943859,
+        "value_group_label_log10_sd": 0.7791150076281406
+      },
+      "covariance_decomposition": {
+        "cov_total": 0.23683436956470802,
+        "cov_within": 0.15877525628001735,
+        "cov_between": 0.07805911328469071,
+        "between_share": 0.32959368789318966,
+        "identity_residual": -2.7755575615628914e-17,
+        "groups": {
+          "bound_derived": {
+            "n": 241,
+            "weight": 0.21384205856255545,
+            "cov_within_group": 0.07802511702443918
+          },
+          "value_derived": {
+            "n": 886,
+            "weight": 0.7861579414374446,
+            "cov_within_group": 0.1807400232784308
+          }
+        }
+      },
+      "partial_correlation": {
+        "r_prediction_label": 0.3204303564199442,
+        "r_prediction_label_ci95": [
+          0.2670315728975504,
+          0.3718674865619181
+        ],
+        "r_prediction_bound_indicator": 0.20829821694167355,
+        "r_prediction_bound_indicator_ci95": [
+          0.15174864910729685,
+          0.2634886183643445
+        ],
+        "r_label_bound_indicator": 0.507022212844728,
+        "partial_r_controlling_for_bound_indicator": 0.25481815467438435,
+        "partial_r_ci95": [
+          0.19936473951711153,
+          0.30864473889917876
+        ],
+        "drop_from_reported": -0.06561220174555987
+      },
+      "molecular_weight_test": {
+        "ug_per_ml|bound_derived|corr_prediction_vs_neg_log10_mw": {
+          "n": 153,
+          "r": 0.5292285782051057,
+          "ci95": [
+            0.4045184421506107,
+            0.6346155041310577
+          ]
+        },
+        "ug_per_ml|value_derived|corr_prediction_vs_neg_log10_mw": {
+          "n": 388,
+          "r": 0.34697148874535383,
+          "ci95": [
+            0.25626406424088927,
+            0.43162129314126535
+          ]
+        },
+        "ug_per_ml|modal_ceiling": {
+          "modal_native_bound": 128.0,
+          "labels_at_it": 53,
+          "corr_prediction_vs_log10_label": {
+            "n": 53,
+            "r": 0.5977532688849291,
+            "ci95": [
+              0.3905578892690183,
+              0.747307896360215
+            ]
+          },
+          "corr_prediction_vs_neg_log10_mw": {
+            "n": 53,
+            "r": 0.5977980318712408,
+            "ci95": [
+              0.39061691544036864,
+              0.7473386483626776
+            ]
+          }
+        },
+        "uM|bound_derived|corr_prediction_vs_neg_log10_mw": {
+          "n": 86,
+          "r": 0.43283473823236424,
+          "ci95": [
+            0.24326515593871692,
+            0.590554856600518
+          ]
+        },
+        "uM|value_derived|corr_prediction_vs_neg_log10_mw": {
+          "n": 477,
+          "r": 0.21832817698786652,
+          "ci95": [
+            0.1311149650408998,
+            0.30218797524459606
+          ]
+        },
+        "uM|modal_ceiling": {
+          "modal_native_bound": 100.0,
+          "labels_at_it": 15,
+          "corr_prediction_vs_log10_label": {
+            "n": 15,
+            "r": null,
+            "ci95": [
+              null,
+              null
+            ]
+          },
+          "corr_prediction_vs_neg_log10_mw": {
+            "n": 15,
+            "r": 0.2766187797645873,
+            "ci95": [
+              -0.2745575359973823,
+              0.6909755401795379
+            ]
+          }
+        }
+      }
+    }
+  }
+}

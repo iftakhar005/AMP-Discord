@@ -61,12 +61,12 @@ VALUE_DERIVED = ("values_only", "coexisting", "bound_and_higher_values")
 
 
 def classes() -> None:
-    from .qmap_label_audit import RAW, classify, load_snapshot
+    from .qmap_label_audit import RAW, classify, load_snapshot, mw
     from .qmap_label_values import VALUE_DERIVED as SRC
     assert VALUE_DERIVED == SRC, (VALUE_DERIVED, SRC)
     ours = load_snapshot()
     out = {"dataset": {}, "test": {}}
-    tally = Counter()
+    tally, meta = Counter(), {}
     files = [("dataset", "dbaasp.json")] + [("test", f"benchmark_split_{i}.json") for i in range(5)]
     for scope, f in files:
         for e in json.loads((RAW / "qmap" / f).read_text(encoding="utf-8")):
@@ -76,9 +76,31 @@ def classes() -> None:
             prev = out[scope].setdefault(str(e["id"]), k)
             assert prev == k
             tally[f"{f}|{k}"] += 1
+            # Inputs for the molecular-weight test. On a log10 target a label
+            # derived from a fixed bound of X ug/ml is
+            #   log10(X * 1000 / MW) = 3 + log10 X - log10 MW,
+            # additively separable with a term that is a function of the sequence
+            # alone, so a model that tracks mass can appear to track potency.
+            # Recorded per label: the native unit of the rows behind it, those
+            # rows' bound values, and the peptide's molecular weight.
+            meta.setdefault(str(e["id"]), None)
+            mine = ours.get(e["id"])
+            if mine is not None and mine[0] == e["sequence"]:
+                rows = mine[1].get(SPECIES.lower().strip(), [])
+                src_rows = [r for r in rows if r[0] == "bound_gt"] if k == "pure_bound" else rows
+                units = {(r[2] or "").replace("μ", "µ") for r in src_rows}
+                meta[str(e["id"])] = {
+                    "class": k,
+                    "native_unit": ("uM" if units == {"µM"} else
+                                    "ug_per_ml" if units == {"µg/ml"} else
+                                    "mixed" if len(units) > 1 else "other"),
+                    "native_bounds": [r[1][0] for r in src_rows],
+                    "mw": mw(e["sequence"]),
+                }
     with atomic_open(CLASSES) as fh:
         json.dump(stamped({"species": SPECIES, "classifier": "qmap_label_audit.classify",
-                           "counts": dict(sorted(tally.items())), **out}), fh, indent=1)
+                           "counts": dict(sorted(tally.items())), "meta": meta, **out}),
+                  fh, indent=1)
     print(json.dumps(dict(sorted(tally.items())), indent=1))
 
 
