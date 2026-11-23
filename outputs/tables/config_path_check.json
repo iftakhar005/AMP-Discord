@@ -1,16 +1,16 @@
 {
   "provenance": {
-    "generated_at": "2026-11-23T06:25:09+00:00",
+    "generated_at": "2026-11-23T18:33:59+00:00",
     "config_id": "amp-discord-ref-2",
     "config_frozen_on": "2026-10-30",
     "config_sha256": "330264e1adb3f7f8c12a6f85d8563193d8ad0cb4705bc5487d96d22f51c176ab",
     "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_dirty": true,
-    "config_uncommitted": true,
-    "git_commit": "0ba08cf7725eede7bb7060602b059916e2e73e34",
-    "git_describe": "config/ref-2-90-g0ba08cf-dirty",
+    "config_uncommitted": false,
+    "git_commit": "a835a7e7ea6702708bb0aa48466acd666846d2e1",
+    "git_describe": "config/ref-2-96-ga835a7e",
     "git_branch": "main",
-    "git_dirty": true,
+    "git_dirty": false,
     "fixed_organism_map": false
   },
   "criterion": "static: every statically resolvable config key path in src/, checked against config.yaml, whether or not the code runs",
@@ -435,6 +435,7 @@
         "src/conflict/dramp_terms.py:28",
         "src/validate/activity_term_misspellings.py:145",
         "src/validate/activity_term_misspellings.py:207",
+        "src/validate/bare_antimicrobial_sensitivity.py:67",
         "src/validate/floor_inertness.py:37",
         "src/validate/floor_validation.py:49",
         "src/validate/intra_record_lead.py:51",
@@ -446,7 +447,8 @@
       "silent_on_miss": false,
       "sites": [
         "src/validate/activity_term_misspellings.py:145",
-        "src/validate/activity_term_misspellings.py:207"
+        "src/validate/activity_term_misspellings.py:207",
+        "src/validate/bare_antimicrobial_sensitivity.py:67"
       ]
     },
     "dramp_activity_terms.negative_assertion_min_concentration": {
@@ -576,7 +578,7 @@
       "present": true,
       "silent_on_miss": true,
       "sites": [
-        "src/utils/provenance.py:91"
+        "src/utils/provenance.py:122"
       ]
     },
     "sources": {
@@ -669,7 +671,7 @@
       "sites": [
         "src/conflict/typed_conflicts.py:390",
         "src/validate/axis_sheet.py:97",
-        "src/validate/bare_antimicrobial_sensitivity.py:117",
+        "src/validate/bare_antimicrobial_sensitivity.py:139",
         "src/validate/bound_token_audit.py:126",
         "src/validate/classifier_audit.py:112",
         "src/validate/coverage_table.py:51",
@@ -687,7 +689,7 @@
       "sites": [
         "src/conflict/typed_conflicts.py:390",
         "src/validate/axis_sheet.py:97",
-        "src/validate/bare_antimicrobial_sensitivity.py:117",
+        "src/validate/bare_antimicrobial_sensitivity.py:139",
         "src/validate/bound_token_audit.py:126",
         "src/validate/classifier_audit.py:112",
         "src/validate/coverage_table.py:51",
@@ -706,7 +708,7 @@
         "src/conflict/typed_conflicts.py:395",
         "src/conflict/typed_conflicts.py:449",
         "src/validate/axis_sheet.py:100",
-        "src/validate/bare_antimicrobial_sensitivity.py:120",
+        "src/validate/bare_antimicrobial_sensitivity.py:142",
         "src/validate/bound_token_audit.py:128",
         "src/validate/classifier_audit.py:115",
         "src/validate/coverage_table.py:55",

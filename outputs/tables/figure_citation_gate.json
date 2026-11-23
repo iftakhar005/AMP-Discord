@@ -1,16 +1,16 @@
 {
   "provenance": {
-    "generated_at": "2026-11-23T05:25:20+00:00",
+    "generated_at": "2026-11-23T18:34:02+00:00",
     "config_id": "amp-discord-ref-2",
     "config_frozen_on": "2026-10-30",
-    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_sha256": "330264e1adb3f7f8c12a6f85d8563193d8ad0cb4705bc5487d96d22f51c176ab",
     "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
-    "config_dirty": false,
+    "config_dirty": true,
     "config_uncommitted": false,
-    "git_commit": "e7adb30a88274e47b41d2632160277263c68ea8e",
-    "git_describe": "config/ref-2-86-ge7adb30-dirty",
+    "git_commit": "a835a7e7ea6702708bb0aa48466acd666846d2e1",
+    "git_describe": "config/ref-2-96-ga835a7e",
     "git_branch": "main",
-    "git_dirty": true,
+    "git_dirty": false,
     "fixed_organism_map": false
   },
   "checks": "file exists; path resolves; stamp carries fixed_organism_map; flag is true",
