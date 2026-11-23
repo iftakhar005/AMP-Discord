@@ -78,6 +78,7 @@ def run(modname: str, staging: Path, floor_on: bool) -> None:
 
 
 def main() -> None:
+    patch()                     # the fixed map, before the guard: this producer installs it
     require_fixed_map(__name__)
     files = sorted({f for _, f, _ in FIGURES})
     missing = [f for f in files if f not in WRITER]
