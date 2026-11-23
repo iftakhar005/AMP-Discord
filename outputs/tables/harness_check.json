@@ -1,0 +1,78 @@
+{
+  "provenance": {
+    "generated_at": "2026-11-23T18:34:00+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "330264e1adb3f7f8c12a6f85d8563193d8ad0cb4705bc5487d96d22f51c176ab",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": true,
+    "config_uncommitted": false,
+    "git_commit": "a835a7e7ea6702708bb0aa48466acd666846d2e1",
+    "git_describe": "config/ref-2-96-ga835a7e",
+    "git_branch": "main",
+    "git_dirty": false,
+    "fixed_organism_map": false
+  },
+  "scope": "the code that runs producers to compare them, not only the producers",
+  "hazards_checked": [
+    "in-process producer main() outside a declared site",
+    "staging directory outside the repository",
+    "require_fixed_map ordered before the patch() it depends on",
+    "importlib.reload outside a driver step"
+  ],
+  "findings": {
+    "in_process_main": [
+      {
+        "file": "src/validate/config_audit.py",
+        "line": 142,
+        "module_var": "mod",
+        "allowed": true,
+        "reason": "the RUNTIME config sweep: it records config lookups, not figures, so state carried between the nine producers it runs cannot change a published number"
+      },
+      {
+        "file": "src/validate/intra_record_lead.py",
+        "line": 55,
+        "module_var": "intra_record",
+        "allowed": true,
+        "reason": "a driver step, so it already runs in its own subprocess with the map patched; it calls intra_record.main() in that same process, which the driver also does for intra_record on its own"
+      },
+      {
+        "file": "src/validate/recompute_orgmap.py",
+        "line": 225,
+        "module_var": "mod",
+        "allowed": true,
+        "reason": "run_one / run_plain execute inside a fresh subprocess started by run_step, one producer per process"
+      },
+      {
+        "file": "src/validate/recompute_orgmap.py",
+        "line": 241,
+        "module_var": "mod",
+        "allowed": true,
+        "reason": "run_one / run_plain execute inside a fresh subprocess started by run_step, one producer per process"
+      }
+    ],
+    "staging_outside_repo": [
+      {
+        "file": "src/validate/intra_record_lead.py",
+        "line": 52,
+        "allowed": true,
+        "reason": "intra_record.main() runs with stdout redirected into a TemporaryDirectory; intra_record prints a literal output path and never calls relative_to(REPO_ROOT) (verified), so the failure this check exists for cannot occur. Declared rather than edited, because it is a release producer"
+      }
+    ],
+    "guard_before_patch": [],
+    "reload": [
+      {
+        "file": "src/validate/activity_term_misspellings.py",
+        "line": 196,
+        "contained_to_driver_step": true
+      },
+      {
+        "file": "src/validate/bare_antimicrobial_sensitivity.py",
+        "line": 83,
+        "contained_to_driver_step": true
+      }
+    ]
+  },
+  "failing": {},
+  "passes": true
+}

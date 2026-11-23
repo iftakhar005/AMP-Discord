@@ -77,3 +77,42 @@ a known published value, or states in its docstring that it is a stock-map
 diagnostic. "The driver patches the process" is not a property a module can rely
 on when it is also runnable on its own.
 
+## The comparison harness leaked state between producers (2026-11-24)
+
+`floor_universal_delta.py` ran eleven producers in one process and then failed to
+reproduce four released figures. Four wrong explanations were available and the
+data refuted each before it was written down:
+
+- *The artefacts are stale.* False: since the generating commit the producers
+  changed only by three-line guard additions and `config.yaml` only in comments;
+  run the way the driver runs them, all four artefacts reproduce with 0 differing
+  leaves.
+- *Note rows.* False: `AMP_NOTE_ROWS=off` gives 328, on gives 387, released 389.
+- *`importlib.reload(typed_conflicts)` discards the map patch.* False, and stated
+  before testing: after the reload `tc.target_axis` is still the fixed map's,
+  because `typed_conflicts` re-imports `axes.target_axis`, which `patch()` had
+  already rebound. The bisect had correctly implicated
+  `bare_antimicrobial_sensitivity`; the stated reason for it was wrong.
+- *One cause for four figures.* False: two figures moved by 2 and share a cause,
+  one is structural and shares it, and the fourth (+238, the opposite sign) is an
+  unrelated import-order effect.
+
+The two real causes: `bare_antimicrobial_sensitivity.main()` runs the rule on and
+off and exits with it off; and `silent_resolution` binds `target_axis` by name,
+so importing it before `patch()` freezes the stock classifier into it.
+
+**Rule:** a harness runs each producer in a fresh subprocess, as the driver does,
+and its anchor (the floor-off column reproducing the release) is checked before
+anything else is believed. **Rule:** a hypothesis about mechanism is tested
+before it goes into a docstring or a note; the docstring written for the flag
+fix first said it explained the 238, and it does not. **Rule:** a guard must test
+the property it names, not a proxy: `fixed_organism_map_installed()` checked only
+`axes.target_axis` and would have stamped `true` on a producer holding a stale
+binding.
+
+A recurring tooling failure, third time recorded: patch scripts written through a
+shell heredoc corrupt backslash escapes (`\n` becomes a real newline). It
+happened twice more this session despite the rule above, once in a script that
+wrote the file before parsing it. Write the file with the Write tool, and parse
+before writing.
+

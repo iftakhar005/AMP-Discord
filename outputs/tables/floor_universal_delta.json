@@ -1,45 +1,24 @@
 {
   "provenance": {
-    "generated_at": "2026-11-23T06:45:47+00:00",
+    "generated_at": "2026-11-23T18:50:48+00:00",
     "config_id": "amp-discord-ref-2",
     "config_frozen_on": "2026-10-30",
     "config_sha256": "330264e1adb3f7f8c12a6f85d8563193d8ad0cb4705bc5487d96d22f51c176ab",
     "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_dirty": true,
     "config_uncommitted": false,
-    "git_commit": "b898d270bfaaba0cad44cfe8d24f9e9acff6f37a",
-    "git_describe": "config/ref-2-94-gb898d27-dirty",
+    "git_commit": "a835a7e7ea6702708bb0aa48466acd666846d2e1",
+    "git_describe": "config/ref-2-96-ga835a7e",
     "git_branch": "main",
-    "git_dirty": true,
+    "git_dirty": false,
     "fixed_organism_map": true
   },
   "question": "what moves if the floor applies to every producer, as moving the config key under thresholds: would make it",
   "decision": "option 1 (move the key) was taken; this table is measured before the flip",
   "figures": 40,
   "figures_that_move": 24,
-  "floor_off_reproduces_release": false,
-  "release_mismatches": [
-    {
-      "figure": "kind (a) evidence vs evidence",
-      "released": 389,
-      "floor_off_rerun": 387
-    },
-    {
-      "figure": "intra-record: bare-term all-bound (57)",
-      "released": 0,
-      "floor_off_rerun": null
-    },
-    {
-      "figure": "dbAMP bound gap: Type A with bounds read (867)",
-      "released": 1106,
-      "floor_off_rerun": 1104
-    },
-    {
-      "figure": "bounds as measurements: pure-bound DBAASP pairs",
-      "released": 16053,
-      "floor_off_rerun": 16291
-    }
-  ],
+  "floor_off_reproduces_release": true,
+  "release_mismatches": [],
   "largest_moves": [
     {
       "figure": "Type A overlap: antibacterial own-evidence contradicted (53)",
@@ -148,11 +127,11 @@
         "a"
       ],
       "released": 389,
-      "floor_off": 387,
-      "floor_on": 381,
+      "floor_off": 389,
+      "floor_on": 383,
       "delta": -6,
-      "floor_off_reproduces_release": false,
-      "pct_change": -1.550387596899225
+      "floor_off_reproduces_release": true,
+      "pct_change": -1.5424164524421593
     },
     {
       "figure": "Type A same-paper",
@@ -177,11 +156,11 @@
         "A_same_organism"
       ],
       "released": 1106,
-      "floor_off": 1104,
-      "floor_on": 1088,
+      "floor_off": 1106,
+      "floor_on": 1090,
       "delta": -16,
-      "floor_off_reproduces_release": false,
-      "pct_change": -1.4492753623188406
+      "floor_off_reproduces_release": true,
+      "pct_change": -1.4466546112115732
     }
   ],
   "rows": [
@@ -375,11 +354,11 @@
         "a"
       ],
       "released": 389,
-      "floor_off": 387,
-      "floor_on": 381,
+      "floor_off": 389,
+      "floor_on": 383,
       "delta": -6,
-      "floor_off_reproduces_release": false,
-      "pct_change": -1.550387596899225
+      "floor_off_reproduces_release": true,
+      "pct_change": -1.5424164524421593
     },
     {
       "figure": "kind (b) label vs own evidence, organism level",
@@ -505,10 +484,10 @@
         "all_bound"
       ],
       "released": 0,
-      "floor_off": null,
-      "floor_on": null,
-      "delta": null,
-      "floor_off_reproduces_release": false,
+      "floor_off": 0,
+      "floor_on": 0,
+      "delta": 0,
+      "floor_off_reproduces_release": true,
       "pct_change": null
     },
     {
@@ -674,11 +653,11 @@
         "A_same_organism"
       ],
       "released": 1106,
-      "floor_off": 1104,
-      "floor_on": 1088,
+      "floor_off": 1106,
+      "floor_on": 1090,
       "delta": -16,
-      "floor_off_reproduces_release": false,
-      "pct_change": -1.4492753623188406
+      "floor_off_reproduces_release": true,
+      "pct_change": -1.4466546112115732
     },
     {
       "figure": "misspellings corrected: Type A (863)",
@@ -762,10 +741,10 @@
         "all_bounds"
       ],
       "released": 16053,
-      "floor_off": 16291,
-      "floor_on": 16291,
+      "floor_off": 16053,
+      "floor_on": 16053,
       "delta": 0,
-      "floor_off_reproduces_release": false,
+      "floor_off_reproduces_release": true,
       "pct_change": null
     },
     {

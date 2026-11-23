@@ -1855,74 +1855,150 @@ it is off unless a producer sets it (as `type_a_partition`'s C6 and
 Options 1 and 2 are what the config currently *claims*; option 3 is what the
 code currently *does*.
 
-## 32c. PROVISIONAL: what a universal floor would move (`floor_universal_delta.py`)
+### Pass 3 — the harness (`harness_check.py`)
 
-The decision for ref-3 is **option 1** — move
-`negative_assertion_min_concentration` under `thresholds:`, where `axes.py`
-already looks for it. It is a concentration threshold, and the bounds it governs
-are DBAASP's and dbAMP's, not DRAMP's, so `dramp_activity_terms` was the wrong
-parent even before the code failed to read it. The present selective application
-is not a design choice: it is the residue of a misnested key that survived two
-reference configurations, and shipping it would mean the paper applies two
-different definitions of a negative assertion across its own figures.
+The floor delta table (§32c) failed its own anchor, and the cause was in the code
+that *runs* producers to compare them, not in the producers or the release. That
+is the §32b failure class one level up, and each instance would have produced a
+plausible wrong table rather than an error, so the harness is now in scope. Four
+hazards, all statically visible, checked by parsing `src/`:
 
-Flipping the key turns the floor on for **every** producer, so the move is
-measured first. Each of the 11 producers behind a cited figure was run twice —
-once as the tree behaves today, once with the floor installed — into its own
-seeded staging directory, in the driver's order so no floor-on producer reads a
-floor-off input. The release was not touched.
+1. **An in-process call to another producer's `main()`.** The driver starts every
+   producer in a fresh subprocess; a harness that runs several in one process
+   inherits whatever each left behind. Two leaks were found and are in §32c: a
+   module-level flag a producer never restored, and a name bound by
+   `from … import target_axis` before the map patch ran. The check fails on any
+   such call outside a declared set of 4 sites, each recorded with its reason
+   (the driver's own `run_one`/`run_plain`, which run inside a fresh subprocess;
+   `intra_record_lead`, itself a driver step; and `config_audit`, the runtime
+   sweep, which records lookups and not figures).
+2. **Staging outside the repository.** `tempfile.mkdtemp` / `TemporaryDirectory`
+   with no `dir=` broke producers that print their output path with
+   `relative_to(REPO_ROOT)`. One site is declared harmless with its reason
+   (`intra_record_lead`, whose inner producer prints a literal path); it was not
+   edited because it is a release producer.
+3. **A guard ordered before the patch it depends on.** My own harness called
+   `require_fixed_map` before installing the map it was about to require.
+4. **`importlib.reload` outside a driver step.** Two uses exist, both in producers
+   the driver runs in their own subprocess.
 
-**24 of the 40 cited figures move, and every move is small.** The range is
--7.1% to +0.3%. The headline is barely affected: **Type A
-contradictions 1101 → 1086** (-15, -1.4%), and the Type A rate
-5.753% → 5.673%. The largest movers:
+The check also had to be shown to fail, not only to pass. Pointed at the
+committed in-process harness it fails on the `main()` call; pointed at a synthetic
+module with a guard ahead of its patch, a bare `mkdtemp` and a stray `reload`, it
+fails on all three. A fifth hazard it cannot see is the same class — state a
+producer leaves behind — and is handled by running each producer in a fresh
+subprocess rather than by detection.
+
+## 32c. What a universal floor moves, and why the first measurement failed its anchor (`floor_universal_delta.py`)
+
+**Decision (study lead): move `negative_assertion_min_concentration` under
+`thresholds:`.** It is a concentration threshold, and the bounds it governs are
+DBAASP's and dbAMP's, not DRAMP's, so `dramp_activity_terms` was the wrong parent
+even before the code failed to read it. The current selective application is not
+a design choice but the residue of a misnested key that survived two reference
+configurations; shipping it would mean the paper applies two definitions of a
+negative assertion across its own figures. The key has **not** been moved yet;
+see "What the move touches" below.
+
+**The measurement.** Each of the 11 producers behind the 40 cited figures was run
+twice, floor off and floor on, each in its own fresh subprocess as the driver runs
+it, into a staging directory seeded with the release and rewritten in the
+driver's order. The release was not touched. **The floor-off column reproduces
+all 40 released figures**, which is the anchor: the floor-on column is
+believed only because the harness first reproduces the release.
+
+**24 of 40 cited figures move, all slightly.** Range -7.1% to +0.3%.
+**Type A contradictions 1101 → 1086** (-15, -1.4%); Type A rate
+5.753% → 5.673%; Type B contradictions
+675 → 674. Largest movers:
 
 | Figure | floor off | floor on | delta |
 |---|---|---|---|
-| Type A overlap: antibacterial own-evidence contradicted  | 56 | 52 | -4 (-7.1%) |
+| Type A overlap: antibacterial own-evidence contradicted (5 | 56 | 52 | -4 (-7.1%) |
 | kind (b1) axis level | 99 | 95 | -4 (-4.0%) |
 | kind (b) label vs own evidence, organism level | 303 | 296 | -7 (-2.3%) |
 | Type U sequences | 1882 | 1843 | -39 (-2.1%) |
 | bounds as measurements: Type A negative side is a bound | 784 | 769 | -15 (-1.9%) |
 | Type A span: ref-2 note filter, b2 removed | 659 | 647 | -12 (-1.8%) |
 
-So the universal floor is a trim, not a reshaping — consistent with §31's
-observation that the distribution of `>X` values sits far above 4 (median 80 µM
-and 128 µg/ml).
+The universal floor is a trim, not a reshaping, consistent with §31's observation
+that `>X` values sit far above 4 (median 80 µM, 128 µg/ml) and with §31b: the
+cells it removes are driven by bounds 6 to 160 times below it. The deltas were
+identical in the first, failed measurement (Type A 1,101 → 1,086 there too), so
+the leak described next affected both columns equally; only the levels were
+wrong.
 
-**Why this is provisional, and why the key has NOT been flipped.** The harness's
-floor-off column must reproduce the committed artefacts before its floor-on
-column means anything. **It reproduces 36 of 40 cited figures and fails on four:**
+### Why the first measurement failed its anchor
 
-| Figure | released | floor-off re-run |
-|---|---|---|
-| kind (a) evidence vs evidence | 389 | 387 |
-| intra-record: bare-term all-bound (57) | 0 | None |
-| dbAMP bound gap: Type A with bounds read (867) | 1106 | 1104 |
-| bounds as measurements: pure-bound DBAASP pairs | 16053 | 16291 |
+It did not reproduce 4 of the 40 released figures. Each had a cause, and none was
+a defect in the release or in the producers as the driver runs them. That is
+worth stating plainly, because the early reading was that the artefacts were
+stale, and they are not: all four were generated at `5518499`; since then the
+producers changed only by three-line guard additions and `config.yaml` only in
+comments; and run as the driver runs them, all four reproduce exactly (0 of 104,
+166, 35 and 275 leaves differ).
 
-This is the §33b failure class in a different place, and it is *not* explained by
-the same cause: the fixed organism map is installed here. Note rows are not the
-explanation either — running `headline_split` with `AMP_NOTE_ROWS=off` gives 328
-against the released 389, and with note rows on it gives 387, so the released
-value lies 2 above the reproducible one rather than between the two
-configurations. One of the four (`intra-record: bare-term all-bound`) does not
-resolve its path at all in the re-run, so its structure differs, not just its
-value.
+| Figure | released | in-process harness | cause | verified by |
+|---|---|---|---|---|
+| kind (a) evidence vs evidence | 389 | 387 | the bare-term flag left False | bisect; flag forced False alone reproduces the cell set |
+| dbAMP bound gap, Type A with bounds read | 1,106 | 1,104 | the bare-term flag | flag on 1,106, flag off 1,104 |
+| intra-record bare-term all-bound | 0 | path absent | the bare-term flag | `bare_term` bucket present with flag on, absent with it off |
+| pure-bound DBAASP pairs | 16,053 | 16,291 | import order | fixed map 16,053, stock 16,291 |
 
-**Consequence.** The floor key stays where it is until those four figures
-reproduce, because the same four will fail the citation gate (§32b) at the
-freeze. The delta table above is reported for the decision it informs — the
-move is small and downward — and will be regenerated once the four are
-explained. It is the floor sensitivity analysis either way, so the regeneration
-produces a result rather than only restoring the status quo.
+*The flag.* `bare_antimicrobial_sensitivity.main()` runs the rule on and then off
+and never restores it, so every later producer in the same process reads the bare
+parent term "Antimicrobial" as unlabelled although `config.yaml` says true. The
+two kind-(a) cells it removed are `GIGASILSAGKSALKGLAKGLAEHFAN` against *E. coli*
+(a "Not active" note row) and `WWVAARAARR` against *B. megaterium* (`MIC >20`),
+both DRAMP(+) vs DBAASP(−) antibacterial and both resting on records
+(`DRAMP01097`, `DRAMP21577`) whose only route to an antibacterial label is the
+bare term. The producer now restores the configured value in a `finally`.
 
-**Note on the assertion trap.** `floor_sensitivity.py` asserts 399 / 393. Those
-values are Type A (category a) in the C6 configuration, which installs the floor
-explicitly and is therefore unaffected by where the config key lives. They are
-not re-derived from a universal-floor run, and must not be: if a flip ever
-changes them, the new expected values are to be derived from the C6 definition
-independently, never copied from the run being checked.
+*The 238.* `silent_resolution` binds `target_axis` by name at import time. The
+first harness imported another module that pulls it in before the map patch ran,
+so it kept the stock classifier. The 238 is net: **250 pairs only under the stock
+classifier** — fungi, oomycetes and one parasite it calls antibacterial
+(*Botrytis cinerea* 51, *Alternaria alternata* 30, *Alternaria solani* 12,
+*Colletotrichum gloeosporioides* 12, *Pichia pastoris* 18, *Pythium ultimum*, and
+others; by the fixed map's axis for the species strings behind them, 242 antifungal,
+8 oomycete and 1 antiparasitic, one pair carrying two strings) — **less
+12 pairs only under the fixed map**, bacteria the stock classifier misfiles
+(*Haemophilus influenzae* as antiviral, *Aeromonas veronii* as mammalian,
+*Leucothrix mucor* as antifungal). **The 16,053 quoted in §0 for GRAMPA's drop is
+the correct figure.** That fungal strings are counted as antibacterial by the
+stock classifier is what the fixed organism map exists to correct, so this is
+also a measurement of its effect on one count.
+
+*A mechanism proposed and refuted.* The first explanation offered for the flag's
+effect was that `importlib.reload(typed_conflicts)` discards the map patch. It was
+tested and it does not: after the reload `typed_conflicts.target_axis` is still
+the fixed map's. The producer had been correctly implicated by bisection; the
+reason given for it was wrong.
+
+**The guard had a hole this exposed.** `fixed_organism_map_installed()` checked
+only `axes.target_axis` and would have stamped `fixed_organism_map: true` on a
+producer holding a stale binding. It now checks every loaded `src.*` module, names
+any that hold the stock classifier, and is evaluated at stamp time as well as at
+the entry guard. All 26 guarded producers pass it in driver order, so it does not
+obstruct the regeneration.
+
+### What the move touches
+
+Moving the key makes `axes._NEG_FLOOR` non-empty at import, so the floor applies
+in every producer. That is the point, and it is also why this is a migration. Of
+the six places that mention the key, `axes.py` already reads the new path (and
+today finds nothing there); four read the old path with a subscript and would
+fail loudly (`floor_inertness`, `floor_validation`, `intra_record_lead`,
+`type_a_partition`); and `intra_record_lead` resets `_NEG_FLOOR` to `{}` after
+its floored variant, which would be wrong once the floor is universal. Held until
+those are edited together and the release is regenerated through the driver.
+
+**On the assertion trap.** `floor_sensitivity.py` asserts 399 without the floor and
+393 with it. Those are Type A (category a) in the C6 configuration, which
+installs the floor explicitly, so they do not depend on where the config key
+lives. They were not taken from any universal-floor run, and must not be: if a
+later change moves them, the new expected values are to be derived from the C6
+definition independently, never copied from the run being checked.
 
 ## 33. Type A re-partitioned: category (a) only, every configuration (`type_a_partition.py`)
 
