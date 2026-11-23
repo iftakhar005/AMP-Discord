@@ -1,0 +1,5 @@
+# Licensing evidence is hashed in notes/provenance.md and methods 35. Line-ending
+# conversion would change those hashes on checkout, so these files are stored and
+# checked out byte for byte.
+data/raw/**/terms_*.txt -text
+data/raw/**/LICENSE_*.txt -text

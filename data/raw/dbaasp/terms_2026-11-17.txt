@@ -1,0 +1,13 @@
+Source: https://dbaasp.org/terms-and-conditions (rendered page, retrieved 2026-11-17 via the in-app browser)
+
+Data Access Policy
+DBAASP data is openly available and may be accessed, downloaded, copied, used, adapted, and redistributed without restriction. In return, users must acknowledge DBAASP as the source in publications, presentations, datasets, software, and other public materials that use DBAASP data or tools.
+
+Attribution Requirement
+When DBAASP data or tools are used, users must provide an appropriate public acknowledgement that identifies DBAASP as the source. This acknowledgement requirement applies whether the data is used in its original form or after modification, combination with other data, or redistribution.
+
+Acknowledgement (suggested wording)
+"Data were obtained from the DBAASP (https://dbaasp.org) which is an open-access AMP data resource supported by I. Beritashvili Center of Experimental Biomedicine (IBCEB), Tbilisi, Georgia and the National Institute of Allergy and Infectious Diseases (NIAID) Office of Cyber Infrastructure and Computational Biology (OCICB) in Bethesda, MD. These data were collected and submitted by members of the DBAASP team."
+
+Citation
+Pirtskhalava M, Amstrong AA, Grigolava M, Chubinidze M, Alimbarashvili E, Vishnepolsky B, Gabrielian A, Rosenthal A, Hurt DE, Tartakovsky M. DBAASP v3. Nucleic Acids Research 49(D1):D288-D297 (2021). https://doi.org/10.1093/nar/gkaa991

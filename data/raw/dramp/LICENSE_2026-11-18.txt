@@ -1,0 +1,9 @@
+Source: https://dramp.cpu-bioinfor.org/ (home page, rendered; retrieved 2026-11-18 via the in-app browser)
+
+Data in the DRAMP is made available under an CCBY 4.0 License. You are entitled to access and use the services and download or extract data. The free services are offered for the purpose of providing access to summarized data, analytics, metadata, and bulk downloads. If you need the data from the DRAMP for research, please cite the article of original author for general and clinical AMPs, or obtain the authorization for patent AMPs.
+
+To all regular downloads, please cite our publications.
+
+This work is licensed under a Creative Commons Attribution 4.0 International License. (http://creativecommons.org/licenses/by/4.0/)
+
+Citation given on the page: Ma T, Huang Y, Liu H, Wu W, Ren L, Akhtar F, Nawaz M, Hua Z, Zheng H, Lao X. DRAMP 5.0. Nucleic Acids Res. 2026 Oct 15:gkag989. PMID: 42876369

@@ -6,6 +6,12 @@ data/raw/**
 # Re-include directories so git descends into them and sees the negation below.
 !data/raw/**/
 !data/raw/**/manifest.json
+# Licensing evidence IS committed: the release's redistribution decisions rest on
+# these dated texts (methods 35), and a hash in a note is not evidence if the
+# text it hashes is not in the repository. They are short, and they are the
+# licences themselves.
+!data/raw/**/terms_*.txt
+!data/raw/**/LICENSE_*.txt
 !data/raw/.gitkeep
 
 data/interim/**
