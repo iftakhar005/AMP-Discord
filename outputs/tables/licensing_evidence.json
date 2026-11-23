@@ -1,0 +1,55 @@
+{
+  "provenance": {
+    "generated_at": "2026-11-23T06:44:57+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "330264e1adb3f7f8c12a6f85d8563193d8ad0cb4705bc5487d96d22f51c176ab",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": true,
+    "config_uncommitted": false,
+    "git_commit": "b898d270bfaaba0cad44cfe8d24f9e9acff6f37a",
+    "git_describe": "config/ref-2-94-gb898d27-dirty",
+    "git_branch": "main",
+    "git_dirty": true,
+    "fixed_organism_map": false
+  },
+  "checks": "the text exists; its recomputed SHA-256 is the one recorded in notes/provenance.md; it is tracked by git; its line endings are pinned",
+  "why_tracking": "data/raw/** is ignored wholesale, so this evidence was untracked until 2026-11-23; a hash in a note is not evidence if the text is absent",
+  "sources": {
+    "dbaasp": {
+      "path": "data/raw/dbaasp/terms_2026-11-17.txt",
+      "retrieved": "2026-11-17",
+      "decision": "raw records redistributed with the required acknowledgement",
+      "exists": true,
+      "sha256": "d053bf9142db46b7329668d404fe4f43f3504866557c475da71b9c3e8cf7a7ce",
+      "sha256_recorded_in_provenance": true,
+      "bytes": 1431,
+      "git_tracked": true,
+      "line_endings_pinned": true
+    },
+    "dramp": {
+      "path": "data/raw/dramp/LICENSE_2026-11-18.txt",
+      "retrieved": "2026-11-18",
+      "decision": "general and clinical strata redistributed under CC BY 4.0; patent stratum not redistributed and dropped from the study",
+      "exists": true,
+      "sha256": "455e536dc348a57c735985e14346745b4294c4be9d6f44907c94705be64b98eb",
+      "sha256_recorded_in_provenance": true,
+      "bytes": 907,
+      "git_tracked": true,
+      "line_endings_pinned": true
+    },
+    "dbamp": {
+      "path": "data/raw/dbamp/LICENSE_2026-11-18.txt",
+      "retrieved": "2026-11-18",
+      "decision": "not redistributed; regeneration code plus accession manifest",
+      "exists": true,
+      "sha256": "b2f9535a7d53a2ed20223fc7d91f253010c01e11bb1885e413617b3290a35cea",
+      "sha256_recorded_in_provenance": true,
+      "bytes": 692,
+      "git_tracked": true,
+      "line_endings_pinned": true
+    }
+  },
+  "failures": [],
+  "passes": true
+}

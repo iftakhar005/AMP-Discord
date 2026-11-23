@@ -1823,6 +1823,75 @@ it is off unless a producer sets it (as `type_a_partition`'s C6 and
 Options 1 and 2 are what the config currently *claims*; option 3 is what the
 code currently *does*.
 
+## 32c. PROVISIONAL: what a universal floor would move (`floor_universal_delta.py`)
+
+The decision for ref-3 is **option 1** — move
+`negative_assertion_min_concentration` under `thresholds:`, where `axes.py`
+already looks for it. It is a concentration threshold, and the bounds it governs
+are DBAASP's and dbAMP's, not DRAMP's, so `dramp_activity_terms` was the wrong
+parent even before the code failed to read it. The present selective application
+is not a design choice: it is the residue of a misnested key that survived two
+reference configurations, and shipping it would mean the paper applies two
+different definitions of a negative assertion across its own figures.
+
+Flipping the key turns the floor on for **every** producer, so the move is
+measured first. Each of the 11 producers behind a cited figure was run twice —
+once as the tree behaves today, once with the floor installed — into its own
+seeded staging directory, in the driver's order so no floor-on producer reads a
+floor-off input. The release was not touched.
+
+**24 of the 40 cited figures move, and every move is small.** The range is
+-7.1% to +0.3%. The headline is barely affected: **Type A
+contradictions 1101 → 1086** (-15, -1.4%), and the Type A rate
+5.753% → 5.673%. The largest movers:
+
+| Figure | floor off | floor on | delta |
+|---|---|---|---|
+| Type A overlap: antibacterial own-evidence contradicted  | 56 | 52 | -4 (-7.1%) |
+| kind (b1) axis level | 99 | 95 | -4 (-4.0%) |
+| kind (b) label vs own evidence, organism level | 303 | 296 | -7 (-2.3%) |
+| Type U sequences | 1882 | 1843 | -39 (-2.1%) |
+| bounds as measurements: Type A negative side is a bound | 784 | 769 | -15 (-1.9%) |
+| Type A span: ref-2 note filter, b2 removed | 659 | 647 | -12 (-1.8%) |
+
+So the universal floor is a trim, not a reshaping — consistent with §31's
+observation that the distribution of `>X` values sits far above 4 (median 80 µM
+and 128 µg/ml).
+
+**Why this is provisional, and why the key has NOT been flipped.** The harness's
+floor-off column must reproduce the committed artefacts before its floor-on
+column means anything. **It reproduces 36 of 40 cited figures and fails on four:**
+
+| Figure | released | floor-off re-run |
+|---|---|---|
+| kind (a) evidence vs evidence | 389 | 387 |
+| intra-record: bare-term all-bound (57) | 0 | None |
+| dbAMP bound gap: Type A with bounds read (867) | 1106 | 1104 |
+| bounds as measurements: pure-bound DBAASP pairs | 16053 | 16291 |
+
+This is the §33b failure class in a different place, and it is *not* explained by
+the same cause: the fixed organism map is installed here. Note rows are not the
+explanation either — running `headline_split` with `AMP_NOTE_ROWS=off` gives 328
+against the released 389, and with note rows on it gives 387, so the released
+value lies 2 above the reproducible one rather than between the two
+configurations. One of the four (`intra-record: bare-term all-bound`) does not
+resolve its path at all in the re-run, so its structure differs, not just its
+value.
+
+**Consequence.** The floor key stays where it is until those four figures
+reproduce, because the same four will fail the citation gate (§32b) at the
+freeze. The delta table above is reported for the decision it informs — the
+move is small and downward — and will be regenerated once the four are
+explained. It is the floor sensitivity analysis either way, so the regeneration
+produces a result rather than only restoring the status quo.
+
+**Note on the assertion trap.** `floor_sensitivity.py` asserts 399 / 393. Those
+values are Type A (category a) in the C6 configuration, which installs the floor
+explicitly and is therefore unaffected by where the config key lives. They are
+not re-derived from a universal-floor run, and must not be: if a flip ever
+changes them, the new expected values are to be derived from the C6 definition
+independently, never copied from the run being checked.
+
 ## 33. Type A re-partitioned: category (a) only, every configuration (`type_a_partition.py`)
 
 **Definition enforced.** A contradiction is same-organism (Type A) only when both sides hold an organism-level measurement for the same organism and disagree. Kinds (b) and (c) are separate classes. Before this section, every "Type A" figure counted all same-organism cells. The provenance note records this as a failure to enforce an existing definition, not as a redefinition.

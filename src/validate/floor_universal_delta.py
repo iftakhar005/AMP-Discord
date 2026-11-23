@@ -37,7 +37,7 @@ from ..conflict import axes
 from ..utils.atomic import atomic_open
 from ..utils.config import resolve_path
 from ..utils.provenance import require_fixed_map, stamped
-from .recompute_orgmap import FIGURES, OUT as REF3, patch
+from .recompute_orgmap import FIGURES, OUT as REF3, PRODUCERS, patch
 from .type_a_partition import FLOOR
 
 OUT = resolve_path("tables")
@@ -83,14 +83,31 @@ def main() -> None:
     files = sorted({f for _, f, _ in FIGURES})
     missing = [f for f in files if f not in WRITER]
     assert not missing, f"no writer mapped for {missing}"
+    # Producers read each other's outputs from their own OUT directory
+    # (bare_antimicrobial_sensitivity reads typed_conflicts.json), so each column
+    # gets ONE staging directory, seeded with the current release and then
+    # rewritten in the driver's own order. A fresh empty directory per producer
+    # breaks those dependencies; running out of order silently mixes a floor-on
+    # producer with a floor-off input.
+    import shutil
+    wanted = {WRITER[f] for f in files}
+    order = [m for m, _ in PRODUCERS if m in wanted]
+    assert set(order) == wanted, sorted(wanted - set(order))
     docs = {}
-    for f in files:
-        for on in (False, True):
-            with tempfile.TemporaryDirectory() as d:
-                run(WRITER[f], Path(d), on)
-                p = Path(d) / f
-                docs[(f, on)] = json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
-            print(f"  {f} floor={'on' if on else 'off'} done", flush=True)
+    for on in (False, True):
+        # inside outputs/, not the system temp: producers print their output path
+        # with relative_to(REPO_ROOT), and outputs/ is already excluded from the
+        # provenance dirtiness check
+        staging = Path(tempfile.mkdtemp(prefix=f"floor_{'on' if on else 'off'}_", dir=OUT))
+        for src_file in REF3.glob("*.json"):
+            shutil.copy2(src_file, staging / src_file.name)
+        for modname in order:
+            run(modname, staging, on)
+            print(f"  [{'on ' if on else 'off'}] {modname} done", flush=True)
+        for f in files:
+            p = staging / f
+            docs[(f, on)] = json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+        shutil.rmtree(staging, ignore_errors=True)
 
     rows, mismatched = [], []
     for label, f, path in FIGURES:

@@ -116,6 +116,11 @@ Resume from here. Reference configuration: `amp-discord-ref-2` (tag `config/ref-
 - Floor sensitivity: the floor removes exactly 6 Type A cells, and the count is FLAT from floor 2 through 8, moving only at 16 and 32. The verdict-level invariance window is much narrower than the sheet suggests (corpus: 3.5-4.0 uM, 1.14x; 2.0-4.0 ug/ml, 2x), so the "13-fold" claim is not available; the outcome-level invariance (2-8, four-fold) is.
 - **RESOLVED (§33b):** §33's Type A figures (393 / 399) are correct and reproduce, but only with the fixed organism map installed by recompute_orgmap.patch(). A direct run of type_a_partition.py is a stock-map run and gives 399 / 405; it also writes a different file (outputs/tables/type_a_partition.json) from the one §33 quotes (ref3_orgmap/). Verified: patched single config = 393 / 939 cells / 1,186 before b2, identical to the driver's artefact. floor_sensitivity.py now installs the patch and asserts 393 / 399. Rule: a producer quoting a Type A figure installs the fixed map or says it is stock-map. ref-3 freeze is NOT blocked.
 
+- Top leaderboard entry re-run (Antimicrobial-Peptides, 10 seeds x 5 splits): published mean 0.5228 reproduces within seed spread (re-run 0.5099, sd 0.0169), but split 4 does not (published 0.4813 above our max 0.4670). Seed sd is 3.8x the published top-two gap of 0.0044, so the leaderboard's top ordering is inside training noise. Between-group share 25.6% vs Linear's 28.4%; drop r->partial 0.058 vs 0.066 — similar, so contamination does not reorder the methods.
+- Licensing evidence was NOT tracked (data/raw/** is ignored): now committed with line endings pinned so the recorded hashes verify, and gated by licensing_evidence.py.
+- Stratified weighted scorer for the 120-row audit written and self-tested; blocked on the human labels.
+- Floor universal-floor delta table measured: 24 of 40 cited figures move, all small (-7.1% to +0.3%); Type A 1101 -> 1086. PROVISIONAL and key NOT flipped: the floor-off column reproduces only 36 of 40 figures (§32c), which will also fail the citation gate.
+
 ### Running
 - (none)
 

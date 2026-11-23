@@ -1,0 +1,786 @@
+{
+  "provenance": {
+    "generated_at": "2026-11-23T06:45:47+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "330264e1adb3f7f8c12a6f85d8563193d8ad0cb4705bc5487d96d22f51c176ab",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": true,
+    "config_uncommitted": false,
+    "git_commit": "b898d270bfaaba0cad44cfe8d24f9e9acff6f37a",
+    "git_describe": "config/ref-2-94-gb898d27-dirty",
+    "git_branch": "main",
+    "git_dirty": true,
+    "fixed_organism_map": true
+  },
+  "question": "what moves if the floor applies to every producer, as moving the config key under thresholds: would make it",
+  "decision": "option 1 (move the key) was taken; this table is measured before the flip",
+  "figures": 40,
+  "figures_that_move": 24,
+  "floor_off_reproduces_release": false,
+  "release_mismatches": [
+    {
+      "figure": "kind (a) evidence vs evidence",
+      "released": 389,
+      "floor_off_rerun": 387
+    },
+    {
+      "figure": "intra-record: bare-term all-bound (57)",
+      "released": 0,
+      "floor_off_rerun": null
+    },
+    {
+      "figure": "dbAMP bound gap: Type A with bounds read (867)",
+      "released": 1106,
+      "floor_off_rerun": 1104
+    },
+    {
+      "figure": "bounds as measurements: pure-bound DBAASP pairs",
+      "released": 16053,
+      "floor_off_rerun": 16291
+    }
+  ],
+  "largest_moves": [
+    {
+      "figure": "Type A overlap: antibacterial own-evidence contradicted (53)",
+      "file": "intra_record_contradiction.json",
+      "path": [
+        "type_a_overlap_ref2",
+        "antibacterial",
+        "dramp_contradicted_by_own_evidence"
+      ],
+      "released": 56,
+      "floor_off": 56,
+      "floor_on": 52,
+      "delta": -4,
+      "floor_off_reproduces_release": true,
+      "pct_change": -7.142857142857143
+    },
+    {
+      "figure": "kind (b1) axis level",
+      "file": "headline_by_kind.json",
+      "path": [
+        "by_kind_axis_level",
+        "b"
+      ],
+      "released": 99,
+      "floor_off": 99,
+      "floor_on": 95,
+      "delta": -4,
+      "floor_off_reproduces_release": true,
+      "pct_change": -4.040404040404041
+    },
+    {
+      "figure": "kind (b) label vs own evidence, organism level",
+      "file": "headline_by_kind.json",
+      "path": [
+        "by_kind_organism_level",
+        "b"
+      ],
+      "released": 303,
+      "floor_off": 303,
+      "floor_on": 296,
+      "delta": -7,
+      "floor_off_reproduces_release": true,
+      "pct_change": -2.31023102310231
+    },
+    {
+      "figure": "Type U sequences",
+      "file": "typed_conflicts.json",
+      "path": [
+        "distinct_sequences_by_kind",
+        "U_undetermined"
+      ],
+      "released": 1882,
+      "floor_off": 1882,
+      "floor_on": 1843,
+      "delta": -39,
+      "floor_off_reproduces_release": true,
+      "pct_change": -2.0722635494155153
+    },
+    {
+      "figure": "bounds as measurements: Type A negative side is a bound",
+      "file": "silent_resolution.json",
+      "path": [
+        "rule2_bounds_as_measurements",
+        "type_a_negative_side_is_bound"
+      ],
+      "released": 784,
+      "floor_off": 784,
+      "floor_on": 769,
+      "delta": -15,
+      "floor_off_reproduces_release": true,
+      "pct_change": -1.913265306122449
+    },
+    {
+      "figure": "Type A span: ref-2 note filter, b2 removed",
+      "file": "type_a_sensitivity.json",
+      "path": [
+        "ref2_note_filter",
+        "type_a_b2_removed"
+      ],
+      "released": 659,
+      "floor_off": 659,
+      "floor_on": 647,
+      "delta": -12,
+      "floor_off_reproduces_release": true,
+      "pct_change": -1.8209408194233687
+    },
+    {
+      "figure": "Type U contradictions",
+      "file": "typed_conflicts.json",
+      "path": [
+        "by_kind",
+        "U_undetermined"
+      ],
+      "released": 2247,
+      "floor_off": 2247,
+      "floor_on": 2207,
+      "delta": -40,
+      "floor_off_reproduces_release": true,
+      "pct_change": -1.7801513128615933
+    },
+    {
+      "figure": "kind (a) evidence vs evidence",
+      "file": "headline_by_kind.json",
+      "path": [
+        "by_kind_organism_level",
+        "a"
+      ],
+      "released": 389,
+      "floor_off": 387,
+      "floor_on": 381,
+      "delta": -6,
+      "floor_off_reproduces_release": false,
+      "pct_change": -1.550387596899225
+    },
+    {
+      "figure": "Type A same-paper",
+      "file": "typed_conflicts.json",
+      "path": [
+        "provenance_type_a",
+        "same_paper"
+      ],
+      "released": 527,
+      "floor_off": 527,
+      "floor_on": 519,
+      "delta": -8,
+      "floor_off_reproduces_release": true,
+      "pct_change": -1.5180265654648957
+    },
+    {
+      "figure": "dbAMP bound gap: Type A with bounds read (867)",
+      "file": "dbamp_bound_parsing.json",
+      "path": [
+        "bounds_read",
+        "by_kind",
+        "A_same_organism"
+      ],
+      "released": 1106,
+      "floor_off": 1104,
+      "floor_on": 1088,
+      "delta": -16,
+      "floor_off_reproduces_release": false,
+      "pct_change": -1.4492753623188406
+    }
+  ],
+  "rows": [
+    {
+      "figure": "Type A contradictions",
+      "file": "typed_conflicts.json",
+      "path": [
+        "by_kind",
+        "A_same_organism"
+      ],
+      "released": 1101,
+      "floor_off": 1101,
+      "floor_on": 1086,
+      "delta": -15,
+      "floor_off_reproduces_release": true,
+      "pct_change": -1.3623978201634876
+    },
+    {
+      "figure": "Type B contradictions",
+      "file": "typed_conflicts.json",
+      "path": [
+        "by_kind",
+        "B_different_organism"
+      ],
+      "released": 675,
+      "floor_off": 675,
+      "floor_on": 674,
+      "delta": -1,
+      "floor_off_reproduces_release": true,
+      "pct_change": -0.14814814814814814
+    },
+    {
+      "figure": "Type U contradictions",
+      "file": "typed_conflicts.json",
+      "path": [
+        "by_kind",
+        "U_undetermined"
+      ],
+      "released": 2247,
+      "floor_off": 2247,
+      "floor_on": 2207,
+      "delta": -40,
+      "floor_off_reproduces_release": true,
+      "pct_change": -1.7801513128615933
+    },
+    {
+      "figure": "Type A sequences",
+      "file": "typed_conflicts.json",
+      "path": [
+        "distinct_sequences_by_kind",
+        "A_same_organism"
+      ],
+      "released": 927,
+      "floor_off": 927,
+      "floor_on": 914,
+      "delta": -13,
+      "floor_off_reproduces_release": true,
+      "pct_change": -1.4023732470334411
+    },
+    {
+      "figure": "Type B sequences",
+      "file": "typed_conflicts.json",
+      "path": [
+        "distinct_sequences_by_kind",
+        "B_different_organism"
+      ],
+      "released": 654,
+      "floor_off": 654,
+      "floor_on": 653,
+      "delta": -1,
+      "floor_off_reproduces_release": true,
+      "pct_change": -0.1529051987767584
+    },
+    {
+      "figure": "Type U sequences",
+      "file": "typed_conflicts.json",
+      "path": [
+        "distinct_sequences_by_kind",
+        "U_undetermined"
+      ],
+      "released": 1882,
+      "floor_off": 1882,
+      "floor_on": 1843,
+      "delta": -39,
+      "floor_off_reproduces_release": true,
+      "pct_change": -2.0722635494155153
+    },
+    {
+      "figure": "sequences in >=2 sources",
+      "file": "typed_conflicts.json",
+      "path": [
+        "sequences_in_2plus_sources"
+      ],
+      "released": 16114,
+      "floor_off": 16114,
+      "floor_on": 16111,
+      "delta": -3,
+      "floor_off_reproduces_release": true,
+      "pct_change": -0.018617351371478217
+    },
+    {
+      "figure": "Type A rate %",
+      "file": "typed_conflicts.json",
+      "path": [
+        "rates_pct_of_shared",
+        "A_same_organism"
+      ],
+      "released": 5.75276157378677,
+      "floor_off": 5.75276157378677,
+      "floor_on": 5.673142573397058,
+      "delta": -0.07961900038971148,
+      "floor_off_reproduces_release": true,
+      "pct_change": -1.3840135623298928
+    },
+    {
+      "figure": "Type A DRAMP(+) vs DBAASP(-) (the 654)",
+      "file": "typed_conflicts.json",
+      "path": [
+        "by_kind_db_pair",
+        "A_same_organism",
+        "dramp(+) vs dbaasp(-)"
+      ],
+      "released": 712,
+      "floor_off": 712,
+      "floor_on": 703,
+      "delta": -9,
+      "floor_off_reproduces_release": true,
+      "pct_change": -1.2640449438202248
+    },
+    {
+      "figure": "Type A same-paper",
+      "file": "typed_conflicts.json",
+      "path": [
+        "provenance_type_a",
+        "same_paper"
+      ],
+      "released": 527,
+      "floor_off": 527,
+      "floor_on": 519,
+      "delta": -8,
+      "floor_off_reproduces_release": true,
+      "pct_change": -1.5180265654648957
+    },
+    {
+      "figure": "dbAMP self-contradiction sequences (1,720)",
+      "file": "dbamp_self_contradiction.json",
+      "path": [
+        "strict_distinct_sequences"
+      ],
+      "released": 1748,
+      "floor_off": 1748,
+      "floor_on": 1744,
+      "delta": -4,
+      "floor_off_reproduces_release": true,
+      "pct_change": -0.2288329519450801
+    },
+    {
+      "figure": "strict reading: Type A",
+      "file": "bare_antimicrobial_sensitivity.json",
+      "path": [
+        "strict_reading_false",
+        "type_a_total"
+      ],
+      "released": 1099,
+      "floor_off": 1099,
+      "floor_on": 1084,
+      "delta": -15,
+      "floor_off_reproduces_release": true,
+      "pct_change": -1.364877161055505
+    },
+    {
+      "figure": "strict reading: Type B sequences",
+      "file": "bare_antimicrobial_sensitivity.json",
+      "path": [
+        "strict_reading_false",
+        "distinct_sequences_by_kind",
+        "B_different_organism"
+      ],
+      "released": 374,
+      "floor_off": 374,
+      "floor_on": 375,
+      "delta": 1,
+      "floor_off_reproduces_release": true,
+      "pct_change": 0.26737967914438504
+    },
+    {
+      "figure": "kind (a) evidence vs evidence",
+      "file": "headline_by_kind.json",
+      "path": [
+        "by_kind_organism_level",
+        "a"
+      ],
+      "released": 389,
+      "floor_off": 387,
+      "floor_on": 381,
+      "delta": -6,
+      "floor_off_reproduces_release": false,
+      "pct_change": -1.550387596899225
+    },
+    {
+      "figure": "kind (b) label vs own evidence, organism level",
+      "file": "headline_by_kind.json",
+      "path": [
+        "by_kind_organism_level",
+        "b"
+      ],
+      "released": 303,
+      "floor_off": 303,
+      "floor_on": 296,
+      "delta": -7,
+      "floor_off_reproduces_release": true,
+      "pct_change": -2.31023102310231
+    },
+    {
+      "figure": "kind (b1) axis level",
+      "file": "headline_by_kind.json",
+      "path": [
+        "by_kind_axis_level",
+        "b"
+      ],
+      "released": 99,
+      "floor_off": 99,
+      "floor_on": 95,
+      "delta": -4,
+      "floor_off_reproduces_release": true,
+      "pct_change": -4.040404040404041
+    },
+    {
+      "figure": "kind (c)",
+      "file": "headline_by_kind.json",
+      "path": [
+        "by_kind_organism_level",
+        "c"
+      ],
+      "released": 400,
+      "floor_off": 400,
+      "floor_on": 398,
+      "delta": -2,
+      "floor_off_reproduces_release": true,
+      "pct_change": -0.5
+    },
+    {
+      "figure": "kind (u)",
+      "file": "headline_by_kind.json",
+      "path": [
+        "by_kind_organism_level",
+        "u"
+      ],
+      "released": 9,
+      "floor_off": 9,
+      "floor_on": 9,
+      "delta": 0,
+      "floor_off_reproduces_release": true,
+      "pct_change": null
+    },
+    {
+      "figure": "hard-case: DRAMP(+) cells on hard-case records only",
+      "file": "headline_by_kind.json",
+      "path": [
+        "hard_case_share",
+        "rests_only_on_hard_case_records"
+      ],
+      "released": 2,
+      "floor_off": 2,
+      "floor_on": 2,
+      "delta": 0,
+      "floor_off_reproduces_release": true,
+      "pct_change": null
+    },
+    {
+      "figure": "intra-record: antifungal all-bound (49)",
+      "file": "intra_record_contradiction.json",
+      "path": [
+        "results",
+        "general|antifungal|explicit",
+        "all_bound"
+      ],
+      "released": 50,
+      "floor_off": 50,
+      "floor_on": 50,
+      "delta": 0,
+      "floor_off_reproduces_release": true,
+      "pct_change": null
+    },
+    {
+      "figure": "intra-record: antifungal measured claims (937)",
+      "file": "intra_record_contradiction.json",
+      "path": [
+        "results",
+        "general|antifungal|explicit",
+        "with_axis_measurement"
+      ],
+      "released": 940,
+      "floor_off": 940,
+      "floor_on": 940,
+      "delta": 0,
+      "floor_off_reproduces_release": true,
+      "pct_change": null
+    },
+    {
+      "figure": "intra-record: antibacterial explicit all-bound (73)",
+      "file": "intra_record_contradiction.json",
+      "path": [
+        "results",
+        "general|antibacterial|explicit",
+        "all_bound"
+      ],
+      "released": 69,
+      "floor_off": 69,
+      "floor_on": 69,
+      "delta": 0,
+      "floor_off_reproduces_release": true,
+      "pct_change": null
+    },
+    {
+      "figure": "intra-record: bare-term all-bound (57)",
+      "file": "intra_record_contradiction.json",
+      "path": [
+        "results",
+        "general|antibacterial|bare_term",
+        "all_bound"
+      ],
+      "released": 0,
+      "floor_off": null,
+      "floor_on": null,
+      "delta": null,
+      "floor_off_reproduces_release": false,
+      "pct_change": null
+    },
+    {
+      "figure": "Type A overlap: antifungal own-evidence contradicted (41)",
+      "file": "intra_record_contradiction.json",
+      "path": [
+        "type_a_overlap_ref2",
+        "antifungal",
+        "dramp_contradicted_by_own_evidence"
+      ],
+      "released": 43,
+      "floor_off": 43,
+      "floor_on": 43,
+      "delta": 0,
+      "floor_off_reproduces_release": true,
+      "pct_change": null
+    },
+    {
+      "figure": "Type A overlap: antibacterial own-evidence contradicted (53)",
+      "file": "intra_record_contradiction.json",
+      "path": [
+        "type_a_overlap_ref2",
+        "antibacterial",
+        "dramp_contradicted_by_own_evidence"
+      ],
+      "released": 56,
+      "floor_off": 56,
+      "floor_on": 52,
+      "delta": -4,
+      "floor_off_reproduces_release": true,
+      "pct_change": -7.142857142857143
+    },
+    {
+      "figure": "coverage: DRAMP antibacterial measured entries",
+      "file": "coverage_table.json",
+      "path": [
+        "counts",
+        "dramp",
+        "axes",
+        "antibacterial",
+        "organism_level_measurement"
+      ],
+      "released": 2427,
+      "floor_off": 2427,
+      "floor_on": 2427,
+      "delta": 0,
+      "floor_off_reproduces_release": true,
+      "pct_change": null
+    },
+    {
+      "figure": "coverage: DBAASP antibacterial measured entries",
+      "file": "coverage_table.json",
+      "path": [
+        "counts",
+        "dbaasp",
+        "axes",
+        "antibacterial",
+        "organism_level_measurement"
+      ],
+      "released": 21605,
+      "floor_off": 21605,
+      "floor_on": 21605,
+      "delta": 0,
+      "floor_off_reproduces_release": true,
+      "pct_change": null
+    },
+    {
+      "figure": "coverage: dbAMP antibacterial measured entries",
+      "file": "coverage_table.json",
+      "path": [
+        "counts",
+        "dbamp",
+        "axes",
+        "antibacterial",
+        "organism_level_measurement"
+      ],
+      "released": 12519,
+      "floor_off": 12519,
+      "floor_on": 12519,
+      "delta": 0,
+      "floor_off_reproduces_release": true,
+      "pct_change": null
+    },
+    {
+      "figure": "coverage: dbAMP antibacterial label-only",
+      "file": "coverage_table.json",
+      "path": [
+        "counts",
+        "dbamp",
+        "axes",
+        "antibacterial",
+        "label_only"
+      ],
+      "released": 4378,
+      "floor_off": 4378,
+      "floor_on": 4378,
+      "delta": 0,
+      "floor_off_reproduces_release": true,
+      "pct_change": null
+    },
+    {
+      "figure": "coverage: dbAMP non-cancer mammalian values (308)",
+      "file": "coverage_table.json",
+      "path": [
+        "counts",
+        "dbamp",
+        "axes",
+        "cytotoxic",
+        "targets_noncancer_mammalian_measurement_not_ingested"
+      ],
+      "released": 382,
+      "floor_off": 382,
+      "floor_on": 382,
+      "delta": 0,
+      "floor_off_reproduces_release": true,
+      "pct_change": null
+    },
+    {
+      "figure": "coverage: dbAMP cancer-line values (1,530)",
+      "file": "coverage_table.json",
+      "path": [
+        "counts",
+        "dbamp",
+        "axes",
+        "cytotoxic",
+        "targets_cancer_line_measurement_not_ingested"
+      ],
+      "released": 1533,
+      "floor_off": 1533,
+      "floor_on": 1533,
+      "delta": 0,
+      "floor_off_reproduces_release": true,
+      "pct_change": null
+    },
+    {
+      "figure": "dbAMP hemolytic Type U cells (8)",
+      "file": "dbamp_toxicity_provenance.json",
+      "path": [
+        "conflict_cells"
+      ],
+      "released": {
+        "U_undetermined|dbamp(+) vs dbaasp(-)|hemolytic|label only|flag=NO": 7,
+        "U_undetermined|dbamp(+) vs dramp(-)|hemolytic|label only|flag=NO": 1
+      },
+      "floor_off": {
+        "U_undetermined|dbamp(+) vs dbaasp(-)|hemolytic|label only|flag=NO": 7,
+        "U_undetermined|dbamp(+) vs dramp(-)|hemolytic|label only|flag=NO": 1
+      },
+      "floor_on": {
+        "U_undetermined|dbamp(+) vs dbaasp(-)|hemolytic|label only|flag=NO": 7,
+        "U_undetermined|dbamp(+) vs dramp(-)|hemolytic|label only|flag=NO": 1
+      },
+      "delta": null,
+      "floor_off_reproduces_release": true,
+      "pct_change": null
+    },
+    {
+      "figure": "dbAMP bound gap: Type A with bounds read (867)",
+      "file": "dbamp_bound_parsing.json",
+      "path": [
+        "bounds_read",
+        "by_kind",
+        "A_same_organism"
+      ],
+      "released": 1106,
+      "floor_off": 1104,
+      "floor_on": 1088,
+      "delta": -16,
+      "floor_off_reproduces_release": false,
+      "pct_change": -1.4492753623188406
+    },
+    {
+      "figure": "misspellings corrected: Type A (863)",
+      "file": "activity_term_misspellings.json",
+      "path": [
+        "conflict_tables",
+        "broad_corrected",
+        "by_kind",
+        "A_same_organism"
+      ],
+      "released": 1103,
+      "floor_off": 1103,
+      "floor_on": 1088,
+      "delta": -15,
+      "floor_off_reproduces_release": true,
+      "pct_change": -1.3599274705349047
+    },
+    {
+      "figure": "Type A headline: note rows included, b2 removed",
+      "file": "type_a_sensitivity.json",
+      "path": [
+        "headline_note_rows_included",
+        "type_a_b2_removed"
+      ],
+      "released": 895,
+      "floor_off": 895,
+      "floor_on": 883,
+      "delta": -12,
+      "floor_off_reproduces_release": true,
+      "pct_change": -1.3407821229050279
+    },
+    {
+      "figure": "Type A headline: no stated ceiling of any kind",
+      "file": "type_a_sensitivity.json",
+      "path": [
+        "headline_no_stated_ceiling",
+        "type_a_b2_removed"
+      ],
+      "released": 9,
+      "floor_off": 9,
+      "floor_on": 9,
+      "delta": 0,
+      "floor_off_reproduces_release": true,
+      "pct_change": null
+    },
+    {
+      "figure": "Type A span: ref-2 note filter, b2 removed",
+      "file": "type_a_sensitivity.json",
+      "path": [
+        "ref2_note_filter",
+        "type_a_b2_removed"
+      ],
+      "released": 659,
+      "floor_off": 659,
+      "floor_on": 647,
+      "delta": -12,
+      "floor_off_reproduces_release": true,
+      "pct_change": -1.8209408194233687
+    },
+    {
+      "figure": "positive wins: false positive by all evidence",
+      "file": "silent_resolution.json",
+      "path": [
+        "rule1_positive_wins",
+        "all_classes",
+        "all_measurements_negative"
+      ],
+      "released": 976,
+      "floor_off": 976,
+      "floor_on": 967,
+      "delta": -9,
+      "floor_off_reproduces_release": true,
+      "pct_change": -0.9221311475409836
+    },
+    {
+      "figure": "bounds as measurements: pure-bound DBAASP pairs",
+      "file": "silent_resolution.json",
+      "path": [
+        "rule2_bounds_as_measurements",
+        "by_class",
+        "all_bounds"
+      ],
+      "released": 16053,
+      "floor_off": 16291,
+      "floor_on": 16291,
+      "delta": 0,
+      "floor_off_reproduces_release": false,
+      "pct_change": null
+    },
+    {
+      "figure": "bounds as measurements: Type A negative side is a bound",
+      "file": "silent_resolution.json",
+      "path": [
+        "rule2_bounds_as_measurements",
+        "type_a_negative_side_is_bound"
+      ],
+      "released": 784,
+      "floor_off": 784,
+      "floor_on": 769,
+      "delta": -15,
+      "floor_off_reproduces_release": true,
+      "pct_change": -1.913265306122449
+    }
+  ]
+}
