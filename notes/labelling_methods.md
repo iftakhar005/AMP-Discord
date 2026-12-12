@@ -782,6 +782,45 @@ is kept as an open observation connected to the cross-database conflict work, no
 bound conservatism: the selection (a value must exist) applies throughout. Nothing is built on it.
 
 
+### 1f. BenchAudit's interface: what a contributed peptide or unit-aware check would face
+
+*(Read-only scan of `github.com/sieber-lab/benchaudit`, default-branch HEAD on 2026-12-13; the latest
+release tag is v2.1. Files read as text through the GitHub API, nothing executed; HEAD may be ahead of
+v2.1. GPL-3.0. Shape only, no implementation.)*
+
+- **Registration: there is none.** Checks are not plug-ins. `run.py` loads a YAML config, builds a
+  loader (`build_loader`) and then `build_analyzer`, which is a two-way factory on `modality`: `"dti"`
+  gives `DTIAnalyzer`, anything else `SMILESAnalyzer` (`utils/__init__.py`). The conflict, contamination,
+  duplicate and activity-cliff checks are inline in `SMILESAnalyzer.run` (`utils/analysis.py`, one
+  ~200-line method). A new check means editing that method or adding a third analyzer class and a branch
+  in the factory.
+- **Input a check receives:** a dict of split name to DataFrame (`train`, `test` required; `valid`
+  optional), normalised to columns `smiles_clean`, `label_raw`, `id`, `split`. Missing `smiles_clean`
+  or `label_raw` raises `ValueError`.
+- **Output a check returns:** an `AnalysisResult` with `summary` (dict), `per_record_df`,
+  `conflicts_rows`, `cliffs_rows` and optional sequence- and structure-alignment rows; `ResultWriter`
+  writes `summary.json`, `records.csv`, `conflicts.jsonl`, `cliffs.jsonl`. Extra checks can only add keys
+  to `summary` or rows to those lists.
+- **Labels:** `_coerce_label_value` turns strings into int/float where it can and leaves other strings
+  as strings; there is no qualifier column and no censoring concept. A `>128` string would stay a string
+  and meet code that expects a number (regression conflicts use a 3-sigma threshold on train/valid
+  labels). A bound-aware check needs a qualifier column the loader does not carry.
+- **SMILES assumptions:** the primary key for duplicates, contamination and conflicts is the cleaned
+  SMILES string, with similarity from Morgan fingerprints, Murcko scaffolds and SMILES Levenshtein, and
+  a CHEMBL-pipeline cleaner. Sequence is a first-class key only in the DTI path (target sequences,
+  aligned with EMBOSS `stretcher`). A peptide benchmark keyed on sequence, with no SMILES, cannot enter
+  the SMILES path without a SMILES column; a peptide check keyed on sequence fits the DTI analyzer's
+  idea but not its ligand-target data model.
+- **Units:** none. No unit column or conversion exists; a unit-aware check would add both.
+- **The rank-fragility module** (`utils/rank_fragility/`) takes per-model prediction CSVs with
+  required columns `molecule_id`, `y_true`, `y_pred`, validates `y_true` against the dataset labels,
+  and groups by `canonical_smiles`. This confirms the §5 limitation: it needs per-label predictions,
+  which QMAP does not release.
+- **Consequence:** a contributed bound- or unit-aware check is a fork-and-edit, not a registration;
+  the lowest-friction route is a separate analyser class fed a table with an explicit qualifier and unit
+  column, plus a sequence key. Not tested; this is a reading of the code.
+
+
 ### 2. The mechanism: sources keep what aggregation flattens
 
 **Inside one record.** A DRAMP record whose Activity field names an axis, while every on-axis measurement in that same record is an unreached bound (`>X`, or "not active up to X").

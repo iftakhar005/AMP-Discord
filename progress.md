@@ -161,3 +161,13 @@ Resume from here. Reference configuration: `amp-discord-ref-2` (tag `config/ref-
 - `amp_corpus_bound_check` now applies and asserts the fixed organism map (the stamp had said False).
 - Next: restructure §0/§1 around mechanism / four-table prevalence / QMAP as worked case /
   limitations / availability; then the BenchAudit scan (unstarted).
+
+## 2026-12-13 (later) — ladder by unit, same-study characterisation, BenchAudit
+- Two-fold ladder redone over four families and by native unit: ~86% of bounds on a family
+  (baseline 10%); µg/ml bounds fall to 11.9% after MW conversion. The earlier "no ladder" reading
+  (powers of two only) is corrected in notes §1e and recorded in dead_ends.md.
+- Same-study pairs (2,446): MIC in 2,438; 616 pairs match on all eight recorded fields, median
+  exact/bound 0.25, 88% below 1x: direction unexplained, kept as an open observation.
+- §5 limitation sentence on per-label predictions written. BenchAudit read-only scan: notes §1f
+  (no plug-in registry; SMILES-keyed; no qualifier or unit column).
+- Manuscript still carries "two-fold assumption failed": needs the correction.
