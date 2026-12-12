@@ -729,22 +729,57 @@ producer and file were renamed from `bound_error_distribution` for that reason.
   lower-case (D-form) residue. 185 of the 950 qualifying pairs (19.5%) are lost to this, all
   involving a µg/ml row. The exclusion therefore removes modified peptides; whether their ratios
   differ is **unresolved**.
-- **Same-study pairs.** 2,446 pairs hold a bound and an exact value from one study; not pooled.
-  Their ratio (n = 2,105 convertible) has median 0.25, quartiles 0.13–0.63, 0.3% above 2x, 80%
-  below 1x. So a bound with a lower value is not only an inter-laboratory phenomenon: one article
-  reports both for the same species (different strains or conditions are not separable here).
-  135 pairs have no exact value with a resolvable study and 16 no bound with one. Study identity
-  over all rows: PMID 117,488; title 5,450; no reference 1,096; bad reference 60; index only 13.
-- **Two-fold series.** Share of rows on a power-of-two rung (0.0625–8192, native unit): all bound
-  rows 49.6% (µg/ml 56.4%, µM 43.2%), all exact rows 50.4% (µg/ml 54.7%, µM 46.2%); in qualifying
-  pairs bounds 43.0%, values 48.1%. Bounds are **not** more rung-like than exact values, so the
-  data does not show a two-fold ladder, and "`>128` implies a true MIC of at least 256" stays an
-  assumption about MIC assays in general, **not measured here**. The implied 2x floor is unverified.
+- **Same-study pairs.** Characterised in the paragraph "Same-study pairs" below; the first-run summary
+  here (median 0.25, 80% below 1x, n = 2,105 convertible) is unchanged.
+- **Two-fold series. Corrected 2026-12-13: the first reading below was wrong.** The first run
+  counted only exact powers of two (0.0625-8192) and found 49.6% of bounds on a rung against 50.4% of
+  exact values, and this note concluded "no ladder". That test was too narrow: two-fold series that start
+  at 100 (100, 50, 25, 12.5, 6.25, 3.12, 1.56, 0.78), or at 80 or 3, are not powers of two, and a
+  power-of-two test misses them. (The first test was already in native units, so it was not scrambled
+  by mixing converted µg/ml values; it was the rung set that was wrong.) Redone (`ladder_and_same_study.py`) over four two-fold families a*2^k, a in {1, 1.5625,
+  1.25, 3}, 1% tolerance, split by NATIVE unit (the four families and the tolerance were fixed by me; the
+  set is not exhaustive). Log-uniform baseline 0.1-1000 (2 dp): 10.4% on any family.
 
-**Direction (recorded, unclaimed).** Exact values lie below the bound in most qualifying pairs
-(84% inter-study, 80% same-study). A real observation, and one that connects to the cross-database
-conflict work, but the selection above means it is not evidence about bound conservatism. Nothing
-is built on it.
+  | Rows | n | native: any family | native: pure powers of 2 | after conversion to µM: any family |
+  |---|---|---|---|---|
+  | bounds, µM-native | 13,013 | 85.4% | 43.5% | (unchanged) |
+  | bounds, µg/ml-native | 12,349 | 86.5% | 56.4% | 11.9% (n = 9,231) |
+  | exact values, µM-native | 46,698 | 74.4% | 46.4% | |
+  | exact values, µg/ml-native | 44,970 | 81.6% | 54.9% | 11.8% (n = 31,163) |
+  | bounds on pure-bound pairs, µM / µg/ml | 9,965 / 9,128 | 85.8% / 87.0% | | 11.5% (n = 7,291) |
+
+  So the ladder exists: about 86% of bounds sit on a two-fold family in their native unit, against a
+  10% baseline. For µg/ml-native bounds the structure is erased by the molecular-weight conversion
+  (86.5% -> 11.9%, the baseline): **a consumer given the converted µM label can no longer recognise the
+  value as a rung, which is the structure that marks a ceiling.** It belongs beside the mass finding of
+  §4.4. Exact values are also on a ladder (74-82%), only modestly less than bounds, so ladder
+  membership alone does not distinguish a bound from a measurement. This supports, but does not test,
+  the two-fold floor ("`>128` implies the next rung, 256, was not reached"): that still assumes the
+  series continues at 2x past the bound, which these data cannot show.
+
+**Same-study pairs (2,446 pairs with a bound and an exact value, all from one study).** Measurement
+type is not the confound: bound and value are both MIC in 2,438 of 2,446 (the other 8 are blank or
+carry a percent-inhibition string parsed as a concentration). Fields differing between the compared
+records (largest bound with a value of the same study): strain as written 46.0%, salt 20.3%, ionic
+strength 14.0%, medium 6.6%, pH 3.4%, CFU 1.4%, unit 0.2%, measure 0.3%; none of the eight differ in
+28.2% of pairs (689). Pairs are keyed on SEQUENCE, so 28.4% of the compared pairs come from two
+different DBAASP entries sharing a sequence (18.9% differing in termini, unusual residues or synthesis).
+The ratio (exact/bound) is 0.25 in every stratum: no recorded difference (n = 536, 79% below 1x), same
+entry (n = 1,578, 73% below), different entry with different modifications (n = 386, 78%). The cleanest
+test takes every bound/value combination equal on all eight fields: **616 pairs (25.2%), median 0.25,
+quartiles 0.12-0.50, 88% below 1x, none above 2x**; 545 pairs with the notes equal too (median 0.25, 88%
+below). Only 72 of the 616 (7 of the 545) have the bound and value in the same DBAASP entry; the rest
+span two entries with one sequence, whose modifications were not examined for these combinations.
+Result: the direction does NOT dissolve into endpoint, medium or strain (all matched), and it is
+unexplained. Candidate explanations, none tested: two molecular variants under one sequence; assay
+conditions DBAASP does not record; transcription of the same table into two rows. Still a conditional
+observation: both sets are selected for a value existing at all.
+
+**Direction (recorded, unclaimed; survives the first confound check).** Exact values lie below the
+bound in most pairs (84% inter-study, 80% same-study, 88% with every recorded field equal). The same-
+study check removes measurement type, medium and strain as explanations and leaves it unexplained, so it
+is kept as an open observation connected to the cross-database conflict work, not as a finding about
+bound conservatism: the selection (a value must exist) applies throughout. Nothing is built on it.
 
 
 ### 2. The mechanism: sources keep what aggregation flattens
@@ -871,6 +906,7 @@ This bears directly on the thesis. A benchmark that ingests dbAMP labels from th
 - **Supporting work, not blockers.** The floor sheet and the human audit bound sections 3 and 4. ref-3 is frozen when they land, but the paper's spine (sections 1 and 2) waits on neither.
 - **Model consensus.** The flip validation (111 / 111, three models) is model consensus, scoped to the clauses it exercised (§7c).
 - **The effect on reported performance is measured for one baseline, not for the leaderboard.** QMAP releases labels and per-split summary metrics but no per-label predictions, so the published metric cannot be *recomputed* with and without the contaminated labels (repository checked 2026-11-22: `eval_prev_works/*/results/*.csv` hold one row per split and property; the only per-peptide tables are the Cai *et al.* method's own dataset; the HuggingFace release holds labels only). One leaderboard method was therefore re-run and the effect measured directly (§1b): `Linear`, *E. coli*, reproduced to 1.6 × 10⁻⁵. Controlling for the binary bound-derived indicator, Pearson falls from the published **0.3607 to 0.295**, and **28.4%** of the prediction-label covariance is between-group rather than within either group (§1b). The two subsets' own correlations are indistinguishable (0.300 and 0.299), so no claim rests on comparing them. What this does **not** cover: the other leaderboard methods, the other species and HC50. `Linear` was chosen because it is the only deterministic entry, and it is also the weakest (Pearson 0.36 against 0.53 and 0.54), so the effect on the stronger neural methods is unmeasured; they fix no seed, so measuring them needs repeated fits to separate the effect from training variance. Nor is the whole −0.051 claimed as contamination: magnitude matching attributes roughly two thirds of it to range restriction (§1b).
+- **No third party can run the rank-fragility analysis.** QMAP ships labels and summary metrics but not per-label predictions, so a protocol such as Schuh *et al.*'s rank-fragility analysis cannot be run on its leaderboard without re-training every method.
 
 *Snapshot: V4, verified by counts and schema, not by date* (`dbaasp_version_check.py`). The policy quotes apply only if our pull is V4 data. Against the paper's "August 2026 release snapshot":
 

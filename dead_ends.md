@@ -197,3 +197,15 @@ class membership on every row and let only the arithmetic drop the unconvertible
 what it drops. The "two-fold ladder" was stated in the design before it was tested; the data
 shows no ladder (bounds 49.6% on a power-of-two rung, exact values 50.4%), so the 2x floor stays
 an assumption.
+
+
+## A test too narrow for the thing it was meant to find, reported as absence (2026-12-13)
+The two-fold-ladder check counted exact powers of two only and found bounds no more rung-like than
+exact values (49.6% vs 50.4%); the notes then said "no ladder visible" and the manuscript carried
+"the two-fold assumption failed". Widened to four two-fold families (a*2^k, a in 1, 1.5625, 1.25, 3)
+and split by native unit, ~86% of bounds sit on a family (baseline 10%), and µg/ml-native bounds fall
+to the baseline after conversion (86.5% -> 11.9%). Rule: before reporting an absence from a
+structural test, state what the test cannot see and check that on a positive control. The first
+test was already unit-keyed, so the "scrambled by mixing converted values" premise was not the cause.
+Same-study pairs (a bound and a value from one study): not explained by measurement type (MIC in 2,438
+of 2,446), medium or strain; kept as an open observation, not dropped.

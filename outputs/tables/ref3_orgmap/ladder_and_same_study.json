@@ -1,0 +1,1311 @@
+{
+  "provenance": {
+    "generated_at": "2026-12-12T20:33:28+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "330264e1adb3f7f8c12a6f85d8563193d8ad0cb4705bc5487d96d22f51c176ab",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": true,
+    "config_uncommitted": false,
+    "git_commit": "35e8f24ad2eaf85b0327567ab010eb55131aad8a",
+    "git_describe": "config/ref-2-114-g35e8f24",
+    "git_branch": "main",
+    "git_dirty": false,
+    "fixed_organism_map": true
+  },
+  "population": "DBAASP MIC rows on antibacterial targets resolved to species; pairs = (sequence, species)",
+  "ladder_by_native_unit": {
+    "families": {
+      "1": "1.0 * 2^k",
+      "1.5625": "1.5625 * 2^k",
+      "1.25": "1.25 * 2^k",
+      "3": "3.0 * 2^k"
+    },
+    "tolerance": 0.01,
+    "baseline_log_uniform_0.1_to_1000": {
+      "n": 20000,
+      "on_1_family": 0.02635,
+      "on_1.5625_family": 0.02495,
+      "on_1.25_family": 0.0285,
+      "on_3_family": 0.0243,
+      "on_pure_powers_of_two": 0.02635,
+      "on_any_family": 0.1041
+    },
+    "all_bound_rows": {
+      "native_uM": {
+        "n": 13013,
+        "on_1_family": 0.43479597325751174,
+        "on_1.5625_family": 0.3329747175901022,
+        "on_1.25_family": 0.072542841773611,
+        "on_3_family": 0.01337124414047491,
+        "on_pure_powers_of_two": 0.43479597325751174,
+        "on_any_family": 0.8536847767616998
+      },
+      "native_ug_per_ml": {
+        "n": 12349,
+        "on_1_family": 0.5641752368612843,
+        "on_1.5625_family": 0.2705482225281399,
+        "on_1.25_family": 0.028180419467163334,
+        "on_3_family": 0.0017005425540529597,
+        "on_pure_powers_of_two": 0.5641752368612843,
+        "on_any_family": 0.8646044214106405
+      },
+      "ug_per_ml_rows_after_conversion_to_uM": {
+        "n": 9231,
+        "on_1_family": 0.03899902502437439,
+        "on_1.5625_family": 0.022099447513812154,
+        "on_1.25_family": 0.03542411439714007,
+        "on_3_family": 0.0228577618892861,
+        "on_pure_powers_of_two": 0.03899902502437439,
+        "on_any_family": 0.11938034882461272
+      }
+    },
+    "bound_rows_on_pure_bound_pairs": {
+      "native_uM": {
+        "n": 9965,
+        "on_1_family": 0.41846462619167085,
+        "on_1.5625_family": 0.34500752634219767,
+        "on_1.25_family": 0.08148519819367787,
+        "on_3_family": 0.013146011038635223,
+        "on_pure_powers_of_two": 0.41846462619167085,
+        "on_any_family": 0.8581033617661816
+      },
+      "native_ug_per_ml": {
+        "n": 9128,
+        "on_1_family": 0.5600350569675723,
+        "on_1.5625_family": 0.2782646801051709,
+        "on_1.25_family": 0.03001752848378615,
+        "on_3_family": 0.001971954425942156,
+        "on_pure_powers_of_two": 0.5600350569675723,
+        "on_any_family": 0.8702892199824716
+      },
+      "ug_per_ml_rows_after_conversion_to_uM": {
+        "n": 7291,
+        "on_1_family": 0.03593471403099712,
+        "on_1.5625_family": 0.02167055273625017,
+        "on_1.25_family": 0.036071869428061995,
+        "on_3_family": 0.021121931147990672,
+        "on_pure_powers_of_two": 0.03593471403099712,
+        "on_any_family": 0.11479906734329996
+      }
+    },
+    "all_exact_value_rows": {
+      "native_uM": {
+        "n": 46698,
+        "on_1_family": 0.4642168829500193,
+        "on_1.5625_family": 0.168401216326181,
+        "on_1.25_family": 0.06858966122746156,
+        "on_3_family": 0.042293031821491286,
+        "on_pure_powers_of_two": 0.4642168829500193,
+        "on_any_family": 0.7435007923251531
+      },
+      "native_ug_per_ml": {
+        "n": 44970,
+        "on_1_family": 0.5488770291305315,
+        "on_1.5625_family": 0.20400266844563042,
+        "on_1.25_family": 0.043806982432732934,
+        "on_3_family": 0.019702023571269735,
+        "on_pure_powers_of_two": 0.5488770291305315,
+        "on_any_family": 0.8163887035801646
+      },
+      "ug_per_ml_rows_after_conversion_to_uM": {
+        "n": 31163,
+        "on_1_family": 0.030292333857459167,
+        "on_1.5625_family": 0.02814234829766069,
+        "on_1.25_family": 0.02865577768507525,
+        "on_3_family": 0.030549048551166448,
+        "on_pure_powers_of_two": 0.030292333857459167,
+        "on_any_family": 0.11763950839136154
+      }
+    }
+  },
+  "same_study_pairs": {
+    "n": 2446,
+    "pairs_with_a_computable_ratio": 2105,
+    "fields_compared": [
+      "strain",
+      "measure",
+      "medium",
+      "unit",
+      "ph",
+      "ionic",
+      "salt",
+      "cfu"
+    ],
+    "share_differing_in_field": {
+      "strain": 0.45952575633687653,
+      "measure": 0.003270645952575634,
+      "medium": 0.06623058053965658,
+      "unit": 0.002044153720359771,
+      "ph": 0.0339329517579722,
+      "ionic": 0.1402289452166803,
+      "salt": 0.20318887980376124,
+      "cfu": 0.013900245298446443
+    },
+    "bound_and_value_with_every_compared_field_equal": {
+      "all_eight_fields_equal": {
+        "pairs": 616,
+        "share_of_same_study_pairs": 0.2518397383483238,
+        "ratio_per_pair": {
+          "n": 616,
+          "median": 0.25,
+          "q1": 0.12,
+          "q3": 0.5,
+          "share_below_1x": 0.8814935064935064,
+          "share_gt_2x": 0.0
+        },
+        "pairs_with_a_same_entry_combination": 72,
+        "ratio_same_entry_only": {
+          "n": 72,
+          "median": 0.3125,
+          "q1": 0.125,
+          "q3": 0.5,
+          "share_below_1x": 0.8611111111111112,
+          "share_gt_2x": 0.0
+        }
+      },
+      "all_eight_fields_and_note_equal": {
+        "pairs": 545,
+        "share_of_same_study_pairs": 0.22281275551921503,
+        "ratio_per_pair": {
+          "n": 545,
+          "median": 0.25,
+          "q1": 0.1163793103448276,
+          "q3": 0.5,
+          "share_below_1x": 0.8752293577981651,
+          "share_gt_2x": 0.0
+        },
+        "pairs_with_a_same_entry_combination": 7,
+        "ratio_same_entry_only": {
+          "n": 7,
+          "median": 0.5,
+          "q1": 0.4375,
+          "q3": 1.0,
+          "share_below_1x": 0.5714285714285714,
+          "share_gt_2x": 0.0
+        }
+      }
+    },
+    "peptide_entry_relation": {
+      "different_entry_different_modifications": {
+        "n": 463,
+        "share": 0.1892886345053148
+      },
+      "same_entry": {
+        "n": 1750,
+        "share": 0.7154538021259199
+      },
+      "different_entry_same_modifications": {
+        "n": 233,
+        "share": 0.09525756336876533
+      }
+    },
+    "share_with_no_recorded_difference": 0.28168438266557644,
+    "share_with_exactly_one_differing_field": 0.5498773507767785,
+    "exactly_one_field_which": {
+      "strain": 1027,
+      "salt": 145,
+      "medium": 83,
+      "cfu": 4,
+      "ph": 79,
+      "measure": 6,
+      "ionic": 1
+    },
+    "ratio_exact_over_bound_by_stratum": {
+      "ENTRY:different_entry_different_modifications": {
+        "n": 386,
+        "median": 0.25,
+        "q1": 0.11728448275862069,
+        "q3": 0.509,
+        "share_below_1x": 0.7797927461139896,
+        "share_gt_2x": 0.0
+      },
+      "ENTRY:different_entry_different_modifications|no_recorded_condition_difference": {
+        "n": 369,
+        "median": 0.25,
+        "q1": 0.086,
+        "q3": 0.5932721712538226,
+        "share_below_1x": 0.7777777777777778,
+        "share_gt_2x": 0.0
+      },
+      "ENTRY:different_entry_different_modifications|some_recorded_condition_difference": {
+        "n": 17,
+        "median": 0.25,
+        "q1": 0.125,
+        "q3": 0.5,
+        "share_below_1x": 0.8235294117647058,
+        "share_gt_2x": 0.0
+      },
+      "ENTRY:different_entry_same_modifications": {
+        "n": 141,
+        "median": 0.25,
+        "q1": 0.125,
+        "q3": 0.5,
+        "share_below_1x": 0.8156028368794326,
+        "share_gt_2x": 0.0
+      },
+      "ENTRY:different_entry_same_modifications|no_recorded_condition_difference": {
+        "n": 130,
+        "median": 0.25,
+        "q1": 0.125,
+        "q3": 0.5,
+        "share_below_1x": 0.8153846153846154,
+        "share_gt_2x": 0.0
+      },
+      "ENTRY:different_entry_same_modifications|some_recorded_condition_difference": {
+        "n": 11,
+        "median": 0.25,
+        "q1": 0.18583333333333335,
+        "q3": 0.9573154701718908,
+        "share_below_1x": 0.8181818181818182,
+        "share_gt_2x": 0.0
+      },
+      "ENTRY:same_entry": {
+        "n": 1578,
+        "median": 0.25,
+        "q1": 0.125,
+        "q3": 1.0,
+        "share_below_1x": 0.7344740177439797,
+        "share_gt_2x": 0.005703422053231939
+      },
+      "ENTRY:same_entry|no_recorded_condition_difference": {
+        "n": 37,
+        "median": 0.375,
+        "q1": 0.25,
+        "q3": 0.5,
+        "share_below_1x": 0.8648648648648649,
+        "share_gt_2x": 0.0
+      },
+      "ENTRY:same_entry|some_recorded_condition_difference": {
+        "n": 1541,
+        "median": 0.25,
+        "q1": 0.125,
+        "q3": 1.0,
+        "share_below_1x": 0.7313432835820896,
+        "share_gt_2x": 0.005840363400389357
+      },
+      "differs_in_cfu": {
+        "n": 28,
+        "median": 0.25,
+        "q1": 0.125,
+        "q3": 1.0,
+        "share_below_1x": 0.7142857142857143,
+        "share_gt_2x": 0.0
+      },
+      "differs_in_ionic": {
+        "n": 323,
+        "median": 0.25,
+        "q1": 0.06258746802218043,
+        "q3": 0.5,
+        "share_below_1x": 0.8204334365325078,
+        "share_gt_2x": 0.0
+      },
+      "differs_in_measure": {
+        "n": 3,
+        "median": 1.0,
+        "q1": 0.5625,
+        "q3": 1.0,
+        "share_below_1x": 0.3333333333333333,
+        "share_gt_2x": 0.0
+      },
+      "differs_in_medium": {
+        "n": 154,
+        "median": 0.25,
+        "q1": 0.08083333333333334,
+        "q3": 0.5,
+        "share_below_1x": 0.7922077922077922,
+        "share_gt_2x": 0.006493506493506494
+      },
+      "differs_in_ph": {
+        "n": 53,
+        "median": 0.25,
+        "q1": 0.0625,
+        "q3": 0.5,
+        "share_below_1x": 0.7924528301886793,
+        "share_gt_2x": 0.0
+      },
+      "differs_in_salt": {
+        "n": 463,
+        "median": 0.125,
+        "q1": 0.0625,
+        "q3": 0.5,
+        "share_below_1x": 0.8812095032397408,
+        "share_gt_2x": 0.0
+      },
+      "differs_in_strain": {
+        "n": 1008,
+        "median": 0.5,
+        "q1": 0.125,
+        "q3": 1.0,
+        "share_below_1x": 0.6626984126984127,
+        "share_gt_2x": 0.007936507936507936
+      },
+      "differs_in_unit": {
+        "n": 2,
+        "median": 0.11205743216796873,
+        "q1": 0.08723744825195312,
+        "q3": 0.13687741608398438,
+        "share_below_1x": 1.0,
+        "share_gt_2x": 0.0
+      },
+      "no_recorded_difference": {
+        "n": 536,
+        "median": 0.25,
+        "q1": 0.124,
+        "q3": 0.5,
+        "share_below_1x": 0.792910447761194,
+        "share_gt_2x": 0.0
+      },
+      "some_recorded_difference": {
+        "n": 1569,
+        "median": 0.25,
+        "q1": 0.125,
+        "q3": 1.0,
+        "share_below_1x": 0.7329509241555131,
+        "share_gt_2x": 0.0057361376673040155
+      }
+    },
+    "measure_type_pairs_bound_vs_value": {
+      "MIC -> MIC": 2438,
+      " -> MIC": 1,
+      "MIC -> ": 1,
+      "MIC -> 16.97±1.01% inhibition": 1,
+      "MIC -> 65.67±3.87% Inhibition": 1,
+      "MIC -> 67.70±18.79% inhibition": 1,
+      "MIC -> 29.07±4.47% inhibition": 1,
+      "MIC -> 18.03±11.55% inhibition": 1
+    },
+    "sample_seed": 20261218,
+    "sample": [
+      {
+        "pair": [
+          "TLLKKVLKAAA",
+          "staphylococcus aureus"
+        ],
+        "differs_in": [],
+        "ratio": 1.0,
+        "bound_record": {
+          "native": 50.0,
+          "unit": "µM",
+          "strain": "Staphylococcus aureus ATCC 25923",
+          "measure": "MIC",
+          "medium": "LBB",
+          "ph": null,
+          "ionic": null,
+          "salt": null,
+          "cfu": "5E5",
+          "note": null
+        },
+        "value_record": {
+          "native": 50.0,
+          "unit": "µM",
+          "strain": "Staphylococcus aureus ATCC 25923",
+          "measure": "MIC",
+          "medium": "LBB",
+          "ph": null,
+          "ionic": null,
+          "salt": null,
+          "cfu": "5E5",
+          "note": null
+        }
+      },
+      {
+        "pair": [
+          "XTLLKKVLKAAA",
+          "pseudomonas aeruginosa"
+        ],
+        "differs_in": [],
+        "ratio": 1.0,
+        "bound_record": {
+          "native": 50.0,
+          "unit": "µM",
+          "strain": "Pseudomonas aeruginosa ATCC 9027",
+          "measure": "MIC",
+          "medium": "LBB",
+          "ph": null,
+          "ionic": null,
+          "salt": null,
+          "cfu": "5E5",
+          "note": null
+        },
+        "value_record": {
+          "native": 50.0,
+          "unit": "µM",
+          "strain": "Pseudomonas aeruginosa ATCC 9027",
+          "measure": "MIC",
+          "medium": "LBB",
+          "ph": null,
+          "ionic": null,
+          "salt": null,
+          "cfu": "5E5",
+          "note": null
+        }
+      },
+      {
+        "pair": [
+          "KKAAAKAAAAAKAAWAAKAAAKKKK",
+          "escherichia coli"
+        ],
+        "differs_in": [
+          "strain"
+        ],
+        "ratio": 1.0,
+        "bound_record": {
+          "native": 64.0,
+          "unit": "µM",
+          "strain": "Escherichia coli UB1005",
+          "measure": "MIC",
+          "medium": "MHB",
+          "ph": "",
+          "ionic": "",
+          "salt": "",
+          "cfu": "4E5",
+          "note": ""
+        },
+        "value_record": {
+          "native": 64.0,
+          "unit": "µM",
+          "strain": "Escherichia coli DC2",
+          "measure": "MIC",
+          "medium": "MHB",
+          "ph": "",
+          "ionic": "",
+          "salt": "",
+          "cfu": "4E5",
+          "note": ""
+        }
+      },
+      {
+        "pair": [
+          "GKVWDWIKSTAKKLWNSEPVKELKNTALNAAKNLVAEKIGATPS",
+          "escherichia coli"
+        ],
+        "differs_in": [
+          "ionic",
+          "salt"
+        ],
+        "ratio": 0.25,
+        "bound_record": {
+          "native": 50.0,
+          "unit": "µM",
+          "strain": "Escherichia coli ATCC 25922",
+          "measure": "MIC",
+          "medium": "BHIB",
+          "ph": "",
+          "ionic": "5",
+          "salt": "MgCl2",
+          "cfu": "5E5",
+          "note": ""
+        },
+        "value_record": {
+          "native": 12.5,
+          "unit": "µM",
+          "strain": "Escherichia coli ATCC 25922",
+          "measure": "MIC",
+          "medium": "BHIB",
+          "ph": "",
+          "ionic": "",
+          "salt": "",
+          "cfu": "5E5",
+          "note": ""
+        }
+      },
+      {
+        "pair": [
+          "PRRRK",
+          "staphylococcus aureus"
+        ],
+        "differs_in": [
+          "medium",
+          "ionic"
+        ],
+        "ratio": 0.5,
+        "bound_record": {
+          "native": 500.0,
+          "unit": "µM",
+          "strain": "Staphylococcus aureus FDA 209P",
+          "measure": "MIC",
+          "medium": "MHB",
+          "ph": "",
+          "ionic": "",
+          "salt": "",
+          "cfu": "",
+          "note": ""
+        },
+        "value_record": {
+          "native": 250.0,
+          "unit": "µM",
+          "strain": "Staphylococcus aureus FDA 209P",
+          "measure": "MIC",
+          "medium": "NB",
+          "ph": "",
+          "ionic": ".",
+          "salt": "",
+          "cfu": "",
+          "note": ""
+        }
+      },
+      {
+        "pair": [
+          "RWKIFKKIEKMGRNIRDGIVKAGPAIQVLGSAKAI",
+          "pseudomonas aeruginosa"
+        ],
+        "differs_in": [
+          "salt"
+        ],
+        "ratio": 0.1,
+        "bound_record": {
+          "native": 22.0,
+          "unit": "µM",
+          "strain": "Pseudomonas aeruginosa ATCC 27853",
+          "measure": "MIC",
+          "medium": "YPG",
+          "ph": "",
+          "ionic": "",
+          "salt": ".",
+          "cfu": "5E5",
+          "note": "with trypsin"
+        },
+        "value_record": {
+          "native": 2.2,
+          "unit": "µM",
+          "strain": "Pseudomonas aeruginosa ATCC 27853",
+          "measure": "MIC",
+          "medium": "YPG",
+          "ph": "",
+          "ionic": "",
+          "salt": "",
+          "cfu": "5E5",
+          "note": "within pH 5-10 and up to 100°C; without and with 100-200 mM NaCl, 1 mM MgCl2"
+        }
+      },
+      {
+        "pair": [
+          "GlklllslGlkll",
+          "staphylococcus aureus"
+        ],
+        "differs_in": [],
+        "ratio": 0.5,
+        "bound_record": {
+          "native": 25.0,
+          "unit": "µM",
+          "strain": "Staphylococcus aureus USA 300",
+          "measure": "MIC",
+          "medium": "TSB",
+          "ph": "",
+          "ionic": "",
+          "salt": ".",
+          "cfu": "1E5",
+          "note": "with 5% 5% Human serum"
+        },
+        "value_record": {
+          "native": 12.5,
+          "unit": "µM",
+          "strain": "Staphylococcus aureus USA 300",
+          "measure": "MIC",
+          "medium": "TSB",
+          "ph": "",
+          "ionic": "",
+          "salt": ".",
+          "cfu": "1E5",
+          "note": "with 5% Murine plasma"
+        }
+      },
+      {
+        "pair": [
+          "ALWKSILKNVGKAAGKAVL",
+          "pseudomonas aeruginosa"
+        ],
+        "differs_in": [
+          "strain",
+          "ionic",
+          "salt"
+        ],
+        "ratio": 0.015625,
+        "bound_record": {
+          "native": 256.0,
+          "unit": "µM",
+          "strain": "Pseudomonas aeruginosa",
+          "measure": "MIC",
+          "medium": "MHB",
+          "ph": "",
+          "ionic": "10",
+          "salt": "MgCl2",
+          "cfu": "5E5",
+          "note": "Clinical isolate B004 V2S2 B"
+        },
+        "value_record": {
+          "native": 4.0,
+          "unit": "µM",
+          "strain": "Pseudomonas aeruginosa ATCC 27853",
+          "measure": "MIC",
+          "medium": "MHB",
+          "ph": "",
+          "ionic": "",
+          "salt": "",
+          "cfu": "5E5",
+          "note": ""
+        }
+      },
+      {
+        "pair": [
+          "RRWWRW",
+          "staphylococcus aureus"
+        ],
+        "differs_in": [
+          "medium"
+        ],
+        "ratio": 0.25,
+        "bound_record": {
+          "native": 32.0,
+          "unit": "µg/ml",
+          "strain": "Staphylococcus aureus ATCC 25923",
+          "measure": "MIC",
+          "medium": "MHB",
+          "ph": "",
+          "ionic": "",
+          "salt": "",
+          "cfu": "5E5",
+          "note": ""
+        },
+        "value_record": {
+          "native": 8.0,
+          "unit": "µg/ml",
+          "strain": "Staphylococcus aureus ATCC 25923",
+          "measure": "MIC",
+          "medium": "LYM",
+          "ph": "",
+          "ionic": "",
+          "salt": "",
+          "cfu": "5E5",
+          "note": ""
+        }
+      },
+      {
+        "pair": [
+          "GRWWWRG",
+          "pseudomonas aeruginosa"
+        ],
+        "differs_in": [
+          "strain"
+        ],
+        "ratio": 1.0,
+        "bound_record": {
+          "native": 128.0,
+          "unit": "µM",
+          "strain": "Pseudomonas aeruginosa ATCC 27853",
+          "measure": "MIC",
+          "medium": "MHB",
+          "ph": "",
+          "ionic": "",
+          "salt": "",
+          "cfu": "1E6",
+          "note": ""
+        },
+        "value_record": {
+          "native": 128.0,
+          "unit": "µM",
+          "strain": "Pseudomonas aeruginosa 50",
+          "measure": "MIC",
+          "medium": "MHB",
+          "ph": "",
+          "ionic": "",
+          "salt": "",
+          "cfu": "1E6",
+          "note": "MDR clinical isolate"
+        }
+      },
+      {
+        "pair": [
+          "KRLKKIGKVLKWIAKIVGSI",
+          "staphylococcus epidermidis"
+        ],
+        "differs_in": [],
+        "ratio": 0.125,
+        "bound_record": {
+          "native": 32.0,
+          "unit": "µM",
+          "strain": "Staphylococcus epidermidis ATCC 12228",
+          "measure": "MIC",
+          "medium": "MHB",
+          "ph": "",
+          "ionic": "",
+          "salt": "",
+          "cfu": "2.5E5",
+          "note": ""
+        },
+        "value_record": {
+          "native": 4.0,
+          "unit": "µM",
+          "strain": "Staphylococcus epidermidis ATCC 12228",
+          "measure": "MIC",
+          "medium": "MHB",
+          "ph": "",
+          "ionic": "",
+          "salt": "",
+          "cfu": "2.5E5",
+          "note": ""
+        }
+      },
+      {
+        "pair": [
+          "YIIYCNRRTGKCQRM",
+          "enterococcus faecalis"
+        ],
+        "differs_in": [],
+        "ratio": 0.5,
+        "bound_record": {
+          "native": 16.0,
+          "unit": "µM",
+          "strain": "Enterococcus faecalis ATCC 29212",
+          "measure": "MIC",
+          "medium": "MHB",
+          "ph": "",
+          "ionic": "",
+          "salt": "",
+          "cfu": "1E5",
+          "note": "In new MHB"
+        },
+        "value_record": {
+          "native": 8.0,
+          "unit": "µM",
+          "strain": "Enterococcus faecalis ATCC 29212",
+          "measure": "MIC",
+          "medium": "MHB",
+          "ph": "",
+          "ionic": "",
+          "salt": "",
+          "cfu": "1E5",
+          "note": "In aged MHB"
+        }
+      },
+      {
+        "pair": [
+          "KKKKMKKMMKKMFQFMNQMDNQMQDMKQNK",
+          "escherichia coli"
+        ],
+        "differs_in": [
+          "strain",
+          "medium",
+          "cfu"
+        ],
+        "ratio": 0.24,
+        "bound_record": {
+          "native": 50.0,
+          "unit": "µM",
+          "strain": "Escherichia coli TOP 10",
+          "measure": "MIC",
+          "medium": "MHB",
+          "ph": "",
+          "ionic": "",
+          "salt": "",
+          "cfu": "1E6",
+          "note": ""
+        },
+        "value_record": {
+          "native": 12.0,
+          "unit": "µM",
+          "strain": "Escherichia coli E1098",
+          "measure": "MIC",
+          "medium": "CAMHB",
+          "ph": "",
+          "ionic": "",
+          "salt": "",
+          "cfu": "5E5",
+          "note": "MDR"
+        }
+      },
+      {
+        "pair": [
+          "RRRRxwx",
+          "klebsiella pneumoniae"
+        ],
+        "differs_in": [
+          "strain"
+        ],
+        "ratio": null,
+        "bound_record": {
+          "native": 50.0,
+          "unit": "µg/ml",
+          "strain": "Klebsiella pneumoniae ATCC 13883",
+          "measure": "MIC",
+          "medium": "CAMHB",
+          "ph": "",
+          "ionic": "",
+          "salt": "",
+          "cfu": "5E5",
+          "note": ""
+        },
+        "value_record": {
+          "native": 25.0,
+          "unit": "µg/ml",
+          "strain": "Klebsiella pneumoniae ATCC BAA-1705",
+          "measure": "MIC",
+          "medium": "CAMHB",
+          "ph": "",
+          "ionic": "",
+          "salt": "",
+          "cfu": "5E5",
+          "note": "Carbapenem resistant"
+        }
+      }
+    ],
+    "no_recorded_difference_stratum": {
+      "with_a_nonempty_note": 141,
+      "n": 689,
+      "multi_combo_pairs": 428,
+      "ratio_is_exact_power_of_two": 401,
+      "same_record_id": 0
+    },
+    "no_recorded_difference_sample": [
+      {
+        "pair": [
+          "RRCPIVVIRVCR",
+          "pseudomonas aeruginosa"
+        ],
+        "ratio": 0.5,
+        "n_combos": 1,
+        "bound": {
+          "rid": 6201,
+          "conc": ">32",
+          "unit": "µg/ml",
+          "strain": "Pseudomonas aeruginosa K799",
+          "medium": "LBB",
+          "note": "Parent of Z61",
+          "study": [
+            "pmid",
+            "9867806"
+          ]
+        },
+        "value": {
+          "rid": 6208,
+          "conc": "16",
+          "unit": "µg/ml",
+          "strain": "Pseudomonas aeruginosa K799",
+          "medium": "LBB",
+          "note": "Parent of Z61",
+          "study": [
+            "pmid",
+            "9867806"
+          ]
+        }
+      },
+      {
+        "pair": [
+          "fPXXXfPXXX",
+          "staphylococcus epidermidis"
+        ],
+        "ratio": null,
+        "n_combos": 2,
+        "bound": {
+          "rid": 34804,
+          "conc": ">64",
+          "unit": "µg/ml",
+          "strain": "Staphylococcus epidermidis ATCC 12228",
+          "medium": "CAMHB",
+          "note": "",
+          "study": [
+            "pmid",
+            "20848624"
+          ]
+        },
+        "value": {
+          "rid": 34855,
+          "conc": "4",
+          "unit": "µg/ml",
+          "strain": "Staphylococcus epidermidis ATCC 12228",
+          "medium": "CAMHB",
+          "note": "",
+          "study": [
+            "pmid",
+            "20848624"
+          ]
+        }
+      },
+      {
+        "pair": [
+          "KRIVQRIKDFLR",
+          "klebsiella aerogenes"
+        ],
+        "ratio": 0.5,
+        "n_combos": 16,
+        "bound": {
+          "rid": 116917,
+          "conc": ">256",
+          "unit": "µg/ml",
+          "strain": "Klebsiella aerogenes ATCC 13048",
+          "medium": "MHB",
+          "note": "",
+          "study": [
+            "pmid",
+            "32019109"
+          ]
+        },
+        "value": {
+          "rid": 116927,
+          "conc": "128",
+          "unit": "µg/ml",
+          "strain": "Klebsiella aerogenes ATCC 13048",
+          "medium": "MHB",
+          "note": "",
+          "study": [
+            "pmid",
+            "32019109"
+          ]
+        }
+      },
+      {
+        "pair": [
+          "KpT",
+          "staphylococcus aureus"
+        ],
+        "ratio": 0.002,
+        "n_combos": 36,
+        "bound": {
+          "rid": 65814,
+          "conc": ">2000",
+          "unit": "µg/ml",
+          "strain": "Staphylococcus aureus SAP 0017",
+          "medium": "MHB",
+          "note": "MRSA",
+          "study": [
+            "title",
+            "short antimicrobial lipopeptides"
+          ]
+        },
+        "value": {
+          "rid": 65822,
+          "conc": "4",
+          "unit": "µg/ml",
+          "strain": "Staphylococcus aureus SAP 0017",
+          "medium": "MHB",
+          "note": "MRSA",
+          "study": [
+            "title",
+            "short antimicrobial lipopeptides"
+          ]
+        }
+      },
+      {
+        "pair": [
+          "PRPRPRP",
+          "enterococcus faecalis"
+        ],
+        "ratio": 0.125,
+        "n_combos": 3,
+        "bound": {
+          "rid": 84542,
+          "conc": ">128",
+          "unit": "µg/ml",
+          "strain": "Enterococcus faecalis ATCC 29212",
+          "medium": "MHB",
+          "note": "",
+          "study": [
+            "pmid",
+            "29437631"
+          ]
+        },
+        "value": {
+          "rid": 84573,
+          "conc": "16",
+          "unit": "µg/ml",
+          "strain": "Enterococcus faecalis ATCC 29212",
+          "medium": "MHB",
+          "note": "",
+          "study": [
+            "pmid",
+            "29437631"
+          ]
+        }
+      },
+      {
+        "pair": [
+          "PRPLPRP",
+          "enterococcus faecium"
+        ],
+        "ratio": 1.0,
+        "n_combos": 4,
+        "bound": {
+          "rid": 84664,
+          "conc": ">128",
+          "unit": "µg/ml",
+          "strain": "Enterococcus faecium ATCC 27270",
+          "medium": "MHB",
+          "note": "",
+          "study": [
+            "pmid",
+            "29437631"
+          ]
+        },
+        "value": {
+          "rid": 84679,
+          "conc": "128",
+          "unit": "µg/ml",
+          "strain": "Enterococcus faecium ATCC 27270",
+          "medium": "MHB",
+          "note": "",
+          "study": [
+            "pmid",
+            "29437631"
+          ]
+        }
+      },
+      {
+        "pair": [
+          "llwialrkx",
+          "staphylococcus aureus"
+        ],
+        "ratio": 0.25,
+        "n_combos": 20,
+        "bound": {
+          "rid": 92400,
+          "conc": ">80",
+          "unit": "µM",
+          "strain": "Staphylococcus aureus KCTC 1621",
+          "medium": "CAMHB",
+          "note": "",
+          "study": [
+            "pmid",
+            "30393205"
+          ]
+        },
+        "value": {
+          "rid": 92360,
+          "conc": "20",
+          "unit": "µM",
+          "strain": "Staphylococcus aureus KCTC 1621",
+          "medium": "CAMHB",
+          "note": "",
+          "study": [
+            "pmid",
+            "30393205"
+          ]
+        }
+      },
+      {
+        "pair": [
+          "GLLRASSKWGRKYYVDLAGCAKA",
+          "escherichia coli"
+        ],
+        "ratio": 0.031200000000000002,
+        "n_combos": 1,
+        "bound": {
+          "rid": 161389,
+          "conc": ">500",
+          "unit": "µg/ml",
+          "strain": "Escherichia coli",
+          "medium": "CAMHB",
+          "note": "Clinical isolate",
+          "study": [
+            "pmid",
+            "36614222"
+          ]
+        },
+        "value": {
+          "rid": 161390,
+          "conc": "15.6",
+          "unit": "µg/ml",
+          "strain": "Escherichia coli",
+          "medium": "CAMHB",
+          "note": "Clinical isolares; in 20% CAMHB",
+          "study": [
+            "pmid",
+            "36614222"
+          ]
+        }
+      },
+      {
+        "pair": [
+          "RFWR",
+          "staphylococcus aureus"
+        ],
+        "ratio": 0.25,
+        "n_combos": 2,
+        "bound": {
+          "rid": 97839,
+          "conc": ">400",
+          "unit": "µg/ml",
+          "strain": "Staphylococcus aureus ATCC 25923",
+          "medium": "MHB",
+          "note": "",
+          "study": [
+            "pmid",
+            "30789942"
+          ]
+        },
+        "value": {
+          "rid": 97840,
+          "conc": "100",
+          "unit": "µg/ml",
+          "strain": "Staphylococcus aureus ATCC 25923",
+          "medium": "MHB",
+          "note": "",
+          "study": [
+            "pmid",
+            "30789942"
+          ]
+        }
+      },
+      {
+        "pair": [
+          "KWWK",
+          "escherichia coli"
+        ],
+        "ratio": 0.25,
+        "n_combos": 1,
+        "bound": {
+          "rid": 113379,
+          "conc": ">31.2",
+          "unit": "µg/ml",
+          "strain": "Escherichia coli ATCC 25922",
+          "medium": "MHB",
+          "note": "",
+          "study": [
+            "pmid",
+            "24946217"
+          ]
+        },
+        "value": {
+          "rid": 113274,
+          "conc": "7.8",
+          "unit": "µg/ml",
+          "strain": "Escherichia coli ATCC 25922",
+          "medium": "MHB",
+          "note": "",
+          "study": [
+            "pmid",
+            "24946217"
+          ]
+        }
+      },
+      {
+        "pair": [
+          "GLLxRIkTLL",
+          "acinetobacter baumannii"
+        ],
+        "ratio": 0.25,
+        "n_combos": 21,
+        "bound": {
+          "rid": 113455,
+          "conc": ">128",
+          "unit": "µM",
+          "strain": "Acinetobacter baumannii ATCC 19606",
+          "medium": "MHB",
+          "note": "",
+          "study": [
+            "pmid",
+            "31676352"
+          ]
+        },
+        "value": {
+          "rid": 113457,
+          "conc": "32",
+          "unit": "µM",
+          "strain": "Acinetobacter baumannii ATCC 19606",
+          "medium": "MHB",
+          "note": "",
+          "study": [
+            "pmid",
+            "31676352"
+          ]
+        }
+      },
+      {
+        "pair": [
+          "RRXXRRX",
+          "pseudomonas aeruginosa"
+        ],
+        "ratio": null,
+        "n_combos": 3,
+        "bound": {
+          "rid": 155338,
+          "conc": ">100",
+          "unit": "µg/ml",
+          "strain": "Pseudomonas aeruginosa ATCC 27883",
+          "medium": "CAMHB",
+          "note": "",
+          "study": [
+            "pmid",
+            "34978443"
+          ]
+        },
+        "value": {
+          "rid": 155337,
+          "conc": "25",
+          "unit": "µg/ml",
+          "strain": "Pseudomonas aeruginosa ATCC 27883",
+          "medium": "CAMHB",
+          "note": "",
+          "study": [
+            "pmid",
+            "34978443"
+          ]
+        }
+      },
+      {
+        "pair": [
+          "PRPRPPR",
+          "escherichia coli"
+        ],
+        "ratio": 0.0155,
+        "n_combos": 12,
+        "bound": {
+          "rid": 174431,
+          "conc": ">200",
+          "unit": "µM",
+          "strain": "Escherichia coli ATCC 25922",
+          "medium": "MHB",
+          "note": "",
+          "study": [
+            "pmid",
+            "35297625"
+          ]
+        },
+        "value": {
+          "rid": 174452,
+          "conc": "3.1",
+          "unit": "µM",
+          "strain": "Escherichia coli ATCC 25922",
+          "medium": "MHB",
+          "note": "",
+          "study": [
+            "pmid",
+            "35297625"
+          ]
+        }
+      },
+      {
+        "pair": [
+          "KXLXKXLXLXL",
+          "staphylococcus aureus"
+        ],
+        "ratio": null,
+        "n_combos": 3,
+        "bound": {
+          "rid": 181313,
+          "conc": ">32",
+          "unit": "µg/ml",
+          "strain": "Staphylococcus aureus COL",
+          "medium": "MHB",
+          "note": "also at pH 8.5; MRSA",
+          "study": [
+            "pmid",
+            "38062792"
+          ]
+        },
+        "value": {
+          "rid": 181314,
+          "conc": "32",
+          "unit": "µg/ml",
+          "strain": "Staphylococcus aureus COL",
+          "medium": "MHB",
+          "note": "12.5% MHB",
+          "study": [
+            "pmid",
+            "38062792"
+          ]
+        }
+      }
+    ]
+  }
+}
