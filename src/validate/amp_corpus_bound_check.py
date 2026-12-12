@@ -73,6 +73,10 @@ def near(label_um, cands):
 
 
 def main() -> None:
+    from ..utils.provenance import require_fixed_map
+    from .recompute_orgmap import patch
+    patch()                       # species keys come from the organism map: use the fixed one
+    require_fixed_map(__name__)
     path = Path(sys.argv[1])
     ex = json.loads(path.read_text(encoding="utf-8"))
     records, corpus, masks = ex["records"], ex["corpus"], ex["masks"]
