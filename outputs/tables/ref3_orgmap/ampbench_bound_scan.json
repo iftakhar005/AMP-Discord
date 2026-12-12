@@ -1,0 +1,401 @@
+{
+  "provenance": {
+    "generated_at": "2026-12-12T15:21:58+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "330264e1adb3f7f8c12a6f85d8563193d8ad0cb4705bc5487d96d22f51c176ab",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": true,
+    "config_uncommitted": false,
+    "git_commit": "204b252be1cc5e6b86c02a2f677e841a08e04a75",
+    "git_describe": "config/ref-2-101-g204b252",
+    "git_branch": "main",
+    "git_dirty": false,
+    "fixed_organism_map": false
+  },
+  "table_rows": 73656,
+  "rows_naming_dbaasp": 61542,
+  "sole_dbaasp_rows": 13397,
+  "sole_dbaasp_rows_by_dbaasp_pair_class": {
+    "values_only": 10849,
+    "coexisting": 718,
+    "no_dbaasp_mic_pair": 1825,
+    "pure_bound": 5
+  },
+  "retention_test_coexisting_pairs": {
+    "coexisting_pairs": 718,
+    "n_exact_equals_value_rows": 707,
+    "n_exact_equals_all_rows": 1,
+    "n_exact_equals_both": 0,
+    "median_matches_values_only": 664,
+    "median_matches_with_bounds": 173,
+    "median_matches_only_with_bounds": 3,
+    "median_matches_only_values": 494,
+    "comparable": 690
+  },
+  "control_values_only": {
+    "n": 10237,
+    "within_tolerance": 10062,
+    "rate": 0.982905147992576
+  },
+  "direct_test_pure_bound_pairs": {
+    "n_rows_in_table": 5,
+    "n_where_pmic_equals_the_bound": 0,
+    "rows": [
+      {
+        "sequence": "CFQWKRAMRKVR",
+        "species": "candida glabrata",
+        "pmic_median": 5.002433167936358,
+        "bound_pmic": 3.808613066343318,
+        "abs_diff": 1.1938201015930399,
+        "n_exact_records": 1,
+        "dbaasp_bound_rows": 2,
+        "units": [
+          "µg/ml"
+        ],
+        "bounds": [
+          250.0,
+          250.0
+        ],
+        "matches_bound": false
+      },
+      {
+        "sequence": "CFQWKRAMRKVR",
+        "species": "candida tropicalis",
+        "pmic_median": 5.755008157096311,
+        "bound_pmic": 3.808613066343318,
+        "abs_diff": 1.946395090752993,
+        "n_exact_records": 2,
+        "dbaasp_bound_rows": 2,
+        "units": [
+          "µg/ml"
+        ],
+        "bounds": [
+          250.0,
+          250.0
+        ],
+        "matches_bound": false
+      },
+      {
+        "sequence": "INWIKIGKKIIASL",
+        "species": "klebsiella pneumoniae",
+        "pmic_median": 5.238191790472815,
+        "bound_pmic": 4.203310246207119,
+        "abs_diff": 1.034881544265696,
+        "n_exact_records": 2,
+        "dbaasp_bound_rows": 1,
+        "units": [
+          "µg/ml"
+        ],
+        "bounds": [
+          100.0
+        ],
+        "matches_bound": false
+      },
+      {
+        "sequence": "INWIKIGKKIIASL",
+        "species": "pseudomonas aeruginosa",
+        "pmic_median": 5.292513326014591,
+        "bound_pmic": 4.203310246207119,
+        "abs_diff": 1.089203079807472,
+        "n_exact_records": 4,
+        "dbaasp_bound_rows": 1,
+        "units": [
+          "µg/ml"
+        ],
+        "bounds": [
+          100.0
+        ],
+        "matches_bound": false
+      },
+      {
+        "sequence": "WKIVFWWRR",
+        "species": "mycobacterium tuberculosis",
+        "pmic_median": 4.884660609426763,
+        "bound_pmic": 4.43986056973431,
+        "abs_diff": 0.44480003969245274,
+        "n_exact_records": 2,
+        "dbaasp_bound_rows": 2,
+        "units": [
+          "µg/ml"
+        ],
+        "bounds": [
+          50.0,
+          50.0
+        ],
+        "matches_bound": false
+      }
+    ],
+    "tolerance_log10": 0.05
+  },
+  "tolerance_log10": 0.05,
+  "any_row_on_a_pure_bound_dbaasp_pair": {
+    "rows_naming_dbaasp_whose_dbaasp_pair_is_pure_bound": 4651,
+    "of_which_sole_source": 5
+  },
+  "second_path_any_source_on_pure_bound_pairs": {
+    "n_rows": 5529,
+    "n_target_equals_bound": 5319,
+    "rate": 0.9620184481823114,
+    "null_rate_mean": 0.08423087357569181,
+    "null_rate_p97.5": 0.0913365888949177,
+    "null_rate_max": 0.09513474407668657,
+    "draws": 2000,
+    "seed": 20261213,
+    "tolerance_log10": 0.05,
+    "matching_rows_by_sources": {
+      "GRAMPA;DBAASP": 3532,
+      "EC-SA 2025 AMP regression collection": 734,
+      "EC-SA 2025 AMP regression collection;GRAMPA;DBAASP": 682,
+      "GRAMPA;DBAASP;DRAMP 3.0": 153,
+      "EC-SA 2025 AMP regression collection;GRAMPA;DBAASP;DRAMP 3.0": 45,
+      "": 23,
+      "GRAMPA;DBAASP;YADAMP": 22,
+      "GRAMPA;DBAASP;DRAMP 3.0;YADAMP": 21
+    },
+    "matching_rows_by_dbaasp_native_units": {
+      "µg/ml": 2695,
+      "µM": 2617,
+      "µM+µg/ml": 7
+    },
+    "all_rows_by_sources": {
+      "GRAMPA;DBAASP": 3574,
+      "EC-SA 2025 AMP regression collection": 743,
+      "EC-SA 2025 AMP regression collection;GRAMPA;DBAASP": 698,
+      "GRAMPA;DBAASP;DRAMP 3.0": 157,
+      "GRAMPA;DBAASP;YADAMP": 76,
+      "EC-SA 2025 AMP regression collection;GRAMPA;DBAASP;DRAMP 3.0": 45,
+      "": 44,
+      "GRAMPA;YADAMP": 23
+    },
+    "conditional_test": {
+      "rows_selected": 622,
+      "rule": "target within tolerance of the bound, n_exact_records == 1, one DBAASP bound row",
+      "ug_per_ml": {
+        "n": 282,
+        "ceiling_ladder": [
+          {
+            "ceiling": 128.0,
+            "n": 92,
+            "slope_pmic_on_log10_mw": 0.9997737624734618,
+            "intercept": 0.8934938605416237,
+            "intercept_if_exact_identity": 0.8927900303521317,
+            "r": 0.9999994805542872,
+            "residual_vs_identity_mean": -2.92657594556004e-05,
+            "residual_sd": 0.00023212672846468244,
+            "share_within_0.02": 1.0,
+            "max_abs_residual": 0.0022314732468551313
+          },
+          {
+            "ceiling": 256.0,
+            "n": 30,
+            "slope_pmic_on_log10_mw": 0.999997154802102,
+            "intercept": 0.5917642491569205,
+            "intercept_if_exact_identity": 0.5917600346881504,
+            "r": 0.999999999966566,
+            "residual_vs_identity_mean": -5.2872823874524265e-06,
+            "residual_sd": 8.818581400029998e-07,
+            "share_within_0.02": 1.0,
+            "max_abs_residual": 6.689503492474103e-06
+          },
+          {
+            "ceiling": 250.0,
+            "n": 30,
+            "slope_pmic_on_log10_mw": 0.9999993038559646,
+            "intercept": 0.6020561401269343,
+            "intercept_if_exact_identity": 0.6020599913279625,
+            "r": 0.9999999999964364,
+            "residual_vs_identity_mean": -6.1948449003571915e-06,
+            "residual_sd": 4.7051015487288765e-07,
+            "share_within_0.02": 1.0,
+            "max_abs_residual": 7.187980171075026e-06
+          },
+          {
+            "ceiling": 32.0,
+            "n": 19,
+            "slope_pmic_on_log10_mw": 0.9999960364976709,
+            "intercept": 1.4948588614214233,
+            "intercept_if_exact_identity": 1.494850021680094,
+            "r": 0.9999999999136618,
+            "residual_vs_identity_mean": -4.063631165504421e-06,
+            "residual_sd": 1.3952269057864422e-06,
+            "share_within_0.02": 1.0,
+            "max_abs_residual": 5.8807232630186945e-06
+          }
+        ]
+      },
+      "uM": {
+        "n": 340,
+        "ceiling_ladder": [
+          {
+            "ceiling": 128.0,
+            "n": 68,
+            "pmic_expected": 3.8927900303521317,
+            "pmic_mean": 3.892790030352133,
+            "pmic_sd": 8.947820676469324e-16,
+            "share_within_0.02": 1.0
+          },
+          {
+            "ceiling": 100.0,
+            "n": 53,
+            "pmic_expected": 4.0,
+            "pmic_mean": 4.0,
+            "pmic_sd": 0.0,
+            "share_within_0.02": 1.0
+          },
+          {
+            "ceiling": 64.0,
+            "n": 40,
+            "pmic_expected": 4.1938200260161125,
+            "pmic_mean": 4.1938200260161125,
+            "pmic_sd": 0.0,
+            "share_within_0.02": 1.0
+          },
+          {
+            "ceiling": 40.0,
+            "n": 32,
+            "pmic_expected": 4.3979400086720375,
+            "pmic_mean": 4.3979400086720375,
+            "pmic_sd": 0.0,
+            "share_within_0.02": 1.0
+          }
+        ]
+      }
+    },
+    "by_named_source": {
+      "GRAMPA": {
+        "rows_with": 4707,
+        "rate_with": 0.965158274909709,
+        "rows_without": 822,
+        "rate_without": 0.9440389294403893
+      },
+      "DBAASP": {
+        "rows_with": 4651,
+        "rate_with": 0.9705439690389164,
+        "rows_without": 878,
+        "rate_without": 0.9168564920273349
+      },
+      "EC-SA 2025 AMP regression collection": {
+        "rows_with": 1530,
+        "rate_with": 0.9797385620915032,
+        "rows_without": 3999,
+        "rate_without": 0.9552388097024256
+      },
+      "DRAMP 3.0": {
+        "rows_with": 293,
+        "rate_with": 0.931740614334471,
+        "rows_without": 5236,
+        "rate_without": 0.9637127578304049
+      },
+      "CAMPR4": {
+        "rows_with": 54,
+        "rate_with": 0.6481481481481481,
+        "rows_without": 5475,
+        "rate_without": 0.9651141552511415
+      },
+      "YADAMP": {
+        "rows_with": 173,
+        "rate_with": 0.5086705202312138,
+        "rows_without": 5356,
+        "rate_without": 0.9766616878267363
+      },
+      "APD6": {
+        "rows_with": 13,
+        "rate_with": 0.46153846153846156,
+        "rows_without": 5516,
+        "rate_without": 0.9631979695431472
+      },
+      "DADP": {
+        "rows_with": 1,
+        "rate_with": 0.0,
+        "rows_without": 5528,
+        "rate_without": 0.962192474674385
+      },
+      "(blank)": {
+        "rows_with": 44,
+        "rate_with": 0.5227272727272727,
+        "rows_without": 5485,
+        "rate_without": 0.965542388331814
+      }
+    },
+    "rows_naming_exactly_one_source": {
+      "GRAMPA": {
+        "rows": 0,
+        "rate": null
+      },
+      "DBAASP": {
+        "rows": 6,
+        "rate": 0.0
+      },
+      "EC-SA 2025 AMP regression collection": {
+        "rows": 743,
+        "rate": 0.9878869448183042
+      },
+      "DRAMP 3.0": {
+        "rows": 6,
+        "rate": 0.8333333333333334
+      },
+      "CAMPR4": {
+        "rows": 18,
+        "rate": 0.6111111111111112
+      }
+    },
+    "record_counts_of_matching_rows": {
+      "n_exact_records_distribution": {
+        "3": 639,
+        "2": 3350,
+        "1": 761,
+        "7": 24,
+        "4": 327,
+        "5": 121,
+        "6": 64,
+        "10": 6,
+        "20": 1,
+        "12": 5,
+        "9": 6,
+        "8": 13,
+        "15": 2
+      },
+      "n_sources_distribution": {
+        "3": 876,
+        "2": 3558,
+        "1": 766,
+        "4": 97,
+        "5": 19,
+        "6": 3
+      },
+      "dbaasp_ids_in_source_ids_distribution": {
+        "1": 4221,
+        "0": 805,
+        "3": 51,
+        "2": 220,
+        "5": 7,
+        "10": 1,
+        "6": 3,
+        "4": 11
+      },
+      "grampa_ids_in_source_ids_distribution": {
+        "1": 3980,
+        "0": 776,
+        "3": 87,
+        "2": 447,
+        "5": 6,
+        "10": 1,
+        "6": 6,
+        "4": 15,
+        "7": 1
+      },
+      "dbaasp_bound_rows_distribution": {
+        "1": 4725,
+        "2": 464,
+        "3": 78,
+        "4": 27,
+        "5": 14,
+        "10": 1,
+        "6": 6,
+        "9": 2,
+        "7": 2
+      }
+    }
+  }
+}

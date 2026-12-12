@@ -1,0 +1,45 @@
+{
+  "provenance": {
+    "generated_at": "2026-12-12T15:22:06+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "330264e1adb3f7f8c12a6f85d8563193d8ad0cb4705bc5487d96d22f51c176ab",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": true,
+    "config_uncommitted": false,
+    "git_commit": "204b252be1cc5e6b86c02a2f677e841a08e04a75",
+    "git_describe": "config/ref-2-101-g204b252",
+    "git_branch": "main",
+    "git_dirty": false,
+    "fixed_organism_map": false
+  },
+  "input": {
+    "file": "EC.csv",
+    "sha256": "eb805208df49cbb707ef6aec879e1b9afcec6cb59704030512c314e7ba6df997",
+    "rows": 4042,
+    "source": "QMAP eval_prev_works/AMP_regression_EC_SA/data/EC.csv"
+  },
+  "join": "DBAASP numeric id; E. coli (canonical species) MIC rows of our V4 snapshot",
+  "tolerance_relative": 0.05,
+  "rows_by_dbaasp_ecoli_evidence": {
+    "values_only": 3124,
+    "pure_bound": 741,
+    "coexisting": 173,
+    "no_dbaasp_ecoli_mic": 4
+  },
+  "pure_bound_rows": {
+    "n": 741,
+    "ec_mic_equals_the_bound": 737,
+    "rate": 0.9946018893387314,
+    "null_mean": 0.06020917678812415,
+    "null_p97.5": 0.07692307692307693,
+    "null_max": 0.09176788124156546,
+    "draws": 2000,
+    "seed": 20261213
+  },
+  "control_values_only_rows": {
+    "n": 3124,
+    "within_tolerance": 2420,
+    "rate": 0.7746478873239436
+  }
+}
