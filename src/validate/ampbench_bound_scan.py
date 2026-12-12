@@ -270,6 +270,34 @@ def main() -> None:
                     "pmic_mean": float(pm.mean()), "pmic_sd": float(pm.std(ddof=1)) if len(pm) > 1 else None,
                     "share_within_0.02": float((np.abs(pm - (6 - math.log10(x))) <= 0.02).mean())})
     out["second_path_any_source_on_pure_bound_pairs"]["conditional_test"] = cond
+    # The full source-tag breakdown: every distinct tag combination on a DBAASP pure-bound pair,
+    # with n, matches, rate and a null that shuffles the targets WITHIN the combination.
+    combos = defaultdict(list)
+    for (t, b, s, _), h in zip(pb, hit):
+        combos[s or "(blank)"].append((t, b, bool(h)))
+    tag_table = []
+    for s, items in sorted(combos.items(), key=lambda kv: -len(kv[1])):
+        t = np.array([i[0] for i in items])
+        b = np.array([i[1] for i in items])
+        h = np.array([i[2] for i in items])
+        row = {"tags": s, "n": len(items), "matches": int(h.sum()), "rate": float(h.mean())}
+        if len(items) >= 20:
+            nl = [float((np.abs(rng.permutation(t) - b) <= TOL).mean()) for _ in range(2000)]
+            row.update({"null_mean": float(np.mean(nl)), "null_p97.5": float(np.percentile(nl, 97.5)),
+                        "null_max": float(np.max(nl))})
+        else:
+            row["null"] = "not computed (n < 20)"
+        tag_table.append(row)
+    out["second_path_any_source_on_pure_bound_pairs"]["tag_combination_breakdown"] = tag_table
+    # Can a GRAMPA-only row sit on a DBAASP pure-bound pair at all? Where DO the GRAMPA-only rows sit?
+    g_only = [r for r in ab if r["source_databases_public"] == "GRAMPA"]
+    g_cls = Counter()
+    for r in g_only:
+        rows = pairs.get((r["sequence"].upper(), canon(r["species"])))
+        g_cls[pair_class(rows) if rows else "no_dbaasp_mic_pair"] += 1
+    out["grampa_only_rows"] = {"n_in_table": len(g_only), "by_dbaasp_pair_class": dict(g_cls),
+                               "note": "a GRAMPA-only row cannot sit on a DBAASP pair unless GRAMPA's own "
+                                       "provenance for it is not DBAASP"}
     out["second_path_any_source_on_pure_bound_pairs"]["by_named_source"] = strat
     out["second_path_any_source_on_pure_bound_pairs"]["rows_naming_exactly_one_source"] = sole
     # the record-count signature: how many exact records, and how many DBAASP ids sit in source_ids
