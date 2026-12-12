@@ -28,7 +28,7 @@ SEED = 20261219
 WORDS = {
     "tested_max": r"highest|maximum|max\.|upper limit|limit of|solubil|not (?:further )?tested|up to|no further|top concentration",
     "no_activity": r"no activity|inactive|not active|no inhibition|did not inhibit|failed|resistan",
-    "bound_wording": r">|greater than|exceed",
+    "bound_wording": r"greater than|exceed",
 }
 
 
@@ -80,6 +80,22 @@ def main() -> None:
                 if re.search(rx, txt, re.I):
                     hits[k][role] += 1
 
+    # do the two DBAASP entries describe the same molecule? compare the structure-bearing fields
+    STRUCT = ("nTerminus", "cTerminus", "unusualAminoAcids", "intrachainBonds", "interchainBonds",
+              "coordinationBonds", "monomers", "smiles", "synthesisType", "complexity")
+    rel = Counter()
+    differing = Counter()
+    for p in fm:
+        pid_b, _, pid_v, _ = p["combos"][0]
+        if pid_b == pid_v:
+            rel["same_entry"] += 1
+            continue
+        d = [f for f in STRUCT if json.dumps(recs[pid_b].get(f), sort_keys=True, default=str)
+             != json.dumps(recs[pid_v].get(f), sort_keys=True, default=str)]
+        rel["different_entry_structure_fields_differ" if d else "different_entry_structure_fields_identical"] += 1
+        differing.update(d)
+        if recs[pid_b].get("name") != recs[pid_v].get("name"):
+            rel["different_entry_names_differ"] += 1
     rng = np.random.default_rng(SEED)
     pick = sorted(rng.choice(len(fm), size=20, replace=False))
     sample = []
@@ -94,6 +110,7 @@ def main() -> None:
                        "article": article(pid_b, ab), "article_value_record": article(pid_v, av)})
     out = {"pairs": len(fm), "seed": SEED, "fields_nonempty_in_any_record_of_the_616": dict(field_inventory),
            "records_with_free_text": dict(nonempty),
+           "entry_relation_of_the_616": dict(rel), "structure_fields_that_differ": dict(differing),
            "wording_hits_in_note_fields": {k: dict(v) for k, v in hits.items()},
            "wording_regexes": WORDS, "sample": sample}
     with atomic_open(OUT / "same_study_raw_read.json") as fh:
