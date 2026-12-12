@@ -1,0 +1,210 @@
+{
+  "provenance": {
+    "generated_at": "2026-12-12T19:11:41+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "330264e1adb3f7f8c12a6f85d8563193d8ad0cb4705bc5487d96d22f51c176ab",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": true,
+    "config_uncommitted": false,
+    "git_commit": "5f8c2ac1cdd1a627d6c34303635c8d1eda7ea770",
+    "git_describe": "config/ref-2-107-g5f8c2ac",
+    "git_branch": "main",
+    "git_dirty": false,
+    "fixed_organism_map": true
+  },
+  "input": {
+    "file": "corpus_export.json",
+    "sha256": "03a0aa6b797e45e4f20fdc6d68318ef3a4ca9b04a32aef0dff59e3d933f31d51",
+    "records": 6956,
+    "corpus_rows": 3401,
+    "record_databases": {
+      "APD": 384,
+      "DADP": 1249,
+      "DBAASP": 4046,
+      "DRAMP": 661,
+      "YADAMP": 616
+    }
+  },
+  "method": "QMAP eval_prev_works/Antimicrobial-Peptides, its own load_df_from_dbs + get_bacterium_df('E. coli')",
+  "join": "(uppercase sequence, escherichia coli) against our V4 snapshot; tolerance 5%",
+  "whole_corpus": {
+    "corpus_rows": 3401,
+    "classes": {
+      "pure_bound": 571,
+      "values_only": 2458,
+      "no_v4_ecoli_pair": 180,
+      "coexisting": 192
+    },
+    "pure_bound_rows": 571,
+    "pure_bound_share_of_corpus": 0.16789179653043224,
+    "dbaasp_only_pure_bound": {
+      "n": 498,
+      "carry_bound": 495,
+      "rate": 0.9939759036144579
+    },
+    "mixed_source_pure_bound": {
+      "n": 73,
+      "carry_bound": 40,
+      "rate": 0.547945205479452
+    },
+    "all_pure_bound_with_candidates": {
+      "n": 571,
+      "carry_bound": 535,
+      "rate": 0.9369527145359019
+    }
+  },
+  "per_split_training_sets": {
+    "0": {
+      "corpus_rows": 2989,
+      "classes": {
+        "pure_bound": 509,
+        "values_only": 2151,
+        "no_v4_ecoli_pair": 160,
+        "coexisting": 169
+      },
+      "pure_bound_rows": 509,
+      "pure_bound_share_of_corpus": 0.17029106724657075,
+      "dbaasp_only_pure_bound": {
+        "n": 442,
+        "carry_bound": 440,
+        "rate": 0.995475113122172
+      },
+      "mixed_source_pure_bound": {
+        "n": 67,
+        "carry_bound": 37,
+        "rate": 0.5522388059701493
+      },
+      "all_pure_bound_with_candidates": {
+        "n": 509,
+        "carry_bound": 477,
+        "rate": 0.93713163064833
+      }
+    },
+    "1": {
+      "corpus_rows": 2864,
+      "classes": {
+        "pure_bound": 459,
+        "values_only": 2081,
+        "no_v4_ecoli_pair": 153,
+        "coexisting": 171
+      },
+      "pure_bound_rows": 459,
+      "pure_bound_share_of_corpus": 0.16026536312849163,
+      "dbaasp_only_pure_bound": {
+        "n": 389,
+        "carry_bound": 388,
+        "rate": 0.9974293059125964
+      },
+      "mixed_source_pure_bound": {
+        "n": 70,
+        "carry_bound": 38,
+        "rate": 0.5428571428571428
+      },
+      "all_pure_bound_with_candidates": {
+        "n": 459,
+        "carry_bound": 426,
+        "rate": 0.9281045751633987
+      }
+    },
+    "2": {
+      "corpus_rows": 2839,
+      "classes": {
+        "pure_bound": 469,
+        "values_only": 2049,
+        "no_v4_ecoli_pair": 157,
+        "coexisting": 164
+      },
+      "pure_bound_rows": 469,
+      "pure_bound_share_of_corpus": 0.16519901373723142,
+      "dbaasp_only_pure_bound": {
+        "n": 403,
+        "carry_bound": 400,
+        "rate": 0.9925558312655087
+      },
+      "mixed_source_pure_bound": {
+        "n": 66,
+        "carry_bound": 34,
+        "rate": 0.5151515151515151
+      },
+      "all_pure_bound_with_candidates": {
+        "n": 469,
+        "carry_bound": 434,
+        "rate": 0.9253731343283582
+      }
+    },
+    "3": {
+      "corpus_rows": 2707,
+      "classes": {
+        "pure_bound": 440,
+        "values_only": 1963,
+        "no_v4_ecoli_pair": 156,
+        "coexisting": 148
+      },
+      "pure_bound_rows": 440,
+      "pure_bound_share_of_corpus": 0.1625415589213151,
+      "dbaasp_only_pure_bound": {
+        "n": 379,
+        "carry_bound": 377,
+        "rate": 0.9947229551451188
+      },
+      "mixed_source_pure_bound": {
+        "n": 61,
+        "carry_bound": 32,
+        "rate": 0.5245901639344263
+      },
+      "all_pure_bound_with_candidates": {
+        "n": 440,
+        "carry_bound": 409,
+        "rate": 0.9295454545454546
+      }
+    },
+    "4": {
+      "corpus_rows": 2806,
+      "classes": {
+        "pure_bound": 460,
+        "values_only": 2039,
+        "no_v4_ecoli_pair": 155,
+        "coexisting": 152
+      },
+      "pure_bound_rows": 460,
+      "pure_bound_share_of_corpus": 0.16393442622950818,
+      "dbaasp_only_pure_bound": {
+        "n": 395,
+        "carry_bound": 393,
+        "rate": 0.9949367088607595
+      },
+      "mixed_source_pure_bound": {
+        "n": 65,
+        "carry_bound": 35,
+        "rate": 0.5384615384615384
+      },
+      "all_pure_bound_with_candidates": {
+        "n": 460,
+        "carry_bound": 428,
+        "rate": 0.9304347826086956
+      }
+    }
+  },
+  "nulls": {
+    "all_pure_bound": {
+      "null_mean": 0.06895008756567424,
+      "null_p97.5": 0.09106830122591944,
+      "null_max": 0.10332749562171628,
+      "draws": 2000,
+      "seed": 20261216
+    },
+    "dbaasp_only_pure_bound": {
+      "null_mean": 0.0712710843373494,
+      "null_p97.5": 0.09236947791164658,
+      "null_max": 0.11044176706827309,
+      "draws": 2000,
+      "seed": 20261216
+    }
+  },
+  "dbaasp_records_on_pure_bound_pairs": {
+    "n": 626,
+    "store_the_bound": 622,
+    "rate": 0.9936102236421726
+  }
+}
