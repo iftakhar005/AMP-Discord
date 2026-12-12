@@ -1,0 +1,66 @@
+# Paper structure (2026-12-13): the practice is the subject, QMAP is the demonstration
+
+Status: outline mapping the existing notes onto the new structure. The prose of §0/§1 in
+`labelling_methods.md` is NOT yet rewritten; it still leads with QMAP and carries the
+"corrected 2026-12-12" banners. Rewriting it from this outline is the next step, to be done once
+the user confirms the order below. Every figure carries its population, denominator and join key
+(standing rule); every absence is "in these three databases, at these snapshot dates".
+
+## 1. The mechanism and its two regimes
+Claim: a `>X` record is turned into the number X before it reaches a label.
+- Regime A, at the parse: the scraper reads the first number in the cell (Witten & Witten,
+  `DBAASP.ipynb` cell 3, regex `[0-9]+\.?[0-9]*`), so `>128` is stored as 128 and nothing downstream
+  sees a bound. Evidence: raw `DBAASP.data` has 43,034/43,036 plain numbers, none beginning `>`.
+- Regime B, at the pool: the bound is parsed correctly and then pooled as a finite value (QMAP:
+  `[X, inf)` contributes X to the per-peptide minimum, then an IQR-filtered mean).
+- Both give the same label; the code paths differ. Sources: notes §1 (QMAP replay, 99.96% exact),
+  §1d (GRAMPA scraper and table).
+- The mass-unit mechanism (µg/ml bounds converted by molecular weight, §4.4) is separate and holds
+  from the arithmetic whatever a bound is worth. Keep it in its own subsection.
+
+## 2. Prevalence across four tables (measured, not asserted)
+| Table | Population on DBAASP pure-bound pairs | Carry the bound | Null | Notes |
+|---|---|---|---|---|
+| QMAP labels | 13,528 joined labels (22.0%) | 99.3% | permutation | §1 |
+| GRAMPA `grampa.csv` | 4,653 pairs | 4,643 (99.8%) | 5.4% (max 6.4%) | §1d |
+| EC-SA (BERT-AmPEP60 training file) | 741 rows on pure-bound E. coli pairs | 737 (99.5%) | 6.0% (max 9.2%) | §1d |
+| AMPBench-MT, inherited rows | 5,529 rows on pure-bound pairs | 5,319 (96.2%) | 8.4% (max 9.5%) | §1d; its own DBAASP path is clean |
+| `Antimicrobial-Peptides` training corpus | 571 of 3,401 rows (16.8%) | DBAASP-only 495/498 (99.4%) | 7.1% (max 11.0%) | §1e |
+- Undeterminable and to be stated so: AMPBench-MT's own pipeline (no construction code released),
+  PathoMIC (no data or construction code), Yan et al. (not tested). EC_SA seed variance unrun
+  (RAM).
+- Sharpest sentence available, now measured: both neural methods on QMAP's leaderboard are trained
+  on data carrying the same artifact as the labels they are scored against (§1d, §1e).
+
+## 3. Whether it matters: nothing can check it
+- 15,794 of 15,845 pure-bound pairs (99.7%) have no exact value anywhere in the snapshot; upper
+  bound (sequence-as-written matching). §1e.
+- Inter-study disagreement (765 pairs; median exact/bound 0.19) is reported as disagreement only: a
+  selected set. It is not a measure of bound error and is not used to size any harm. §1e.
+- The two-fold-floor assumption is untested: no ladder visible (49.6% vs 50.4% on a rung).
+
+## 4. QMAP as the worked case for metric consequences
+§1b (metric effect, covariance decomposition, MW ceiling ladder), §1c (paired per-split gap: sd
+0.0318 is 7.3x the mean gap 0.00438, SE 0.0142, 0.31 SE from zero), the QMAP-vs-GRAMPA paragraph
+held under a SUPERSEDED banner (now convergence, not divergence). Scope statements keep their
+populations: 442 E. coli label-split pairs = 8.1% of scored; 3,968 test labels = 11.2% of 35,361.
+
+## 5. Limitations
+Lower bounds throughout (DBAASP holds the pair only in part); the 1,313 unjoined labels; modified
+peptides excluded from the µM conversion (18,134 rows, 185 of 950 qualifying pairs); per-label
+predictions absent from the QMAP release, so no third party can run Schuh et al.'s rank-fragility
+protocol without retraining (one sentence, still to be written into §5 of the notes); EC_SA seed
+variance; split-4 reproduction gap for `Antimicrobial-Peptides`; review copy of AMPBench-MT is not
+proven identical to the official release.
+
+## 6. Availability
+Producers and artefacts under `src/validate/` and `outputs/tables/ref3_orgmap/`, stamped with
+commit, dirty flag and the fixed-organism-map flag. Downloaded third-party files are listed with
+SHA-256 in the notes and were read as text only; none executed. QMAP pipeline vendored at commit
+76f251a.
+
+## Open items before the rewrite
+- Rewrite §0/§1 prose to this order (user to confirm the order).
+- Pre-freeze: floor key, full regeneration through the driver, reference_configuration block,
+  120-row human audit labels.
+- BenchAudit interface scan: unstarted.
