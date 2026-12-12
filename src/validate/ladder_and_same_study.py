@@ -101,7 +101,9 @@ def main() -> None:
                     continue
                 unit = ((a.get("unit") or {}).get("name") or "").replace("μ", "µ") or None
                 pairs[(seq, o.canonical)].append({
-                    "kind": kind, "native": vals[0], "unit": unit, "conc": a.get("concentration"), "rid": a.get("id"), "um": to_um(vals[0], unit, seq),
+                    "kind": kind, "native": vals[0], "unit": unit, "conc": a.get("concentration"), "rid": a.get("id"), "pid": rec.get("dbaaspId"), "pname": rec.get("name"),
+                    "mods": json.dumps([rec.get("nTerminus"), rec.get("cTerminus"), len(rec.get("unusualAminoAcids") or []),
+                                        (rec.get("synthesisType") or {}).get("name") if isinstance(rec.get("synthesisType"), dict) else rec.get("synthesisType")], sort_keys=True, default=str), "um": to_um(vals[0], unit, seq),
                     "study": study_key(arts, a.get("reference"), acc), "acc": acc,
                     "strain": sp, "measure": a.get("activityMeasureValue"),
                     "medium": (a.get("medium") or {}).get("name"), "ph": a.get("ph"),
@@ -149,8 +151,16 @@ def main() -> None:
                         key=lambda c: -(c[0]["um"] or -1) - 0 * (c[1]["um"] or 0))
         bb, vv = combos[0]
         diffs = [f for f in FIELDS if (bb[f] or "") != (vv[f] or "")]
+        # peptide-entry identity: the pair key is the SEQUENCE, so a bound and a value can come from
+        # two DBAASP entries that share a sequence but differ in termini, unusual residues or synthesis
+        if bb["pid"] == vv["pid"]:
+            entry = "same_entry"
+        elif bb["mods"] == vv["mods"]:
+            entry = "different_entry_same_modifications"
+        else:
+            entry = "different_entry_different_modifications"
         ratio = (vv["um"] / bb["um"]) if (bb["um"] and vv["um"]) else None
-        same.append({"pair": key, "diffs": diffs, "ratio": ratio, "bound": bb, "value": vv,
+        same.append({"pair": key, "diffs": diffs, "entry": entry, "ratio": ratio, "bound": bb, "value": vv,
                      "n_combos": len(combos)})
     for s in same:
         for f in s["diffs"]:
@@ -161,6 +171,11 @@ def main() -> None:
             for f in s["diffs"]:
                 ratios_by[f"differs_in_{f}"].append(s["ratio"])
     n = len(same)
+    entry_n = Counter(s["entry"] for s in same)
+    for s in same:
+        if s["ratio"] is not None:
+            ratios_by["ENTRY:" + s["entry"]].append(s["ratio"])
+            ratios_by["ENTRY:" + s["entry"] + ("|no_recorded_condition_difference" if not s["diffs"] else "|some_recorded_condition_difference")].append(s["ratio"])
 
     def d(a):
         a = np.array(a)
@@ -191,6 +206,7 @@ def main() -> None:
             "n": n, "pairs_with_a_computable_ratio": sum(s["ratio"] is not None for s in same),
             "fields_compared": list(FIELDS),
             "share_differing_in_field": {f: diff_counts[f] / n for f in FIELDS},
+            "peptide_entry_relation": {k: {"n": v, "share": v / n} for k, v in entry_n.items()},
             "share_with_no_recorded_difference": sum(not s["diffs"] for s in same) / n,
             "share_with_exactly_one_differing_field": sum(len(s["diffs"]) == 1 for s in same) / n,
             "exactly_one_field_which": dict(only_one),
