@@ -165,6 +165,7 @@ def main() -> None:
         ratio = (vv["um"] / bb["um"]) if (bb["um"] and vv["um"]) else None
         same.append({"pair": key, "full": [(y["um"] / x["um"], x["pid"] == y["pid"]) for x, y in full],
                      "full_note": [(y["um"] / x["um"], x["pid"] == y["pid"]) for x, y in full_note],
+                     "full_ids": [[x["pid"], x["rid"], y["pid"], y["rid"]] for x, y in full],
                      "diffs": diffs, "entry": entry, "ratio": ratio, "bound": bb, "value": vv,
                      "n_combos": len(combos)})
     for s in same:
@@ -221,6 +222,7 @@ def main() -> None:
             "fields_compared": list(FIELDS),
             "share_differing_in_field": {f: diff_counts[f] / n for f in FIELDS},
             "bound_and_value_with_every_compared_field_equal": matched_out,
+            "fully_matched_pairs": [{"pair": list(s["pair"]), "combos": s["full_ids"]} for s in same if s["full"]],
             "peptide_entry_relation": {k: {"n": v, "share": v / n} for k, v in entry_n.items()},
             "share_with_no_recorded_difference": sum(not s["diffs"] for s in same) / n,
             "share_with_exactly_one_differing_field": sum(len(s["diffs"]) == 1 for s in same) / n,
