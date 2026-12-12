@@ -101,7 +101,7 @@ def main() -> None:
                     continue
                 unit = ((a.get("unit") or {}).get("name") or "").replace("μ", "µ") or None
                 pairs[(seq, o.canonical)].append({
-                    "kind": kind, "native": vals[0], "unit": unit, "um": to_um(vals[0], unit, seq),
+                    "kind": kind, "native": vals[0], "unit": unit, "conc": a.get("concentration"), "rid": a.get("id"), "um": to_um(vals[0], unit, seq),
                     "study": study_key(arts, a.get("reference"), acc), "acc": acc,
                     "strain": sp, "measure": a.get("activityMeasureValue"),
                     "medium": (a.get("medium") or {}).get("name"), "ph": a.get("ph"),
@@ -175,6 +175,15 @@ def main() -> None:
                "bound_record": {k: same[i]["bound"][k] for k in ("native", "unit", *FIELDS, "note")},
                "value_record": {k: same[i]["value"][k] for k in ("native", "unit", *FIELDS, "note")}}
               for i in sorted(sample_idx)]
+    nd = [s for s in same if not s["diffs"]]
+    nd_sample = [{"pair": list(nd[i]["pair"]), "ratio": nd[i]["ratio"], "n_combos": nd[i]["n_combos"],
+                  "bound": {k: nd[i]["bound"][k] for k in ("rid", "conc", "unit", "strain", "medium", "note", "study")},
+                  "value": {k: nd[i]["value"][k] for k in ("rid", "conc", "unit", "strain", "medium", "note", "study")}}
+                 for i in sorted(rng.choice(len(nd), size=min(14, len(nd)), replace=False))]
+    nd_notes = {"with_a_nonempty_note": sum(bool(s["bound"]["note"] or s["value"]["note"]) for s in nd),
+                "n": len(nd), "multi_combo_pairs": sum(s["n_combos"] > 1 for s in nd),
+                "ratio_is_exact_power_of_two": sum(1 for s in nd if s["ratio"] and round(math.log2(s["ratio"]), 3) == round(math.log2(s["ratio"]))),
+                "same_record_id": sum(s["bound"]["rid"] == s["value"]["rid"] for s in nd)}
     out = {
         "population": "DBAASP MIC rows on antibacterial targets resolved to species; pairs = (sequence, species)",
         "ladder_by_native_unit": ladder,
@@ -189,12 +198,13 @@ def main() -> None:
             "measure_type_pairs_bound_vs_value": dict(Counter(
                 f"{s['bound']['measure']} -> {s['value']['measure']}" for s in same).most_common(8)),
             "sample_seed": SEED, "sample": sample,
+            "no_recorded_difference_stratum": nd_notes, "no_recorded_difference_sample": nd_sample,
         },
     }
     with atomic_open(OUT / "ladder_and_same_study.json") as fh:
         json.dump(stamped(out), fh, indent=2, ensure_ascii=False)
     print(json.dumps({k: v for k, v in out.items() if k != "same_study_pairs"}, indent=1)[:6000])
-    print(json.dumps({k: v for k, v in out["same_study_pairs"].items() if k != "sample"}, indent=1)[:4000])
+    print(json.dumps({k: v for k, v in out["same_study_pairs"].items() if k not in ("sample","no_recorded_difference_sample")}, indent=1)[:1500])
     print("-> ladder_and_same_study.json")
 
 
