@@ -116,3 +116,28 @@ happened twice more this session despite the rule above, once in a script that
 wrote the file before parsing it. Write the file with the Write tool, and parse
 before writing.
 
+## A ratio across populations, and a number read off a table by eye (2026-12-12)
+
+**The ratio.** A requested scope figure, "1.7% of the 35,361-label test set", was
+607 / 35,361: 607 is the number of *E. coli* bound-only label-split pairs, 35,361
+is the number of distinct test labels across all species. Two things differ, the
+population and the counting unit (the five splits overlap, so the 5,438 scored
+*E. coli* pairs are 3,288 distinct labels, and the 607 pairs a smaller number
+again). The matched figures are 11.2% of scored *E. coli* pairs, and 11.2% of all
+test labels for the all-species µg/ml-native count (3,968 / 35,361) — a
+coincidence of equal values from different populations, not a relation. This is
+the standing rule (population, denominator and join key beside every figure)
+catching a number that arrived from outside the repository.
+
+**The number read off by eye.** The note first said our molecular weight differs
+from QMAP's "by up to 1.7% (row 7)", read off a table. The script asserted a range
+on it and failed: the maximum over the 20 rows is 2.8% (row 17, six residues).
+**Rule:** a figure in prose is computed from the artefact in the same script that
+writes the prose, with the row named by the code and not by a glance.
+
+**A framing that overreached, in both directions.** "The mechanism does not explain
+the bulk" and "the mechanism's reach is a few percent" were each too strong. The
+bound-only test labels split 52.6% µM-native / 47.2% µg/ml-native; the identity
+holds for the latter, and its effect on a score was measured on 442 pairs. State
+the three things separately: what holds in principle, what was measured, and where.
+

@@ -47,6 +47,131 @@ Across the whole set, **13,528 of 61,416 joined labels (22.0%) are bound-only.**
 
 The released label *is* the bound. DBAASP peptide 14 against *S. mutans* reads `>100 µM` and is labelled 100. Peptide 15 against *S. aureus* reads `>400 µg/ml` and is labelled 132 µM, the same bound converted. "No inhibition up to X" is released as "inhibits at X". This rests on 99.3% of the distribution, not on one example.
 
+**Where the bound becomes a point, and whose code does it.** QMAP's label
+pipeline was read in full (`github.com/anthol42/QMAP`, `data/dbaasp/`, commit
+`76f251a`, still the head of `main` on 2026-12-12) and then *replayed*: QMAP's own
+`Peptide` and `Target` classes and its consensus code, run on the raw DBAASP rows
+of our hashed snapshot, for the 13,528 labels above. The vendored `dbaasp`
+package is kept unchanged at `../AMP-Discord-ext/qmap_dbaasp` with SHA-256s.
+
+*What a raw activity row carries.* `concentration` (a string, with the relation
+inside it: `>256`, `4.5±1.5`, `16-128`; **there is no separate relation field**),
+`unit`, `activityMeasureValue`, `note`, `reference`, `targetSpecies`, and **a
+separate numeric `activity`**. That field is in µg/ml and carries no relation.
+Over the pooled rows of the bound-only labels, every one a `>` row, it equals the
+row's own concentration to 10⁻⁶ on 99.97% of the
+6,887 µg/ml rows, and equals concentration × MW / 1000 within 5% on
+99.92% of the 8,841 µM rows. DBAASP's own normalised value is therefore
+already a plain number for a `>X` row. QMAP does not read it.
+
+*Where the conversion happens.* In QMAP's `TargetBase.convert_to_micromolar`,
+applied only when the unit string is exactly `µg/ml`, as `1e3 × value / MW`
+rounded to 3 significant figures. The molecular weight is QMAP's own: integer
+residue masses minus 18 each, plus 18 for water, acetyl +42, amide −1
+(`compute_peptide_weight`) for sequences without an `X`, and RDKit's `MolWt` of
+the record's SMILES for sequences with one. It is neither DBAASP's weight nor the
+raw `activity` field. A µM row is not touched. The 15,808 pooled rows behind
+the bound-only labels carry two units only: µM (8,921, unchanged) and µg/ml
+(6,887, converted).
+
+*Where the relation is lost.* `parse_activity` keeps it, returning `[X, inf)` for
+`>X`. `build_dataset.py` then pools, per peptide and species key (the first two
+words of the target name), each row's finite *minimum* into one list and its
+finite *maximum* into another. A `>X` row has a finite minimum X and an infinite
+maximum, so it contributes X and nothing else, and the consensus (an IQR-filtered
+mean) of a lone bound is X. A comment there says the code keeps "all defined
+bounds (not <, >, or nan)"; the code keeps the finite side of a `>`. That is
+recorded as an observation about the code and not as a claim about intent.
+`activity_parser`, which would map `[X, inf)` to 8X, is defined in
+`dbaasp/utils.py` and called nowhere.
+
+**So the unit conversion and the bound-to-point step are both QMAP's own code.**
+DBAASP's normalised field also lacks the relation, but QMAP does not use it.
+
+*The replay reproduces the released label exactly* (relative difference < 10⁻⁹) for
+**13,522 of 13,528** bound-only labels (99.96%) and
+8,399 of 8,405 in the test splits (99.93%): µM-native
+7,468 of 7,468, µg/ml-native 6,036 of 6,042. **All six that differ
+are one peptide**, `DBAASPN_21686`: an X-containing sequence, `>128 µg/ml` against six
+species, released 222 and replayed 216 (2.7% apart). Its weight
+comes from SMILES; a different SMILES-derived weight between QMAP's pull and our
+V4 snapshot would explain it, and cannot be checked without v3. Two limits. The
+snapshot is DBAASP V4 and QMAP's pull is earlier, so exactness is also a measure
+of drift, which comes out nil here. And the replay skips QMAP's `classify_genus`
+filter, which needs an NCBI taxonomy download, because a released label exists
+only for a species that already passed it and every row sharing a species key
+shares a genus.
+
+**Twenty records, side by side.** A seeded draw (seed 20261212) of
+10 µg/ml-native and 10 µM-native bound-only test labels. *MW ours* is our
+average-mass weight, blank where our function cannot compute one (sequences with
+`X`); *MW QMAP* is QMAP's own; the arithmetic is QMAP's.
+
+| # | DBAASP id | species key | raw `concentration` | raw `unit` | raw `activity` | rows | seq (len) | MW ours | MW QMAP | QMAP arithmetic | replayed | released |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | DBAASPS_4044 | Escherichia coli | >256 | µg/ml | 256 | 1 | VVAKKFFVLVKG.. (20) | 2099.63 | 2097 | 1e3×256/2097 -> 122 | 122 | 122 |
+| 2 | DBAASPR_4224 | Bacillus cereus | >100 | µg/ml | 100 | 1 | GLFKVLGSVAKH.. (25) | 2637.25 | 2615 | 1e3×100/2615 -> 38.2 | 38.2 | 38.2 |
+| 3 | DBAASPR_4123 | Proteus mirabilis | >200 | µg/ml | 200 | 1 | GLLDSIKGMAIS.. (33) | 3348.04 | 3344 | 1e3×200/3344 -> 59.8 | 59.8 | 59.8 |
+| 4 | DBAASPR_1261 | Escherichia coli | >100 | µg/ml | 100 | 1 | GLFDIVKKIAGH.. (17) | 1769.12 | 1748 | 1e3×100/1748 -> 57.2 | 57.2 | 57.2 |
+| 5 | DBAASPS_21969 | Enterococcus faecalis | >256 | µg/ml | 256 | 1 | FSLAPYAPAPVN.. (27) | 2779.45 | 2776 | 1e3×256/2776 -> 92.2 | 92.2 | 92.2 |
+| 6 | DBAASPR_21724 | Staphylococcus epidermidis | >128 | µg/ml | 128 | 1 | GWWKRVFKPVER.. (46) | 5024.77 | 5019 | 1e3×128/5019 -> 25.5 | 25.5 | 25.5 |
+| 7 | DBAASPS_2446 | Micrococcus luteus | >200 | µg/ml | 200 | 1 | DAACAAHCLWR (11) | 1216.4 | 1196 | 1e3×200/1196 -> 167 | 167 | 167 |
+| 8 | DBAASPS_15608 | Staphylococcus epidermidis | >1024 | µg/ml | 1024 | 1 | GWLRDFGKRIER.. (40) | 4340.91 | 4336 | 1e3×1024/4336 -> 236 | 236 | 236 |
+| 9 | DBAASPS_13767 | Klebsiella pneumoniae | >32 | µg/ml | 32 | 1 | GLXDVIKKVASV.. (16) | nan | 1692.08 | 1e3×32/1692.08 -> 18.9 | 18.9 | 18.9 |
+| 10 | DBAASPS_22724 | Escherichia coli | >128 | µg/ml | 128 | 1 | FLPKIAGKIAKKL (13) | 1426.85 | 1425 | 1e3×128/1425 -> 89.8 | 89.8 | 89.8 |
+| 11 | DBAASPS_23558 | Streptococcus pneumoniae | >64 | µM | 32.681 | 1 | XX (2) | nan | 492.628 | no conversion -> 64 | 64 | 64 |
+| 12 | DBAASPS_1030 | Pseudomonas aeruginosa | >122 | µM | 229.547 | 1 | KLALKLALKALK.. (18) | 1877.47 | 1856 | no conversion -> 122 | 122 | 122 |
+| 13 | DBAASPS_5018 | Proteus mirabilis | >128 | µM | 204.296 | 1 | HFLGKLVNLAKKIL (14) | 1594.02 | 1573 | no conversion -> 128 | 128 | 128 |
+| 14 | DBAASPS_7276 | Pseudomonas aeruginosa | >100 | µM | 249.402 | 1 | GVVDILAGAAKD.. (25) | 2491.97 | 2470 | no conversion -> 100 | 100 | 100 |
+| 15 | DBAASPS_17652 | Klebsiella pneumoniae | >=512 | µM | 483.912 | 1 | GAAKRAKTAA (10) | 944.102 | 924 | no conversion -> 512 | 512 | 512 |
+| 16 | DBAASPS_23203 | Enterococcus faecium | >512 | µM | 1204.66 | 1 | GFMDTAKNVAKN.. (22) | 2348.79 | 2346 | no conversion -> 512 | 512 | 512 |
+| 17 | DBAASPS_12249 | Xanthomonas arboricola | >50 | µM | 36.2905 | 1 | YGIHTH (6) | 726.79 | 707 | no conversion -> 50 | 50 | 50 |
+| 18 | DBAASPS_24016 | Prevotella copri | >50 | µM | 232.733 | 1 | HRVNNAFLFSIR.. (40) | 4650.59 | 4645 | no conversion -> 50 | 50 | 50 |
+| 19 | DBAASPR_18603 | Citrobacter freundii | >113 | µM | 510.577 | 1 | QPECCQEGGICH.. (41) | 4516.26 | 4511 | no conversion -> 113 | 113 | 113 |
+| 20 | DBAASPS_15121 | Staphylococcus aureus | >128 | µM | 310.778 | 1 | FLGEWLFVTRKA.. (20) | 2423.9 | 2421 | no conversion -> 128 | 128 | 128 |
+
+All twenty are single-row labels and all twenty replay to the released value.
+Our molecular weight differs from QMAP's by up to 2.8% among the 18 rows where
+both exist (row 17, 6 residues: 726.79 against 707), which is why the
+tolerance below has to be stated. Two rows (9 and 11) contain an `X`, so our
+function returns nothing and QMAP's SMILES-derived weight is used.
+
+**What the 99% match is worth.** The match is a tolerance test and needs a null.
+*Statistic and tolerance:* a label matches when |label / x − 1| ≤ **0.05** for some
+candidate x, the candidates being each of the peptide's bounds converted to µM
+with our average-mass weight, and their mean (`qmap_label_audit.py`, recomputed
+here and reproduced to its committed counts, 13,432 / 13,528 and
+8,327 / 8,405). *Null:* the released labels are permuted among peptides of the
+same native unit, so each label is tested against a different peptide's bounds
+and weight; 2,000 draws, seed 20261212.
+
+| | observed | null mean [2.5, 97.5 percentile] | null max | draws ≥ observed |
+|---|---|---|---|---|
+| all bound-only (13,528) | 99.29% | 7.69% [7.27%, 8.12%] | 8.43% | 0 of 2,000 |
+| test splits (8,405) | **99.07%** | 7.00% [6.47%, 7.52%] | 8.08% | 0 of 2,000 |
+| test, µM-native (4,424) | 100.0% | 10.22% | 11.75% | |
+| test, µg/ml-native (3,968) | 98.03% | 3.36% | 4.31% | |
+
+*A second null, for the molecular weight* (the free parameter in the doubling-series argument): the
+weights are permuted among the µg/ml-native peptides instead of the labels (3,907
+test labels with a computable weight). The chance rate is 6.40% (max
+7.81%) against an observed 99.56%.
+
+*The doubling-series figure.* If ceilings form a doubling series and the weight is
+free, a chance match at ±5% falls on 2·log₂(1.05) = 14.08% of the log axis.
+That is the right baseline for a test that asks only whether a label sits on a
+doubling ceiling for some weight. This test asks the peptide's own bounds and
+weight, so its permutation null is lower, 7% overall and 10% for
+µM-native, whose labels crowd onto a few shared ceilings (100, 50, 128, 64).
+
+*The exact replay is the stronger statement, and the 5% test understates it.* The
+tolerance exists because our molecular weight (average masses) is not QMAP's
+(integer masses) and our function cannot weigh the 77 sequences containing an `X`.
+QMAP's own formula reproduces the label to three significant figures. Its null,
+permuting labels within unit, gives exact agreement in 10.3% of µM-native
+(max 11.3%; they share ceilings) and 0.22% of µg/ml-native (max
+0.45%), against observed 100% and 99.9%.
+
 **The bound-derived labels are sharply concentrated, and the concentration follows the unit** (`qmap_label_values.py`).
 
 > *Population:* the joined labels of this section, split into **bound-derived** (the 13,528 / 8,405 `pure_bound` labels) and **value-derived** (47,380 / 26,670 labels with at least one measured value row: `values_only`, `coexisting`, `bound_and_higher_values`). *Excluded:* `no_mic_row` and unjoined labels. *Value:* QMAP's released consensus label in µM to 4 significant figures. *Unit:* the original DBAASP unit of the rows behind the label.
@@ -263,12 +388,40 @@ in µg/ml leaves variance that is entirely mass. The correlation against
 −log₁₀MW on that µM subset is still +0.305, which is the pervasive
 mass-tracking of the previous paragraph, not an artefact of censoring.
 
-**So the benchmark credits mass prediction as potency prediction on a class of
-labels, and the class is not small.** This also corrects §1: the µg/ml-native
-bound labels were described there as "equally wrong but not predictable", which
-holds on the raw scale, where molecular weight scatters a fixed ceiling across
-many values. On the log scale QMAP actually scores, a fixed ceiling is an affine
-function of mass, and is learnable.
+**Scope of the mass mechanism, with each figure's population and counting
+unit.** The mass identity is a property of *every* µg/ml-native bound-only label:
+at a fixed ceiling X the label is 3 + log₁₀X − log₁₀MW. What was *measured* is
+narrower, and the two are kept apart.
+
+| | population, counting unit | n | share |
+|---|---|---|---|
+| bound-only test labels, all species | distinct labels, 35,361 joined | 8,405 | 23.8% |
+| of which µM-native constants (no MW term) | | 4,424 | 12.5% of test labels; 52.6% of bound-only |
+| of which µg/ml-native (affine in −log₁₀MW at a ceiling) | | 3,968 | 11.2%; 47.2% |
+| *E. coli* labels the baseline is scored on | 5,438 label-split pairs = 3,288 distinct labels | | |
+| bound-only | pairs (distinct 676) | 1,099 | 20.2% |
+| µg/ml-native bound-only | pairs | 607 | 11.2% of scored; 55.2% of bound-only |
+| **the four-ceiling set where the effect was measured** | pairs (distinct 262) | **442** | **8.1% of scored**; 72.8% of µg/ml-native |
+
+**The mechanism was demonstrated on 442 *E. coli* label-split pairs (8.1% of the labels
+that metric is scored on) and is available in principle for 3,968 test labels across
+all species (11.2%); it was not measured outside *E. coli*.** It is not what makes
+the labels contaminated (the bound-to-point step does that for every label,
+above), and it is not the whole story: the bound-only test labels split almost
+evenly between µM-native constants (52.6%), where no mass term exists and the
+mechanism is the ceiling concentration measured in §1, and µg/ml-native (47.2%),
+where the identity holds but its effect on a model's score was measured only on
+the 442 pairs above.
+
+*A ratio not to quote.* 607 or 442 over 35,361 (1.72% or 1.25%) divides an
+*E. coli* count of label-split pairs by an all-species count of distinct labels.
+The populations differ, and so does the counting unit: the five splits overlap,
+so the same label is counted once per split in the *E. coli* figures (here
+5,438 pairs are 3,288 labels) and once in the 35,361. The matched ratios are the ones
+in the table, and they put the mechanism's reach nearer half of the censored
+labels than a few percent.
+
+**So the benchmark credits mass prediction as potency prediction on the labels in that set.** This also corrects §1: the µg/ml-native bound labels were described there as "equally wrong but not predictable", which holds on the raw scale, where molecular weight scatters a fixed ceiling across many values. On the log scale QMAP actually scores, a fixed ceiling is an affine function of mass, and is learnable.
 
 **The removal view, for completeness.** Dropping the bound-derived labels from
 the test set takes mean Pearson from 0.3607 to 0.3094, −0.0513 (−14.2%),
@@ -322,7 +475,7 @@ experiment on them needs repeated fits to separate the effect from training
 variance. The direction, the exact reproduction and the nulls are the result;
 the magnitude is specific to this baseline.
 
-### 1c. The top leaderboard entry, and what seed variance does to the ranking
+### 1c. The top leaderboard entry, and what the ranking rests on
 
 > *Method:* `Antimicrobial-Peptides`, QMAP's top E. coli entry (published mean
 > Pearson 0.5228 against `Linear`'s 0.3607): a one-hot sequence CNN trained for
@@ -355,13 +508,24 @@ explained. The conclusions below do not rest on split 4: the decomposition is
 stable across seeds (sd 0.0099 on the between-group share) and is computed
 on our own fits throughout.
 
-**Seed variance exceeds the gap between the top two published entries; what
-QMAP itself reports; and how far this claim goes.**
+**The top-two ordering, from QMAP's own published numbers.** Both neural entries
+are scored on the same five splits, so the quantity that bears on "does the
+benchmark order them" is the *paired* per-split gap, not either entry's marginal
+spread. From `eval_prev_works/*/results/full.csv` (*E. coli*, Pearson),
+`Antimicrobial-Peptides` minus `AMP_regression_EC_SA`:
 
-The spread of this single method's mean Pearson across seeds is **sd 0.0169**,
-range 0.0491, against a published gap of **0.0044** between
-`Antimicrobial-Peptides` (0.5228) and `AMP_regression_EC_SA` (0.5184). **The
-spread is 3.8 times the gap.**
+| split | 0 | 1 | 2 | 3 | 4 | mean | sd |
+|---|---|---|---|---|---|---|---|
+| paired gap | -0.0427 | +0.0427 | +0.0139 | +0.0152 | -0.0073 | +0.0044 | 0.0318 |
+
+The gap is negative in 2 of the 5 splits and positive in 3, so the order changes
+twice between adjacent splits. **The paired sd across splits, 0.0318, is 7.3 times
+the mean gap (0.00438).** Because that mean is taken over five splits, the
+comparison that fits it is its standard error, 0.0142: the standard error is
+3.2 times the gap, and the mean gap lies 0.31 standard errors from zero.
+Both statements are descriptive; five overlapping splits do not support a
+significance test and none is run. What the same table shows to be stable is the
+other ordering: `Linear` is below both neural entries in all five splits.
 
 *What QMAP reports.* The main text (Sci Rep 16:25387, read from the Europe PMC
 full text on 2026-11-23; **the supplement was not read**) gives no training-seed
@@ -374,20 +538,19 @@ it. In the repository, `AMP_regression_EC_SA` is run once per split with
 1`); `Antimicrobial-Peptides` seeds nothing in TensorFlow and its published
 figure is likewise a single draw.
 
-*QMAP's own split-level data already reverse the order.* The paired per-split
-gap, `Antimicrobial-Peptides` minus `AMP_regression_EC_SA`, is
--0.0427, +0.0427, +0.0139, +0.0152, -0.0073 for splits 0–4: the first method leads in 3 of 5, the mean
-is +0.0044, and the standard deviation of the paired gap across splits is
-0.0318, 7 times the mean.
+*A separate quantity, kept separate.* Re-running `Antimicrobial-Peptides` ten
+times per split gives a seed-to-seed sd of 0.0169 in its mean Pearson over the
+five splits. That is the training noise of **one** entry. It is not the evidence
+for the ordering claim (the paired gap above is), and it is not a paired
+quantity: `AMP_regression_EC_SA`'s seed variance is unmeasured (§1c limitation
+below), so nothing here compares the two entries' training noise.
 
 **So the claim is the weaker one, and is to be written as one.** The paper
 already says the gap is modest, and its own five splits already show the order
 changing. What this study adds is the *training-seed* component, which the paper
-does not report, and a number for it: 0.0169 in the mean over splits for one
-method. That confirms and quantifies a caveat the paper makes qualitatively. It
-does not disclose something concealed, and it is not independent of the paper's
-own data. §4.6's ranking stability is therefore a measured result **for one
-entry's noise against the gap**, not a demonstration about the pair.
+does not report, for one of the two entries. That confirms and quantifies a
+caveat the paper makes qualitatively. It does not disclose something concealed,
+and it is not independent of the paper's own data.
 
 **The bound-derived contribution is similar in both methods, so it does not
 reorder them.** Applying the §1b decomposition to each fit:
@@ -405,8 +568,9 @@ same size in the weakest and the strongest entry** — between-group share 26%
 against 28%, a drop of 0.058 against 0.066. Because it is similar, it
 does **not** differentially favour either method, and the published gap between
 the top entries would plausibly survive removing the bound-derived labels from
-the test set. What unsettles the ranking is seed variance, not contamination.
-Both facts are reported; neither was the one we expected.
+the test set. What leaves the top ordering unestablished is the paired per-split
+gap in QMAP's own numbers, not contamination. Both facts are reported; neither
+was the one we expected.
 
 **What this does and does not extend.** Two of the three E. coli MIC entries have
 now been decomposed, at opposite ends of the leaderboard, and they agree. The
@@ -417,8 +581,9 @@ tensors, about 4 × 1.7 GB = 6.7 GB before activations, against 7.3 GB of RAM in
 total. The same protocol and seed count (10 per split, 50 fits of roughly 6,000
 optimizer steps each) needs a GPU, and was not attempted in a reduced form,
 because a different protocol would not measure the same thing. So the ranking
-argument rests on one entry's seed variance plus the paper's own split-level
-reversals, not on the pair's. The drop of 0.058 is 13 times the top-two gap, so
+argument rests on the paired per-split gap in the paper's own published numbers
+and not on any measurement of ours; the one seed spread we did measure is for a
+single entry and is not paired with the other's. The drop of 0.058 is 13 times the top-two gap, so
 a *differential* effect would not have to be large to matter; it simply is not
 present between the two methods measured.
 

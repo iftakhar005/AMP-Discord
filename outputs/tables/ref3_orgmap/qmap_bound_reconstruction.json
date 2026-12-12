@@ -1,0 +1,1169 @@
+{
+  "provenance": {
+    "generated_at": "2026-12-12T13:48:32+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "330264e1adb3f7f8c12a6f85d8563193d8ad0cb4705bc5487d96d22f51c176ab",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": true,
+    "config_uncommitted": false,
+    "git_commit": "181f79eedefd8e0017168c9ef6f2468a0c45d9dc",
+    "git_describe": "config/ref-2-99-g181f79e",
+    "git_branch": "main",
+    "git_dirty": false,
+    "fixed_organism_map": false
+  },
+  "qmap_code": {
+    "commit": "76f251a1227bd38cedff518f429bc71c44f460e9",
+    "files": "data/dbaasp/dbaasp/*.py, data/dbaasp/build_dataset.py (min_or/max_or/get_iqr copied verbatim)",
+    "vendored_at": "../AMP-Discord-ext/qmap_dbaasp (MANIFEST.sha256)"
+  },
+  "replay_vs_released": {
+    "all": {
+      "n": 13528,
+      "status": {
+        "exact": 13522,
+        "differs": 6
+      },
+      "exact_rate": 0.9995564754583087,
+      "by_native_unit": {
+        "uM": {
+          "n": 7468,
+          "exact": 7468,
+          "exact_rate": 1.0
+        },
+        "ug_per_ml": {
+          "n": 6042,
+          "exact": 6036,
+          "exact_rate": 0.9990069513406157
+        },
+        "mixed": {
+          "n": 18,
+          "exact": 18,
+          "exact_rate": 1.0
+        }
+      }
+    },
+    "test": {
+      "n": 8405,
+      "status": {
+        "exact": 8399,
+        "differs": 6
+      },
+      "exact_rate": 0.9992861392028555,
+      "by_native_unit": {
+        "uM": {
+          "n": 4424,
+          "exact": 4424,
+          "exact_rate": 1.0
+        },
+        "ug_per_ml": {
+          "n": 3968,
+          "exact": 3962,
+          "exact_rate": 0.9984879032258065
+        },
+        "mixed": {
+          "n": 13,
+          "exact": 13,
+          "exact_rate": 1.0
+        }
+      }
+    }
+  },
+  "unit_handling_rows": {
+    "µM|µM|False": 8921,
+    "µg/ml|µM|True": 6887
+  },
+  "differing_labels": [
+    {
+      "dbaasp_id": "DBAASPN_21686",
+      "peptide_id": 21686,
+      "species_key": "Enterococcus faecalis",
+      "test": true,
+      "native_unit": "ug_per_ml",
+      "released": [
+        222.0,
+        222.0,
+        222.0
+      ],
+      "replayed": [
+        216.0,
+        216.0,
+        216.0
+      ],
+      "relative_difference": 0.027027027027026973,
+      "rows": [
+        {
+          "concentration": ">128",
+          "unit": "µg/ml",
+          "activity": 128.0,
+          "qmap_min": 216.0
+        }
+      ],
+      "sequence_has_X": true
+    },
+    {
+      "dbaasp_id": "DBAASPN_21686",
+      "peptide_id": 21686,
+      "species_key": "Enterococcus faecium",
+      "test": true,
+      "native_unit": "ug_per_ml",
+      "released": [
+        222.0,
+        222.0,
+        222.0
+      ],
+      "replayed": [
+        216.0,
+        216.0,
+        216.0
+      ],
+      "relative_difference": 0.027027027027026973,
+      "rows": [
+        {
+          "concentration": ">128",
+          "unit": "µg/ml",
+          "activity": 128.0,
+          "qmap_min": 216.0
+        }
+      ],
+      "sequence_has_X": true
+    },
+    {
+      "dbaasp_id": "DBAASPN_21686",
+      "peptide_id": 21686,
+      "species_key": "Staphylococcus aureus",
+      "test": true,
+      "native_unit": "ug_per_ml",
+      "released": [
+        222.0,
+        222.0,
+        222.0
+      ],
+      "replayed": [
+        216.0,
+        216.0,
+        216.0
+      ],
+      "relative_difference": 0.027027027027026973,
+      "rows": [
+        {
+          "concentration": ">128",
+          "unit": "µg/ml",
+          "activity": 128.0,
+          "qmap_min": 216.0
+        }
+      ],
+      "sequence_has_X": true
+    },
+    {
+      "dbaasp_id": "DBAASPN_21686",
+      "peptide_id": 21686,
+      "species_key": "Escherichia coli",
+      "test": true,
+      "native_unit": "ug_per_ml",
+      "released": [
+        222.0,
+        222.0,
+        222.0
+      ],
+      "replayed": [
+        216.0,
+        216.0,
+        216.0
+      ],
+      "relative_difference": 0.027027027027026973,
+      "rows": [
+        {
+          "concentration": ">128",
+          "unit": "µg/ml",
+          "activity": 128.0,
+          "qmap_min": 216.0
+        }
+      ],
+      "sequence_has_X": true
+    },
+    {
+      "dbaasp_id": "DBAASPN_21686",
+      "peptide_id": 21686,
+      "species_key": "Klebsiella pneumoniae",
+      "test": true,
+      "native_unit": "ug_per_ml",
+      "released": [
+        222.0,
+        222.0,
+        222.0
+      ],
+      "replayed": [
+        216.0,
+        216.0,
+        216.0
+      ],
+      "relative_difference": 0.027027027027026973,
+      "rows": [
+        {
+          "concentration": ">128",
+          "unit": "µg/ml",
+          "activity": 128.0,
+          "qmap_min": 216.0
+        }
+      ],
+      "sequence_has_X": true
+    },
+    {
+      "dbaasp_id": "DBAASPN_21686",
+      "peptide_id": 21686,
+      "species_key": "Salmonella enterica",
+      "test": true,
+      "native_unit": "ug_per_ml",
+      "released": [
+        222.0,
+        222.0,
+        222.0
+      ],
+      "replayed": [
+        216.0,
+        216.0,
+        216.0
+      ],
+      "relative_difference": 0.027027027027026973,
+      "rows": [
+        {
+          "concentration": ">128",
+          "unit": "µg/ml",
+          "activity": 128.0,
+          "qmap_min": 216.0
+        }
+      ],
+      "sequence_has_X": true
+    }
+  ],
+  "raw_activity_field": {
+    "ug_per_ml_rows": {
+      "n": 6887,
+      "median_ratio": 1.0,
+      "share_within_1e-6_of_1": 0.9997095977929432,
+      "share_within_5pct_of_1": 0.9997095977929432
+    },
+    "uM_rows": {
+      "n": 8841,
+      "median_ratio": 1.0008493183424412,
+      "share_within_1e-6_of_1": 0.0009048750141386721,
+      "share_within_5pct_of_1": 0.9992082343626286
+    },
+    "meaning": "ratio of the raw `activity` to the row's own concentration (ug/ml rows) or to concentration x MW / 1000 (uM rows), over the pooled rows of the bound-only labels, every one of which is a `>` row"
+  },
+  "exact_match_null_label_permutation": {
+    "uM": {
+      "n": 7468,
+      "observed_exact_rate": 1.0,
+      "null_mean": 0.10258777450455277,
+      "null_p97.5": 0.10886448848419925,
+      "null_max": 0.11261381896089984
+    },
+    "ug_per_ml": {
+      "n": 6042,
+      "observed_exact_rate": 0.9990069513406157,
+      "null_mean": 0.00222219463753724,
+      "null_p97.5": 0.003475670307845084,
+      "null_max": 0.004468718967229395
+    }
+  },
+  "nulls_for_the_5pct_match": {
+    "all": {
+      "n": 13528,
+      "observed_matches": 13432,
+      "observed_rate": 0.9929036073329391,
+      "N1_label_permutation": {
+        "draws": 2000,
+        "seed": 20261212,
+        "tolerance": 0.05,
+        "null_rate_mean": 0.07686919722057954,
+        "null_rate_p2.5": 0.07273802483737433,
+        "null_rate_p97.5": 0.08116683914843287,
+        "null_rate_max": 0.08434358367829686,
+        "draws_at_or_above_observed": 0,
+        "per_class": {
+          "uM": {
+            "n": 7468,
+            "observed_rate": 1.0,
+            "null_rate_mean": 0.11338832351365827,
+            "null_rate_p97.5": 0.12038028923406535,
+            "null_rate_max": 0.12506695232994108
+          },
+          "ug_per_ml": {
+            "n": 6042,
+            "observed_rate": 0.9841112214498511,
+            "null_rate_mean": 0.031388695796094004,
+            "null_rate_p97.5": 0.03574975173783516,
+            "null_rate_max": 0.03790135716650116
+          },
+          "other": {
+            "n": 18,
+            "observed_rate": 1.0,
+            "null_rate_mean": 0.19177777777777777,
+            "null_rate_p97.5": 0.3888888888888889,
+            "null_rate_max": 0.5555555555555556
+          }
+        }
+      },
+      "N3_free_molecular_weight_ug_per_ml_only": {
+        "n": 5965,
+        "observed_rate_with_own_mw": 0.9968147527242246,
+        "null_rate_mean": 0.06251651299245599,
+        "null_rate_p97.5": 0.06840318524727576,
+        "null_rate_max": 0.07275775356244761
+      }
+    },
+    "test": {
+      "n": 8405,
+      "observed_matches": 8327,
+      "observed_rate": 0.9907198096371208,
+      "N1_label_permutation": {
+        "draws": 2000,
+        "seed": 20261212,
+        "tolerance": 0.05,
+        "null_rate_mean": 0.07003735871505057,
+        "null_rate_p2.5": 0.06472337894110648,
+        "null_rate_p97.5": 0.07519333729922666,
+        "null_rate_max": 0.08078524687685901,
+        "draws_at_or_above_observed": 0,
+        "per_class": {
+          "uM": {
+            "n": 4424,
+            "observed_rate": 1.0,
+            "null_rate_mean": 0.10219495931283906,
+            "null_rate_p97.5": 0.11075949367088607,
+            "null_rate_max": 0.11754068716094032
+          },
+          "ug_per_ml": {
+            "n": 3968,
+            "observed_rate": 0.9803427419354839,
+            "null_rate_mean": 0.03362991431451613,
+            "null_rate_p97.5": 0.0390625,
+            "null_rate_max": 0.04309475806451613
+          },
+          "other": {
+            "n": 13,
+            "observed_rate": 1.0,
+            "null_rate_mean": 0.23923076923076922,
+            "null_rate_p97.5": 0.46153846153846156,
+            "null_rate_max": 0.6923076923076923
+          }
+        }
+      },
+      "N3_free_molecular_weight_ug_per_ml_only": {
+        "n": 3907,
+        "observed_rate_with_own_mw": 0.9956488354235987,
+        "null_rate_mean": 0.06396250319938572,
+        "null_rate_p97.5": 0.07166624008190428,
+        "null_rate_max": 0.07806501151778858
+      }
+    },
+    "doubling_series_chance_at_5pct": 0.140778655782796
+  },
+  "sample_seed": 20261212,
+  "sample_rule": "10 per native unit, seeded random draw from test-split bound-only labels",
+  "sample": [
+    {
+      "native_unit": "ug_per_ml",
+      "dbaasp_id": "DBAASPS_4044",
+      "peptide_id": 4044,
+      "species_key": "Escherichia coli",
+      "sequence": "VVAKKFFVLVKGLAPVLSPS",
+      "n_term": null,
+      "c_term": null,
+      "raw_rows": [
+        {
+          "concentration": ">256",
+          "unit": "µg/ml",
+          "activity": 256.0,
+          "note": "",
+          "target": "Escherichia coli"
+        }
+      ],
+      "qmap_rows": [
+        {
+          "min": 122.0,
+          "unit_after": "µM"
+        }
+      ],
+      "mw_ours_average_mass": 2099.631,
+      "mw_qmap_integer_mass": 2097,
+      "implied_mw_from_label": 2098.3606557377047,
+      "minActs": [
+        122.0
+      ],
+      "replayed": [
+        122.0,
+        122.0,
+        122.0
+      ],
+      "released": [
+        122.0,
+        122.0,
+        122.0
+      ]
+    },
+    {
+      "native_unit": "ug_per_ml",
+      "dbaasp_id": "DBAASPR_4224",
+      "peptide_id": 4224,
+      "species_key": "Bacillus cereus",
+      "sequence": "GLFKVLGSVAKHLLPHVAPVIAEKL",
+      "n_term": null,
+      "c_term": "AMD",
+      "raw_rows": [
+        {
+          "concentration": ">100",
+          "unit": "µg/ml",
+          "activity": 100.0,
+          "note": "",
+          "target": "Bacillus cereus"
+        }
+      ],
+      "qmap_rows": [
+        {
+          "min": 38.2,
+          "unit_after": "µM"
+        }
+      ],
+      "mw_ours_average_mass": 2637.2502,
+      "mw_qmap_integer_mass": 2615,
+      "implied_mw_from_label": 2617.801047120419,
+      "minActs": [
+        38.2
+      ],
+      "replayed": [
+        38.2,
+        38.2,
+        38.2
+      ],
+      "released": [
+        38.2,
+        38.2,
+        38.2
+      ]
+    },
+    {
+      "native_unit": "ug_per_ml",
+      "dbaasp_id": "DBAASPR_4123",
+      "peptide_id": 4123,
+      "species_key": "Proteus mirabilis",
+      "sequence": "GLLDSIKGMAISAGKGALQNLLKVASCKLDKTC",
+      "n_term": null,
+      "c_term": null,
+      "raw_rows": [
+        {
+          "concentration": ">200",
+          "unit": "µg/ml",
+          "activity": 200.0,
+          "note": "",
+          "target": "Proteus mirabilis"
+        }
+      ],
+      "qmap_rows": [
+        {
+          "min": 59.8,
+          "unit_after": "µM"
+        }
+      ],
+      "mw_ours_average_mass": 3348.0377,
+      "mw_qmap_integer_mass": 3344,
+      "implied_mw_from_label": 3344.481605351171,
+      "minActs": [
+        59.8
+      ],
+      "replayed": [
+        59.8,
+        59.8,
+        59.8
+      ],
+      "released": [
+        59.8,
+        59.8,
+        59.8
+      ]
+    },
+    {
+      "native_unit": "ug_per_ml",
+      "dbaasp_id": "DBAASPR_1261",
+      "peptide_id": 1261,
+      "species_key": "Escherichia coli",
+      "sequence": "GLFDIVKKIAGHIASSI",
+      "n_term": null,
+      "c_term": "AMD",
+      "raw_rows": [
+        {
+          "concentration": ">100",
+          "unit": "µg/ml",
+          "activity": 100.0,
+          "note": "",
+          "target": "Escherichia coli"
+        }
+      ],
+      "qmap_rows": [
+        {
+          "min": 57.2,
+          "unit_after": "µM"
+        }
+      ],
+      "mw_ours_average_mass": 1769.1169000000002,
+      "mw_qmap_integer_mass": 1748,
+      "implied_mw_from_label": 1748.2517482517483,
+      "minActs": [
+        57.2
+      ],
+      "replayed": [
+        57.2,
+        57.2,
+        57.2
+      ],
+      "released": [
+        57.2,
+        57.2,
+        57.2
+      ]
+    },
+    {
+      "native_unit": "ug_per_ml",
+      "dbaasp_id": "DBAASPS_21969",
+      "peptide_id": 21969,
+      "species_key": "Enterococcus faecalis",
+      "sequence": "FSLAPYAPAPVNGGGLKKLLLLLKKLG",
+      "n_term": null,
+      "c_term": null,
+      "raw_rows": [
+        {
+          "concentration": ">256",
+          "unit": "µg/ml",
+          "activity": 256.0,
+          "note": "",
+          "target": "Enterococcus faecalis ATCC 29212"
+        }
+      ],
+      "qmap_rows": [
+        {
+          "min": 92.2,
+          "unit_after": "µM"
+        }
+      ],
+      "mw_ours_average_mass": 2779.4479,
+      "mw_qmap_integer_mass": 2776,
+      "implied_mw_from_label": 2776.572668112798,
+      "minActs": [
+        92.2
+      ],
+      "replayed": [
+        92.2,
+        92.2,
+        92.2
+      ],
+      "released": [
+        92.2,
+        92.2,
+        92.2
+      ]
+    },
+    {
+      "native_unit": "ug_per_ml",
+      "dbaasp_id": "DBAASPR_21724",
+      "peptide_id": 21724,
+      "species_key": "Staphylococcus epidermidis",
+      "sequence": "GWWKRVFKPVERLGQRVRDAGIQGLQIAQQGANVLATVRGGPPQQG",
+      "n_term": null,
+      "c_term": null,
+      "raw_rows": [
+        {
+          "concentration": ">128",
+          "unit": "µg/ml",
+          "activity": 128.0,
+          "note": "",
+          "target": "Staphylococcus epidermidis ATCC 35984"
+        }
+      ],
+      "qmap_rows": [
+        {
+          "min": 25.5,
+          "unit_after": "µM"
+        }
+      ],
+      "mw_ours_average_mass": 5024.7721,
+      "mw_qmap_integer_mass": 5019,
+      "implied_mw_from_label": 5019.607843137255,
+      "minActs": [
+        25.5
+      ],
+      "replayed": [
+        25.5,
+        25.5,
+        25.5
+      ],
+      "released": [
+        25.5,
+        25.5,
+        25.5
+      ]
+    },
+    {
+      "native_unit": "ug_per_ml",
+      "dbaasp_id": "DBAASPS_2446",
+      "peptide_id": 2446,
+      "species_key": "Micrococcus luteus",
+      "sequence": "DAACAAHCLWR",
+      "n_term": null,
+      "c_term": "AMD",
+      "raw_rows": [
+        {
+          "concentration": ">200",
+          "unit": "µg/ml",
+          "activity": 200.0,
+          "note": null,
+          "target": "Micrococcus luteus ATCC 9341"
+        }
+      ],
+      "qmap_rows": [
+        {
+          "min": 167.0,
+          "unit_after": "µM"
+        }
+      ],
+      "mw_ours_average_mass": 1216.3976,
+      "mw_qmap_integer_mass": 1196,
+      "implied_mw_from_label": 1197.6047904191616,
+      "minActs": [
+        167.0
+      ],
+      "replayed": [
+        167.0,
+        167.0,
+        167.0
+      ],
+      "released": [
+        167.0,
+        167.0,
+        167.0
+      ]
+    },
+    {
+      "native_unit": "ug_per_ml",
+      "dbaasp_id": "DBAASPS_15608",
+      "peptide_id": 15608,
+      "species_key": "Staphylococcus epidermidis",
+      "sequence": "GWLRDFGKRIERTGQNIRDATIQTIGIAQEAANVAATLKG",
+      "n_term": null,
+      "c_term": null,
+      "raw_rows": [
+        {
+          "concentration": ">1024",
+          "unit": "µg/ml",
+          "activity": 1024.0,
+          "note": "",
+          "target": "Staphylococcus epidermidis ATCC 35984"
+        }
+      ],
+      "qmap_rows": [
+        {
+          "min": 236.0,
+          "unit_after": "µM"
+        }
+      ],
+      "mw_ours_average_mass": 4340.912,
+      "mw_qmap_integer_mass": 4336,
+      "implied_mw_from_label": 4338.983050847458,
+      "minActs": [
+        236.0
+      ],
+      "replayed": [
+        236.0,
+        236.0,
+        236.0
+      ],
+      "released": [
+        236.0,
+        236.0,
+        236.0
+      ]
+    },
+    {
+      "native_unit": "ug_per_ml",
+      "dbaasp_id": "DBAASPS_13767",
+      "peptide_id": 13767,
+      "species_key": "Klebsiella pneumoniae",
+      "sequence": "GLXDVIKKVASVIGGL",
+      "n_term": null,
+      "c_term": null,
+      "raw_rows": [
+        {
+          "concentration": ">32",
+          "unit": "µg/ml",
+          "activity": 32.0,
+          "note": "",
+          "target": "Klebsiella pneumoniae ATCC 700603"
+        }
+      ],
+      "qmap_rows": [
+        {
+          "min": 18.9,
+          "unit_after": "µM"
+        }
+      ],
+      "mw_ours_average_mass": null,
+      "mw_qmap_integer_mass": 1692.079999999999,
+      "implied_mw_from_label": 1693.1216931216932,
+      "minActs": [
+        18.9
+      ],
+      "replayed": [
+        18.9,
+        18.9,
+        18.9
+      ],
+      "released": [
+        18.9,
+        18.9,
+        18.9
+      ]
+    },
+    {
+      "native_unit": "ug_per_ml",
+      "dbaasp_id": "DBAASPS_22724",
+      "peptide_id": 22724,
+      "species_key": "Escherichia coli",
+      "sequence": "FLPKIAGKIAKKL",
+      "n_term": null,
+      "c_term": null,
+      "raw_rows": [
+        {
+          "concentration": ">128",
+          "unit": "µg/ml",
+          "activity": 128.0,
+          "note": "",
+          "target": "Escherichia coli ATCC 25922"
+        }
+      ],
+      "qmap_rows": [
+        {
+          "min": 89.8,
+          "unit_after": "µM"
+        }
+      ],
+      "mw_ours_average_mass": 1426.8518000000001,
+      "mw_qmap_integer_mass": 1425,
+      "implied_mw_from_label": 1425.389755011136,
+      "minActs": [
+        89.8
+      ],
+      "replayed": [
+        89.8,
+        89.8,
+        89.8
+      ],
+      "released": [
+        89.8,
+        89.8,
+        89.8
+      ]
+    },
+    {
+      "native_unit": "uM",
+      "dbaasp_id": "DBAASPS_23558",
+      "peptide_id": 23558,
+      "species_key": "Streptococcus pneumoniae",
+      "sequence": "XX",
+      "n_term": null,
+      "c_term": null,
+      "raw_rows": [
+        {
+          "concentration": ">64",
+          "unit": "µM",
+          "activity": 32.680958,
+          "note": "",
+          "target": "Streptococcus pneumoniae ATCC 49619"
+        }
+      ],
+      "qmap_rows": [
+        {
+          "min": 64.0,
+          "unit_after": "µM"
+        }
+      ],
+      "mw_ours_average_mass": null,
+      "mw_qmap_integer_mass": 492.6280000000003,
+      "implied_mw_from_label": null,
+      "minActs": [
+        64.0
+      ],
+      "replayed": [
+        64.0,
+        64.0,
+        64.0
+      ],
+      "released": [
+        64.0,
+        64.0,
+        64.0
+      ]
+    },
+    {
+      "native_unit": "uM",
+      "dbaasp_id": "DBAASPS_1030",
+      "peptide_id": 1030,
+      "species_key": "Pseudomonas aeruginosa",
+      "sequence": "KLALKLALKALKAALKLA",
+      "n_term": null,
+      "c_term": "AMD",
+      "raw_rows": [
+        {
+          "concentration": ">122",
+          "unit": "µM",
+          "activity": 229.54666,
+          "note": "",
+          "target": "Pseudomonas aeruginosa DSM 1117"
+        }
+      ],
+      "qmap_rows": [
+        {
+          "min": 122.0,
+          "unit_after": "µM"
+        }
+      ],
+      "mw_ours_average_mass": 1877.4741000000001,
+      "mw_qmap_integer_mass": 1856,
+      "implied_mw_from_label": null,
+      "minActs": [
+        122.0
+      ],
+      "replayed": [
+        122.0,
+        122.0,
+        122.0
+      ],
+      "released": [
+        122.0,
+        122.0,
+        122.0
+      ]
+    },
+    {
+      "native_unit": "uM",
+      "dbaasp_id": "DBAASPS_5018",
+      "peptide_id": 5018,
+      "species_key": "Proteus mirabilis",
+      "sequence": "HFLGKLVNLAKKIL",
+      "n_term": null,
+      "c_term": "AMD",
+      "raw_rows": [
+        {
+          "concentration": ">128",
+          "unit": "µM",
+          "activity": 204.29568,
+          "note": "",
+          "target": "Proteus mirabilis ATCC 25933"
+        }
+      ],
+      "qmap_rows": [
+        {
+          "min": 128.0,
+          "unit_after": "µM"
+        }
+      ],
+      "mw_ours_average_mass": 1594.0191000000002,
+      "mw_qmap_integer_mass": 1573,
+      "implied_mw_from_label": null,
+      "minActs": [
+        128.0
+      ],
+      "replayed": [
+        128.0,
+        128.0,
+        128.0
+      ],
+      "released": [
+        128.0,
+        128.0,
+        128.0
+      ]
+    },
+    {
+      "native_unit": "uM",
+      "dbaasp_id": "DBAASPS_7276",
+      "peptide_id": 7276,
+      "species_key": "Pseudomonas aeruginosa",
+      "sequence": "GVVDILAGAAKDIAGHLASKVMNKL",
+      "n_term": null,
+      "c_term": "AMD",
+      "raw_rows": [
+        {
+          "concentration": ">100",
+          "unit": "µM",
+          "activity": 249.402,
+          "note": "",
+          "target": "Pseudomonas aeruginosa ATCC 27853"
+        }
+      ],
+      "qmap_rows": [
+        {
+          "min": 100.0,
+          "unit_after": "µM"
+        }
+      ],
+      "mw_ours_average_mass": 2491.9746999999998,
+      "mw_qmap_integer_mass": 2470,
+      "implied_mw_from_label": null,
+      "minActs": [
+        100.0
+      ],
+      "replayed": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "released": [
+        100.0,
+        100.0,
+        100.0
+      ]
+    },
+    {
+      "native_unit": "uM",
+      "dbaasp_id": "DBAASPS_17652",
+      "peptide_id": 17652,
+      "species_key": "Klebsiella pneumoniae",
+      "sequence": "GAAKRAKTAA",
+      "n_term": null,
+      "c_term": "AMD",
+      "raw_rows": [
+        {
+          "concentration": ">=512",
+          "unit": "µM",
+          "activity": 483.91168,
+          "note": "",
+          "target": "Klebsiella pneumoniae ATCC 700603"
+        }
+      ],
+      "qmap_rows": [
+        {
+          "min": 512.0,
+          "unit_after": "µM"
+        }
+      ],
+      "mw_ours_average_mass": 944.1017,
+      "mw_qmap_integer_mass": 924,
+      "implied_mw_from_label": null,
+      "minActs": [
+        512.0
+      ],
+      "replayed": [
+        512.0,
+        512.0,
+        512.0
+      ],
+      "released": [
+        512.0,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "native_unit": "uM",
+      "dbaasp_id": "DBAASPS_23203",
+      "peptide_id": 23203,
+      "species_key": "Enterococcus faecium",
+      "sequence": "GFMDTAKNVAKNVAATLLDKLK",
+      "n_term": null,
+      "c_term": null,
+      "raw_rows": [
+        {
+          "concentration": ">512",
+          "unit": "µM",
+          "activity": 1204.6592,
+          "note": "",
+          "target": "Enterococcus faecium NTCC 12697"
+        }
+      ],
+      "qmap_rows": [
+        {
+          "min": 512.0,
+          "unit_after": "µM"
+        }
+      ],
+      "mw_ours_average_mass": 2348.7861,
+      "mw_qmap_integer_mass": 2346,
+      "implied_mw_from_label": null,
+      "minActs": [
+        512.0
+      ],
+      "replayed": [
+        512.0,
+        512.0,
+        512.0
+      ],
+      "released": [
+        512.0,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "native_unit": "uM",
+      "dbaasp_id": "DBAASPS_12249",
+      "peptide_id": 12249,
+      "species_key": "Xanthomonas arboricola",
+      "sequence": "YGIHTH",
+      "n_term": null,
+      "c_term": "AMD",
+      "raw_rows": [
+        {
+          "concentration": ">50",
+          "unit": "µM",
+          "activity": 36.2905,
+          "note": "",
+          "target": "Xanthomonas arboricola pv. pruni CFBP 5563"
+        }
+      ],
+      "qmap_rows": [
+        {
+          "min": 50.0,
+          "unit_after": "µM"
+        }
+      ],
+      "mw_ours_average_mass": 726.7896,
+      "mw_qmap_integer_mass": 707,
+      "implied_mw_from_label": null,
+      "minActs": [
+        50.0
+      ],
+      "replayed": [
+        50.0,
+        50.0,
+        50.0
+      ],
+      "released": [
+        50.0,
+        50.0,
+        50.0
+      ]
+    },
+    {
+      "native_unit": "uM",
+      "dbaasp_id": "DBAASPS_24016",
+      "peptide_id": 24016,
+      "species_key": "Prevotella copri",
+      "sequence": "HRVNNAFLFSIRNKNRLQLGVQLLPKKLVVHIRGKQPAVF",
+      "n_term": null,
+      "c_term": null,
+      "raw_rows": [
+        {
+          "concentration": ">50",
+          "unit": "µM",
+          "activity": 232.733,
+          "note": "",
+          "target": "Prevotella copri DSM 18205"
+        }
+      ],
+      "qmap_rows": [
+        {
+          "min": 50.0,
+          "unit_after": "µM"
+        }
+      ],
+      "mw_ours_average_mass": 4650.5919,
+      "mw_qmap_integer_mass": 4645,
+      "implied_mw_from_label": null,
+      "minActs": [
+        50.0
+      ],
+      "replayed": [
+        50.0,
+        50.0,
+        50.0
+      ],
+      "released": [
+        50.0,
+        50.0,
+        50.0
+      ]
+    },
+    {
+      "native_unit": "uM",
+      "dbaasp_id": "DBAASPR_18603",
+      "peptide_id": 18603,
+      "species_key": "Citrobacter freundii",
+      "sequence": "QPECCQEGGICHSKQCPLGYSSLGRLDCQLGQRCCIRIFGK",
+      "n_term": null,
+      "c_term": null,
+      "raw_rows": [
+        {
+          "concentration": ">113",
+          "unit": "µM",
+          "activity": 510.57693,
+          "note": "",
+          "target": "Citrobacter freundii"
+        }
+      ],
+      "qmap_rows": [
+        {
+          "min": 113.0,
+          "unit_after": "µM"
+        }
+      ],
+      "mw_ours_average_mass": 4516.259300000001,
+      "mw_qmap_integer_mass": 4511,
+      "implied_mw_from_label": null,
+      "minActs": [
+        113.0
+      ],
+      "replayed": [
+        113.0,
+        113.0,
+        113.0
+      ],
+      "released": [
+        113.0,
+        113.0,
+        113.0
+      ]
+    },
+    {
+      "native_unit": "uM",
+      "dbaasp_id": "DBAASPS_15121",
+      "peptide_id": 15121,
+      "species_key": "Staphylococcus aureus",
+      "sequence": "FLGEWLFVTRKAKRKHKHAA",
+      "n_term": null,
+      "c_term": null,
+      "raw_rows": [
+        {
+          "concentration": ">128",
+          "unit": "µM",
+          "activity": 310.7776,
+          "note": "",
+          "target": "Staphylococcus aureus USA 300"
+        }
+      ],
+      "qmap_rows": [
+        {
+          "min": 128.0,
+          "unit_after": "µM"
+        }
+      ],
+      "mw_ours_average_mass": 2423.8953,
+      "mw_qmap_integer_mass": 2421,
+      "implied_mw_from_label": null,
+      "minActs": [
+        128.0
+      ],
+      "replayed": [
+        128.0,
+        128.0,
+        128.0
+      ],
+      "released": [
+        128.0,
+        128.0,
+        128.0
+      ]
+    }
+  ]
+}
