@@ -141,3 +141,45 @@ bound-only test labels split 52.6% µM-native / 47.2% µg/ml-native; the identit
 holds for the latter, and its effect on a score was measured on 442 pairs. State
 the three things separately: what holds in principle, what was measured, and where.
 
+## A benchmark's rule inferred from its code, then asserted of its table (2026-12-12)
+
+**The claim.** "GRAMPA drops `>X` values" was read from a notebook (`float()` fails on
+`>X`, so the row is discarded) and written into §0, §30 and the lead's QMAP-versus-GRAMPA
+divergence as a measured contrast. It was never tested against the table, and the table
+was believed absent: §0 said `grampa.csv` "is not in its repository". It is, as a regular
+7.8 MB blob, in the repository's own tree.
+
+**What refuted it, in the order it could have been caught.** (1) The scraper
+(`data/DBAASP.ipynb`, cell 3) reads the Activity cell with
+`re.search('[0-9]+\.?[0-9]*', ...)`, the first number, so `>128` is stored as `128` and
+the loader's `float()` never meets a `>`. (2) The raw `DBAASP.data` has 43,034 plain
+numbers among 43,036 values and none with `>` or `<`. (3) The released table:
+4,643 of 4,653 pure-bound pairs carry the bound (99.8%; null 5.4%). Step 3 is one join and one
+permutation null, about twenty lines, and it was always available.
+
+**It propagated.** AMPBench-MT's "exact-only drops the bounds as GRAMPA does", PathoMIC's
+"dropped: as GRAMPA", Yan *et al.*'s "either GRAMPA's outcome or QMAP's", the
+"divergence" finding itself, and a sentence of mine in the harness section ("the 16,053
+quoted in §0 for GRAMPA's drop"). Each was a deduction from the first claim and none was
+a measurement.
+
+**Why it was easy to believe.** The notebook's parse does call `float()`. What it parses is
+not what DBAASP shows: the relation had already been discarded upstream, in a step the
+notebook does not contain.
+
+**A smaller instance of the same habit.** "Not in its repository" was asserted from QMAP's
+vendored copy of the repository, which omits the file, and not from the repository's own
+tree. Look at the tree (`gh api repos/<o>/<r>/git/trees/HEAD?recursive=1`) before saying a
+file is absent, and check whether a large file is a real blob or an LFS pointer.
+
+**Rule.** A rule read from code or from a paper is a hypothesis about the released table.
+Test it on the table before attributing it. Where the table cannot be obtained, write "not
+tested", never the rule. Where a benchmark releases only a loader or a runner, the table's
+construction is outside what was read.
+
+**Status of the other rules, so the check is not repeated blindly.** QMAP: replayed exactly
+with its own code. AMPBench-MT: its direct DBAASP path holds, the paths through ingested
+collections do not (§1d). BATTLE-AMP: the repository read is a benchmark *runner*; the §30 row
+applies a configured threshold to our snapshot and makes no claim about its table. PathoMIC:
+undeterminable from the release. Yan *et al.*: not tested.
+

@@ -1,14 +1,14 @@
 {
   "provenance": {
-    "generated_at": "2026-12-12T15:21:58+00:00",
+    "generated_at": "2026-12-12T16:07:24+00:00",
     "config_id": "amp-discord-ref-2",
     "config_frozen_on": "2026-10-30",
     "config_sha256": "330264e1adb3f7f8c12a6f85d8563193d8ad0cb4705bc5487d96d22f51c176ab",
     "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
     "config_dirty": true,
     "config_uncommitted": false,
-    "git_commit": "204b252be1cc5e6b86c02a2f677e841a08e04a75",
-    "git_describe": "config/ref-2-101-g204b252",
+    "git_commit": "a94fca017089c90339dc178ad4b367cc740eca7e",
+    "git_describe": "config/ref-2-103-ga94fca0",
     "git_branch": "main",
     "git_dirty": false,
     "fixed_organism_map": false
@@ -262,6 +262,350 @@
         ]
       }
     },
+    "tag_combination_breakdown": [
+      {
+        "tags": "GRAMPA;DBAASP",
+        "n": 3574,
+        "matches": 3532,
+        "rate": 0.9882484611080022,
+        "null_mean": 0.08481043648573026,
+        "null_p97.5": 0.09317291550083939,
+        "null_max": 0.09792949076664802
+      },
+      {
+        "tags": "EC-SA 2025 AMP regression collection",
+        "n": 743,
+        "matches": 734,
+        "rate": 0.9878869448183042,
+        "null_mean": 0.09161170928667564,
+        "null_p97.5": 0.1117092866756393,
+        "null_max": 0.13055181695827725
+      },
+      {
+        "tags": "EC-SA 2025 AMP regression collection;GRAMPA;DBAASP",
+        "n": 698,
+        "matches": 682,
+        "rate": 0.9770773638968482,
+        "null_mean": 0.09767478510028653,
+        "null_p97.5": 0.11891117478510028,
+        "null_max": 0.13753581661891118
+      },
+      {
+        "tags": "GRAMPA;DBAASP;DRAMP 3.0",
+        "n": 157,
+        "matches": 153,
+        "rate": 0.9745222929936306,
+        "null_mean": 0.14864012738853505,
+        "null_p97.5": 0.19745222929936307,
+        "null_max": 0.22929936305732485
+      },
+      {
+        "tags": "GRAMPA;DBAASP;YADAMP",
+        "n": 76,
+        "matches": 22,
+        "rate": 0.2894736842105263,
+        "null_mean": 0.06613157894736842,
+        "null_p97.5": 0.11842105263157894,
+        "null_max": 0.17105263157894737
+      },
+      {
+        "tags": "EC-SA 2025 AMP regression collection;GRAMPA;DBAASP;DRAMP 3.0",
+        "n": 45,
+        "matches": 45,
+        "rate": 1.0,
+        "null_mean": 0.20402222222222222,
+        "null_p97.5": 0.3111111111111111,
+        "null_max": 0.37777777777777777
+      },
+      {
+        "tags": "(blank)",
+        "n": 44,
+        "matches": 23,
+        "rate": 0.5227272727272727,
+        "null_mean": 0.08629545454545454,
+        "null_p97.5": 0.18181818181818182,
+        "null_max": 0.25
+      },
+      {
+        "tags": "GRAMPA;YADAMP",
+        "n": 23,
+        "matches": 4,
+        "rate": 0.17391304347826086,
+        "null_mean": 0.018717391304347825,
+        "null_p97.5": 0.08695652173913043,
+        "null_max": 0.13043478260869565
+      },
+      {
+        "tags": "GRAMPA;DBAASP;DRAMP 3.0;YADAMP",
+        "n": 21,
+        "matches": 21,
+        "rate": 1.0,
+        "null_mean": 0.17807142857142855,
+        "null_p97.5": 0.3333333333333333,
+        "null_max": 0.47619047619047616
+      },
+      {
+        "tags": "GRAMPA;DRAMP 3.0",
+        "n": 20,
+        "matches": 17,
+        "rate": 0.85,
+        "null_mean": 0.203025,
+        "null_p97.5": 0.35,
+        "null_max": 0.45
+      },
+      {
+        "tags": "EC-SA 2025 AMP regression collection;GRAMPA;DBAASP;YADAMP",
+        "n": 18,
+        "matches": 18,
+        "rate": 1.0,
+        "null": "not computed (n < 20)"
+      },
+      {
+        "tags": "CAMPR4",
+        "n": 18,
+        "matches": 11,
+        "rate": 0.6111111111111112,
+        "null": "not computed (n < 20)"
+      },
+      {
+        "tags": "CAMPR4;GRAMPA;DBAASP",
+        "n": 13,
+        "matches": 10,
+        "rate": 0.7692307692307693,
+        "null": "not computed (n < 20)"
+      },
+      {
+        "tags": "EC-SA 2025 AMP regression collection;GRAMPA;DBAASP;DRAMP 3.0;YADAMP",
+        "n": 11,
+        "matches": 11,
+        "rate": 1.0,
+        "null": "not computed (n < 20)"
+      },
+      {
+        "tags": "DBAASP",
+        "n": 6,
+        "matches": 0,
+        "rate": 0.0,
+        "null": "not computed (n < 20)"
+      },
+      {
+        "tags": "DRAMP 3.0",
+        "n": 6,
+        "matches": 5,
+        "rate": 0.8333333333333334,
+        "null": "not computed (n < 20)"
+      },
+      {
+        "tags": "DRAMP 3.0;GRAMPA;DBAASP",
+        "n": 5,
+        "matches": 4,
+        "rate": 0.8,
+        "null": "not computed (n < 20)"
+      },
+      {
+        "tags": "GRAMPA;APD6",
+        "n": 4,
+        "matches": 0,
+        "rate": 0.0,
+        "null": "not computed (n < 20)"
+      },
+      {
+        "tags": "DBAASP;GRAMPA",
+        "n": 3,
+        "matches": 3,
+        "rate": 1.0,
+        "null": "not computed (n < 20)"
+      },
+      {
+        "tags": "CAMPR4;GRAMPA;DBAASP;YADAMP",
+        "n": 3,
+        "matches": 1,
+        "rate": 0.3333333333333333,
+        "null": "not computed (n < 20)"
+      },
+      {
+        "tags": "EC-SA 2025 AMP regression collection;GRAMPA;DRAMP 3.0",
+        "n": 3,
+        "matches": 3,
+        "rate": 1.0,
+        "null": "not computed (n < 20)"
+      },
+      {
+        "tags": "CAMPR4;DRAMP 3.0;GRAMPA;DBAASP;YADAMP",
+        "n": 3,
+        "matches": 2,
+        "rate": 0.6666666666666666,
+        "null": "not computed (n < 20)"
+      },
+      {
+        "tags": "CAMPR4;GRAMPA;DBAASP;DRAMP 3.0;YADAMP",
+        "n": 3,
+        "matches": 3,
+        "rate": 1.0,
+        "null": "not computed (n < 20)"
+      },
+      {
+        "tags": "CAMPR4;DRAMP 3.0;GRAMPA;DBAASP",
+        "n": 2,
+        "matches": 0,
+        "rate": 0.0,
+        "null": "not computed (n < 20)"
+      },
+      {
+        "tags": "EC-SA 2025 AMP regression collection;GRAMPA;YADAMP",
+        "n": 2,
+        "matches": 0,
+        "rate": 0.0,
+        "null": "not computed (n < 20)"
+      },
+      {
+        "tags": "CAMPR4;GRAMPA;YADAMP",
+        "n": 2,
+        "matches": 2,
+        "rate": 1.0,
+        "null": "not computed (n < 20)"
+      },
+      {
+        "tags": "CAMPR4;DRAMP 3.0",
+        "n": 2,
+        "matches": 2,
+        "rate": 1.0,
+        "null": "not computed (n < 20)"
+      },
+      {
+        "tags": "GRAMPA;DRAMP 3.0;YADAMP",
+        "n": 2,
+        "matches": 0,
+        "rate": 0.0,
+        "null": "not computed (n < 20)"
+      },
+      {
+        "tags": "EC-SA 2025 AMP regression collection;GRAMPA;APD6;DBAASP",
+        "n": 2,
+        "matches": 1,
+        "rate": 0.5,
+        "null": "not computed (n < 20)"
+      },
+      {
+        "tags": "EC-SA 2025 AMP regression collection;CAMPR4;GRAMPA;DBAASP",
+        "n": 2,
+        "matches": 2,
+        "rate": 1.0,
+        "null": "not computed (n < 20)"
+      },
+      {
+        "tags": "CAMPR4;DRAMP 3.0;GRAMPA;YADAMP",
+        "n": 2,
+        "matches": 1,
+        "rate": 0.5,
+        "null": "not computed (n < 20)"
+      },
+      {
+        "tags": "GRAMPA;APD6;DBAASP;DRAMP 3.0;YADAMP",
+        "n": 2,
+        "matches": 2,
+        "rate": 1.0,
+        "null": "not computed (n < 20)"
+      },
+      {
+        "tags": "GRAMPA;APD6;DRAMP 3.0",
+        "n": 1,
+        "matches": 1,
+        "rate": 1.0,
+        "null": "not computed (n < 20)"
+      },
+      {
+        "tags": "EC-SA 2025 AMP regression collection;GRAMPA;DRAMP 3.0;YADAMP",
+        "n": 1,
+        "matches": 1,
+        "rate": 1.0,
+        "null": "not computed (n < 20)"
+      },
+      {
+        "tags": "GRAMPA;APD6;DBAASP",
+        "n": 1,
+        "matches": 0,
+        "rate": 0.0,
+        "null": "not computed (n < 20)"
+      },
+      {
+        "tags": "EC-SA 2025 AMP regression collection;CAMPR4;DRAMP 3.0;GRAMPA",
+        "n": 1,
+        "matches": 0,
+        "rate": 0.0,
+        "null": "not computed (n < 20)"
+      },
+      {
+        "tags": "DRAMP 3.0;GRAMPA;DBAASP;YADAMP",
+        "n": 1,
+        "matches": 0,
+        "rate": 0.0,
+        "null": "not computed (n < 20)"
+      },
+      {
+        "tags": "EC-SA 2025 AMP regression collection;GRAMPA;APD6;DBAASP;DRAMP 3.0",
+        "n": 1,
+        "matches": 1,
+        "rate": 1.0,
+        "null": "not computed (n < 20)"
+      },
+      {
+        "tags": "GRAMPA;APD6;DBAASP;DRAMP 3.0",
+        "n": 1,
+        "matches": 1,
+        "rate": 1.0,
+        "null": "not computed (n < 20)"
+      },
+      {
+        "tags": "CAMPR4;GRAMPA;DADP;YADAMP",
+        "n": 1,
+        "matches": 0,
+        "rate": 0.0,
+        "null": "not computed (n < 20)"
+      },
+      {
+        "tags": "EC-SA 2025 AMP regression collection;CAMPR4",
+        "n": 1,
+        "matches": 1,
+        "rate": 1.0,
+        "null": "not computed (n < 20)"
+      },
+      {
+        "tags": "EC-SA 2025 AMP regression collection;DBAASP",
+        "n": 1,
+        "matches": 0,
+        "rate": 0.0,
+        "null": "not computed (n < 20)"
+      },
+      {
+        "tags": "DRAMP 3.0;GRAMPA",
+        "n": 1,
+        "matches": 0,
+        "rate": 0.0,
+        "null": "not computed (n < 20)"
+      },
+      {
+        "tags": "EC-SA 2025 AMP regression collection;CAMPR4;DRAMP 3.0;GRAMPA;DBAASP;YADAMP",
+        "n": 1,
+        "matches": 0,
+        "rate": 0.0,
+        "null": "not computed (n < 20)"
+      },
+      {
+        "tags": "DBAASP;DRAMP 3.0",
+        "n": 1,
+        "matches": 0,
+        "rate": 0.0,
+        "null": "not computed (n < 20)"
+      },
+      {
+        "tags": "GRAMPA;APD6;YADAMP",
+        "n": 1,
+        "matches": 0,
+        "rate": 0.0,
+        "null": "not computed (n < 20)"
+      }
+    ],
     "by_named_source": {
       "GRAMPA": {
         "rows_with": 4707,
@@ -397,5 +741,12 @@
         "7": 2
       }
     }
+  },
+  "grampa_only_rows": {
+    "n_in_table": 555,
+    "by_dbaasp_pair_class": {
+      "no_dbaasp_mic_pair": 555
+    },
+    "note": "a GRAMPA-only row cannot sit on a DBAASP pair unless GRAMPA's own provenance for it is not DBAASP"
   }
 }

@@ -15,12 +15,12 @@
 
 **The practice, and the measured instance.** AMP benchmarks routinely collapse the censored, condition-resolved records their sources keep into one label per peptide and target, each by its own documented rule:
 - QMAP treats definite bounds as measurements and averages;
-- GRAMPA drops `>X` values and takes a geometric mean;
+- ~~GRAMPA drops `>X` values and takes a geometric mean;~~ **corrected 2026-12-12:** GRAMPA's scraper stores `>X` as X and its table carries the bounds as values; it takes a geometric mean (§1d);
 - AMPBench-MT keeps exact values only;
 - PathoMIC takes medians across conditions;
 - BATTLE-AMP binarises at fixed thresholds (§30).
 
-QMAP states its rule plainly: "all definite bounds were treated as measurements". What follows measures the consequence of a stated, documented choice on a released artefact. It is not the exposure of a concealed error, and not a critique of one group. QMAP is the instance we can measure, because it releases its labels.
+QMAP states its rule plainly: "all definite bounds were treated as measurements". What follows measures the consequence of a stated, documented choice on a released artefact. It is not the exposure of a concealed error, and not a critique of one group. QMAP is the instance we can measure, because it releases its labels. **Corrected 2026-12-12:** it is not the only one: GRAMPA's table, the EC-SA collection and AMPBench-MT's released table are measurable too, and each carries bounds as values (§1d).
 
 **Why this leads.** The measurement needs no organism resolver, no attachment of a label to an organism, no Type A definition, no conflict engine and no human validation. Anyone can reproduce it from two published datasets: QMAP's released labels and DBAASP.
 
@@ -225,6 +225,8 @@ The snapshot objection is therefore answered, not merely acknowledged: **at leas
 They are short, non-canonical, often cyclic peptides, concentrated in the test splits. The selection runs *against* the finding: their bound-only share is higher. So excluding them makes **22.0% and 23.8% conservative lower bounds**, not inflated figures.
 
 No model is trained; the released-artefact route made the ablation unnecessary. What the other documented rules do to these records is in §30.
+
+> **SUPERSEDED 2026-12-12; held, not deleted.** The "opposite treatment" below rested on "GRAMPA drops them", which was read from a notebook and not from GRAMPA's table. GRAMPA's scraper, raw data and released table show the reverse: 4,643 of 4,653 pure-bound pairs in `grampa.csv` carry the bound (99.8%; null 5.4%), so the two benchmarks converge on turning `>X` into X (§1d). The 16,053 below is our snapshot's count of pure-bound pairs, **not** a count of pairs leaving GRAMPA. The text is kept for the record pending a decision on rewriting this paragraph as convergence.
 
 **Divergence: two released benchmarks treat the same data class in opposite ways.** QMAP and GRAMPA both draw on DBAASP. GRAMPA's MIC data spans APD, DBAASP, DRAMP, YADAMP and DADP, as AMPBench-MT describes its "Witten-derived exports". Faced with the same class of record, a `>X` bound with no value beside it, they do opposite things, each consistent with its own documented rule:
 - **QMAP encodes them as point potencies.** 13,528 bound-only labels in its release, 99.3% equal to a source bound (above).
@@ -587,6 +589,101 @@ single entry and is not paired with the other's. The drop of 0.058 is 13 times t
 a *differential* effect would not have to be large to matter; it simply is not
 present between the two methods measured.
 
+### 1d. The same step in the benchmarks' own tables: GRAMPA, EC-SA, AMPBench-MT
+
+*Written 2026-12-12. It supersedes the GRAMPA claim in the divergence paragraph above and in §30.*
+
+Everything below applies the same test: for pairs where our DBAASP snapshot holds **only
+bounds** (`pure_bound`), does the benchmark's own table carry the bound as a value? Matches
+are within 5% (the audit's tolerance), each against a null that shuffles the stored values
+among those pairs, and each with a control on pairs that have real values.
+
+**GRAMPA does carry them, and the mechanism is in its scraper.** The earlier claim, that
+`float()` fails on `>X` and drops the row, was read from a notebook and not from the table.
+Witten & Witten's DBAASP scraper (`data/DBAASP.ipynb`, cell 3) reads the Activity cell with
+
+```
+value_string = re.search('[0-9]+\.?[0-9]*', tds[activity_index].string or '')
+```
+
+which returns the first number and discards the rest: `>128` becomes `128`, `<2` becomes
+`2`, `16-128` becomes `16`. The relation never reaches the loader. Three levels confirm it.
+
+| Level | Population | Pure-bound pairs holding the bound | Null (max) | Control, real values |
+|---|---|---|---|---|
+| Raw `DBAASP.data` (Witten, QMAP's vendored copy) | 5,263 pairs | **5,250 (99.75%)** | 5.8% (6.8%) | 99.1% |
+| **`grampa.csv`**, the released table (51,345 rows) | 4,653 pairs | **4,643 (99.79%)** | 5.4% (6.4%) | 99.1% |
+| EC-SA collection, `EC.csv` (4,042 rows) | 741 rows | **737 (99.5%)** | 6.0% (9.2%) | 77.5% |
+
+`grampa.csv` is a regular 7,830,941-byte file in the repository (not an LFS pointer), its git
+blob hash checked against the repository tree before use. In it, 4,958 rows sit on
+DBAASP pure-bound pairs: **9.7% of the whole table and 12.9% of its
+38,310 DBAASP-origin rows.** That is a lower bound: 8,910 DBAASP-origin rows
+carry a species or id that did not map, and the test sees bounds only where DBAASP holds the
+pair. The EC-SA row is the BERT-AmPEP60 training file (18.3% of it sits on a pure-bound pair).
+
+**QMAP and GRAMPA therefore do not diverge; they converge.** Both turn `>X` into X, by
+different mechanisms: QMAP's `build_dataset.py` pools each row's finite minimum, so a `>X`
+row contributes X (§1, replayed exactly on 99.96% of its bound-only labels);
+GRAMPA's scraper takes the first number of the cell. Neither states it as a rule about
+bounds.
+
+**AMPBench-MT carries them too, but not through its own documented rule.** Its release is
+data tables only, with no construction code. *DBAASP as the only source is clean:* across
+718 pairs where DBAASP holds values and bounds together, `n_exact_records` equals the number
+of DBAASP *value* rows in 707 and the count that would include bounds in 1;
+pairs where DBAASP holds only bounds contribute 5 rows, none of which holds the bound; the control on
+real values agrees on 98.3%. *But* 5,319 of the 5,529 rows that sit on a DBAASP
+pure-bound pair (**96.2%; 7.2% of all 73,656 rows**; null 8.4%, max 9.5%)
+have the bound as their `pmic_median`. By DBAASP native unit: 2,695 µg/ml, 2,617 µM, 7 mixed.
+
+The full source-tag breakdown, every combination on a DBAASP pure-bound pair, with a null
+that shuffles the targets within the combination:
+
+| Source tags | n | Target = bound | Rate | Null mean (max) |
+|---|---|---|---|---|
+| GRAMPA;DBAASP | 3,574 | 3,532 | 98.8% | 8.5% (max 9.8%) |
+| EC-SA 2025 AMP regression collection | 743 | 734 | 98.8% | 9.2% (max 13.1%) |
+| EC-SA 2025 AMP regression collection;GRAMPA;DBAASP | 698 | 682 | 97.7% | 9.8% (max 13.8%) |
+| GRAMPA;DBAASP;DRAMP 3.0 | 157 | 153 | 97.5% | 14.9% (max 22.9%) |
+| GRAMPA;DBAASP;YADAMP | 76 | 22 | 28.9% | 6.6% (max 17.1%) |
+| EC-SA 2025 AMP regression collection;GRAMPA;DBAASP;DRAMP 3.0 | 45 | 45 | 100.0% | 20.4% (max 37.8%) |
+| (blank) | 44 | 23 | 52.3% | 8.6% (max 25.0%) |
+| GRAMPA;YADAMP | 23 | 4 | 17.4% | 1.9% (max 13.0%) |
+| GRAMPA;DBAASP;DRAMP 3.0;YADAMP | 21 | 21 | 100.0% | 17.8% (max 47.6%) |
+| GRAMPA;DRAMP 3.0 | 20 | 17 | 85.0% | 20.3% (max 45.0%) |
+| *36 other combinations, each n < 20* | 128 | 86 | 67.2% | not computed |
+
+Two readings of this table, both limited to what it shows. **A GRAMPA-only row cannot be
+isolated:** the table holds 555 GRAMPA-only rows and **all 555 have no DBAASP pair at all**, so a
+GRAMPA record whose origin is DBAASP is always tagged `GRAMPA;DBAASP`, and that tag reads
+as GRAMPA's recorded origin and not as an independent DBAASP ingestion (which carries
+5 such rows, 0 matching). The rate on the dual tag, 98.8% on n = 3,574, is therefore the
+table's evidence about GRAMPA, and `grampa.csv` itself, above, is the direct one. And the
+rate falls where other sources add exact values to the median (`GRAMPA;DBAASP;YADAMP`,
+28.9%), as a median over several records would.
+
+*Conditional test, as on QMAP.* Taking rows whose target is the bound, on one exact record
+and one DBAASP bound row (622 rows): at >128 µg/ml (n = 92), `pmic_median` is an exact
+affine function of log₁₀MW (slope 0.99977, r = 0.9999995); at >256, >250
+and >32 (n = 30, 30, 19) the residual against the identity is about 10⁻⁶. At µM ceilings
+(>128, >100, >64, >40; n = 68, 53, 40, 32) the target is a constant, SD 0.
+Their "estimated molecular weight" reproduces our average-mass formula to about 10⁻⁶ in
+pMIC. That is an inference from agreement, since there is no code to read.
+
+**Not determinable from the release.** Whether AMPBench-MT's own pipeline retains the
+bounds or inherits them from the GRAMPA and EC-SA tables it ingests (the second is the
+parsimonious reading, given that its direct DBAASP path drops them). *PathoMIC:* its code
+is a model-training repository (62 of 63 files read) with no construction step, no unit
+conversion and no bound handling, consuming pre-built CSVs from a private path; the paper
+says units "were converted to micromolar" and nothing about bounds. Its labels cannot be
+scanned and its bound handling is undeterminable from the release. *Caveats:* the AMPBench-MT
+table is the `Anoynoumous0501/AMPBench-MT-Review` copy (the official URL returns 401; the
+copy's file list matches the paper's release table and the CSV matches its own checksum
+list); our snapshot is DBAASP V4 against earlier vintages; every figure here is a lower
+bound, because the test can see bounds only where DBAASP holds the pair.
+
+
 ### 2. The mechanism: sources keep what aggregation flattens
 
 **Inside one record.** A DRAMP record whose Activity field names an axis, while every on-axis measurement in that same record is an unreached bound (`>X`, or "not active up to X").
@@ -749,7 +846,7 @@ Supporting findings outside this structure (evidence depth, the ESCAPE consequen
 - **"57 (c) cells with no measurement found".** Those 57 have no shared PMID, so no article check was possible. Every checkable cell (76 / 76) holds the measurement in the cited article.
 - **Per-split range "21.2–23.3%".** Split 4 carries 2,914 of 12,163 (24.0%); the range is 21.2–24.0%.
 - **"76 of 133" for curation depth.** The 57 have no shared PMID and could not be checked. The finding is 76 of 76 checkable cells.
-- **GRAMPA, BATTLE-AMP, AMPBench-MT or PathoMIC described as treating bounds as measurements.** Only QMAP documents that rule; the others document different ones (§30).
+- **GRAMPA, BATTLE-AMP, AMPBench-MT or PathoMIC described as treating bounds as measurements.** Only QMAP documents that rule; the others document different ones (§30). **Corrected 2026-12-12:** this withdrew a claim about what the benchmarks *document*, and that stands. What they *do* is a separate fact: GRAMPA's table carries bounds as values, and AMPBench-MT's table carries them via GRAMPA and EC-SA (§1d).
 ---
 
 ## 1. Two separate claims: agreement measures consistency, the audit measures validity
@@ -1742,7 +1839,7 @@ Each DOI, arXiv ID or PMID was resolved in Crossref, arXiv or Europe PMC, and au
 | Hammel JP, *et al.* Comparison of censored regression and standard regression analyses. *Antimicrob Agents Chemother* 2006;50(1):62–67 | 10.1128/AAC.50.1.62-67.2006 | no |
 | Annis DH, Craig BA. Statistical properties and inference of the antimicrobial MIC test. *Stat Med* 2005;24(23):3631–3644 | 10.1002/sim.2207 | no |
 | Wang G, *et al.* APD6. *Nucleic Acids Res* 2026;54(D1):D363–D374 (online 10 Sep 2025) | 10.1093/nar/gkaf860 | no; no specific claim attributed |
-| Witten J, Witten Z. Deep learning regression model for antimicrobial peptide design (GRAMPA). bioRxiv 2019 | 10.1101/692681 | abstract only; rule taken from the public code |
+| Witten J, Witten Z. Deep learning regression model for antimicrobial peptide design (GRAMPA). bioRxiv 2019 | 10.1101/692681 | abstract only; rule first taken from the public notebook, **superseded 2026-12-12** by the scraper, raw data and `grampa.csv` read directly (§1d) |
 | Yan J, *et al.* MIC prediction against *E. coli* (Multi-Branch-CNN and Attention). *mSystems* 2023;8:e00345-23 | 10.1128/msystems.00345-23 | yes |
 | Zhou Z, *et al.* AMPBench-MT. arXiv 2026 | arXiv:2607.25518 | yes |
 | Lu Y, *et al.* PathoMIC. arXiv 2026 | arXiv:2608.26228 | yes |
@@ -1763,12 +1860,12 @@ This is the strongest harm evidence in the study. Each row is a published rule a
 
 | Benchmark | Rule as the benchmark states it | Measured consequence on our snapshot |
 |---|---|---|
-| **GRAMPA** (Witten & Witten 2019) | geometric mean (mean of log10 MIC) per sequence and species; a `>X` value fails `float()` and is dropped (public notebook `MIC_Prediction.ipynb`; the bioRxiv full text was unreadable here) | **all 16,053 pure-bound pairs leave the benchmark, and 3,272 coexisting pairs are labelled from their active rows alone** (126 more leave). Measured inactivity is erased, and the surviving label is the active side's |
-| **AMPBench-MT** (2026) | median pMIC of exact sequence–species evidence; strict pairs need pMIC SD ≤ 1.0 (full text) | exact-only drops the bounds as GRAMPA does. **The SD filter then catches only 16 of 3,398** (45 if the SD is a sample SD; the paper does not say). An explicit quality filter fails against this problem because the discordant evidence was removed before the filter saw it |
+| **GRAMPA** (Witten & Witten 2019) | geometric mean (mean of log10 MIC) per sequence and species. **Corrected 2026-12-12:** the scraper keeps the first number of the Activity cell (`re.search('[0-9]+\.?[0-9]*', …)`), so `>X` is stored as X and `float()` never sees a `>` (`data/DBAASP.ipynb`; `grampa.csv` read directly). *Previously stated, and withdrawn:* "a `>X` value fails `float()` and is dropped", from the public notebook | **the bounds enter as values: 4,643 of 4,653 pure-bound pairs in `grampa.csv` carry the bound (99.8%; null 5.4%); 4,958 rows, 9.7% of the table.** *Previously stated, and withdrawn:* "all 16,053 pure-bound pairs leave the benchmark" |
+| **AMPBench-MT** (2026) | median pMIC of exact sequence–species evidence; strict pairs need pMIC SD ≤ 1.0 (full text) | **Corrected 2026-12-12:** its own DBAASP ingestion does drop bounds (pairs sole-sourced to DBAASP: 5 rows with `n_sources` = 1 (6 by tag alone, one having a hidden second source), 0 holding the bound), but 5,319 rows (7.2% of the table) carry the DBAASP bound as their target via GRAMPA and EC-SA (§1d); *previously stated, and withdrawn:* "exact-only drops the bounds as GRAMPA does". **On DBAASP-sourced evidence, where the rule holds, the SD filter catches only 16 of 3,398** (45 if the SD is a sample SD; the paper does not say). An explicit quality filter fails against this problem because the discordant evidence was removed before the filter saw it |
 | **BATTLE-AMP** (2026) | MIC ≤ 32 µg/ml active, ≥ 128 µg/ml inactive, grey zone excluded (public `config/config.yaml`; bioRxiv full text unreadable here) | **of 1,643 coexisting pairs reported in µg/ml, 500 (30.4%) have rows on both sides of the cut**, so which row is kept decides the label. 688 have rows on the active side only, 341 on the inactive side only, 114 in the grey zone only |
 | **QMAP** (2026) | definite bounds treated as measurements; mean per peptide–species (full text) | all 16,053 pure-bound pairs enter as finite MICs; all 3,398 coexisting pairs are averaged into one value that neither source reports |
-| **PathoMIC** (2026) | median MIC per peptide–pathogen pair across "repeated assays conducted under different experimental conditions" (full text); bound handling not stated | bounds dropped: as GRAMPA. Bounds kept as values: the median is itself a bound in 432 coexisting pairs |
-| **Yan *et al.*** (2023) | average MIC where several entries exist (full text); bound handling not stated | either GRAMPA's outcome or QMAP's |
+| **PathoMIC** (2026) | median MIC per peptide–pathogen pair across "repeated assays conducted under different experimental conditions" (full text); bound handling not stated | **Corrected 2026-12-12:** bound handling is undeterminable from the release (no construction code, table not released; §1d). *Previously stated, and withdrawn:* "bounds dropped: as GRAMPA". Where bounds are kept as values, the median is itself a bound in 432 coexisting pairs |
+| **Yan *et al.*** (2023) | average MIC where several entries exist (full text); bound handling not stated | **Corrected 2026-12-12:** GRAMPA's and QMAP's outcomes now coincide (both carry `>X` as a value), so "either" is one outcome |
 
 **Standing caveat.** These figures apply each benchmark's documented rule to our snapshot. They are not counts of errors in the released benchmark artefacts, which were built from other snapshots with their own filters and may differ in implementation detail. Where a rule was taken from public code rather than the paper (GRAMPA, BATTLE-AMP), that is stated in the row.
 
@@ -2129,8 +2226,8 @@ others; by the fixed map's axis for the species strings behind them, 242 antifun
 8 oomycete and 1 antiparasitic, one pair carrying two strings) — **less
 12 pairs only under the fixed map**, bacteria the stock classifier misfiles
 (*Haemophilus influenzae* as antiviral, *Aeromonas veronii* as mammalian,
-*Leucothrix mucor* as antifungal). **The 16,053 quoted in §0 for GRAMPA's drop is
-the correct figure.** That fungal strings are counted as antibacterial by the
+*Leucothrix mucor* as antifungal). **The 16,053 is our snapshot's correct count of pure-bound
+pairs; its earlier description in §0 as GRAMPA's drop is withdrawn (§1d).** That fungal strings are counted as antibacterial by the
 stock classifier is what the fixed organism map exists to correct, so this is
 also a measurement of its effect on one count.
 

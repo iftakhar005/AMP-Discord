@@ -1,0 +1,59 @@
+{
+  "provenance": {
+    "generated_at": "2026-12-12T16:08:18+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "330264e1adb3f7f8c12a6f85d8563193d8ad0cb4705bc5487d96d22f51c176ab",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": true,
+    "config_uncommitted": false,
+    "git_commit": "a94fca017089c90339dc178ad4b367cc740eca7e",
+    "git_describe": "config/ref-2-103-ga94fca0",
+    "git_branch": "main",
+    "git_dirty": false,
+    "fixed_organism_map": false
+  },
+  "input": {
+    "file": "data/grampa.csv",
+    "repo": "zswitten/Antimicrobial-Peptides (master)",
+    "bytes": 7830941,
+    "sha256": "9e33122afb3bdd169e8bed620b1040bf1601d60cf25b6c8c8d9870bf37522b6f",
+    "git_blob_sha1_verified_against_repository_tree": "f9fe90dbe3c07b0c4d9bdd9550ce6071dc9db908",
+    "rows": 51345,
+    "rows_by_database": {
+      "APD": 3678,
+      "DADP": 819,
+      "DBAASP": 38310,
+      "DRAMP": 4540,
+      "YADAMP": 3998
+    },
+    "dbaasp_origin_rows": 38310,
+    "dbaasp_rows_with_unmapped_species_or_id": 8910
+  },
+  "join": "DBAASP numeric id from url_source; species by initial + epithet; value = 10**value µM",
+  "tolerance_relative": 0.05,
+  "dbaasp_origin_pairs_by_v4_class": {
+    "values_only": 18748,
+    "pure_bound": 4662,
+    "no_v4_mic_pair": 1549,
+    "coexisting": 560
+  },
+  "pure_bound_pairs": {
+    "n": 4653,
+    "stored_value_within_5pct_of_a_bound": 4643,
+    "rate": 0.9978508489146787,
+    "grampa_rows_on_these_pairs": 4958,
+    "share_of_all_grampa_rows": 0.09656246956860454,
+    "share_of_dbaasp_origin_rows": 0.12941790655181415,
+    "null_mean": 0.05366451751558134,
+    "null_p97.5": 0.059746400171932085,
+    "null_max": 0.06361487212551042,
+    "draws": 2000,
+    "seed": 20261215
+  },
+  "control_values_only_pairs": {
+    "n": 18728,
+    "within_5pct_of_a_value": 18559,
+    "rate": 0.9909760785988894
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "provenance": {
+    "generated_at": "2026-12-12T16:07:54+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "330264e1adb3f7f8c12a6f85d8563193d8ad0cb4705bc5487d96d22f51c176ab",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": true,
+    "config_uncommitted": false,
+    "git_commit": "a94fca017089c90339dc178ad4b367cc740eca7e",
+    "git_describe": "config/ref-2-103-ga94fca0",
+    "git_branch": "main",
+    "git_dirty": false,
+    "fixed_organism_map": false
+  },
+  "input": {
+    "file": "DBAASP.data",
+    "sha256": "57d7bc889e64daaabecd8930bb8883a1d1b0292f78f2b49ea2ca8702c3c58b1b",
+    "source": "QMAP eval_prev_works/Antimicrobial-Peptides/data/DBAASP.data (Witten & Witten)",
+    "peptide_entries": 8770,
+    "activity_rows": 43036,
+    "rows_with_unmapped_species": 10016
+  },
+  "join": "DBAASP numeric id from url_sources; species by initial+epithet; compared in the row's own unit",
+  "stored_pairs_by_v4_class": {
+    "values_only": 21065,
+    "pure_bound": 5264,
+    "no_v4_mic_pair": 1867,
+    "coexisting": 585
+  },
+  "pure_bound_pairs": {
+    "n": 5263,
+    "stored_value_equals_a_bound": 5250,
+    "rate": 0.9975299258977769,
+    "activity_rows_on_these_pairs": 5584,
+    "null_mean": 0.058152289568687066,
+    "null_p97.5": 0.06403192095762873,
+    "null_max": 0.06764202926087783,
+    "draws": 2000,
+    "seed": 20261214
+  },
+  "control_values_only_pairs": {
+    "n": 19307,
+    "stored_value_equals_a_value": 19128,
+    "rate": 0.9907287512301238
+  }
+}
