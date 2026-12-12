@@ -93,6 +93,8 @@ def main() -> None:
         d = [f for f in STRUCT if json.dumps(recs[pid_b].get(f), sort_keys=True, default=str)
              != json.dumps(recs[pid_v].get(f), sort_keys=True, default=str)]
         rel["different_entry_structure_fields_differ" if d else "different_entry_structure_fields_identical"] += 1
+        if [f for f in d if f != "smiles"]:
+            rel["different_entry_a_non_smiles_structure_field_differs"] += 1
         differing.update(d)
         if recs[pid_b].get("name") != recs[pid_v].get("name"):
             rel["different_entry_names_differ"] += 1
@@ -108,7 +110,15 @@ def main() -> None:
                        "value_peptide": {"id": pid_v, "name": recs[pid_v].get("name"), "noteReference": recs[pid_v].get("noteReference")},
                        "bound_record": ab, "value_record": av,
                        "article": article(pid_b, ab), "article_value_record": article(pid_v, av)})
-    out = {"pairs": len(fm), "seed": SEED, "fields_nonempty_in_any_record_of_the_616": dict(field_inventory),
+    same_pairs = [p for p in fm if p["combos"][0][0] == p["combos"][0][2]]
+    se_sample = []
+    for i in sorted(rng.choice(len(same_pairs), size=min(8, len(same_pairs)), replace=False)):
+        p = same_pairs[i]
+        pid, rb, _, rv = p["combos"][0]
+        ab, av = activity(pid, rb), activity(pid, rv)
+        se_sample.append({"pair": p["pair"], "entry": pid, "name": recs[pid].get("name"), "n_combos": len(p["combos"]),
+                          "bound_record": ab, "value_record": av, "article": article(pid, ab)})
+    out = {"same_entry_sample": se_sample, "pairs": len(fm), "seed": SEED, "fields_nonempty_in_any_record_of_the_616": dict(field_inventory),
            "records_with_free_text": dict(nonempty),
            "entry_relation_of_the_616": dict(rel), "structure_fields_that_differ": dict(differing),
            "wording_hits_in_note_fields": {k: dict(v) for k, v in hits.items()},
