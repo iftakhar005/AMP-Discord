@@ -209,3 +209,16 @@ structural test, state what the test cannot see and check that on a positive con
 test was already unit-keyed, so the "scrambled by mixing converted values" premise was not the cause.
 Same-study pairs (a bound and a value from one study): not explained by measurement type (MIC in 2,438
 of 2,446), medium or strain; kept as an open observation, not dropped.
+
+
+## "Identical on every recorded field" read as "the same experiment" (2026-12-13)
+616 same-study pairs matched on eight recorded condition fields, and the leftover disagreement (median
+exact/bound 0.25) was kept as an open observation. The pairs are keyed on SEQUENCE, and DBAASP records
+acylation, amidation, cyclisation and lanthionine bridges in other fields, so 545 of the 616 span two
+entries that differ in structure fields. Five traced papers confirm it: the apparent contradiction is
+between a parent and its lipidated, amidated or cyclic variant (four) or between assay conditions DBAASP
+does not record (one, salt). Rule: a join key that drops modification matches molecules that are not the
+same; "equal on the recorded fields" is only as strong as the fields recorded and the key used.
+`>X` was not found to be overloaded (no field or note wording separates "no inhibition" from "highest
+tested"; the papers use it in the usual sense). This also qualifies the inter-study ratio set as
+"same sequence", not "same molecule".

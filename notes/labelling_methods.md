@@ -770,16 +770,48 @@ test takes every bound/value combination equal on all eight fields: **616 pairs 
 quartiles 0.12-0.50, 88% below 1x, none above 2x**; 545 pairs with the notes equal too (median 0.25, 88%
 below). Only 72 of the 616 (7 of the 545) have the bound and value in the same DBAASP entry; the rest
 span two entries with one sequence, whose modifications were not examined for these combinations.
-Result: the direction does NOT dissolve into endpoint, medium or strain (all matched), and it is
-unexplained. Candidate explanations, none tested: two molecular variants under one sequence; assay
-conditions DBAASP does not record; transcription of the same table into two rows. Still a conditional
-observation: both sets are selected for a value existing at all.
+Result at this stage: not endpoint, medium or strain. **Superseded 2026-12-13, same day: the next
+paragraph explains it.**
 
-**Direction (recorded, unclaimed; survives the first confound check).** Exact values lie below the
-bound in most pairs (84% inter-study, 80% same-study, 88% with every recorded field equal). The same-
-study check removes measurement type, medium and strain as explanations and leaves it unexplained, so it
-is kept as an open observation connected to the cross-database conflict work, not as a finding about
-bound conservatism: the selection (a value must exist) applies throughout. Nothing is built on it.
+**Same-study pairs, resolved: the join key conflates molecules (`same_study_raw_read.py`).** The 616
+fully matched pairs are matched on the eight recorded condition fields, not on the molecule: pairs are
+keyed on SEQUENCE. Of the 616, 71 (11.5%) have both records in one DBAASP entry and 545 (88.5%) in two
+entries. **In all 545 the two entries differ in at least one structure-bearing field** (a non-SMILES
+field in all 545): SMILES 448, N-terminus 303, unusual residues 145, intra-chain bonds 135, C-terminus
+110, synthesis type 12, monomers 5, inter-chain bonds 2 (not exclusive); the entry names differ in 314.
+No DBAASP field distinguishes "failed to inhibit" from "highest concentration tested": across the 1,232
+records the fields present are measure, concentration, unit, medium (1,220), CFU (1,070), note (295; strain
+or isolate labels such as "MRSA", "Clinical isolate"), salt type (60), ionic strength (14); `activity` is a
+bare number equal to the bound (`>50` -> 50), with no relation. A wording scan of the note fields for
+"highest", "maximum", "upper limit", "solubility", "not tested", "up to", "top concentration" finds
+nothing in any of the 616 pairs' records. Twenty pairs read in full (seed 20261219) are lipidated,
+acylated, amidated, cyclic, dimeric or lanthionine-bridged variants of one sequence.
+Five were traced to the papers (Europe PMC full text, read in memory only):
+- **PMID 32781586** (same entry; HP(6-20) analogue, E. coli, `>64` against `2` µM): one table gives MIC
+  for each peptide under twelve buffer conditions; `>64` is the 100 and 200 mM NaCl conditions, 1-4 µM the
+  low-salt ones. Unrecorded assay condition, not a molecule difference.
+- **PMID 38275314** (Ranatuerin R2AW(1-22) `>512` against R2AW(1-22)-NH2 64-512 µM): the free acid is
+  inactive to 512 and the C-terminal amide is active; two molecules, one sequence.
+- **PMID 25157458** (cyclic CPP [KR5] `>114` (`>125` µM) against dodecanoyl C12-[R5] `136` (125 µM),
+  P. aeruginosa): an unacylated and an acylated peptide.
+- **PMID 36835362** (ATRA-1 `>50` and C8-ATRA-1 values in one table): parent and octanoyl derivative.
+- **PMID 34347446** (lantha-8 `>32` against lantha-10 `32` µM, P. aeruginosa ATCC 27853): two
+  lanthionine-bridged variants of one template; matches the paper's table.
+In all five the paper uses `>X` in the usual way, no inhibition at the largest concentration it reports, and the
+apparent contradiction lies between molecules (four) or assay conditions (one). Not traced: PNAS
+36649429 (same entry; no MIC table in the full text, supplement not read) and one temporin paper.
+**So `>X` is not overloaded in what was read; the direction is the join key.** It is dropped as an
+open observation. Caveats: n = 5 traced of 616; the 71 same-entry pairs are explained in one traced
+instance (unrecorded salt) and otherwise unexamined. **Consequence for the other ratio figures:** the
+inter-study set (765 pairs, median 0.19) and the same-study set are keyed on sequence and so also join
+variants; they stand as "same sequence", not "same molecule". The 99.7% in 2a is unaffected in
+direction: joining variants can only ADD exact values, so "no exact value anywhere" is, if anything,
+overstated downward.
+
+**Direction (dropped 2026-12-13).** Exact values below the bound (84% inter-study, 80% same-study, 88%
+with every recorded field equal) are explained by sequence-keyed joins of different molecules and, in
+a minority, unrecorded assay conditions (above). Not carried as an observation about bound
+conservatism or as a mystery.
 
 
 ### 1f. BenchAudit's interface: what a contributed peptide or unit-aware check would face

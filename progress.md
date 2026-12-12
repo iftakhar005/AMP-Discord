@@ -171,3 +171,9 @@ Resume from here. Reference configuration: `amp-discord-ref-2` (tag `config/ref-
 - §5 limitation sentence on per-label predictions written. BenchAudit read-only scan: notes §1f
   (no plug-in registry; SMILES-keyed; no qualifier or unit column).
 - Manuscript still carries "two-fold assumption failed": needs the correction.
+
+## 2026-12-13 (end) — same-study pairs resolved; gate artefacts committed
+- Raw records of 20 of the 616 read; five traced to papers (32781586, 38275314, 25157458, 36835362,
+  34347446). The direction is the sequence key joining variants (545 of 616 differ in structure fields) plus
+  unrecorded salt in one case. `>X` not overloaded. Direction dropped. Notes §1e, dead_ends.md updated.
+- Not traced: PNAS 36649429 (no MIC table in full text) and one temporin paper (table not found).

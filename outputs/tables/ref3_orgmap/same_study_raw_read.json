@@ -1,0 +1,3119 @@
+{
+  "provenance": {
+    "generated_at": "2026-12-12T20:46:19+00:00",
+    "config_id": "amp-discord-ref-2",
+    "config_frozen_on": "2026-10-30",
+    "config_sha256": "330264e1adb3f7f8c12a6f85d8563193d8ad0cb4705bc5487d96d22f51c176ab",
+    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "config_dirty": true,
+    "config_uncommitted": false,
+    "git_commit": "3602dacac63d2aa06962a81ec07dd3eb1524efbb",
+    "git_describe": "config/ref-2-120-g3602dac",
+    "git_branch": "main",
+    "git_dirty": false,
+    "fixed_organism_map": false
+  },
+  "same_entry_sample": [
+    {
+      "pair": [
+        "AKRLKKLAKKIWKWK",
+        "escherichia coli"
+      ],
+      "entry": "DBAASPS_5567",
+      "name": "HP(6-20) [F6K,E10K,F13A,S14K,Q17W,N18K,D19W], HPA3NT3 [F1,8A;N13K]",
+      "n_combos": 1,
+      "bound_record": {
+        "id": 124471,
+        "peptideId": 5567,
+        "targetSpecies": {
+          "name": "Escherichia coli ATCC 25922"
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": ">64",
+        "unit": {
+          "name": "µM",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "6",
+        "saltType": "MgCl2",
+        "medium": {
+          "name": "MHB",
+          "description": "Mueller Hinton Broth"
+        },
+        "cfu": "5E5",
+        "cfuGroup": {
+          "name": "1E5 - 1E6"
+        },
+        "note": "",
+        "reference": "3",
+        "activity": 123.619835
+      },
+      "value_record": {
+        "id": 124474,
+        "peptideId": 5567,
+        "targetSpecies": {
+          "name": "Escherichia coli ATCC 25922"
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": "2",
+        "unit": {
+          "name": "µM",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "6",
+        "saltType": "MgCl2",
+        "medium": {
+          "name": "MHB",
+          "description": "Mueller Hinton Broth"
+        },
+        "cfu": "5E5",
+        "cfuGroup": {
+          "name": "1E5 - 1E6"
+        },
+        "note": "10% MHB with 10 mM sodium phosphate buffer",
+        "reference": "3",
+        "activity": 3.8631198
+      },
+      "article": {
+        "title": "All d-Lysine Analogues of the Antimicrobial Peptide HPA3NT3-A2 Increased Serum Stability and without Drug Resistance",
+        "journal": {
+          "name": "Int J Mol Sci",
+          "description": "International Journal of Molecular Sciences"
+        },
+        "year": 2020,
+        "pubmed": "32781586",
+        "keys": [
+          "additional",
+          "authors",
+          "id",
+          "journal",
+          "pages",
+          "pubmed",
+          "title",
+          "volume",
+          "year"
+        ]
+      }
+    },
+    {
+      "pair": [
+        "AVKKLLRWWSRWWKK",
+        "escherichia coli"
+      ],
+      "entry": "DBAASPS_12911",
+      "name": "Mycobacterium phage peptide (33-47)[K2V, S6L, L10S, G12W, A13W, W14K], AK15-6",
+      "n_combos": 1,
+      "bound_record": {
+        "id": 100886,
+        "peptideId": 12911,
+        "targetSpecies": {
+          "name": "Escherichia coli"
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": ">200",
+        "unit": {
+          "name": "µg/ml",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": {
+          "name": "MHB",
+          "description": "Mueller Hinton Broth"
+        },
+        "cfu": "",
+        "cfuGroup": null,
+        "note": "MDR Clinical isolate 08A852",
+        "reference": "1",
+        "activity": 200.0
+      },
+      "value_record": {
+        "id": 100918,
+        "peptideId": 12911,
+        "targetSpecies": {
+          "name": "Escherichia coli"
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": "150",
+        "unit": {
+          "name": "µg/ml",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": {
+          "name": "MHB",
+          "description": "Mueller Hinton Broth"
+        },
+        "cfu": "",
+        "cfuGroup": null,
+        "note": "Clinical isolate 13A10022",
+        "reference": "1",
+        "activity": 150.0
+      },
+      "article": {
+        "title": "A small mycobacteriophage-derived peptide and its improved isomer restrict mycobacterial infection via dual mycobactericidal-immunoregulatory activities.",
+        "journal": {
+          "name": "J Biol Chem",
+          "description": "JOURNAL OF BIOLOGICAL CHEMISTRY"
+        },
+        "year": 2019,
+        "pubmed": "30894414",
+        "keys": [
+          "additional",
+          "authors",
+          "id",
+          "journal",
+          "pages",
+          "pubmed",
+          "title",
+          "volume",
+          "year"
+        ]
+      }
+    },
+    {
+      "pair": [
+        "FIHIIGGLFSAGKAIHRLIRRRRR",
+        "streptococcus pyogenes"
+      ],
+      "entry": "DBAASPS_18656",
+      "name": "Piscidin 4 / TP4 [H4Del]",
+      "n_combos": 1,
+      "bound_record": {
+        "id": 144900,
+        "peptideId": 18656,
+        "targetSpecies": {
+          "name": "Streptococcus pyogenes"
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": ">90",
+        "unit": {
+          "name": "µM",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": {
+          "name": "MHB",
+          "description": "Mueller Hinton Broth"
+        },
+        "cfu": "",
+        "cfuGroup": null,
+        "note": "Erythromycin resistant clinical isolate",
+        "reference": "1",
+        "activity": 256.0941
+      },
+      "value_record": {
+        "id": 144895,
+        "peptideId": 18656,
+        "targetSpecies": {
+          "name": "Streptococcus pyogenes"
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": "11.3",
+        "unit": {
+          "name": "µM",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": {
+          "name": "MHB",
+          "description": "Mueller Hinton Broth"
+        },
+        "cfu": "",
+        "cfuGroup": null,
+        "note": "Erythromycin-sensitive clinical isolate",
+        "reference": "1",
+        "activity": 32.154037
+      },
+      "article": {
+        "title": "Rational design and synthesis of Oreoch-2 analogues as efficient broad-spectrum antimicrobial peptides",
+        "journal": {
+          "name": "Bioorg Chem",
+          "description": "Bioorganic Chemistry"
+        },
+        "year": 2021,
+        "pubmed": "34971943",
+        "keys": [
+          "additional",
+          "authors",
+          "id",
+          "journal",
+          "pages",
+          "pubmed",
+          "title",
+          "volume",
+          "year"
+        ]
+      }
+    },
+    {
+      "pair": [
+        "FHIIGGLFSAGKAIHRLIRRRRR",
+        "streptococcus pyogenes"
+      ],
+      "entry": "DBAASPS_18657",
+      "name": "Piscidin 4 / TP4 [I2,H4Del]",
+      "n_combos": 1,
+      "bound_record": {
+        "id": 144913,
+        "peptideId": 18657,
+        "targetSpecies": {
+          "name": "Streptococcus pyogenes"
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": ">93.7",
+        "unit": {
+          "name": "µM",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": {
+          "name": "MHB",
+          "description": "Mueller Hinton Broth"
+        },
+        "cfu": "",
+        "cfuGroup": null,
+        "note": "Erythromycin resistant clinical isolate",
+        "reference": "1",
+        "activity": 256.01932
+      },
+      "value_record": {
+        "id": 144908,
+        "peptideId": 18657,
+        "targetSpecies": {
+          "name": "Streptococcus pyogenes"
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": "11.7",
+        "unit": {
+          "name": "µM",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": {
+          "name": "MHB",
+          "description": "Mueller Hinton Broth"
+        },
+        "cfu": "",
+        "cfuGroup": null,
+        "note": "Erythromycin-sensitive clinical isolate",
+        "reference": "1",
+        "activity": 31.968262
+      },
+      "article": {
+        "title": "Rational design and synthesis of Oreoch-2 analogues as efficient broad-spectrum antimicrobial peptides",
+        "journal": {
+          "name": "Bioorg Chem",
+          "description": "Bioorganic Chemistry"
+        },
+        "year": 2021,
+        "pubmed": "34971943",
+        "keys": [
+          "additional",
+          "authors",
+          "id",
+          "journal",
+          "pages",
+          "pubmed",
+          "title",
+          "volume",
+          "year"
+        ]
+      }
+    },
+    {
+      "pair": [
+        "RRRWWWRRR",
+        "acinetobacter baumannii"
+      ],
+      "entry": "DBAASPS_20577",
+      "name": "K3",
+      "n_combos": 1,
+      "bound_record": {
+        "id": 161336,
+        "peptideId": 20577,
+        "targetSpecies": {
+          "name": "Acinetobacter baumannii"
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": ">64",
+        "unit": {
+          "name": "µM",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": {
+          "name": "TSB",
+          "description": "Tryptone Soya Broth"
+        },
+        "cfu": "",
+        "cfuGroup": null,
+        "note": "Carbapenem resistance clinical isolate (780)",
+        "reference": "1",
+        "activity": 96.82112
+      },
+      "value_record": {
+        "id": 161330,
+        "peptideId": 20577,
+        "targetSpecies": {
+          "name": "Acinetobacter baumannii"
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": "32",
+        "unit": {
+          "name": "µM",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": {
+          "name": "TSB",
+          "description": "Tryptone Soya Broth"
+        },
+        "cfu": "",
+        "cfuGroup": null,
+        "note": "Clinical isolate (946)",
+        "reference": "1",
+        "activity": 48.41056
+      },
+      "article": {
+        "title": "Synthetic peptides that form nanostructured micelles have potent antibiotic and antibiofilm activity against polymicrobial infections.",
+        "journal": {
+          "name": "Proc Natl Acad Sci U S A",
+          "description": "PROCEEDINGS OF THE NATIONAL ACADEMY OF SCIENCES"
+        },
+        "year": 2023,
+        "pubmed": "36649429",
+        "keys": [
+          "additional",
+          "authors",
+          "id",
+          "journal",
+          "pages",
+          "pubmed",
+          "title",
+          "volume",
+          "year"
+        ]
+      }
+    },
+    {
+      "pair": [
+        "WWKKWKKWW",
+        "klebsiella pneumoniae"
+      ],
+      "entry": "DBAASPS_20578",
+      "name": "K6",
+      "n_combos": 1,
+      "bound_record": {
+        "id": 161321,
+        "peptideId": 20578,
+        "targetSpecies": {
+          "name": "Klebsiella pneumoniae",
+          "description": ""
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": ">64",
+        "unit": {
+          "name": "µM",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": {
+          "name": "TSB",
+          "description": "Tryptone Soya Broth"
+        },
+        "cfu": "",
+        "cfuGroup": null,
+        "note": "ESBL clinical isolate 727",
+        "reference": "1",
+        "activity": 93.7504
+      },
+      "value_record": {
+        "id": 161315,
+        "peptideId": 20578,
+        "targetSpecies": {
+          "name": "Klebsiella pneumoniae",
+          "description": ""
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": "64",
+        "unit": {
+          "name": "µM",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": {
+          "name": "TSB",
+          "description": "Tryptone Soya Broth"
+        },
+        "cfu": "",
+        "cfuGroup": null,
+        "note": "Carbapenem resistance clinical isolate (106)",
+        "reference": "1",
+        "activity": 93.7504
+      },
+      "article": {
+        "title": "Synthetic peptides that form nanostructured micelles have potent antibiotic and antibiofilm activity against polymicrobial infections.",
+        "journal": {
+          "name": "Proc Natl Acad Sci U S A",
+          "description": "PROCEEDINGS OF THE NATIONAL ACADEMY OF SCIENCES"
+        },
+        "year": 2023,
+        "pubmed": "36649429",
+        "keys": [
+          "additional",
+          "authors",
+          "id",
+          "journal",
+          "pages",
+          "pubmed",
+          "title",
+          "volume",
+          "year"
+        ]
+      }
+    },
+    {
+      "pair": [
+        "LKLKLKRDGKLKLKL",
+        "escherichia coli"
+      ],
+      "entry": "DBAASPS_20607",
+      "name": "",
+      "n_combos": 1,
+      "bound_record": {
+        "id": 161774,
+        "peptideId": 20607,
+        "targetSpecies": {
+          "name": "Escherichia coli"
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": ">32",
+        "unit": {
+          "name": "µM",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": {
+          "name": "MHB",
+          "description": "Mueller Hinton Broth"
+        },
+        "cfu": "1E6",
+        "cfuGroup": {
+          "name": "1E5 - 1E6"
+        },
+        "note": "16 mcr-1 clinical isolate",
+        "reference": "1",
+        "activity": 57.5808
+      },
+      "value_record": {
+        "id": 161768,
+        "peptideId": 20607,
+        "targetSpecies": {
+          "name": "Escherichia coli"
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": "32",
+        "unit": {
+          "name": "µM",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": {
+          "name": "MHB",
+          "description": "Mueller Hinton Broth"
+        },
+        "cfu": "1E6",
+        "cfuGroup": {
+          "name": "1E5 - 1E6"
+        },
+        "note": "Clinical isolate DB0016037R",
+        "reference": "1",
+        "activity": 57.5808
+      },
+      "article": {
+        "title": "Manipulating turn residues on de novo designed β-hairpin peptides for selectivity against drug-resistant bacteria.",
+        "journal": {
+          "name": "Acta Biomater",
+          "description": "Acta Biomaterialia"
+        },
+        "year": 2021,
+        "pubmed": "34506975",
+        "keys": [
+          "additional",
+          "authors",
+          "id",
+          "journal",
+          "pages",
+          "pubmed",
+          "title",
+          "volume",
+          "year"
+        ]
+      }
+    },
+    {
+      "pair": [
+        "WLAKKKKWRKWLK",
+        "staphylococcus aureus"
+      ],
+      "entry": "DBAASPS_24650",
+      "name": "W5K08",
+      "n_combos": 1,
+      "bound_record": {
+        "id": 195138,
+        "peptideId": 24650,
+        "targetSpecies": {
+          "name": "Staphylococcus aureus ATCC 25923"
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": ">50",
+        "unit": {
+          "name": "µg/ml",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": {
+          "name": "MHB",
+          "description": "Mueller Hinton Broth"
+        },
+        "cfu": "5E5",
+        "cfuGroup": {
+          "name": "1E5 - 1E6"
+        },
+        "note": "",
+        "reference": "1",
+        "activity": 50.0
+      },
+      "value_record": {
+        "id": 195127,
+        "peptideId": 24650,
+        "targetSpecies": {
+          "name": "Staphylococcus aureus ATCC 25923"
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": "25",
+        "unit": {
+          "name": "µg/ml",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": {
+          "name": "MHB",
+          "description": "Mueller Hinton Broth"
+        },
+        "cfu": "5E5",
+        "cfuGroup": {
+          "name": "1E5 - 1E6"
+        },
+        "note": "",
+        "reference": "1",
+        "activity": 25.0
+      },
+      "article": {
+        "title": "Sequence Permutation Generated Lysine and Tryptophan-Rich Antimicrobial Peptides with Enhanced Therapeutic Index",
+        "journal": {
+          "name": "Antibiotics (Basel)",
+          "description": "Antibiotics (Basel)"
+        },
+        "year": 2025,
+        "pubmed": "",
+        "keys": [
+          "additional",
+          "authors",
+          "id",
+          "journal",
+          "pages",
+          "pubmed",
+          "title",
+          "volume",
+          "year"
+        ]
+      }
+    }
+  ],
+  "pairs": 616,
+  "seed": 20261219,
+  "fields_nonempty_in_any_record_of_the_616": {
+    "id": 1232,
+    "peptideId": 1232,
+    "targetSpecies": 1232,
+    "activityMeasureGroup": 1232,
+    "activityMeasureValue": 1232,
+    "concentration": 1232,
+    "unit": 1232,
+    "medium": 1220,
+    "cfu": 1070,
+    "cfuGroup": 1070,
+    "reference": 1232,
+    "activity": 1232,
+    "note": 295,
+    "ionicStrength": 14,
+    "saltType": 60
+  },
+  "records_with_free_text": {
+    "bound": 447,
+    "value": 441
+  },
+  "entry_relation_of_the_616": {
+    "different_entry_structure_fields_differ": 545,
+    "different_entry_a_non_smiles_structure_field_differs": 545,
+    "different_entry_names_differ": 314,
+    "same_entry": 71
+  },
+  "structure_fields_that_differ": {
+    "nTerminus": 303,
+    "smiles": 448,
+    "cTerminus": 110,
+    "unusualAminoAcids": 145,
+    "intrachainBonds": 135,
+    "coordinationBonds": 1,
+    "monomers": 5,
+    "synthesisType": 12,
+    "interchainBonds": 2
+  },
+  "wording_hits_in_note_fields": {
+    "tested_max": {},
+    "no_activity": {
+      "bound": 11,
+      "value": 8
+    },
+    "bound_wording": {}
+  },
+  "wording_regexes": {
+    "tested_max": "highest|maximum|max\\.|upper limit|limit of|solubil|not (?:further )?tested|up to|no further|top concentration",
+    "no_activity": "no activity|inactive|not active|no inhibition|did not inhibit|failed|resistan",
+    "bound_wording": "greater than|exceed"
+  },
+  "sample": [
+    {
+      "pair": [
+        "kGGGkWGGkGGk",
+        "bacillus subtilis"
+      ],
+      "n_combos": 1,
+      "same_entry": false,
+      "bound_peptide": {
+        "id": "DBAASPS_72",
+        "name": "",
+        "noteReference": ""
+      },
+      "value_peptide": {
+        "id": "DBAASPS_73",
+        "name": "",
+        "noteReference": ""
+      },
+      "bound_record": {
+        "id": 145,
+        "peptideId": 72,
+        "targetSpecies": {
+          "name": "Bacillus subtilis ATCC 6051"
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": ">100",
+        "unit": {
+          "name": "µM",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": {
+          "name": "LBB",
+          "description": "Luria Bertani Broth"
+        },
+        "cfu": "1E6",
+        "cfuGroup": {
+          "name": "1E5 - 1E6"
+        },
+        "note": "",
+        "reference": "1",
+        "activity": 111.932
+      },
+      "value_record": {
+        "id": 155,
+        "peptideId": 73,
+        "targetSpecies": {
+          "name": "Bacillus subtilis ATCC 6051"
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": "3.12 ",
+        "unit": {
+          "name": "µM",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": {
+          "name": "LBB",
+          "description": "Luria Bertani Broth"
+        },
+        "cfu": "1E6",
+        "cfuGroup": {
+          "name": "1E5 - 1E6"
+        },
+        "note": "",
+        "reference": "1",
+        "activity": 4.2361174
+      },
+      "article": {
+        "title": "A new group of antifungal and antibacterial lipopeptides derived from non-membrane active peptides conjugated to palmitic acid",
+        "journal": {
+          "name": "J Biol Chem",
+          "description": "JOURNAL OF BIOLOGICAL CHEMISTRY"
+        },
+        "year": 2004,
+        "pubmed": "14709550",
+        "keys": [
+          "additional",
+          "authors",
+          "id",
+          "journal",
+          "pages",
+          "pubmed",
+          "title",
+          "volume",
+          "year"
+        ]
+      },
+      "article_value_record": {
+        "title": "A new group of antifungal and antibacterial lipopeptides derived from non-membrane active peptides conjugated to palmitic acid",
+        "journal": {
+          "name": "J Biol Chem",
+          "description": "JOURNAL OF BIOLOGICAL CHEMISTRY"
+        },
+        "year": 2004,
+        "pubmed": "14709550",
+        "keys": [
+          "additional",
+          "authors",
+          "id",
+          "journal",
+          "pages",
+          "pubmed",
+          "title",
+          "volume",
+          "year"
+        ]
+      }
+    },
+    {
+      "pair": [
+        "XTLLKKVLKAAA",
+        "staphylococcus aureus"
+      ],
+      "n_combos": 1,
+      "same_entry": false,
+      "bound_peptide": {
+        "id": "DBAASPS_96",
+        "name": "NC7- Dermaseptin S4 (5-15)AMD",
+        "noteReference": ""
+      },
+      "value_peptide": {
+        "id": "DBAASPS_97",
+        "name": "NC12- Dermaseptin S4 (5-15)AMD",
+        "noteReference": ""
+      },
+      "bound_record": {
+        "id": 291,
+        "peptideId": 96,
+        "targetSpecies": {
+          "name": "Staphylococcus aureus ATCC 25923"
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": ">50",
+        "unit": {
+          "name": "µM",
+          "description": ""
+        },
+        "ph": null,
+        "ionicStrength": null,
+        "saltType": null,
+        "medium": {
+          "name": "LBB",
+          "description": "Luria Bertani Broth"
+        },
+        "cfu": "5E5",
+        "cfuGroup": {
+          "name": "1E5 - 1E6"
+        },
+        "note": null,
+        "reference": "1",
+        "activity": 57.8765
+      },
+      "value_record": {
+        "id": 295,
+        "peptideId": 97,
+        "targetSpecies": {
+          "name": "Staphylococcus aureus ATCC 25923"
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": "50",
+        "unit": {
+          "name": "µM",
+          "description": ""
+        },
+        "ph": null,
+        "ionicStrength": null,
+        "saltType": null,
+        "medium": {
+          "name": "LBB",
+          "description": "Luria Bertani Broth"
+        },
+        "cfu": "5E5",
+        "cfuGroup": {
+          "name": "1E5 - 1E6"
+        },
+        "note": null,
+        "reference": "1",
+        "activity": 57.8765
+      },
+      "article": {
+        "title": "Acyl-substituted dermaseptin S4 derivatives with improved bactericidal properties, including on oral microflora",
+        "journal": {
+          "name": "Antimicrob Agents Chemother",
+          "description": "ANTIMICROBIAL AGENTS AND CHEMOTHERAPY"
+        },
+        "year": 2006,
+        "pubmed": "17043126",
+        "keys": [
+          "additional",
+          "authors",
+          "id",
+          "journal",
+          "pages",
+          "pubmed",
+          "title",
+          "volume",
+          "year"
+        ]
+      },
+      "article_value_record": {
+        "title": "Acyl-substituted dermaseptin S4 derivatives with improved bactericidal properties, including on oral microflora",
+        "journal": {
+          "name": "Antimicrob Agents Chemother",
+          "description": "ANTIMICROBIAL AGENTS AND CHEMOTHERAPY"
+        },
+        "year": 2006,
+        "pubmed": "17043126",
+        "keys": [
+          "additional",
+          "authors",
+          "id",
+          "journal",
+          "pages",
+          "pubmed",
+          "title",
+          "volume",
+          "year"
+        ]
+      }
+    },
+    {
+      "pair": [
+        "RLCRIVWVIRVCR",
+        "pseudomonas aeruginosa"
+      ],
+      "n_combos": 1,
+      "same_entry": false,
+      "bound_peptide": {
+        "id": "DBAASPS_1093",
+        "name": "Lin BacW",
+        "noteReference": ""
+      },
+      "value_peptide": {
+        "id": "DBAASPS_1087",
+        "name": "BacW",
+        "noteReference": ""
+      },
+      "bound_record": {
+        "id": 6481,
+        "peptideId": 1093,
+        "targetSpecies": {
+          "name": "Pseudomonas aeruginosa K799"
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": ">64",
+        "unit": {
+          "name": "µg/ml",
+          "description": ""
+        },
+        "ph": null,
+        "ionicStrength": null,
+        "saltType": null,
+        "medium": {
+          "name": "LBB",
+          "description": "Luria Bertani Broth"
+        },
+        "cfu": "1E4-1E5",
+        "cfuGroup": {
+          "name": "1E4 - 1E5"
+        },
+        "note": null,
+        "reference": "1",
+        "activity": 64.0
+      },
+      "value_record": {
+        "id": 6415,
+        "peptideId": 1087,
+        "targetSpecies": {
+          "name": "Pseudomonas aeruginosa K799"
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": "4",
+        "unit": {
+          "name": "µg/ml",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": {
+          "name": "LBB",
+          "description": "Luria Bertani Broth"
+        },
+        "cfu": "1E4-1E5",
+        "cfuGroup": {
+          "name": "1E4 - 1E5"
+        },
+        "note": "",
+        "reference": "1",
+        "activity": 4.0
+      },
+      "article": {
+        "title": "Improved derivatives of bactenecin, a cyclic dodecameric antimicrobial cationic peptide.",
+        "journal": {
+          "name": "Antimicrob Agents Chemother",
+          "description": "ANTIMICROBIAL AGENTS AND CHEMOTHERAPY"
+        },
+        "year": 1999,
+        "pubmed": "10223951",
+        "keys": [
+          "additional",
+          "authors",
+          "id",
+          "journal",
+          "pages",
+          "pubmed",
+          "title",
+          "volume",
+          "year"
+        ]
+      },
+      "article_value_record": {
+        "title": "Improved derivatives of bactenecin, a cyclic dodecameric antimicrobial cationic peptide.",
+        "journal": {
+          "name": "Antimicrob Agents Chemother",
+          "description": "ANTIMICROBIAL AGENTS AND CHEMOTHERAPY"
+        },
+        "year": 1999,
+        "pubmed": "10223951",
+        "keys": [
+          "additional",
+          "authors",
+          "id",
+          "journal",
+          "pages",
+          "pubmed",
+          "title",
+          "volume",
+          "year"
+        ]
+      }
+    },
+    {
+      "pair": [
+        "KRFKKFFKKLK",
+        "escherichia coli"
+      ],
+      "n_combos": 8,
+      "same_entry": false,
+      "bound_peptide": {
+        "id": "DBAASPS_23665",
+        "name": "C8-ATRA-1",
+        "noteReference": "<p><br></p>"
+      },
+      "value_peptide": {
+        "id": "DBAASPS_5397",
+        "name": "NA-CATH (1-11), ATRA-1",
+        "noteReference": ""
+      },
+      "bound_record": {
+        "id": 186733,
+        "peptideId": 23665,
+        "targetSpecies": {
+          "name": "Escherichia coli PCM 2057"
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": ">50",
+        "unit": {
+          "name": "µg/ml",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": {
+          "name": "MHB",
+          "description": "Mueller Hinton Broth"
+        },
+        "cfu": "5E5",
+        "cfuGroup": {
+          "name": "1E5 - 1E6"
+        },
+        "note": "",
+        "reference": "1",
+        "activity": 50.0
+      },
+      "value_record": {
+        "id": 186724,
+        "peptideId": 5397,
+        "targetSpecies": {
+          "name": "Escherichia coli PCM 2057"
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": "50",
+        "unit": {
+          "name": "µg/ml",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": {
+          "name": "MHB",
+          "description": "Mueller Hinton Broth"
+        },
+        "cfu": "5E5",
+        "cfuGroup": {
+          "name": "1E5 - 1E6"
+        },
+        "note": "",
+        "reference": "4",
+        "activity": 50.0
+      },
+      "article": {
+        "title": "Lipidation of Naturally Occurring α-Helical Antimicrobial Peptides as a Promising Strategy for Drug Design",
+        "journal": {
+          "name": "Int J Mol Sci",
+          "description": "International Journal of Molecular Sciences"
+        },
+        "year": 2023,
+        "pubmed": "36835362",
+        "keys": [
+          "additional",
+          "authors",
+          "id",
+          "journal",
+          "pages",
+          "pubmed",
+          "title",
+          "volume",
+          "year"
+        ]
+      },
+      "article_value_record": {
+        "title": "Lipidation of Naturally Occurring α-Helical Antimicrobial Peptides as a Promising Strategy for Drug Design",
+        "journal": {
+          "name": "Int J Mol Sci",
+          "description": "International Journal of Molecular Sciences"
+        },
+        "year": 2023,
+        "pubmed": "36835362",
+        "keys": [
+          "additional",
+          "authors",
+          "id",
+          "journal",
+          "pages",
+          "pubmed",
+          "title",
+          "volume",
+          "year"
+        ]
+      }
+    },
+    {
+      "pair": [
+        "KRRRRR",
+        "pseudomonas aeruginosa"
+      ],
+      "n_combos": 4,
+      "same_entry": false,
+      "bound_peptide": {
+        "id": "DBAASPS_8114",
+        "name": "[KR5]",
+        "noteReference": ""
+      },
+      "value_peptide": {
+        "id": "DBAASPS_8116",
+        "name": "C12-[KR5]",
+        "noteReference": "Cell-penetrating peptide"
+      },
+      "bound_record": {
+        "id": 58494,
+        "peptideId": 8114,
+        "targetSpecies": {
+          "name": "Pseudomonas aeruginosa PAO1"
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": ">114",
+        "unit": {
+          "name": "µg/ml",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": {
+          "name": "TSB",
+          "description": "Tryptone Soya Broth"
+        },
+        "cfu": "1E5",
+        "cfuGroup": {
+          "name": "1E4 - 1E5"
+        },
+        "note": "",
+        "reference": "1",
+        "activity": 114.0
+      },
+      "value_record": {
+        "id": 58498,
+        "peptideId": 8116,
+        "targetSpecies": {
+          "name": "Pseudomonas aeruginosa PAO1"
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": "136",
+        "unit": {
+          "name": "µg/ml",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": {
+          "name": "TSB",
+          "description": "Tryptone Soya Broth"
+        },
+        "cfu": "1E5",
+        "cfuGroup": {
+          "name": "1E4 - 1E5"
+        },
+        "note": "",
+        "reference": "1",
+        "activity": 136.0
+      },
+      "article": {
+        "title": "Antibacterial activities of amphiphilic cyclic cell-penetrating peptides against multidrug-resistant pathogens.",
+        "journal": {
+          "name": "Mol Pharm",
+          "description": "Molecular Pharmaceutics"
+        },
+        "year": 2014,
+        "pubmed": "25157458",
+        "keys": [
+          "additional",
+          "authors",
+          "id",
+          "journal",
+          "pages",
+          "pubmed",
+          "title",
+          "volume",
+          "year"
+        ]
+      },
+      "article_value_record": {
+        "title": "Antibacterial activities of amphiphilic cyclic cell-penetrating peptides against multidrug-resistant pathogens.",
+        "journal": {
+          "name": "Mol Pharm",
+          "description": "Molecular Pharmaceutics"
+        },
+        "year": 2014,
+        "pubmed": "25157458",
+        "keys": [
+          "additional",
+          "authors",
+          "id",
+          "journal",
+          "pages",
+          "pubmed",
+          "title",
+          "volume",
+          "year"
+        ]
+      }
+    },
+    {
+      "pair": [
+        "RGRKGGRRKK",
+        "klebsiella pneumoniae"
+      ],
+      "n_combos": 18,
+      "same_entry": false,
+      "bound_peptide": {
+        "id": "DBAASPS_8674",
+        "name": "",
+        "noteReference": "This peptide is a part of Dimer"
+      },
+      "value_peptide": {
+        "id": "DBAASPS_8676",
+        "name": "",
+        "noteReference": "This peptide is a part of Dimer"
+      },
+      "bound_record": {
+        "id": 62193,
+        "peptideId": 8674,
+        "targetSpecies": {
+          "name": "Klebsiella pneumoniae DM4299",
+          "description": ""
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": ">80",
+        "unit": {
+          "name": "µM",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": {
+          "name": "TSB",
+          "description": "Tryptone Soya Broth"
+        },
+        "cfu": "5E5",
+        "cfuGroup": {
+          "name": "1E5 - 1E6"
+        },
+        "note": "Clinical isolate",
+        "reference": "1",
+        "activity": 96.1176
+      },
+      "value_record": {
+        "id": 62199,
+        "peptideId": 8676,
+        "targetSpecies": {
+          "name": "Klebsiella pneumoniae DM4299",
+          "description": ""
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": "80",
+        "unit": {
+          "name": "µM",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": {
+          "name": "TSB",
+          "description": "Tryptone Soya Broth"
+        },
+        "cfu": "5E5",
+        "cfuGroup": {
+          "name": "1E5 - 1E6"
+        },
+        "note": "Clinical isolate",
+        "reference": "1",
+        "activity": 101.7248
+      },
+      "article": {
+        "title": "N-Lipidated Peptide Dimers: Effective Antibacterial Agents against Gram-Negative Pathogens through Lipopolysaccharide Permeabilization.",
+        "journal": {
+          "name": "J Med Chem",
+          "description": "JOURNAL OF MEDICINAL CHEMISTRY"
+        },
+        "year": 2015,
+        "pubmed": "26214729",
+        "keys": [
+          "additional",
+          "authors",
+          "id",
+          "journal",
+          "pages",
+          "pubmed",
+          "title",
+          "volume",
+          "year"
+        ]
+      },
+      "article_value_record": {
+        "title": "N-Lipidated Peptide Dimers: Effective Antibacterial Agents against Gram-Negative Pathogens through Lipopolysaccharide Permeabilization.",
+        "journal": {
+          "name": "J Med Chem",
+          "description": "JOURNAL OF MEDICINAL CHEMISTRY"
+        },
+        "year": 2015,
+        "pubmed": "26214729",
+        "keys": [
+          "additional",
+          "authors",
+          "id",
+          "journal",
+          "pages",
+          "pubmed",
+          "title",
+          "volume",
+          "year"
+        ]
+      }
+    },
+    {
+      "pair": [
+        "XXWWXWWXX",
+        "acinetobacter baumannii"
+      ],
+      "n_combos": 4,
+      "same_entry": false,
+      "bound_peptide": {
+        "id": "DBAASPS_8857",
+        "name": "HHC-36 ORN",
+        "noteReference": ""
+      },
+      "value_peptide": {
+        "id": "DBAASPS_8856",
+        "name": "HHC-36 DAB",
+        "noteReference": ""
+      },
+      "bound_record": {
+        "id": 63416,
+        "peptideId": 8857,
+        "targetSpecies": {
+          "name": "Acinetobacter baumannii ATCC 17978"
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": ">80",
+        "unit": {
+          "name": "µM",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": {
+          "name": "MHB",
+          "description": "Mueller Hinton Broth"
+        },
+        "cfu": "2E5-7E5",
+        "cfuGroup": {
+          "name": "1E5 - 1E6"
+        },
+        "note": "",
+        "reference": "1",
+        "activity": 106.6088
+      },
+      "value_record": {
+        "id": 63412,
+        "peptideId": 8856,
+        "targetSpecies": {
+          "name": "Acinetobacter baumannii ATCC 17978"
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": "80",
+        "unit": {
+          "name": "µM",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": {
+          "name": "MHB",
+          "description": "Mueller Hinton Broth"
+        },
+        "cfu": "2E5-7E5",
+        "cfuGroup": {
+          "name": "1E5 - 1E6"
+        },
+        "note": "",
+        "reference": "1",
+        "activity": 101.0088
+      },
+      "article": {
+        "title": "Tryptic Stability of Synthetic Bactenecin Derivatives Is Determined by the Side Chain Length of Cationic Residues and the Peptide Conformation.",
+        "journal": {
+          "name": "J Med Chem",
+          "description": "JOURNAL OF MEDICINAL CHEMISTRY"
+        },
+        "year": 2016,
+        "pubmed": "26958984",
+        "keys": [
+          "additional",
+          "authors",
+          "id",
+          "journal",
+          "pages",
+          "pubmed",
+          "title",
+          "volume",
+          "year"
+        ]
+      },
+      "article_value_record": {
+        "title": "Tryptic Stability of Synthetic Bactenecin Derivatives Is Determined by the Side Chain Length of Cationic Residues and the Peptide Conformation.",
+        "journal": {
+          "name": "J Med Chem",
+          "description": "JOURNAL OF MEDICINAL CHEMISTRY"
+        },
+        "year": 2016,
+        "pubmed": "26958984",
+        "keys": [
+          "additional",
+          "authors",
+          "id",
+          "journal",
+          "pages",
+          "pubmed",
+          "title",
+          "volume",
+          "year"
+        ]
+      }
+    },
+    {
+      "pair": [
+        "Kp",
+        "staphylococcus aureus"
+      ],
+      "n_combos": 2,
+      "same_entry": false,
+      "bound_peptide": {
+        "id": "DBAASPS_9285",
+        "name": "",
+        "noteReference": ""
+      },
+      "value_peptide": {
+        "id": "DBAASPS_9278",
+        "name": "",
+        "noteReference": ""
+      },
+      "bound_record": {
+        "id": 65938,
+        "peptideId": 9285,
+        "targetSpecies": {
+          "name": "Staphylococcus aureus SAP 0017"
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": ">2000",
+        "unit": {
+          "name": "µg/ml",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": {
+          "name": "MHB",
+          "description": "Mueller Hinton Broth"
+        },
+        "cfu": "1E5-1E6",
+        "cfuGroup": {
+          "name": "1E5 - 1E6"
+        },
+        "note": "MRSA",
+        "reference": "1",
+        "activity": 2000.0
+      },
+      "value_record": {
+        "id": 65910,
+        "peptideId": 9278,
+        "targetSpecies": {
+          "name": "Staphylococcus aureus SAP 0017"
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": "8",
+        "unit": {
+          "name": "µg/ml",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": {
+          "name": "MHB",
+          "description": "Mueller Hinton Broth"
+        },
+        "cfu": "1E5-1E6",
+        "cfuGroup": {
+          "name": "1E5 - 1E6"
+        },
+        "note": "MRSA",
+        "reference": "1",
+        "activity": 8.0
+      },
+      "article": {
+        "title": "Short Antimicrobial Lipopeptides",
+        "journal": {
+          "name": "Patent US 20150080291 A1",
+          "description": ""
+        },
+        "year": 2015,
+        "pubmed": "",
+        "keys": [
+          "additional",
+          "authors",
+          "id",
+          "journal",
+          "pages",
+          "pubmed",
+          "title",
+          "volume",
+          "year"
+        ]
+      },
+      "article_value_record": {
+        "title": "Short Antimicrobial Lipopeptides",
+        "journal": {
+          "name": "Patent US 20150080291 A1",
+          "description": ""
+        },
+        "year": 2015,
+        "pubmed": "",
+        "keys": [
+          "additional",
+          "authors",
+          "id",
+          "journal",
+          "pages",
+          "pubmed",
+          "title",
+          "volume",
+          "year"
+        ]
+      }
+    },
+    {
+      "pair": [
+        "WWVFRVVYpRIVYRRVRWTGPKK",
+        "escherichia coli"
+      ],
+      "n_combos": 2,
+      "same_entry": false,
+      "bound_peptide": {
+        "id": "DBAASPS_10901",
+        "name": "Tachymut 5.1, Tachyplesin-1 (2-17)[W3Ins][C4,8,13,17V][R19p]-WTGPKK",
+        "noteReference": "<p><br></p>"
+      },
+      "value_peptide": {
+        "id": "DBAASPS_10902",
+        "name": "Tachymut 5.2, Tachyplesin-1 (2-17)[W3Ins][C4,8,13,17V][R19p]-WTGPKK",
+        "noteReference": "<p><br></p>"
+      },
+      "bound_record": {
+        "id": 83022,
+        "peptideId": 10901,
+        "targetSpecies": {
+          "name": "Escherichia coli DH5alpha"
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": ">100",
+        "unit": {
+          "name": "µM",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": {
+          "name": "LBB",
+          "description": "Luria Bertani Broth"
+        },
+        "cfu": "",
+        "cfuGroup": null,
+        "note": "",
+        "reference": "1",
+        "activity": 309.178
+      },
+      "value_record": {
+        "id": 83025,
+        "peptideId": 10902,
+        "targetSpecies": {
+          "name": "Escherichia coli DH5alpha"
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": "25",
+        "unit": {
+          "name": "µM",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": {
+          "name": "LBB",
+          "description": "Luria Bertani Broth"
+        },
+        "cfu": "",
+        "cfuGroup": null,
+        "note": "",
+        "reference": "1",
+        "activity": 78.84625
+      },
+      "article": {
+        "title": "Hairpin structure stability plays a role in the activity of two antimicrobial peptides.",
+        "journal": {
+          "name": "FEBS Lett",
+          "description": "FEBS LETTERS"
+        },
+        "year": 2016,
+        "pubmed": "27859052",
+        "keys": [
+          "additional",
+          "authors",
+          "id",
+          "journal",
+          "pages",
+          "pubmed",
+          "title",
+          "volume",
+          "year"
+        ]
+      },
+      "article_value_record": {
+        "title": "Hairpin structure stability plays a role in the activity of two antimicrobial peptides.",
+        "journal": {
+          "name": "FEBS Lett",
+          "description": "FEBS LETTERS"
+        },
+        "year": 2016,
+        "pubmed": "27859052",
+        "keys": [
+          "additional",
+          "authors",
+          "id",
+          "journal",
+          "pages",
+          "pubmed",
+          "title",
+          "volume",
+          "year"
+        ]
+      }
+    },
+    {
+      "pair": [
+        "PRPGPRP",
+        "escherichia coli"
+      ],
+      "n_combos": 9,
+      "same_entry": false,
+      "bound_peptide": {
+        "id": "DBAASPS_11104",
+        "name": "",
+        "noteReference": "<p><br></p>"
+      },
+      "value_peptide": {
+        "id": "DBAASPS_11106",
+        "name": "",
+        "noteReference": "<p><br></p>"
+      },
+      "bound_record": {
+        "id": 84605,
+        "peptideId": 11104,
+        "targetSpecies": {
+          "name": "Escherichia coli ATCC 25922"
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": ">128",
+        "unit": {
+          "name": "µg/ml",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": {
+          "name": "MHB",
+          "description": "Mueller Hinton Broth"
+        },
+        "cfu": "5E5",
+        "cfuGroup": {
+          "name": "1E5 - 1E6"
+        },
+        "note": "",
+        "reference": "1",
+        "activity": 128.0
+      },
+      "value_record": {
+        "id": 84635,
+        "peptideId": 11106,
+        "targetSpecies": {
+          "name": "Escherichia coli ATCC 25922"
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": "32",
+        "unit": {
+          "name": "µg/ml",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": {
+          "name": "MHB",
+          "description": "Mueller Hinton Broth"
+        },
+        "cfu": "5E5",
+        "cfuGroup": {
+          "name": "1E5 - 1E6"
+        },
+        "note": "",
+        "reference": "1",
+        "activity": 32.0
+      },
+      "article": {
+        "title": "Short proline-rich lipopeptide potentiates minocycline and rifampicin against multidrug- and extensively drug-resistant Pseudomonas aeruginosa.",
+        "journal": {
+          "name": "Antimicrob Agents Chemother",
+          "description": "ANTIMICROBIAL AGENTS AND CHEMOTHERAPY"
+        },
+        "year": 2018,
+        "pubmed": "29437631",
+        "keys": [
+          "additional",
+          "authors",
+          "id",
+          "journal",
+          "pages",
+          "pubmed",
+          "title",
+          "volume",
+          "year"
+        ]
+      },
+      "article_value_record": {
+        "title": "Short proline-rich lipopeptide potentiates minocycline and rifampicin against multidrug- and extensively drug-resistant Pseudomonas aeruginosa.",
+        "journal": {
+          "name": "Antimicrob Agents Chemother",
+          "description": "ANTIMICROBIAL AGENTS AND CHEMOTHERAPY"
+        },
+        "year": 2018,
+        "pubmed": "29437631",
+        "keys": [
+          "additional",
+          "authors",
+          "id",
+          "journal",
+          "pages",
+          "pubmed",
+          "title",
+          "volume",
+          "year"
+        ]
+      }
+    },
+    {
+      "pair": [
+        "PRPWPRP",
+        "acinetobacter baumannii"
+      ],
+      "n_combos": 4,
+      "same_entry": false,
+      "bound_peptide": {
+        "id": "DBAASPS_11112",
+        "name": "",
+        "noteReference": "<p><br></p>"
+      },
+      "value_peptide": {
+        "id": "DBAASPS_11113",
+        "name": "",
+        "noteReference": "<p><br></p>"
+      },
+      "bound_record": {
+        "id": 84731,
+        "peptideId": 11112,
+        "targetSpecies": {
+          "name": "Acinetobacter baumannii CAN-ICU 63169",
+          "description": ""
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": ">128",
+        "unit": {
+          "name": "µg/ml",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": {
+          "name": "MHB",
+          "description": "Mueller Hinton Broth"
+        },
+        "cfu": "5E5",
+        "cfuGroup": {
+          "name": "1E5 - 1E6"
+        },
+        "note": "Clinical isolate",
+        "reference": "1",
+        "activity": 128.0
+      },
+      "value_record": {
+        "id": 84746,
+        "peptideId": 11113,
+        "targetSpecies": {
+          "name": "Acinetobacter baumannii CAN-ICU 63169",
+          "description": ""
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": "128",
+        "unit": {
+          "name": "µg/ml",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": {
+          "name": "MHB",
+          "description": "Mueller Hinton Broth"
+        },
+        "cfu": "5E5",
+        "cfuGroup": {
+          "name": "1E5 - 1E6"
+        },
+        "note": "Clinical isolate",
+        "reference": "1",
+        "activity": 128.0
+      },
+      "article": {
+        "title": "Short proline-rich lipopeptide potentiates minocycline and rifampicin against multidrug- and extensively drug-resistant Pseudomonas aeruginosa.",
+        "journal": {
+          "name": "Antimicrob Agents Chemother",
+          "description": "ANTIMICROBIAL AGENTS AND CHEMOTHERAPY"
+        },
+        "year": 2018,
+        "pubmed": "29437631",
+        "keys": [
+          "additional",
+          "authors",
+          "id",
+          "journal",
+          "pages",
+          "pubmed",
+          "title",
+          "volume",
+          "year"
+        ]
+      },
+      "article_value_record": {
+        "title": "Short proline-rich lipopeptide potentiates minocycline and rifampicin against multidrug- and extensively drug-resistant Pseudomonas aeruginosa.",
+        "journal": {
+          "name": "Antimicrob Agents Chemother",
+          "description": "ANTIMICROBIAL AGENTS AND CHEMOTHERAPY"
+        },
+        "year": 2018,
+        "pubmed": "29437631",
+        "keys": [
+          "additional",
+          "authors",
+          "id",
+          "journal",
+          "pages",
+          "pubmed",
+          "title",
+          "volume",
+          "year"
+        ]
+      }
+    },
+    {
+      "pair": [
+        "GLLxRIkTLL",
+        "staphylococcus aureus"
+      ],
+      "n_combos": 12,
+      "same_entry": false,
+      "bound_peptide": {
+        "id": "DBAASPS_14365",
+        "name": "Anoplin [K4k-C4, K7k]",
+        "noteReference": "<p><br></p>"
+      },
+      "value_peptide": {
+        "id": "DBAASPS_14367",
+        "name": "Anoplin [K4k-C8, K7k]",
+        "noteReference": "<p><br></p>"
+      },
+      "bound_record": {
+        "id": 113485,
+        "peptideId": 14365,
+        "targetSpecies": {
+          "name": "Staphylococcus aureus ATCC 25923"
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": ">128",
+        "unit": {
+          "name": "µM",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": {
+          "name": "MHB",
+          "description": "Mueller Hinton Broth"
+        },
+        "cfu": "1E6",
+        "cfuGroup": {
+          "name": "1E5 - 1E6"
+        },
+        "note": "",
+        "reference": "1",
+        "activity": 154.70335
+      },
+      "value_record": {
+        "id": 113487,
+        "peptideId": 14367,
+        "targetSpecies": {
+          "name": "Staphylococcus aureus ATCC 25923"
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": "16",
+        "unit": {
+          "name": "µM",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": {
+          "name": "MHB",
+          "description": "Mueller Hinton Broth"
+        },
+        "cfu": "1E6",
+        "cfuGroup": {
+          "name": "1E5 - 1E6"
+        },
+        "note": "",
+        "reference": "1",
+        "activity": 20.23568
+      },
+      "article": {
+        "title": "Antimicrobial peptides conjugated with fatty acids on the side chain of D-amino acid promises antimicrobial potency against multidrug-resistant bacteria.",
+        "journal": {
+          "name": "Eur J Pharm Sci",
+          "description": "European Journal of Pharmaceutical Sciences"
+        },
+        "year": 2020,
+        "pubmed": "31676352",
+        "keys": [
+          "additional",
+          "authors",
+          "id",
+          "journal",
+          "pages",
+          "pubmed",
+          "title",
+          "volume",
+          "year"
+        ]
+      },
+      "article_value_record": {
+        "title": "Antimicrobial peptides conjugated with fatty acids on the side chain of D-amino acid promises antimicrobial potency against multidrug-resistant bacteria.",
+        "journal": {
+          "name": "Eur J Pharm Sci",
+          "description": "European Journal of Pharmaceutical Sciences"
+        },
+        "year": 2020,
+        "pubmed": "31676352",
+        "keys": [
+          "additional",
+          "authors",
+          "id",
+          "journal",
+          "pages",
+          "pubmed",
+          "title",
+          "volume",
+          "year"
+        ]
+      }
+    },
+    {
+      "pair": [
+        "",
+        "pseudomonas fluorescens"
+      ],
+      "n_combos": 10,
+      "same_entry": false,
+      "bound_peptide": {
+        "id": "DBAASPS_17487",
+        "name": "Di - LL-37 (17-29)[I20C]",
+        "noteReference": "<p><br></p>"
+      },
+      "value_peptide": {
+        "id": "DBAASPS_17483",
+        "name": "Di - LL-37 (17-29)[F17C]",
+        "noteReference": "<p><br></p>"
+      },
+      "bound_record": {
+        "id": 135660,
+        "peptideId": 17487,
+        "targetSpecies": {
+          "name": "Pseudomonas fluorescens"
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": ">200",
+        "unit": {
+          "name": "µM",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": {
+          "name": "LBB",
+          "description": "Luria Bertani Broth"
+        },
+        "cfu": "",
+        "cfuGroup": null,
+        "note": "",
+        "reference": "1",
+        "activity": 3.604
+      },
+      "value_record": {
+        "id": 135649,
+        "peptideId": 17483,
+        "targetSpecies": {
+          "name": "Pseudomonas fluorescens"
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": "164±5",
+        "unit": {
+          "name": "µM",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": {
+          "name": "LBB",
+          "description": "Luria Bertani Broth"
+        },
+        "cfu": "",
+        "cfuGroup": null,
+        "note": "",
+        "reference": "1",
+        "activity": 2.95528
+      },
+      "article": {
+        "title": "Rare by Natural Selection: Tunable Disulfide-bonded Supramolecular Antimicrobials Peptides",
+        "journal": {
+          "name": "Research Square",
+          "description": "Research Square"
+        },
+        "year": 2021,
+        "pubmed": "",
+        "keys": [
+          "additional",
+          "authors",
+          "id",
+          "journal",
+          "pages",
+          "pubmed",
+          "title",
+          "volume",
+          "year"
+        ]
+      },
+      "article_value_record": {
+        "title": "Rare by Natural Selection: Tunable Disulfide-bonded Supramolecular Antimicrobials Peptides",
+        "journal": {
+          "name": "Research Square",
+          "description": "Research Square"
+        },
+        "year": 2021,
+        "pubmed": "",
+        "keys": [
+          "additional",
+          "authors",
+          "id",
+          "journal",
+          "pages",
+          "pubmed",
+          "title",
+          "volume",
+          "year"
+        ]
+      }
+    },
+    {
+      "pair": [
+        "GLKKIIKKLL",
+        "escherichia coli"
+      ],
+      "n_combos": 2,
+      "same_entry": false,
+      "bound_peptide": {
+        "id": "DBAASPS_17832",
+        "name": "Anoplin [L3K,R5I,T8K]",
+        "noteReference": "<p><br></p>"
+      },
+      "value_peptide": {
+        "id": "DBAASPS_17833",
+        "name": "Anoplin [L3K,R5I,T8K]",
+        "noteReference": "<p><br></p>"
+      },
+      "bound_record": {
+        "id": 138633,
+        "peptideId": 17832,
+        "targetSpecies": {
+          "name": "Escherichia coli DH5alpha"
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": ">200",
+        "unit": {
+          "name": "µg/ml",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": null,
+        "cfu": "2E6",
+        "cfuGroup": {
+          "name": "1E6 - 1E7"
+        },
+        "note": "",
+        "reference": "1",
+        "activity": 200.0
+      },
+      "value_record": {
+        "id": 138637,
+        "peptideId": 17833,
+        "targetSpecies": {
+          "name": "Escherichia coli DH5alpha"
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": "100",
+        "unit": {
+          "name": "µg/ml",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": null,
+        "cfu": "2E6",
+        "cfuGroup": {
+          "name": "1E6 - 1E7"
+        },
+        "note": "",
+        "reference": "1",
+        "activity": 100.0
+      },
+      "article": {
+        "title": "Novel anoplin-based (lipo)-peptide models show potent antimicrobial activity.",
+        "journal": {
+          "name": "J Pept Sci",
+          "description": "JOURNAL OF PEPTIDE SCIENCE"
+        },
+        "year": 2021,
+        "pubmed": "33506605",
+        "keys": [
+          "additional",
+          "authors",
+          "id",
+          "journal",
+          "pages",
+          "pubmed",
+          "title",
+          "volume",
+          "year"
+        ]
+      },
+      "article_value_record": {
+        "title": "Novel anoplin-based (lipo)-peptide models show potent antimicrobial activity.",
+        "journal": {
+          "name": "J Pept Sci",
+          "description": "JOURNAL OF PEPTIDE SCIENCE"
+        },
+        "year": 2021,
+        "pubmed": "33506605",
+        "keys": [
+          "additional",
+          "authors",
+          "id",
+          "journal",
+          "pages",
+          "pubmed",
+          "title",
+          "volume",
+          "year"
+        ]
+      }
+    },
+    {
+      "pair": [
+        "GVlAV",
+        "aeromonas salmonicida"
+      ],
+      "n_combos": 2,
+      "same_entry": false,
+      "bound_peptide": {
+        "id": "DBAASPN_18558",
+        "name": "Chrysogeamide A",
+        "noteReference": "<p><br></p>"
+      },
+      "value_peptide": {
+        "id": "DBAASPN_18560",
+        "name": "Nodupetide",
+        "noteReference": "<p>Nodupetide was insecticidal against the nymphae of brown rice planthopper Nilaparvata lugens with&nbsp; LD50=70 ng/larva [2].<br></p>"
+      },
+      "bound_record": {
+        "id": 143854,
+        "peptideId": 18558,
+        "targetSpecies": {
+          "name": "Aeromonas salmonicida"
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": ">100",
+        "unit": {
+          "name": "µM",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": {
+          "name": "MHB",
+          "description": "Mueller Hinton Broth"
+        },
+        "cfu": "1E6",
+        "cfuGroup": {
+          "name": "1E5 - 1E6"
+        },
+        "note": "",
+        "reference": "1",
+        "activity": 61.378998
+      },
+      "value_record": {
+        "id": 143894,
+        "peptideId": 18560,
+        "targetSpecies": {
+          "name": "Aeromonas salmonicida"
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": "50",
+        "unit": {
+          "name": "µM",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": {
+          "name": "MHB",
+          "description": "Mueller Hinton Broth"
+        },
+        "cfu": "1E6",
+        "cfuGroup": {
+          "name": "1E5 - 1E6"
+        },
+        "note": "",
+        "reference": "1",
+        "activity": 29.286999
+      },
+      "article": {
+        "title": "Integrating Molecular Networking and 1H NMR To Target the Isolation of Chrysogeamides from a Library of Marine-Derived Penicillium Fungi.",
+        "journal": {
+          "name": "J Org Chem",
+          "description": "Journal of Organic Chemistry"
+        },
+        "year": 2019,
+        "pubmed": "30609359",
+        "keys": [
+          "additional",
+          "authors",
+          "id",
+          "journal",
+          "pages",
+          "pubmed",
+          "title",
+          "volume",
+          "year"
+        ]
+      },
+      "article_value_record": {
+        "title": "Integrating Molecular Networking and 1H NMR To Target the Isolation of Chrysogeamides from a Library of Marine-Derived Penicillium Fungi.",
+        "journal": {
+          "name": "J Org Chem",
+          "description": "Journal of Organic Chemistry"
+        },
+        "year": 2019,
+        "pubmed": "30609359",
+        "keys": [
+          "additional",
+          "authors",
+          "id",
+          "journal",
+          "pages",
+          "pubmed",
+          "title",
+          "volume",
+          "year"
+        ]
+      }
+    },
+    {
+      "pair": [
+        "FVPWFXKFlXRIL",
+        "acinetobacter baumannii"
+      ],
+      "n_combos": 1,
+      "same_entry": false,
+      "bound_peptide": {
+        "id": "DBAASPS_18809",
+        "name": "Temporin-L [Q3P,S6Ala-4-pen,G10Ala-4-pen]",
+        "noteReference": "<p><br></p>"
+      },
+      "value_peptide": {
+        "id": "DBAASPS_18801",
+        "name": "Temporin-L [Q3P,S6Pra,G10Az]",
+        "noteReference": "<p><br></p>"
+      },
+      "bound_record": {
+        "id": 146351,
+        "peptideId": 18809,
+        "targetSpecies": {
+          "name": "Acinetobacter baumannii ATCC 19606"
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": ">100",
+        "unit": {
+          "name": "µM",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": {
+          "name": "MHB",
+          "description": "Mueller Hinton Broth"
+        },
+        "cfu": "1E6",
+        "cfuGroup": {
+          "name": "1E5 - 1E6"
+        },
+        "note": "",
+        "reference": "1",
+        "activity": 174.326
+      },
+      "value_record": {
+        "id": 146303,
+        "peptideId": 18801,
+        "targetSpecies": {
+          "name": "Acinetobacter baumannii ATCC 19606"
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": "25",
+        "unit": {
+          "name": "µM",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": {
+          "name": "MHB",
+          "description": "Mueller Hinton Broth"
+        },
+        "cfu": "1E6",
+        "cfuGroup": {
+          "name": "1E5 - 1E6"
+        },
+        "note": "",
+        "reference": "1",
+        "activity": 43.279
+      },
+      "article": {
+        "title": "First-in-Class Cyclic Temporin L Analogue: Design, Synthesis, and Antimicrobial Assessment.",
+        "journal": {
+          "name": "J Med Chem",
+          "description": "JOURNAL OF MEDICINAL CHEMISTRY"
+        },
+        "year": 2021,
+        "pubmed": "34296619",
+        "keys": [
+          "additional",
+          "authors",
+          "id",
+          "journal",
+          "pages",
+          "pubmed",
+          "title",
+          "volume",
+          "year"
+        ]
+      },
+      "article_value_record": {
+        "title": "First-in-Class Cyclic Temporin L Analogue: Design, Synthesis, and Antimicrobial Assessment.",
+        "journal": {
+          "name": "J Med Chem",
+          "description": "JOURNAL OF MEDICINAL CHEMISTRY"
+        },
+        "year": 2021,
+        "pubmed": "34296619",
+        "keys": [
+          "additional",
+          "authors",
+          "id",
+          "journal",
+          "pages",
+          "pubmed",
+          "title",
+          "volume",
+          "year"
+        ]
+      }
+    },
+    {
+      "pair": [
+        "GSKKPVPIIYTNRRTGKCQRMX",
+        "pseudomonas aeruginosa"
+      ],
+      "n_combos": 1,
+      "same_entry": false,
+      "bound_peptide": {
+        "id": "DBAASPS_19811",
+        "name": "Thanatin [C11T], lantha-8",
+        "noteReference": "<p><br></p>"
+      },
+      "value_peptide": {
+        "id": "DBAASPS_19812",
+        "name": "Thanatin [C11T], lantha-10",
+        "noteReference": "<p><br></p>"
+      },
+      "bound_record": {
+        "id": 155803,
+        "peptideId": 19811,
+        "targetSpecies": {
+          "name": "Pseudomonas aeruginosa ATCC 27853"
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": ">32",
+        "unit": {
+          "name": "µM",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": {
+          "name": "MHB",
+          "description": "Mueller Hinton Broth"
+        },
+        "cfu": "5E5",
+        "cfuGroup": {
+          "name": "1E5 - 1E6"
+        },
+        "note": "",
+        "reference": "1",
+        "activity": 82.47072
+      },
+      "value_record": {
+        "id": 155806,
+        "peptideId": 19812,
+        "targetSpecies": {
+          "name": "Pseudomonas aeruginosa ATCC 27853"
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": "32",
+        "unit": {
+          "name": "µM",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": {
+          "name": "MHB",
+          "description": "Mueller Hinton Broth"
+        },
+        "cfu": "5E5",
+        "cfuGroup": {
+          "name": "1E5 - 1E6"
+        },
+        "note": "",
+        "reference": "1",
+        "activity": 83.4
+      },
+      "article": {
+        "title": "Semisynthetic Macrocyclic Lipo-lanthipeptides Display Antimicrobial Activity Against Bacterial Pathogens.",
+        "journal": {
+          "name": "ACS Synth Biol",
+          "description": "ACS Synthetic Biology"
+        },
+        "year": 2021,
+        "pubmed": "34347446",
+        "keys": [
+          "additional",
+          "authors",
+          "id",
+          "journal",
+          "pages",
+          "pubmed",
+          "title",
+          "volume",
+          "year"
+        ]
+      },
+      "article_value_record": {
+        "title": "Semisynthetic Macrocyclic Lipo-lanthipeptides Display Antimicrobial Activity Against Bacterial Pathogens.",
+        "journal": {
+          "name": "ACS Synth Biol",
+          "description": "ACS Synthetic Biology"
+        },
+        "year": 2021,
+        "pubmed": "34347446",
+        "keys": [
+          "additional",
+          "authors",
+          "id",
+          "journal",
+          "pages",
+          "pubmed",
+          "title",
+          "volume",
+          "year"
+        ]
+      }
+    },
+    {
+      "pair": [
+        "GFMDTAKNVAKNVAATLLDKLK",
+        "staphylococcus aureus"
+      ],
+      "n_combos": 2,
+      "same_entry": false,
+      "bound_peptide": {
+        "id": "DBAASPS_23203",
+        "name": "Ranatuerin R2AW (1-22)",
+        "noteReference": "<p><br></p>"
+      },
+      "value_peptide": {
+        "id": "DBAASPS_23204",
+        "name": "Ranatuerin R2AW (1-22)-AMD",
+        "noteReference": "<p><br></p>"
+      },
+      "bound_record": {
+        "id": 182970,
+        "peptideId": 23203,
+        "targetSpecies": {
+          "name": "Staphylococcus aureus NCTC 10788"
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": ">512",
+        "unit": {
+          "name": "µM",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": {
+          "name": "MHB",
+          "description": "Mueller Hinton Broth"
+        },
+        "cfu": "5E5",
+        "cfuGroup": {
+          "name": "1E5 - 1E6"
+        },
+        "note": "",
+        "reference": "1",
+        "activity": 1204.6592
+      },
+      "value_record": {
+        "id": 182981,
+        "peptideId": 23204,
+        "targetSpecies": {
+          "name": "Staphylococcus aureus NCTC 10788"
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": "64",
+        "unit": {
+          "name": "µM",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": {
+          "name": "MHB",
+          "description": "Mueller Hinton Broth"
+        },
+        "cfu": "5E5",
+        "cfuGroup": {
+          "name": "1E5 - 1E6"
+        },
+        "note": "",
+        "reference": "1",
+        "activity": 150.51904
+      },
+      "article": {
+        "title": "Progressive Design of a Ranatuerin-2 Peptide from Amolops wuyiensis: Enhancement of Bioactivity and In Vivo Efficacy.",
+        "journal": {
+          "name": "Antibiotics (Basel)",
+          "description": "Antibiotics (Basel)"
+        },
+        "year": 2023,
+        "pubmed": "38275314",
+        "keys": [
+          "additional",
+          "authors",
+          "id",
+          "journal",
+          "pages",
+          "pubmed",
+          "title",
+          "volume",
+          "year"
+        ]
+      },
+      "article_value_record": {
+        "title": "Progressive Design of a Ranatuerin-2 Peptide from Amolops wuyiensis: Enhancement of Bioactivity and In Vivo Efficacy.",
+        "journal": {
+          "name": "Antibiotics (Basel)",
+          "description": "Antibiotics (Basel)"
+        },
+        "year": 2024,
+        "pubmed": "38275314",
+        "keys": [
+          "additional",
+          "authors",
+          "id",
+          "journal",
+          "pages",
+          "pubmed",
+          "title",
+          "volume",
+          "year"
+        ]
+      }
+    },
+    {
+      "pair": [
+        "GFMDTAKNVAKNVAATLLDKLK",
+        "klebsiella pneumoniae"
+      ],
+      "n_combos": 1,
+      "same_entry": false,
+      "bound_peptide": {
+        "id": "DBAASPS_23203",
+        "name": "Ranatuerin R2AW (1-22)",
+        "noteReference": "<p><br></p>"
+      },
+      "value_peptide": {
+        "id": "DBAASPS_23204",
+        "name": "Ranatuerin R2AW (1-22)-AMD",
+        "noteReference": "<p><br></p>"
+      },
+      "bound_record": {
+        "id": 182973,
+        "peptideId": 23203,
+        "targetSpecies": {
+          "name": "Klebsiella pneumoniae ATCC 43816",
+          "description": ""
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": ">512",
+        "unit": {
+          "name": "µM",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": {
+          "name": "MHB",
+          "description": "Mueller Hinton Broth"
+        },
+        "cfu": "5E5",
+        "cfuGroup": {
+          "name": "1E5 - 1E6"
+        },
+        "note": "",
+        "reference": "1",
+        "activity": 1204.6592
+      },
+      "value_record": {
+        "id": 182987,
+        "peptideId": 23204,
+        "targetSpecies": {
+          "name": "Klebsiella pneumoniae ATCC 43816",
+          "description": ""
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": "256",
+        "unit": {
+          "name": "µM",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": {
+          "name": "MHB",
+          "description": "Mueller Hinton Broth"
+        },
+        "cfu": "5E5",
+        "cfuGroup": {
+          "name": "1E5 - 1E6"
+        },
+        "note": "",
+        "reference": "1",
+        "activity": 602.0762
+      },
+      "article": {
+        "title": "Progressive Design of a Ranatuerin-2 Peptide from Amolops wuyiensis: Enhancement of Bioactivity and In Vivo Efficacy.",
+        "journal": {
+          "name": "Antibiotics (Basel)",
+          "description": "Antibiotics (Basel)"
+        },
+        "year": 2023,
+        "pubmed": "38275314",
+        "keys": [
+          "additional",
+          "authors",
+          "id",
+          "journal",
+          "pages",
+          "pubmed",
+          "title",
+          "volume",
+          "year"
+        ]
+      },
+      "article_value_record": {
+        "title": "Progressive Design of a Ranatuerin-2 Peptide from Amolops wuyiensis: Enhancement of Bioactivity and In Vivo Efficacy.",
+        "journal": {
+          "name": "Antibiotics (Basel)",
+          "description": "Antibiotics (Basel)"
+        },
+        "year": 2024,
+        "pubmed": "38275314",
+        "keys": [
+          "additional",
+          "authors",
+          "id",
+          "journal",
+          "pages",
+          "pubmed",
+          "title",
+          "volume",
+          "year"
+        ]
+      }
+    },
+    {
+      "pair": [
+        "GFMDTAKNVAKNVAATLLDKLK",
+        "pseudomonas aeruginosa"
+      ],
+      "n_combos": 1,
+      "same_entry": false,
+      "bound_peptide": {
+        "id": "DBAASPS_23203",
+        "name": "Ranatuerin R2AW (1-22)",
+        "noteReference": "<p><br></p>"
+      },
+      "value_peptide": {
+        "id": "DBAASPS_23204",
+        "name": "Ranatuerin R2AW (1-22)-AMD",
+        "noteReference": "<p><br></p>"
+      },
+      "bound_record": {
+        "id": 182975,
+        "peptideId": 23203,
+        "targetSpecies": {
+          "name": "Pseudomonas aeruginosa ATCC 9027"
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": ">512",
+        "unit": {
+          "name": "µM",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": {
+          "name": "MHB",
+          "description": "Mueller Hinton Broth"
+        },
+        "cfu": "5E5",
+        "cfuGroup": {
+          "name": "1E5 - 1E6"
+        },
+        "note": "",
+        "reference": "1",
+        "activity": 1204.6592
+      },
+      "value_record": {
+        "id": 182991,
+        "peptideId": 23204,
+        "targetSpecies": {
+          "name": "Pseudomonas aeruginosa ATCC 9027"
+        },
+        "activityMeasureGroup": {
+          "name": "MIC"
+        },
+        "activityMeasureValue": "MIC",
+        "concentration": "512",
+        "unit": {
+          "name": "µM",
+          "description": ""
+        },
+        "ph": "",
+        "ionicStrength": "",
+        "saltType": "",
+        "medium": {
+          "name": "MHB",
+          "description": "Mueller Hinton Broth"
+        },
+        "cfu": "5E5",
+        "cfuGroup": {
+          "name": "1E5 - 1E6"
+        },
+        "note": "",
+        "reference": "1",
+        "activity": 1204.1523
+      },
+      "article": {
+        "title": "Progressive Design of a Ranatuerin-2 Peptide from Amolops wuyiensis: Enhancement of Bioactivity and In Vivo Efficacy.",
+        "journal": {
+          "name": "Antibiotics (Basel)",
+          "description": "Antibiotics (Basel)"
+        },
+        "year": 2023,
+        "pubmed": "38275314",
+        "keys": [
+          "additional",
+          "authors",
+          "id",
+          "journal",
+          "pages",
+          "pubmed",
+          "title",
+          "volume",
+          "year"
+        ]
+      },
+      "article_value_record": {
+        "title": "Progressive Design of a Ranatuerin-2 Peptide from Amolops wuyiensis: Enhancement of Bioactivity and In Vivo Efficacy.",
+        "journal": {
+          "name": "Antibiotics (Basel)",
+          "description": "Antibiotics (Basel)"
+        },
+        "year": 2024,
+        "pubmed": "38275314",
+        "keys": [
+          "additional",
+          "authors",
+          "id",
+          "journal",
+          "pages",
+          "pubmed",
+          "title",
+          "volume",
+          "year"
+        ]
+      }
+    }
+  ]
+}

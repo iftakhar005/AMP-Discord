@@ -41,7 +41,10 @@ Claim: a `>X` record is turned into the number X before it reaches a label.
   unit (baseline 10%); µg/ml-native bounds fall to 11.9% after conversion to µM, so the conversion
   erases the structure that marks a ceiling (beside the mass finding, §4.4). The 2x floor itself is
   supported, not tested. Same-study pairs: direction unexplained after matching on all recorded
-  fields (616 pairs, median 0.25); open observation, not a finding (notes §1e).
+  fields (616 pairs, median 0.25): resolved 2026-12-13 as the sequence key joining different
+  molecules (545 of 616 span two entries that differ in structure fields; lipidated, amidated, cyclic
+  variants) plus unrecorded assay conditions; `>X` itself is not overloaded in the five papers traced
+  (notes §1e). Not a finding about bound conservatism.
 
 ## 4. QMAP as the worked case for metric consequences
 §1b (metric effect, covariance decomposition, MW ceiling ladder), §1c (paired per-split gap: sd
