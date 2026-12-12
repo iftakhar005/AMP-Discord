@@ -40,7 +40,6 @@ import numpy as np
 from ..utils.atomic import atomic_open
 from ..utils.config import resolve_path
 from ..utils.provenance import stamped
-from .ampbench_bound_scan import dbaasp_pairs, pair_class, to_um
 
 OUT = resolve_path("tables") / "ref3_orgmap"
 TOL = 0.05
@@ -77,6 +76,8 @@ def main() -> None:
     from .recompute_orgmap import patch
     patch()                       # species keys come from the organism map: use the fixed one
     require_fixed_map(__name__)
+    global dbaasp_pairs, pair_class, to_um      # imported after patch(): this module pulls in silent_resolution
+    from .ampbench_bound_scan import dbaasp_pairs, pair_class, to_um
     path = Path(sys.argv[1])
     ex = json.loads(path.read_text(encoding="utf-8"))
     records, corpus, masks = ex["records"], ex["corpus"], ex["masks"]
