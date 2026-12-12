@@ -148,3 +148,16 @@ Resume from here. Reference configuration: `amp-discord-ref-2` (tag `config/ref-
 ### Supporting work (ref-3 freezes when these land; the paper's spine does not wait)
 - Floor validation: model-run labels for `logs/floor_validation_sheet.csv` (-> data/external/floor_labels/).
 - Organism-measurement audit: one human auditor on `logs/organism_measurement_audit_sheet.csv` (120 rows).
+
+## 2026-12-13 — leaderboard corpus, bound checkability, inter-study disagreement
+- Measurement 1 (committed, stamped clean): `Antimicrobial-Peptides`' E. coli corpus, 571/3,401
+  rows (16.8%) on DBAASP pure-bound pairs; DBAASP-only rows carry the bound 495/498 (99.4%), null
+  7.1% (max 11.0%). Both leaderboard neural methods train on the artifact (notes §1e).
+- Measurement 2a: 15,794 of 15,845 pure-bound pairs (99.7%) have no exact value anywhere in the
+  snapshot; upper bound (sequence-as-written matching). First-run 14,433 denominator corrected.
+- Measurement 2b renamed `inter_study_disagreement`; not bound error (selection effect). Three
+  caveats closed in notes §1e: unconvertible rows are modified peptides (185/950 pairs lost),
+  same-study pairs reported separately (median 0.25), no two-fold ladder visible in the data.
+- `amp_corpus_bound_check` now applies and asserts the fixed organism map (the stamp had said False).
+- Next: restructure §0/§1 around mechanism / four-table prevalence / QMAP as worked case /
+  limitations / availability; then the BenchAudit scan (unstarted).

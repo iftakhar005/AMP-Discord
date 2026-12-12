@@ -183,3 +183,17 @@ collections do not (§1d). BATTLE-AMP: the repository read is a benchmark *runne
 applies a configured threshold to our snapshot and makes no claim about its table. PathoMIC:
 undeterminable from the release. Yan *et al.*: not tested.
 
+
+
+## A selected set read as a population, and a denominator that dropped rows silently (2026-12-13)
+`bound_error_distribution` paired a bound with an exact value from another study and read the
+ratio as "how wrong a bound is". The pair only exists when someone also measured it, so the set
+is selected for disagreement and the median (0.19) says nothing about a bound's error. Renamed
+`inter_study_disagreement`; the result is recorded in notes §1e as disagreement, with the
+direction finding unclaimed. In the same producer the pure-bound class was decided on rows our
+molecular-weight rule could convert, so 18,134 rows were dropped before classification and the
+headline read 14,381 of 14,433 (99.6%); on all rows it is 15,794 of 15,845 (99.7%). Rule: decide
+class membership on every row and let only the arithmetic drop the unconvertible ones, counting
+what it drops. The "two-fold ladder" was stated in the design before it was tested; the data
+shows no ladder (bounds 49.6% on a power-of-two rung, exact values 50.4%), so the 2x floor stays
+an assumption.

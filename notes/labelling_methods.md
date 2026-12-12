@@ -684,6 +684,69 @@ list); our snapshot is DBAASP V4 against earlier vintages; every figure here is 
 bound, because the test can see bounds only where DBAASP holds the pair.
 
 
+### 1e. The leaderboard's own training corpus, and whether anything can check a bound
+
+*(`amp_corpus_bound_check.py`, `inter_study_disagreement.py`; both stamped clean at their
+commits. Two measurements, kept apart; the mass-mechanism claim of §4.4 depends on neither.)*
+
+**Measurement 1 — `Antimicrobial-Peptides` trains on the artifact.** The corpus is built by the
+method's own `load_df_from_dbs` + `get_bacterium_df('E. coli')` (a mean of log10 µM over every
+record of a sequence, all databases): 3,401 rows from 6,956 records (DBAASP 4,046, DADP 1,249,
+DRAMP 661, YADAMP 616, APD 384). Joined on (sequence, *E. coli*) to our V4 snapshot, 571 rows
+(16.8%) sit on a DBAASP pure-bound pair (16.0–17.0% of each split's training set under QMAP's own
+`get_train_mask`). Of the 498 of those whose records all come from DBAASP, **495 (99.4%) carry the
+bound as the label** (within 5%; permutation null 7.1%, max 11.0%, 2,000 draws; per split
+440/442, 388/389, 400/403, 377/379, 393/395). All 571 incl. mixed-source rows: 535 (93.7%); the
+mixed-source subset alone 40/73 (54.8%), as expected from a mean over several databases. Record
+level: 622 of 626 DBAASP records on those pairs store the bound. Both neural methods on QMAP's
+leaderboard (this one and BERT-AmPEP60 through EC-SA, §1d) are therefore trained on data
+carrying the artifact the labels they are scored on also carry. Scope: about one training row
+in six; *E. coli* only.
+
+**Measurement 2a — nothing can check most bounds (the headline).** Peptide–organism pairs where
+DBAASP holds only `>X` rows: **15,845** (pair level, (sequence, species); the §30 anchor of
+16,053 is unit-keyed and is reproduced by the same run). Of these, **15,794 (99.7%) have no
+exact value anywhere in the three-database snapshot**; 51 have one in dbAMP (8) or DRAMP (43).
+For nearly every affected record no true value exists to compare with. *Caveat:* dbAMP and DRAMP
+are matched on the sequence as written and the canonical species, so a sequence written
+differently there is missed; the 15,794 and the 99.7% are **upper bounds**. *Correction:* a first
+run reported 14,381 of 14,433 (99.6%). That classified pairs on rows our weight could convert,
+dropping 18,134 rows and reclassifying some pairs; the classification now uses all rows and the
+denominator is 15,845.
+
+**Measurement 2b — inter-study disagreement, NOT bound error.** Pairs with a bound and an exact
+value from different studies (study = PMID, else title; both must resolve and differ): 950
+qualify, 765 have a computable ratio. Exact value / bound: median 0.19, quartiles 0.06–0.52; 6.1%
+exceed 2x, 3.7% exceed 4x, 1.3% exceed 10x; 84% lie below 1x. **This describes contradiction
+between laboratories on pairs that qualify, and must not be read as the conservatism or error
+of a bound.** The set is selected: a pair enters only if someone also measured it, so pairs where
+every study found nothing, or where studies agree on a bound, are structurally excluded. The
+producer and file were renamed from `bound_error_distribution` for that reason.
+
+*Caveats closed:*
+- **Unconvertible rows.** 18,134 of 124,107 rows (18,113 µg/ml, 21 no unit) have no molecular
+  weight under our average-mass rule: every such sequence (3,046) contains a non-canonical or
+  lower-case (D-form) residue. 185 of the 950 qualifying pairs (19.5%) are lost to this, all
+  involving a µg/ml row. The exclusion therefore removes modified peptides; whether their ratios
+  differ is **unresolved**.
+- **Same-study pairs.** 2,446 pairs hold a bound and an exact value from one study; not pooled.
+  Their ratio (n = 2,105 convertible) has median 0.25, quartiles 0.13–0.63, 0.3% above 2x, 80%
+  below 1x. So a bound with a lower value is not only an inter-laboratory phenomenon: one article
+  reports both for the same species (different strains or conditions are not separable here).
+  135 pairs have no exact value with a resolvable study and 16 no bound with one. Study identity
+  over all rows: PMID 117,488; title 5,450; no reference 1,096; bad reference 60; index only 13.
+- **Two-fold series.** Share of rows on a power-of-two rung (0.0625–8192, native unit): all bound
+  rows 49.6% (µg/ml 56.4%, µM 43.2%), all exact rows 50.4% (µg/ml 54.7%, µM 46.2%); in qualifying
+  pairs bounds 43.0%, values 48.1%. Bounds are **not** more rung-like than exact values, so the
+  data does not show a two-fold ladder, and "`>128` implies a true MIC of at least 256" stays an
+  assumption about MIC assays in general, **not measured here**. The implied 2x floor is unverified.
+
+**Direction (recorded, unclaimed).** Exact values lie below the bound in most qualifying pairs
+(84% inter-study, 80% same-study). A real observation, and one that connects to the cross-database
+conflict work, but the selection above means it is not evidence about bound conservatism. Nothing
+is built on it.
+
+
 ### 2. The mechanism: sources keep what aggregation flattens
 
 **Inside one record.** A DRAMP record whose Activity field names an axis, while every on-axis measurement in that same record is an unreached bound (`>X`, or "not active up to X").
