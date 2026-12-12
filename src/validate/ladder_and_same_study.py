@@ -150,6 +150,9 @@ def main() -> None:
         combos = sorted(((x, y) for x in b for y in v),
                         key=lambda c: -(c[0]["um"] or -1) - 0 * (c[1]["um"] or 0))
         bb, vv = combos[0]
+        full = [(x, y) for x in b for y in v if x["um"] and y["um"]
+                and all((x[f] or "") == (y[f] or "") for f in FIELDS)]
+        full_note = [(x, y) for x, y in full if (x["note"] or "") == (y["note"] or "")]
         diffs = [f for f in FIELDS if (bb[f] or "") != (vv[f] or "")]
         # peptide-entry identity: the pair key is the SEQUENCE, so a bound and a value can come from
         # two DBAASP entries that share a sequence but differ in termini, unusual residues or synthesis
@@ -160,7 +163,9 @@ def main() -> None:
         else:
             entry = "different_entry_different_modifications"
         ratio = (vv["um"] / bb["um"]) if (bb["um"] and vv["um"]) else None
-        same.append({"pair": key, "diffs": diffs, "entry": entry, "ratio": ratio, "bound": bb, "value": vv,
+        same.append({"pair": key, "full": [(y["um"] / x["um"], x["pid"] == y["pid"]) for x, y in full],
+                     "full_note": [(y["um"] / x["um"], x["pid"] == y["pid"]) for x, y in full_note],
+                     "diffs": diffs, "entry": entry, "ratio": ratio, "bound": bb, "value": vv,
                      "n_combos": len(combos)})
     for s in same:
         for f in s["diffs"]:
@@ -170,19 +175,28 @@ def main() -> None:
             ratios_by[stratum].append(s["ratio"])
             for f in s["diffs"]:
                 ratios_by[f"differs_in_{f}"].append(s["ratio"])
-    n = len(same)
-    entry_n = Counter(s["entry"] for s in same)
-    for s in same:
-        if s["ratio"] is not None:
-            ratios_by["ENTRY:" + s["entry"]].append(s["ratio"])
-            ratios_by["ENTRY:" + s["entry"] + ("|no_recorded_condition_difference" if not s["diffs"] else "|some_recorded_condition_difference")].append(s["ratio"])
-
     def d(a):
         a = np.array(a)
         return ({"n": 0} if not len(a) else
                 {"n": int(len(a)), "median": float(np.median(a)), "q1": float(np.percentile(a, 25)),
                  "q3": float(np.percentile(a, 75)), "share_below_1x": float((a < 1).mean()),
                  "share_gt_2x": float((a > 2).mean())})
+
+    n = len(same)
+
+    def matched(key):
+        pr = [s for s in same if s[key]]
+        per_pair = [st.median(r for r, _ in s[key]) for s in pr]
+        same_entry = [st.median(r for r, e in s[key] if e) for s in pr if any(e for _, e in s[key])]
+        return {"pairs": len(pr), "share_of_same_study_pairs": len(pr) / n, "ratio_per_pair": d(per_pair),
+                "pairs_with_a_same_entry_combination": len(same_entry), "ratio_same_entry_only": d(same_entry)}
+    matched_out = {"all_eight_fields_equal": matched("full"),
+                   "all_eight_fields_and_note_equal": matched("full_note")}
+    entry_n = Counter(s["entry"] for s in same)
+    for s in same:
+        if s["ratio"] is not None:
+            ratios_by["ENTRY:" + s["entry"]].append(s["ratio"])
+            ratios_by["ENTRY:" + s["entry"] + ("|no_recorded_condition_difference" if not s["diffs"] else "|some_recorded_condition_difference")].append(s["ratio"])
 
     only_one = Counter(s["diffs"][0] for s in same if len(s["diffs"]) == 1)
     sample_idx = rng.choice(n, size=min(14, n), replace=False)
@@ -206,6 +220,7 @@ def main() -> None:
             "n": n, "pairs_with_a_computable_ratio": sum(s["ratio"] is not None for s in same),
             "fields_compared": list(FIELDS),
             "share_differing_in_field": {f: diff_counts[f] / n for f in FIELDS},
+            "bound_and_value_with_every_compared_field_equal": matched_out,
             "peptide_entry_relation": {k: {"n": v, "share": v / n} for k, v in entry_n.items()},
             "share_with_no_recorded_difference": sum(not s["diffs"] for s in same) / n,
             "share_with_exactly_one_differing_field": sum(len(s["diffs"]) == 1 for s in same) / n,
