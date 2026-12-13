@@ -292,6 +292,7 @@ def rule2(distinct) -> dict:
     detail = defaultdict(list)
     by_strain = defaultdict(list)
     by_paper = defaultdict(list)
+    empty_rows = 0
     with open(RAW / "dbaasp" / "peptides_detail.jsonl", encoding="utf-8") as fh:
         for line in fh:
             line = line.strip()
@@ -330,6 +331,12 @@ def rule2(distinct) -> dict:
                 if o.rank != "species":
                     continue
                 kind, vals = parse_conc(a.get("concentration"))
+                if kind and not seq:
+                    # A multimer record has no top-level `sequence`. Keyed on "" the rows of every
+                    # multimer for a species fall into one phantom pair that joins to nothing and
+                    # pools different peptides. Set aside and counted, not keyed.
+                    empty_rows += 1
+                    continue
                 if kind:
                     unit = (a.get("unit") or {}).get("name")
                     pairs[(seq, o.canonical, unit)].append((kind, vals))
@@ -356,6 +363,7 @@ def rule2(distinct) -> dict:
     type_a = [x for x in distinct if x.kind == "A_same_organism"]
     neg_bound = sum(1 for x in type_a if x.negative_measurement and x.negative_measurement[1])
     return {"dbaasp_mic_species_pairs": len(pairs), "by_class": dict(c),
+            "multimer_rows_set_aside_empty_sequence": empty_rows,
             "contradiction_attribution": attribution(detail),
             "contradictory_fold_bound_over_value": fold_summary(widest),
             "fold_sensitivity": {

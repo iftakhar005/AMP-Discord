@@ -139,13 +139,16 @@ def main() -> None:
                 study_types[s[0]] += 1
                 pairs[(seq, o.canonical)].append((kind, vals[0], unit, to_um(vals[0], unit, seq), s))
 
-    c_unit = Counter("all_bounds" if k == {"bound_gt"} else "has_value" for k in unit_keyed.values())
-    ref = json.loads((OUT / "silent_resolution.json").read_text(encoding="utf-8"))["rule2_bounds_as_measurements"]
-    assert len(unit_keyed) == ref["dbaasp_mic_species_pairs"] == 75496, len(unit_keyed)
-    assert c_unit["all_bounds"] == ref["by_class"]["all_bounds"] == 16053, c_unit
-
     joinable = {k: v for k, v in unit_keyed.items() if k[0]}
+    c_unit = Counter("all_bounds" if k == {"bound_gt"} else "has_value" for k in unit_keyed.values())
     c_unit_joinable = Counter("all_bounds" if k == {"bound_gt"} else "has_value" for k in joinable.values())
+    ref = json.loads((OUT / "silent_resolution.json").read_text(encoding="utf-8"))["rule2_bounds_as_measurements"]
+    # silent_resolution (corrected 2026-12-13) no longer keys multimer records on an empty sequence; the
+    # joinable unit-keyed counts here must equal its counts. The with-empty-key counts are kept for the record.
+    assert len(joinable) == ref["dbaasp_mic_species_pairs"] == 75361, len(joinable)
+    assert c_unit_joinable["all_bounds"] == ref["by_class"]["all_bounds"] == 16043, c_unit_joinable
+    assert len(unit_keyed) == 75496 and c_unit["all_bounds"] == 16053, (len(unit_keyed), c_unit)
+
     empty_pure = sum(1 for ks in empty_key.values()
                      if "bound_gt" in ks and not set(ks) & {"value", "range", "bound_lt"})
     allrows = [r for rows in pairs.values() for r in rows]
@@ -234,8 +237,8 @@ def main() -> None:
     out = {
         "population": "DBAASP MIC rows on antibacterial targets resolved to species (V4 snapshot, fixed organism map)",
         "anchor": {"unit_keyed_pairs": len(unit_keyed), "unit_keyed_all_bound": c_unit["all_bounds"],
-                   "reproduces": "silent_resolution.json: 75,496 pairs, 16,053 all-bound (that artefact still keys "
-                                 "multimer records on an empty sequence)",
+                   "reproduces": "silent_resolution.json: 75,361 pairs, 16,043 all-bound (joinable; the first version of both "
+                                 "artefacts keyed multimer records on an empty sequence: 75,496 / 16,053)",
                    "unit_keyed_pairs_joinable": len(joinable),
                    "unit_keyed_all_bound_joinable": c_unit_joinable["all_bounds"]},
         "excluded_empty_sequence_key": {
