@@ -195,7 +195,7 @@ def note_population(tc, normalise):
     from .silent_resolution import parse_conc
     idx, scan = dbaasp_index(tc, normalise)
     fun = Counter()
-    pairs = defaultdict(lambda: {"doses": [], "numeric": 0, "numeric_um": []})
+    pairs = defaultdict(lambda: {"doses": [], "numeric": 0, "numeric_um": [], "rows": 0})
     for (seq, org), toks in idx.items():
         for t in toks:
             if not t.own_seq:
@@ -211,6 +211,7 @@ def note_population(tc, normalise):
                     continue
                 um = dose_um(t.value, t.unit, seq.upper())
                 p = pairs[(seq.upper(), org)]
+                p["rows"] += 1
                 if um:
                     p["doses"].append(um)
                 else:
@@ -230,7 +231,8 @@ def note_population(tc, normalise):
     fun["gt_in_note_only_counter"] = scan["gt_in_note_only"]
     fun["antibacterial_note_pairs"] = len(notes)
     fun["of_which_no_numeric_concentration_row_in_the_pair"] = sum(1 for v in notes.values() if not v["numeric"])
-    return notes, dict(fun)
+    all_notes = {k: v for k, v in pairs.items() if v["rows"]}
+    return notes, dict(fun), all_notes
 
 
 def dramp_relationless(normalise):
@@ -296,7 +298,7 @@ def main() -> None:
     _, species_of = v4_context()
     rng = np.random.default_rng(SEED)
 
-    notes, note_funnel = note_population(tc, normalise)
+    notes, note_funnel, all_notes = note_population(tc, normalise)
     assert note_funnel["gt_in_note_only_counter"] == 5939, note_funnel["gt_in_note_only_counter"]
     dr_rows, dr_funnel = dramp_relationless(normalise)
 
@@ -371,6 +373,29 @@ def main() -> None:
         out["benchmarks"][name] = b
         print(name, json.dumps(b, ensure_ascii=False, default=str)[:900])
 
+    # ---- the count that matters for the write-up: antibacterial censored results whose ceiling
+    # exists only in a free-text note, and how many of them reach any benchmark
+    only = {k: v for k, v in all_notes.items() if not v["numeric"]}
+    in_any = {k for k in only if any(k in vals for vals, _ in bench.values())}
+    in_dbaasp_origin = {k for k in only if any(k in origin.get("DBAASP", ()) for _, origin in bench.values())}
+    out["reach_summary"] = {
+        "population": "DBAASP antibacterial-axis rows with concentration NA and a not-active note naming a dose "
+                      "(multimer rows excluded); a pair is note-only when no concentration-held row of any "
+                      "measure exists for it in DBAASP",
+        "note_ceiling_rows_antibacterial": sum(v["rows"] for v in all_notes.values()),
+        "pairs": len(all_notes),
+        "note_only_pairs": len(only),
+        "note_only_rows": sum(v["rows"] for v in only.values()),
+        "note_only_pairs_present_in_any_of_the_five_artefacts_any_origin": len(in_any),
+        "note_only_pairs_present_with_DBAASP_as_the_origin": len(in_dbaasp_origin),
+        "note_only_pairs_reaching_no_artefact": len(only) - len(in_any),
+        "note_only_rows_on_pairs_reaching_no_artefact": sum(v["rows"] for k, v in only.items() if k not in in_any),
+        "note_only_rows_on_pairs_present_via_another_database_only": sum(
+            v["rows"] for k, v in only.items() if k in in_any and k not in in_dbaasp_origin),
+        "pairs_with_numeric_rows_too": len(all_notes) - len(only),
+        "rows_on_pairs_with_numeric_rows_too": sum(v["rows"] for k, v in all_notes.items() if v["numeric"]),
+    }
+    print("reach_summary", json.dumps(out["reach_summary"]))
     with atomic_open(OUT / "freetext_ceiling_reach.json") as fh:
         json.dump(stamped(out), fh, indent=2, ensure_ascii=False, default=str)
     print("funnel", note_funnel, dr_funnel, "qmap note reads", n_note, "NA", na_lines)
