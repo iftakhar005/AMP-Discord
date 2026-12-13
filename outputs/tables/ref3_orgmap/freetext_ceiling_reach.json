@@ -1,14 +1,14 @@
 {
   "provenance": {
-    "generated_at": "2026-12-13T14:25:29+00:00",
+    "generated_at": "2026-12-13T15:14:40+00:00",
     "config_id": "amp-discord-ref-3",
     "config_frozen_on": "2026-12-13",
     "config_sha256": "a3e1e0f3171568bf4488a5b608d0aae5ecab57e40df5734c6d787e1502b8448b",
     "config_sha256_expected": "a3e1e0f3171568bf4488a5b608d0aae5ecab57e40df5734c6d787e1502b8448b",
     "config_dirty": false,
     "config_uncommitted": false,
-    "git_commit": "b0073282ebe5d7996e64a08c8469bdb899af6a13",
-    "git_describe": "config/ref-3-7-gb007328",
+    "git_commit": "e0bdfedb30aa99ccc01d1be6fdf7d63b37d6b451",
+    "git_describe": "config/ref-3-13-ge0bdfed",
     "git_branch": "main",
     "git_dirty": false,
     "fixed_organism_map": true
@@ -484,5 +484,61 @@
         "origin_tagged_dramp_only": null
       }
     }
+  },
+  "reach_summary": {
+    "population": "DBAASP antibacterial-axis rows with concentration NA and a not-active note naming a dose (multimer rows excluded); a pair is note-only when no concentration-held row of any measure exists for it in DBAASP",
+    "note_ceiling_rows_antibacterial": 4769,
+    "pairs": 4089,
+    "note_only_pairs": 3623,
+    "note_only_rows": 4108,
+    "note_only_pairs_present_in_any_of_the_five_artefacts_any_origin": 75,
+    "note_only_pairs_present_with_DBAASP_as_the_origin": 3,
+    "note_only_pairs_reaching_no_artefact": 3548,
+    "note_only_rows_on_pairs_reaching_no_artefact": 4030,
+    "note_only_rows_on_pairs_present_via_another_database_only": 75,
+    "dbaasp_origin_pairs_detail": [
+      {
+        "sequence": "KYYGNGVHCTKSGCSVNWGEAFSAGVHRLANGGNGFW",
+        "species": "lactococcus lactis",
+        "artefacts": [
+          "AMPBench-MT"
+        ],
+        "stored_um": {
+          "AMPBench-MT": [
+            1.024
+          ]
+        },
+        "note_rows": 1,
+        "note_doses_um": [
+          31.2
+        ]
+      },
+      {
+        "sequence": "TVVXNA",
+        "species": "escherichia coli",
+        "artefacts": [
+          "Witten-Witten"
+        ],
+        "stored_um": {
+          "Witten-Witten": []
+        },
+        "note_rows": 1,
+        "note_doses_um": []
+      },
+      {
+        "sequence": "TVVXNA",
+        "species": "klebsiella pneumoniae",
+        "artefacts": [
+          "Witten-Witten"
+        ],
+        "stored_um": {
+          "Witten-Witten": []
+        },
+        "note_rows": 1,
+        "note_doses_um": []
+      }
+    ],
+    "pairs_with_numeric_rows_too": 466,
+    "rows_on_pairs_with_numeric_rows_too": 661
   }
 }

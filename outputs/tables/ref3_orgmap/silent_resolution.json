@@ -1,14 +1,14 @@
 {
   "provenance": {
-    "generated_at": "2026-12-13T06:47:41+00:00",
+    "generated_at": "2026-12-13T15:11:15+00:00",
     "config_id": "amp-discord-ref-3",
     "config_frozen_on": "2026-12-13",
     "config_sha256": "a3e1e0f3171568bf4488a5b608d0aae5ecab57e40df5734c6d787e1502b8448b",
     "config_sha256_expected": "a3e1e0f3171568bf4488a5b608d0aae5ecab57e40df5734c6d787e1502b8448b",
     "config_dirty": false,
     "config_uncommitted": false,
-    "git_commit": "e163a07b5cd5863c170b65fbc1d213d36e1140ec",
-    "git_describe": "config/ref-3",
+    "git_commit": "feae864c94fc6ec53d1261f8a04def46b57df152",
+    "git_describe": "config/ref-3-11-gfeae864",
     "git_branch": "main",
     "git_dirty": false,
     "fixed_organism_map": true
@@ -28,55 +28,55 @@
       "contested": 328,
       "all_measurements_negative": 307
     },
+    "antiviral": {
+      "all_measurements_negative": 167,
+      "contested": 111
+    },
     "antiparasitic": {
       "contested": 21,
       "all_measurements_negative": 23
-    },
-    "antiviral": {
-      "contested": 111,
-      "all_measurements_negative": 167
     }
   },
   "rule1_all_positives_in_union": {
     "antibacterial": {
       "positives_in_union": 27630,
+      "no_measurement": 9048,
       "all_measurements_positive": 10291,
       "with_measurement": 18582,
-      "no_measurement": 9048,
       "contested": 6706,
       "all_measurements_negative": 1585
     },
     "all_classes": {
       "positives_in_union": 39806,
-      "all_measurements_positive": 15877,
-      "with_measurement": 26331,
       "no_measurement": 13475,
       "contested": 7868,
+      "with_measurement": 26331,
+      "all_measurements_positive": 15877,
       "all_measurements_negative": 2586
     },
     "antifungal": {
       "positives_in_union": 7466,
       "no_measurement": 1577,
-      "all_measurements_positive": 4095,
+      "contested": 1001,
       "with_measurement": 5889,
-      "all_measurements_negative": 793,
-      "contested": 1001
+      "all_measurements_positive": 4095,
+      "all_measurements_negative": 793
+    },
+    "antiparasitic": {
+      "positives_in_union": 852,
+      "no_measurement": 415,
+      "contested": 33,
+      "with_measurement": 437,
+      "all_measurements_positive": 370,
+      "all_measurements_negative": 34
     },
     "antiviral": {
       "positives_in_union": 3858,
       "no_measurement": 2435,
       "all_measurements_positive": 1121,
       "with_measurement": 1423,
-      "contested": 128,
-      "all_measurements_negative": 174
-    },
-    "antiparasitic": {
-      "positives_in_union": 852,
-      "all_measurements_positive": 370,
-      "with_measurement": 437,
-      "no_measurement": 415,
-      "contested": 33,
-      "all_measurements_negative": 34
+      "all_measurements_negative": 174,
+      "contested": 128
     }
   },
   "cross_axis_asymmetry": {
@@ -388,84 +388,85 @@
     }
   },
   "rule2_bounds_as_measurements": {
-    "dbaasp_mic_species_pairs": 75496,
+    "dbaasp_mic_species_pairs": 75361,
     "by_class": {
-      "mixed_contradictory": 3398,
-      "no_bound": 55964,
-      "all_bounds": 16053,
-      "mixed_consistent": 81
+      "all_bounds": 16043,
+      "mixed_contradictory": 3357,
+      "no_bound": 55881,
+      "mixed_consistent": 80
     },
+    "multimer_rows_set_aside_empty_sequence": 2885,
     "contradiction_attribution": {
-      "contradictory_pairs": 3398,
-      "a_contradiction_within_one_article": 3063,
-      "every_contradiction_within_one_article": 2597,
-      "a_contradiction_on_one_strain_string": 2085,
-      "a_contradiction_on_one_named_strain": 1896,
-      "only_across_different_strain_strings": 1313,
-      "a_contradiction_within_one_article_and_one_named_strain": 1795,
-      "named_strain|differ_in_a_field_recorded_on_both": 462,
-      "named_strain_field_differs_on_some_row_pair|medium": 3056,
-      "named_strain_field_differs_on_some_row_pair|saltType": 556,
-      "named_strain_within_one_article|differ_in_a_field_recorded_on_both": 357,
-      "a_contradiction_within_one_record": 2324,
-      "only_across_different_records": 1074,
-      "named_strain_field_differs_on_some_row_pair|ionicStrength": 637,
-      "named_strain_within_one_article|differ_only_in_a_field_recorded_on_one": 434,
-      "named_strain_within_one_article|same_recorded_conditions_inoculum_differs": 18,
-      "named_strain_within_one_article|same_recorded_conditions_and_inoculum": 986,
-      "named_strain|same_recorded_conditions_and_inoculum": 955,
-      "named_strain|differ_only_in_a_field_recorded_on_one": 428,
-      "named_strain|same_recorded_conditions_inoculum_differs": 51,
+      "contradictory_pairs": 3357,
+      "a_contradiction_within_one_article": 3030,
+      "every_contradiction_within_one_article": 2591,
+      "a_contradiction_on_one_strain_string": 2052,
+      "a_contradiction_on_one_named_strain": 1867,
+      "only_across_different_strain_strings": 1305,
+      "a_contradiction_within_one_article_and_one_named_strain": 1766,
+      "named_strain|same_recorded_conditions_and_inoculum": 945,
+      "named_strain_within_one_article|same_recorded_conditions_and_inoculum": 969,
+      "a_contradiction_within_one_record": 2310,
+      "only_across_different_records": 1047,
+      "named_strain|differ_only_in_a_field_recorded_on_one": 427,
+      "named_strain_within_one_article|differ_only_in_a_field_recorded_on_one": 430,
+      "named_strain|differ_in_a_field_recorded_on_both": 445,
+      "named_strain_field_differs_on_some_row_pair|medium": 725,
+      "named_strain_within_one_article|differ_in_a_field_recorded_on_both": 351,
+      "named_strain_field_differs_on_some_row_pair|ionicStrength": 518,
+      "named_strain_field_differs_on_some_row_pair|saltType": 466,
+      "named_strain|same_recorded_conditions_inoculum_differs": 50,
+      "named_strain_within_one_article|same_recorded_conditions_inoculum_differs": 16,
       "named_strain_field_differs_on_some_row_pair|ph": 14
     },
     "contradictory_fold_bound_over_value": {
-      "n": 3398,
+      "n": 3357,
       "median": 8.0,
       "within_2_fold": 958,
-      "within_4_fold": 1469,
-      "over_4_fold": 1929,
-      "over_8_fold": 1451
+      "within_4_fold": 1468,
+      "over_4_fold": 1889,
+      "over_8_fold": 1412
     },
     "fold_sensitivity": {
       "closest_contradicting_pair": {
-        "n": 3398,
+        "n": 3357,
         "median": 2.0,
-        "within_2_fold": 1949,
-        "within_4_fold": 2462,
-        "over_4_fold": 936,
-        "over_8_fold": 569
+        "within_2_fold": 1921,
+        "within_4_fold": 2429,
+        "over_4_fold": 928,
+        "over_8_fold": 563
       },
       "same_strain_string_widest": {
-        "n": 2457,
+        "n": 2375,
         "median": 8.0,
-        "within_2_fold": 540,
-        "within_4_fold": 913,
-        "over_4_fold": 1544,
-        "over_8_fold": 1135
+        "within_2_fold": 534,
+        "within_4_fold": 898,
+        "over_4_fold": 1477,
+        "over_8_fold": 1075
       },
       "same_strain_string_closest": {
-        "n": 2457,
+        "n": 2375,
         "median": 2.0,
-        "within_2_fold": 1289,
-        "within_4_fold": 1677,
-        "over_4_fold": 780,
-        "over_8_fold": 469
+        "within_2_fold": 1239,
+        "within_4_fold": 1613,
+        "over_4_fold": 762,
+        "over_8_fold": 455
       },
       "same_paper_widest": {
-        "n": 3177,
+        "n": 3132,
         "median": 8.0,
         "within_2_fold": 955,
-        "within_4_fold": 1441,
-        "over_4_fold": 1736,
-        "over_8_fold": 1298
+        "within_4_fold": 1439,
+        "over_4_fold": 1693,
+        "over_8_fold": 1256
       },
       "same_paper_closest": {
-        "n": 3177,
+        "n": 3132,
         "median": 2.0,
-        "within_2_fold": 1820,
-        "within_4_fold": 2308,
-        "over_4_fold": 869,
-        "over_8_fold": 522
+        "within_2_fold": 1790,
+        "within_4_fold": 2273,
+        "over_4_fold": 859,
+        "over_8_fold": 514
       }
     },
     "type_a_cells": 1086,
