@@ -1,14 +1,14 @@
 {
   "provenance": {
-    "generated_at": "2026-12-13T07:19:55+00:00",
+    "generated_at": "2026-12-13T14:28:52+00:00",
     "config_id": "amp-discord-ref-3",
     "config_frozen_on": "2026-12-13",
     "config_sha256": "a3e1e0f3171568bf4488a5b608d0aae5ecab57e40df5734c6d787e1502b8448b",
     "config_sha256_expected": "a3e1e0f3171568bf4488a5b608d0aae5ecab57e40df5734c6d787e1502b8448b",
     "config_dirty": false,
     "config_uncommitted": false,
-    "git_commit": "94e64190e75a327c252529c6f2d5e2accbf06844",
-    "git_describe": "config/ref-3-3-g94e6419",
+    "git_commit": "e729bd331f9bb175262c5a82ad8496df8957a977",
+    "git_describe": "config/ref-3-9-ge729bd3",
     "git_branch": "main",
     "git_dirty": false,
     "fixed_organism_map": false
@@ -113,10 +113,10 @@
           "A_pure_bound_pairs_with_no_exact_value_anywhere",
           "no_exact_value_anywhere_in_the_snapshot"
         ],
-        "value": 15794,
+        "value": 15789,
         "status": "ok",
         "stale_dependencies": [],
-        "git_commit": "e163a07b",
+        "git_commit": "2db9c0df",
         "config_id": "amp-discord-ref-3"
       },
       {
@@ -129,10 +129,10 @@
           "native_ug_per_ml",
           "on_any_family"
         ],
-        "value": 0.8646044214106405,
+        "value": 0.8642939339141871,
         "status": "ok",
         "stale_dependencies": [],
-        "git_commit": "e163a07b",
+        "git_commit": "2db9c0df",
         "config_id": "amp-discord-ref-3"
       },
       {
@@ -143,10 +143,10 @@
           "entry_relation_of_the_616",
           "different_entry_a_non_smiles_structure_field_differs"
         ],
-        "value": 545,
+        "value": 540,
         "status": "ok",
         "stale_dependencies": [],
-        "git_commit": "e163a07b",
+        "git_commit": "2db9c0df",
         "config_id": "amp-discord-ref-3"
       },
       {

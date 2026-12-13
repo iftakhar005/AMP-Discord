@@ -210,3 +210,21 @@ Resume from here. Reference configuration: `amp-discord-ref-2` (tag `config/ref-
   sequence (records with no top-level sequence); 15,840 are joinable. Not corrected in that artefact.
 - DBAASP carries 5,939 ">X"-equivalent bounds ONLY in the note field (concentration "NA", "Not active up to X unit");
   neither typed_conflicts nor QMAP reads the dose.
+
+## 2026-12-13 (follow-ups to the laundering check) - decision, anchor fix, free-text reach
+- DECISION (user): the papers stay separate. Conflict work = second paper. 6.1% strict cut does not carry a combined thesis.
+- Anchor fixed: 669 multimer records have no top-level `sequence`; keyed on "" they made phantom pairs (102 of 74,162; 5 of
+  15,845 pure-bound). inter_study_disagreement and ladder_and_same_study now set them aside and count them; regenerated
+  under ref-3 from clean 2db9c0d (+ same_study_raw_read). Denominator 15,840; no-exact-anywhere 15,789 (99.68%); 950/765 ->
+  920/745; 616/545 -> 611/540; 2,446 -> 2,441. Gates 4/4. notes §39a + paper_structure updated.
+- OPEN: silent_resolution.json's 16,053 / 75,496 anchor has the same defect (joinable 16,043 / 75,361); fixing it
+  invalidates nine gated artefacts (silent_resolution.py is in _SCAN). Not done; needs a decision.
+- Papers read (in memory): 25494332 (MIC 128 vs MBC>128: measure mix), 10223951 (cyclic vs reduced, same sequence: molecule
+  mix), 10085049 (paper MIC=64 for H744/Z61; DBAASP has >64: DBAASP bound where the paper has a value). DRAMP faithful 3/3.
+  Four 2019 papers (incl. 31212183 / DRAMP21342) paywalled, unread.
+- freetext_ceiling_reach.py (stamped clean b007328): 3,416 note-only DBAASP pairs, 0 in any DBAASP-derived benchmark
+  (QMAP, EC-SA, Witten DBAASP.data, GRAMPA DBAASP rows): silent loss, not substitution. DRAMP relation-less doses: 392 on
+  species-rank organisms, a few dozen pairs reach AMPBench/GRAMPA/Witten; where DRAMP is the origin the number IS read as a value.
+- UNRESOLVED: 10 of 71 note-only pairs present in AMPBench-MT via other sources store the DBAASP ceiling as a value
+  (null 1.0, p97.5 3); 7 are GRAMPA;YADAMP. Not traced to a record.
+- Recorded, not measured: strain pooling as a source of species-level conflicts (notes/second_paper_strain_pooling.md).

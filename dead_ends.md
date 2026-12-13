@@ -266,3 +266,13 @@ neural methods" when they are within noise. Identity itself was never wrong: Cai
 - First reading of the 36 equal-value cells as "relation dropped" was wrong for 12 of them: DRAMP02348 holds MIC=128 for
   strain 97-4 and MIC>128 for strain 99-1 of one species; the species-level cell pools strains. Compare strains before
   calling an equal number a substitution.
+
+## 2026-12-13 - an anchor that counts a key which joins to nothing
+- inter_study_disagreement keyed DBAASP rows on `str(rec.get("sequence") or "")`; 669 multimer records have none, so their
+  rows for a species all landed on ONE pair per species. 102 of 74,162 pairs (5 of 15,845 pure-bound) were phantoms, and in the
+  row-level sensitivity they carried 19,556 of 24,835 bound/value combinations. The headline moved by 5 pairs, the sensitivity
+  by a factor of five: the size of a bug in a key is not the size of its effect. Rule: assert that every key joins to something,
+  and count what does not, before an artefact is stamped. The same key sits in silent_resolution (16,053 -> 16,043 joinable).
+- Reading a paper table through a text flattening: the three tables were checked against DRAMP's own strain tags before the
+  columns were trusted (CP208 H744, CP209 Z61, E. coli 32 / 11 all matched), which is what made the "DBAASP has a bound where
+  the paper has a value" reading safe to state.

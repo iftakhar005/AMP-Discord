@@ -33,16 +33,17 @@ Claim: a `>X` record is turned into the number X before it reaches a label.
   on data carrying the same artifact as the labels they are scored against (§1d, §1e).
 
 ## 3. Whether it matters: nothing can check it
-- 15,794 of 15,845 pure-bound pairs (99.7%) have no exact value anywhere in the snapshot; upper
-  bound (sequence-as-written matching). §1e.
-- Inter-study disagreement (765 pairs; median exact/bound 0.19) is reported as disagreement only: a
+- 15,789 of 15,840 pure-bound pairs (99.7%) have no exact value anywhere in the snapshot; upper
+  bound (sequence-as-written matching). §1e. (Corrected 2026-12-13 from 15,794 of 15,845: five pairs
+  were keyed on an empty sequence; notes §39a.)
+- Inter-study disagreement (745 pairs; median exact/bound 0.19; first version 765) is reported as disagreement only: a
   selected set. It is not a measure of bound error and is not used to size any harm. §1e.
 - Two-fold ladder (corrected 2026-12-13): ~86% of bounds sit on a two-fold family in their native
   unit (baseline 10%); µg/ml-native bounds fall to 11.9% after conversion to µM, so the conversion
   erases the structure that marks a ceiling (beside the mass finding, §4.4). The 2x floor itself is
   supported, not tested. Same-study pairs: direction unexplained after matching on all recorded
-  fields (616 pairs, median 0.25): resolved 2026-12-13 as the sequence key joining different
-  molecules (545 of 616 span two entries that differ in structure fields; lipidated, amidated, cyclic
+  fields (611 pairs, median 0.25; first version 616): resolved 2026-12-13 as the sequence key joining different
+  molecules (540 of 611 span two entries that differ in structure fields; lipidated, amidated, cyclic
   variants) plus unrecorded assay conditions; `>X` itself is not overloaded in the five papers traced
   (notes §1e). Not a finding about bound conservatism.
 
@@ -54,7 +55,7 @@ populations: 442 E. coli label-split pairs = 8.1% of scored; 3,968 test labels =
 
 ## 5. Limitations
 Lower bounds throughout (DBAASP holds the pair only in part); the 1,313 unjoined labels; modified
-peptides excluded from the µM conversion (18,134 rows, 185 of 950 qualifying pairs); per-label
+peptides excluded from the µM conversion (18,134 rows, 175 of 920 qualifying pairs; first version 185 of 950); per-label
 predictions absent from the QMAP release, so no third party can run Schuh et al.'s rank-fragility
 protocol without retraining (one sentence, still to be written into §5 of the notes); EC_SA seed
 variance; split-4 reproduction gap for `Antimicrobial-Peptides`; review copy of AMPBench-MT is not
