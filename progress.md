@@ -177,3 +177,7 @@ Resume from here. Reference configuration: `amp-discord-ref-2` (tag `config/ref-
   34347446). The direction is the sequence key joining variants (545 of 616 differ in structure fields) plus
   unrecorded salt in one case. `>X` not overloaded. Direction dropped. Notes §1e, dead_ends.md updated.
 - Not traced: PNAS 36649429 (no MIC table in full text) and one temporin paper (table not found).
+
+## 2026-12-13 (late) — does QMAP pool across molecules sharing a sequence?
+- No, from code: build_dataset.py groups per DBAASP entry (targets[target.specie] inside the per-entry
+  loop; row id = peptide.id). Closed by one limitations sentence in notes §5; nothing measured.
