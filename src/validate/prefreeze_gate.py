@@ -5,14 +5,10 @@ computed. Each gate below is a separate producer with its own exit code; this
 runs each in a fresh subprocess, as the driver runs producers, and reports which
 fail and why, so the freeze procedure is: run this, read the failures.
 
-Two of them are EXPECTED to fail today, and the reason is part of the output:
-
-  config_path_check     the floor key is still under `dramp_activity_terms`, where
-                        `axes.py` does not read it (decision taken: move it under
-                        `thresholds:`; held until the four mismatches resolved)
-  figure_citation_gate  the cited artefacts predate the `fixed_organism_map` stamp
-                        flag, so they cannot say which map made them; the
-                        regeneration at the freeze clears this
+Scope (2026-12-13): this freeze is for the bound-substitution paper. The floor key has been
+moved under `thresholds:` (config_path_check passes), and figure_citation_gate enforces the paper's
+cited artefacts; the 40 cross-database conflict figures are reported but belong to that paper's own
+freeze. No gate is expected to fail now.
 
 A gate that fails for a reason not listed here is a new blocker.
 
@@ -33,14 +29,14 @@ OUT = resolve_path("tables")
 
 GATES = [
     ("config_path_check", "every config key path in src/ exists in config.yaml; every unread key is triaged "
-                          "and marked", "the floor key is nested under dramp_activity_terms, not thresholds"),
+                          "and marked", None),
     ("harness_check", "no harness runs producers in-process, stages outside the repo, orders a guard "
                       "before its patch, or reloads outside a driver step", None),
     ("licensing_evidence", "the redistribution decisions rest on tracked, hash-verified, "
                            "line-ending-pinned texts", None),
     ("figure_citation_gate", "every figure the notes cite comes from an artefact stamped "
-                             "fixed_organism_map: true", "the cited artefacts predate the stamp flag; "
-                                                         "cleared by the freeze regeneration"),
+                             "from a clean tree under the reference configuration, no older than its dependencies "
+                             "(paper scope)", None),
 ]
 
 

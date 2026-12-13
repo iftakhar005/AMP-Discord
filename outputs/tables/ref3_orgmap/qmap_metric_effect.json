@@ -1,16 +1,17 @@
 {
   "provenance": {
-    "generated_at": "2026-11-22T18:42:05+00:00",
-    "config_id": "amp-discord-ref-2",
-    "config_frozen_on": "2026-10-30",
-    "config_sha256": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
-    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
+    "generated_at": "2026-12-13T06:51:44+00:00",
+    "config_id": "amp-discord-ref-3",
+    "config_frozen_on": "2026-12-13",
+    "config_sha256": "a3e1e0f3171568bf4488a5b608d0aae5ecab57e40df5734c6d787e1502b8448b",
+    "config_sha256_expected": "a3e1e0f3171568bf4488a5b608d0aae5ecab57e40df5734c6d787e1502b8448b",
     "config_dirty": false,
     "config_uncommitted": false,
-    "git_commit": "4ce4e576eef7a781cfdffb02bbfdfb044fa7f736",
-    "git_describe": "config/ref-2-80-g4ce4e57-dirty",
+    "git_commit": "e163a07b5cd5863c170b65fbc1d213d36e1140ec",
+    "git_describe": "config/ref-3",
     "git_branch": "main",
-    "git_dirty": true
+    "git_dirty": false,
+    "fixed_organism_map": false
   },
   "method": "QMAP 'Linear' baseline (ESM2-650M mean embedding + OLS), E. coli",
   "population": "QMAP test splits 0-4, E. coli labels, QMAP Linear filters",

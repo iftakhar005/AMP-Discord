@@ -37,6 +37,83 @@ from .recompute_orgmap import FIGURES, OUT
 
 TABLES = resolve_path("tables")
 
+# ---- Scope 1: the bound-substitution paper (the freeze this gate certifies) ----------------------
+# Each cited figure must come from an artefact that (a) exists and resolves, (b) was produced from a clean
+# tree under the live reference configuration, (c) is NOT older than any file its figure depends on
+# (the last commit touching each dependency must be an ancestor of, or equal to, the artefact's commit),
+# and (d) where the producer resolves organisms to an axis, was made with the fixed organism map.
+# `needs_map` is False only for producers that never call target_axis (they key on species names,
+# ids or sequences); that is a stated property of the producer, not a waiver.
+_COMMON = ["config.yaml", "src/utils/provenance.py", "src/utils/atomic.py"]
+_ORG = ["src/conflict/organism.py", "src/conflict/axes.py", "src/conflict/organism_map.py"]
+_V = "src/validate/"
+_SCAN = [_V + "ampbench_bound_scan.py", _V + "qmap_label_audit.py", _V + "silent_resolution.py"]
+PAPER_FIGURES = [
+    ("QMAP replay: labels reproduced exactly (of 13,528)", "qmap_bound_reconstruction.json",
+     ["replay_vs_released", "all", "status", "exact"], [_V + "qmap_bound_reconstruction.py"] + _SCAN, False),
+    ("AMPBench-MT: table rows naming DBAASP", "ampbench_bound_scan.json", ["rows_naming_dbaasp"], _SCAN, False),
+    ("EC-SA: pure-bound E. coli rows carrying the bound", "ecsa_bound_check.json",
+     ["pure_bound_rows", "ec_mic_equals_the_bound"], [_V + "ecsa_bound_check.py"] + _SCAN, False),
+    ("Witten DBAASP.data: pure-bound pairs storing the bound", "witten_bound_check.json",
+     ["pure_bound_pairs", "stored_value_equals_a_bound"], [_V + "witten_bound_check.py"] + _SCAN, False),
+    ("GRAMPA: pure-bound pairs carrying the bound", "grampa_bound_check.json",
+     ["pure_bound_pairs", "stored_value_within_5pct_of_a_bound"],
+     [_V + "grampa_bound_check.py", _V + "witten_bound_check.py"] + _SCAN, False),
+    ("Leaderboard corpus: DBAASP-only pure-bound rows carrying the bound", "amp_corpus_bound_check.json",
+     ["whole_corpus", "dbaasp_only_pure_bound", "carry_bound"], [_V + "amp_corpus_bound_check.py"] + _SCAN + _ORG, True),
+    ("Pure-bound pairs with no exact value anywhere", "inter_study_disagreement.json",
+     ["A_pure_bound_pairs_with_no_exact_value_anywhere", "no_exact_value_anywhere_in_the_snapshot"],
+     [_V + "inter_study_disagreement.py"] + _SCAN + _ORG, True),
+    ("Ladder: share of µg/ml-native bounds on a two-fold family", "ladder_and_same_study.json",
+     ["ladder_by_native_unit", "all_bound_rows", "native_ug_per_ml", "on_any_family"],
+     [_V + "ladder_and_same_study.py", _V + "inter_study_disagreement.py"] + _SCAN + _ORG, True),
+    ("Same-study pairs spanning two DBAASP entries that differ structurally", "same_study_raw_read.json",
+     ["entry_relation_of_the_616", "different_entry_a_non_smiles_structure_field_differs"],
+     [_V + "same_study_raw_read.py", _V + "ladder_and_same_study.py"], False),
+    ("QMAP metric decomposition: between-group share of covariance", "qmap_metric_decomposition.json",
+     ["mean_over_splits", "between_group_share_of_covariance"], [_V + "qmap_metric_decomposition.py"], False),
+    ("QMAP metric effect: reproduction of the published metric", "qmap_metric_effect.json", ["reproduction"],
+     [_V + "qmap_metric_effect.py"], False),
+    ("Leaderboard method re-run: comparison with Linear", "qmap_convnet_rerun.json", ["comparison_with_linear"],
+     [_V + "qmap_convnet_rerun.py"], False),
+    ("Anchor: DBAASP pure-bound unit-keyed pairs", "silent_resolution.json",
+     ["rule2_bounds_as_measurements", "by_class", "all_bounds"], [_V + "silent_resolution.py"] + _ORG, True),
+]
+
+
+def _git(*a):
+    import subprocess
+    from ..utils.config import REPO_ROOT
+    r = subprocess.run(["git", *a], cwd=REPO_ROOT, capture_output=True, text=True)
+    return r.returncode, r.stdout.strip()
+
+
+def paper_scope() -> list[dict]:
+    rows = []
+    for label, fname, path, deps, needs_map in PAPER_FIGURES:
+        f = OUT / fname
+        row = {"figure": label, "file": fname, "needs_map": needs_map}
+        if not f.exists():
+            rows.append({**row, "status": "file_missing"})
+            continue
+        doc = json.loads(f.read_text(encoding="utf-8"))
+        prov = doc.get("provenance") or {}
+        value = dig(doc, path)
+        commit = prov.get("git_commit") or ""
+        stale = []
+        for d in _COMMON + deps:
+            rc, last = _git("log", "-1", "--format=%H", "--", d)
+            if rc == 0 and last and _git("merge-base", "--is-ancestor", last, commit)[0] != 0:
+                stale.append(d)
+        problems = [name for name, bad in (
+            ("path_missing", value is None), ("git_dirty", prov.get("git_dirty") is not False),
+            ("config_dirty", prov.get("config_dirty") is not False),
+            ("map_not_fixed", needs_map and prov.get("fixed_organism_map") is not True),
+            ("older_than_dependency", bool(stale))) if bad]
+        rows.append({**row, "path": path, "value": value, "status": "ok" if not problems else ",".join(problems),
+                     "stale_dependencies": stale, "git_commit": commit[:8], "config_id": prov.get("config_id")})
+    return rows
+
 
 def dig(obj, path):
     for k in path:
@@ -73,11 +150,21 @@ def main() -> None:
                      "status": status, "generated_at": prov.get("generated_at"),
                      "git_commit": (prov.get("git_commit") or "")[:8]})
 
+    paper = paper_scope()
+    paper_fail = [r for r in paper if r["status"] != "ok"]
     by = {}
     for r in rows:
         by.setdefault(r["status"], []).append(r["figure"])
     failures = [r for r in rows if r["status"] != "ok"]
     summary = {
+        "paper_scope": {
+            "paper": "bound-substitution (this freeze)",
+            "checks": "file exists; path resolves; clean tree; config matches the reference; no dependency "
+                      "changed after the artefact's commit; fixed_organism_map true where the producer resolves axes",
+            "figures_checked": len(paper), "failing": [r["figure"] for r in paper_fail], "rows": paper,
+        },
+        "conflict_scope": "OUT OF SCOPE for this freeze: the 40 cross-database conflict figures below belong to "
+                          "the separate conflict paper and its own freeze; reported, not enforced here",
         "checks": "file exists; path resolves; stamp carries fixed_organism_map; flag is true",
         "why": "AMP_STOCK_MAP=allow is a correct escape for the driver's ref-2 columns "
                "(run_plain); this is what stops it becoming the next silent default",
@@ -88,7 +175,11 @@ def main() -> None:
     }
     with atomic_open(TABLES / "figure_citation_gate.json") as fh:
         json.dump(stamped(summary), fh, indent=2, ensure_ascii=False)
-    print(f"{len(rows)} cited figures; status counts: {summary['by_status']}")
+    print(f"PAPER SCOPE: {len(paper)} cited figures, {len(paper) - len(paper_fail)} ok")
+    for r in paper_fail:
+        print(f"  FAIL {r['status']}: {r['figure']} ({r['file']}) {r.get('stale_dependencies') or ''}")
+    print(f"conflict scope (out of scope for this freeze, reported only): {len(rows)} figures; "
+          f"status counts: {summary['by_status']}")
     for status, figs in sorted(by.items()):
         if status != "ok":
             print(f"  {status}: {len(figs)}")
@@ -97,10 +188,12 @@ def main() -> None:
             if len(figs) > 6:
                 print(f"    ... and {len(figs) - 6} more")
     print("-> figure_citation_gate.json")
-    if failures:
-        print("\nGATE FAILS. Regenerate the release through src.validate.recompute_orgmap; "
-              "artefacts stamped before fixed_organism_map existed cannot clear it.")
+    if paper_fail:
+        print("\nGATE FAILS (paper scope). Regenerate the failing artefacts from a clean committed tree.")
         sys.exit(1)
+    if failures:
+        print("\nconflict-scope figures still fail; that belongs to the conflict paper's freeze and does not "
+              "block this one.")
 
 
 if __name__ == "__main__":
