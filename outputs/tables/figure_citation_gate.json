@@ -1,22 +1,22 @@
 {
   "provenance": {
-    "generated_at": "2026-12-13T16:05:48+00:00",
+    "generated_at": "2026-12-13T16:11:28+00:00",
     "config_id": "amp-discord-ref-3",
     "config_frozen_on": "2026-12-13",
     "config_sha256": "a3e1e0f3171568bf4488a5b608d0aae5ecab57e40df5734c6d787e1502b8448b",
     "config_sha256_expected": "a3e1e0f3171568bf4488a5b608d0aae5ecab57e40df5734c6d787e1502b8448b",
     "config_dirty": false,
     "config_uncommitted": false,
-    "git_commit": "96a00eff99cce62d5fbc272ba1179bba9e9af6b6",
-    "git_describe": "config/ref-3-15-g96a00ef-dirty",
+    "git_commit": "cb66ab1b375b54b1071c426128b53df17571e39d",
+    "git_describe": "config/ref-3-18-gcb66ab1",
     "git_branch": "main",
-    "git_dirty": true,
+    "git_dirty": false,
     "fixed_organism_map": false
   },
   "paper_scope": {
     "paper": "bound-substitution (this freeze)",
     "checks": "file exists; path resolves; clean tree; config matches the reference; no dependency changed after the artefact's commit; fixed_organism_map true where the producer resolves axes",
-    "figures_checked": 13,
+    "figures_checked": 14,
     "failing": [],
     "rows": [
       {
@@ -103,6 +103,20 @@
         "status": "ok",
         "stale_dependencies": [],
         "git_commit": "feae864c",
+        "config_id": "amp-discord-ref-3"
+      },
+      {
+        "figure": "BATTLE-AMP released tables: pure-bound pairs carrying the bound",
+        "file": "battleamp_bound_check.json",
+        "needs_map": false,
+        "path": [
+          "D_prevalence_on_our_pure_bound_pairs",
+          "value_within_5pct_of_a_bound"
+        ],
+        "value": 3339,
+        "status": "ok",
+        "stale_dependencies": [],
+        "git_commit": "b936da35",
         "config_id": "amp-discord-ref-3"
       },
       {

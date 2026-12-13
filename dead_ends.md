@@ -276,3 +276,9 @@ neural methods" when they are within noise. Identity itself was never wrong: Cai
 - Reading a paper table through a text flattening: the three tables were checked against DRAMP's own strain tags before the
   columns were trusted (CP208 H744, CP209 Z61, E. coli 32 / 11 all matched), which is what made the "DBAASP has a bound where
   the paper has a value" reading safe to state.
+
+## 2026-12-13 - a prediction made from a methods paragraph, settled by the rows
+- The supplement's criterion (v), "a non-empty numeric concentration value", did not say what happens to `>X`; two readings were
+  possible and the paper could not choose between them. The released CSV keeps `concentration` and `activity` side by side, so the
+  answer was a count of rows, not an argument. Rule: when a release carries both the raw string and the derived number, test on
+  the pair; do not reason from the prose.

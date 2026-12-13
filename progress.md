@@ -242,3 +242,12 @@ Resume from here. Reference configuration: `amp-discord-ref-2` (tag `config/ref-
 - reach_summary (e0bdfed): 4,769 antibacterial note-ceiling rows on 4,089 pairs; 3,623 note-only pairs (4,108 rows); 3,548 pairs
   (4,030 rows) reach no artefact; 3 DBAASP-origin pairs (1 AMPBench not equal, 2 Witten on an X-residue sequence, untestable).
 - Measure mix recorded for paper two (not measured).
+
+## 2026-12-13 (round 4) - anchor artefacts committed, BATTLE-AMP tables measured
+- silent_resolution + eight dependent artefacts committed (96a00ef); notes updated in place (3,398 -> 3,357; 1,896 -> 1,867;
+  75,361 / 16,043), section 39f. Neither figure is in the manuscript (user).
+- BATTLE-AMP clone (shallow, no submodules, commit 8c659c0c) at E:/My-Projects/AMP-Discord-battleamp, outside the repo, read-only.
+  battleamp_bound_check.py (stamped clean b936da3): 8,274 of 33,272 filtered rows are `>`; 348 below 32 ug/ml, 156 equal to 32;
+  43 of 3,415 general-activity actives rest only on `>` rows; regression targets set by `>` rows only: 493/2,535 (E. coli),
+  366/1,570 (S. aureus); 3,339 of 3,340 pure-bound pairs store the bound (null 7.95%). Gate: 14 of 14 paper figures, 4/4 gates.
+  No inference about intent or about any model result is written (user instruction).
