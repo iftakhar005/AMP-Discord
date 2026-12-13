@@ -52,7 +52,7 @@ from .hard_case_sheet import load_primary
 OUT = resolve_path("tables")
 STOCK = {k: getattr(tc, k) for k in ("activity_state", "hemolysis_state",
                                      "parse_dbamp_measurement", "dramp_hemolysis_state")}
-FLOOR = load_config()["dramp_activity_terms"]["negative_assertion_min_concentration"]
+FLOOR = load_config()["thresholds"]["negative_assertion_min_concentration"]
 
 CONFIGS = [
     ("C1_ref2_note_filter", dict(notes=False, tokens=False, floor=False, split=False, strict=False)),

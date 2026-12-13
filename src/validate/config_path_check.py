@@ -55,9 +55,6 @@ SRC = REPO_ROOT / "src"
 #   b  dead, vestigial or purely descriptive: delete, or keep as a record.
 #   c  genuinely read, but through a dynamic key this static method cannot see.
 ORPHAN_TRIAGE = [
-    ("dramp_activity_terms.negative_assertion_min_concentration", "a",
-     "the 4-unit floor: defined here, read from thresholds. (methods 31, 32b). "
-     "Settled at the ref-3 freeze by moving the key under thresholds:"),
     ("conflict_typing.organism_match_level", "a",
      "states 'species'; genus-level matching happens unless AMP_SPECIES_MATCH=strict "
      "is set by the producer (methods 8, 32)"),

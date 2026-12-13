@@ -9,7 +9,7 @@
 # ---------------------------------------------------------------------------
 # REFERENCE CONFIGURATION
 #
-# Frozen 2026-10-21 and tagged in git. Every number in the paper must come from
+# First frozen 2026-10-21; current reference ref-3, frozen 2026-12-13, tagged in git. Every number in the paper must come from
 # this configuration and this commit.
 #
 # The reason this exists: the Type A count moved from 846 to 861 with no change
@@ -27,30 +27,32 @@
 # ---------------------------------------------------------------------------
 # NOT-READ: a provenance record. The stamp reads this block as a whole (`id`, `frozen_on`, `sha256`); the remaining keys here are documentation and are read by nothing.
 reference_configuration:
-  id: "amp-discord-ref-2"
-  frozen_on: "2026-10-30"
-  git_tag: "config/ref-2"
-  supersedes: "amp-discord-ref-1 (tag config/ref-1)"
-  change_from_previous: "Pinned the cytotoxic activity-term rule. Changes only
-    the parser's cytotoxic verdict on records whose Cytotoxicity column is
-    silent; conflict counts are unaffected because cytotoxic assertions are
-    not emitted into the conflict table."
-  sha256: "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede"
+  id: "amp-discord-ref-3"
+  frozen_on: "2026-12-13"
+  git_tag: "config/ref-3"
+  supersedes: "amp-discord-ref-2 (tag config/ref-2)"
+  scope: "Frozen for the bound-substitution paper: the artefacts it cites are regenerated against this
+    hash and checked by figure_citation_gate (paper scope). The cross-database conflict figures are
+    computed under it too but are not certified by this freeze; their gate scope and the 120-row human
+    organism audit belong to that paper."
+  change_from_previous: "The 4-unit negative-assertion floor moved from dramp_activity_terms to
+    thresholds, where axes.py reads it. Under ref-1 and ref-2 the floor never ran (it sat under a key
+    nothing read); under ref-3 it is enforced in the conflict engine. 39 unread keys marked NOT-READ
+    (comments only). No other value changed."
+  sha256: "a3e1e0f3171568bf4488a5b608d0aae5ecab57e40df5734c6d787e1502b8448b"
   covers:
     - "DRAMP activity vocabulary and the bare-Antimicrobial switch"
     - "hemolysis thresholds and the two pinned edge cases"
     - "cytotoxicity thresholds, viability inversion and rule precedence"
-    - "negative-assertion concentration floors"
+    - "negative-assertion concentration floors (now under thresholds, enforced)"
     - "conflict typing and organism match level"
   deferred_and_NOT_in_this_configuration:
-    - "organism-to-axis genus table: fungi are currently misfiled as bacteria
-       for 4,714 of 160,128 antibacterial-axis rows (2.94%). Deliberately
-       deferred until after parser scoring so the parser does not change while
-       labels are being collected."
-    - "cytotoxic assertions are NOT emitted into the conflict table. The rules
-       above classify the axis for scoring purposes only; adding it to the
-       conflict analysis would move the counts and so waits for a later,
-       separately tagged configuration."
+    - "organism-to-axis genus table: superseded by the fixed organism map (methods 17), which is
+       installed in code by recompute_orgmap.patch() and is NOT a configuration value; every stamp
+       records fixed_organism_map."
+    - "cytotoxic assertions are NOT emitted into the conflict table. The rules above classify the
+       axis for scoring purposes only; adding it to the conflict analysis would move the counts and
+       so waits for a later, separately tagged configuration."
 
 paths:
   raw: data/raw
@@ -253,6 +255,20 @@ strata:
 # Thresholds. Every number a classification decision depends on lives here.
 # ---------------------------------------------------------------------------
 thresholds:
+  # (Moved from `dramp_activity_terms` on 2026-12-13: `axes.py` reads it from `thresholds`, so under the old
+  # key the floor never ran. Moving it ENABLES the floor in the conflict engine.)
+  # A ">X" concentration is only a negative assertion when X is high enough for
+  # "no inhibition up to X" to mean anything. "MIC > 0.32 uM" almost certainly
+  # means the assay never bracketed the MIC, not that the peptide is inactive.
+  # Below these floors the row is treated as uninformative (None), never as a
+  # negative. Observed distribution of ">X" values across DBAASP: median 80 uM
+  # and 128 ug/ml, with only ~3.5% below 10 uM — so this trims outliers rather
+  # than reshaping the result. Type A sensitivity to this floor is reported.
+  negative_assertion_min_concentration:
+    "µM": 4.0
+    "µg/ml": 4.0
+    _default: 0.0
+
   # Percent erythrocyte lysis at or above which a peptide is called hemolytic.
   # DBAASP records the outcome in `activityMeasureForLysisValue` ("0% Hemolysis",
   # "50% Hemolysis" = an HC50). The `concentration` field on those rows is the
@@ -470,17 +486,6 @@ dramp_activity_terms:
     antiviral: [antiviral]
     antiparasitic: [antiparasitic, antiprotozoal, antiplasmodial, antimalarial]
 
-  # A ">X" concentration is only a negative assertion when X is high enough for
-  # "no inhibition up to X" to mean anything. "MIC > 0.32 uM" almost certainly
-  # means the assay never bracketed the MIC, not that the peptide is inactive.
-  # Below these floors the row is treated as uninformative (None), never as a
-  # negative. Observed distribution of ">X" values across DBAASP: median 80 uM
-  # and 128 ug/ml, with only ~3.5% below 10 uM — so this trims outliers rather
-  # than reshaping the result. Type A sensitivity to this floor is reported.
-  negative_assertion_min_concentration:
-    "µM": 4.0
-    "µg/ml": 4.0
-    _default: 0.0
 
 # ---------------------------------------------------------------------------
 # Conflict typing (TASK 3). The pooled rate mixes two different phenomena and

@@ -48,7 +48,7 @@ def main() -> None:
     require_fixed_map(__name__)
     res = json.loads((OUT / "intra_record_contradiction.json").read_text(encoding="utf-8"))["results"]
     from . import intra_record
-    axes._NEG_FLOOR = dict(load_config()["dramp_activity_terms"]["negative_assertion_min_concentration"])
+    axes._NEG_FLOOR = dict(load_config()["thresholds"]["negative_assertion_min_concentration"])
     with tempfile.TemporaryDirectory() as td:
         intra_record.OUT = Path(td)
         with contextlib.redirect_stdout(io.StringIO()):

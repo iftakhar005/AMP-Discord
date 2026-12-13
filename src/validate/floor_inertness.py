@@ -34,7 +34,7 @@ RAW = resolve_path("raw")
 # The floor as the config intends it. config.yaml nests the key under
 # dramp_activity_terms, but axes reads it from thresholds, so at runtime the
 # floor table is empty and every bound counts as negative (ref-1 and ref-2).
-INTENDED = load_config()["dramp_activity_terms"]["negative_assertion_min_concentration"]
+INTENDED = load_config()["thresholds"]["negative_assertion_min_concentration"]
 AS_RUN = dict(axes._NEG_FLOOR)
 
 

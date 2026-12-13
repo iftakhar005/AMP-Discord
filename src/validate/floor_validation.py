@@ -46,7 +46,7 @@ MANIFEST = LOGS / "floor_validation_manifest.json"
 LABEL_DIR = REPO_ROOT / "data" / "external" / "floor_labels"
 ADJ_SHEET = LOGS / "floor_adjudication_sheet.csv"
 ADJ_HUMAN = LOGS / "floor_adjudication_human.csv"
-INTENDED = load_config()["dramp_activity_terms"]["negative_assertion_min_concentration"]
+INTENDED = load_config()["thresholds"]["negative_assertion_min_concentration"]
 
 # Items withdrawn from scoring, with the reason. A withdrawn item is not counted
 # right or wrong: it is removed from its cell's denominator and listed.
