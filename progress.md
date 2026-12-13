@@ -228,3 +228,17 @@ Resume from here. Reference configuration: `amp-discord-ref-2` (tag `config/ref-
 - UNRESOLVED: 10 of 71 note-only pairs present in AMPBench-MT via other sources store the DBAASP ceiling as a value
   (null 1.0, p97.5 3); 7 are GRAMPA;YADAMP. Not traced to a record.
 - Recorded, not measured: strain pooling as a source of species-level conflicts (notes/second_paper_strain_pooling.md).
+
+## 2026-12-13 (round 3) - BATTLE-AMP supplement, silent_resolution anchor, reach summary
+- BATTLE-AMP (Brief Bioinform 27(6):bbag649, 2026-11-24) read from the user's PDFs. No censoring language in either document;
+  S8 shows unit choice changes exact-value labels as a function of mass (length bins, ~a quarter at 31-40 aa). Section 4.4 narrows
+  to the censored case. Citation row corrected (notes 39e). Items 4 and 5 (does their released dataset carry substituted bounds;
+  the bounds-below-32 prediction) NOT run: they need the dataset from github.com/szczurek-lab/battleamp-snakemake, a download
+  awaiting permission.
+- silent_resolution fixed (feae864): multimer rows (2,885) set aside; 75,496 -> 75,361 pairs, 16,053 -> 16,043 all-bound.
+  Nine dependent artefacts regenerated clean at feae864 and NOT COMMITTED: the stop rule fired. Eight are value-identical
+  (QMAP replay, AMPBench, EC-SA, Witten, GRAMPA, corpus, ladder, inter_study except the anchor text). silent_resolution moves
+  54 leaves: coexisting pairs 3,398 -> 3,357, a count of row pairs 3,056 -> 725 (medium), 1,896 -> 1,867 (same named strain).
+- reach_summary (e0bdfed): 4,769 antibacterial note-ceiling rows on 4,089 pairs; 3,623 note-only pairs (4,108 rows); 3,548 pairs
+  (4,030 rows) reach no artefact; 3 DBAASP-origin pairs (1 AMPBench not equal, 2 Witten on an X-residue sequence, untestable).
+- Measure mix recorded for paper two (not measured).

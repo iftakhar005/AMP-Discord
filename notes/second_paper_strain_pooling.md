@@ -21,3 +21,15 @@ heuristic: `ATCC 25923` and `25923` agree, `K799` and `Z61` do not, a bare `clin
 **How to measure when the time comes.** One population (the ref-3 C6 cells), one denominator (393, then per class),
 one join key (cell id), a strain relation for every positive/negative record pair, and a permutation null that
 shuffles strain labels among cells of the same species. Report the unknown share as its own category.
+
+## Third source: measure mix (recorded 2026-12-13, NOT measured)
+
+A cell can pair records that report different measures for one peptide-organism pair: a MIC against an MBC (or, suspected
+and not shown, against a MIC50). Paper 25494332 demonstrates the MBC case: it reports MIC = 128 µM and MBC > 128 µM for
+one peptide against *S. aureus* ATCC 29213; DBAASP holds both rows correctly and DRAMP holds the MIC, so a comparison
+that does not condition on the measure sees "128 against >128" and calls it a conflict. Together with strain pooling
+(above) and the sequence-key join of different molecules (cyclic and reduced forms sharing a sequence, paper 10223951;
+notes §39b), this is a third independent source of apparent species-level conflict. None is quantified for the 393 cells.
+The laundering check's "same measure only" sensitivity (30 of 393 instead of 36) is the only measurement touching it,
+and it measures equal numbers, not conflicts. To measure: for every cell, the measure of each side (MIC, MBC, MIC50, other,
+unstated) and the share of cells whose two sides differ, with the unstated share reported as its own category.

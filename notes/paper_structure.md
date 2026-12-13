@@ -17,6 +17,9 @@ Claim: a `>X` record is turned into the number X before it reaches a label.
   §1d (GRAMPA scraper and table).
 - The mass-unit mechanism (µg/ml bounds converted by molecular weight, §4.4) is separate and holds
   from the arithmetic whatever a bound is worth. Keep it in its own subsection.
+  **Narrowed 2026-12-13 (notes §39e):** BATTLE-AMP's supplement (Brief Bioinform 2026, bbag649, S5 and S8) already shows
+  that a fixed threshold in µg/ml versus µM changes labels as a function of molecular weight, for exact values.
+  Cite it for the general point; the claim that stays ours is the censored case (a bound acquiring a mass-dependent value).
 
 ## 2. Prevalence across four tables (measured, not asserted)
 | Table | Population on DBAASP pure-bound pairs | Carry the bound | Null | Notes |
