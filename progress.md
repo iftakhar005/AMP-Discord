@@ -181,3 +181,9 @@ Resume from here. Reference configuration: `amp-discord-ref-2` (tag `config/ref-
 ## 2026-12-13 (late) — does QMAP pool across molecules sharing a sequence?
 - No, from code: build_dataset.py groups per DBAASP entry (targets[target.specie] inside the per-entry
   loop; row id = peptide.id). Closed by one limitations sentence in notes §5; nothing measured.
+
+## 2026-12-13 (verification pass)
+- Method identity settled (notes §36a): Cai = BERT-AmPEP60 = AMP_regression_EC_SA; §5.3 stands; "top entry" wording fixed.
+- DBAASP API schema fetched: numeric `activity` exists (µg/ml, no relation); independent reading wrong. §36b.
+- DBAASP redistribution put on HOLD: hold note, licensing gate check, local pre-push hook. Snapshot was never tracked or pushed.
+- Corrections (Zueco, Schuh, DAVIS), md5-identical files, activity_parser recorded (§36d-f). Manuscript is outside this repo.

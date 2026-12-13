@@ -222,3 +222,11 @@ same; "equal on the recorded fields" is only as strong as the fields recorded an
 `>X` was not found to be overloaded (no field or note wording separates "no inhibition" from "highest
 tested"; the papers use it in the usual sense). This also qualifies the inter-study ratio set as
 "same sequence", not "same molecule".
+
+
+## A leaderboard entry called "top" from one of two sources that disagree (2026-12-13)
+`Antimicrobial-Peptides` was called QMAP's top E. coli entry, taken from the released results CSV
+(0.5228). The repository README, which a reader sees first, ranks `AMP_regression_EC_SA` first (0.52 vs
+0.51), because the README's Witten row does not match its own CSV. Neither gap exceeds the seed sd
+(0.0169). Rule: "top" needs the source and the margin against run-to-run spread; say "the two leading
+neural methods" when they are within noise. Identity itself was never wrong: Cai et al. is BERT-AmPEP60.

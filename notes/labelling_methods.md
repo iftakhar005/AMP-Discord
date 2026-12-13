@@ -479,6 +479,8 @@ the magnitude is specific to this baseline.
 
 ### 1c. The top leaderboard entry, and what the ranking rests on
 
+> **Wording corrected 2026-12-13 (§36a).** "Top" is not well defined between the two neural methods: from the released results CSVs `Antimicrobial-Peptides` (Witten) is 0.5228 and `AMP_regression_EC_SA` (BERT-AmPEP60, Cai *et al.*) 0.5184, a gap smaller than the seed sd (0.0169) measured below; the repository README ranks the other way (Cai 0.52, Witten 0.51) because its Witten row does not match its own CSV.
+
 > *Method:* `Antimicrobial-Peptides`, QMAP's top E. coli entry (published mean
 > Pearson 0.5228 against `Linear`'s 0.3607): a one-hot sequence CNN trained for
 > 5 epochs on the method's own APD/DADP/DBAASP/DRAMP/PEP_LIFE/YADAMP corpus
@@ -2539,6 +2541,8 @@ Because the passages are copyrighted text, the passage-bearing sheet is kept out
 
 **Why this is a submission blocker.** Our snapshots cannot be re-pulled identically: DBAASP is live, and DRAMP updates every two to three months (§18). Reproducibility therefore depends entirely on what can be published.
 
+> **ON HOLD 2026-12-13 (`notes/dbaasp_redistribution_hold.md`).** This decision rests on the rendered Terms page. A verification pass reports a bespoke Terms PDF that reads "freely accessible" as access, not redistribution; the PDF has not been read here. The raw snapshot is not to be published until the author signs off. The paragraph below is kept as the decision under review.
+
 **DBAASP: raw records may be published, with attribution.** DBAASP's Terms and Conditions (Data Access Policy) say its data "may be accessed, downloaded, copied, used, adapted, and redistributed without restriction". The condition is that users acknowledge DBAASP as the source in any public material, including datasets. The page was retrieved on 2026-11-17 (rendered `https://dbaasp.org/terms-and-conditions`; text saved as `data/raw/dbaasp/terms_2026-11-17.txt`, SHA-256 d053bf9142db46b7…). The V4 paper's data-availability statement adds that data is available "without registration", with bulk download in FASTA, CSV and JSON.
 
 **Decision.** The release includes the raw DBAASP snapshot as pulled (`peptides_detail.jsonl`, `peptides_list.jsonl`, 2026-08-27, hashes in `data/raw/dbaasp/manifest.json`). It carries DBAASP's suggested acknowledgement and the DBAASP v3 citation that the terms request, and the V4 paper is cited as well. Regeneration code and the accession manifest ship alongside. This replaces the Phase 1 working assumption of no redistribution, which was recorded in `config.yaml` as "unclear"; the config text is updated at ref-3.
@@ -2559,4 +2563,26 @@ Because the passages are copyrighted text, the passage-bearing sheet is kept out
 | DRAMP (general, clinical) | yes, CC BY 4.0, citing DRAMP and the original articles | home-page licence statement, retrieved 2026-11-18 |
 | DRAMP (patent) | no: authorisation required; stratum dropped | same |
 | dbAMP | **no: code plus accession manifest** | licence file: academic use, no redistribution grant, retrieved 2026-11-18 |
+
+## 36. Verification pass, 2026-12-13: identity, DBAASP API, corrections
+
+**36a. Which method is which (read from the QMAP repository at 76f251a; both DOIs checked on Crossref).**
+
+| Directory | Leaderboard row | Citation | Method |
+|---|---|---|---|
+| `Linear`, `HemoLinear` | Linear model on ESM2 embeddings, N/A | QMAP's own baseline | linear probe on ESM2 |
+| `Antimicrobial-Peptides` | J. Witten and Z. Witten, 2019 | doi 10.1101/692681, "Deep learning regression model for antimicrobial peptide design" | one-hot CNN |
+| `AMP_regression_EC_SA` | J. Cai et al, 2025 | doi 10.1021/acs.jcim.4c01749, "BERT-AmPEP60: A BERT-Based Transfer Learning Approach to Predict the Minimum Inhibitory Concentrations of Antimicrobial Peptides for ..." (Cai, Yan, Un, Wang; *J. Chem. Inf. Model.*) | BERT-AmPEP60 |
+
+**Cai et al. IS BERT-AmPEP60**: the leaderboard row, the directory (its README is that paper's title) and the DOI agree. §5.3's claim that EC-SA trains BERT-AmPEP60 and that BERT-AmPEP60 is a leaderboard method stands. I did not re-read QMAP's published text for how it names the methods; that comparison is the user's. **The "top entry" wording needed fixing** (§1c banner). E. coli, full benchmark, Pearson over the five splits, from the released CSVs: Witten 0.5228 (0.4813-0.5737), Cai 0.5184 (0.4707-0.5641), Linear 0.3607 (0.3204-0.4092); high efficiency: Witten 0.2512, Cai 0.2875, Linear 0.1546. The README leaderboard row for Witten (0.47 / 0.51 / 0.56 and 0.10 / 0.22 / 0.33) matches neither of its own CSVs; the Cai and Linear rows do match. "Both neural methods on the leaderboard" is unaffected; "QMAP's top entry" should read "the leaderboard's two leading neural methods".
+
+**36b. The numeric `activity` field exists; the independent reading is wrong about the API.** `https://dbaasp.org/v3/api-docs` (OpenAPI, "DBAASP API", version 4.0.1, paths `/peptides` and `/peptides/{peptideId}`), fetched 2026-12-13 and read in memory: `TargetActivityView` has `concentration` (string), `unit` (`UnitView`) **and `activity` (number, format float)**, with no description and no relation. Beside it, raw records from our snapshot: `>100` µM -> `activity` 111.932; `>64` µg/ml -> 64.0; `>100` µM -> 309.178; `>200` µM -> 3.604. The field is a µg/ml normalisation of the number and drops the relation; it is not the web UI's Activity column, which is probably the concentration string. The last record (`>200` µM giving 3.604, an implied weight of about 18) is a normalisation defect in DBAASP's own value; unresolved and not used anywhere. The original claim stands.
+
+**36c. DBAASP redistribution is on hold** (§35 banner; `notes/dbaasp_redistribution_hold.md`). The snapshot is git-ignored (`data/raw/**`), not tracked, and not on `origin/main` (only manifests and the saved terms text are). `licensing_evidence.py` now fails while the snapshot is tracked or on origin without a sign-off, and a local pre-push hook refuses such a push.
+
+**36d. Corrections supplied by the verification pass; I have not verified them against the sources, except the arithmetic.** (i) Zueco *et al.*: title "... and deleting them can cost more than keeping them"; modelling result is a null after cross-validated tuning; cite as prevalence prior art, never as a harm finding (a Crossref search for the title returned no match, so the title is unconfirmed here). (ii) Schuh *et al.* do not list provenance among their audit criteria (BenchAudit's own documentation lists duplicates, contamination, similar pairs, label conflicts and activity cliffs; I did not read the paper). (iii) DAVIS pair-count gap is deduplication: 442 protein entries -> 379 unique sequences, and 68 x 379 = 25,772 (arithmetic checked). These claims are in the manuscript, which is not in this repository; the notes did not contain them.
+
+**36e. Byte-identical result files (checked 2026-12-13, md5).** In `eval_prev_works/AMP_regression_EC_SA/results/`, `full.csv` equals `full_es.csv` and `high_efficiency.csv` equals `high_efficiency_es.csv`. The "early-stopping" variants are therefore not separate results.
+
+**36f. The unused censoring handler.** `data/dbaasp/dbaasp/utils.py:188`, `activity_parser(minAct, maxAct)`: when `maxAct` is infinite it returns `minAct * 8`, so `[X, inf)` becomes 8X; defined, called nowhere (the only `activity_parser` in the repository is its `def`). The pipeline instead pools through `data/dbaasp/build_dataset.py`, whose comments at lines 60 and 109 read "We keep track of all defined bounds (not <, >, or nan)" while the code keeps the finite side of a `>`. **Precision on placement:** the comment and the function are in two different files, not two blocks apart in one; what can be said is that the file that does the pooling states a rule the code does not follow while the file that holds a bound-aware handler is never called. The 8X factor is a rule of thumb for a doubling series and is not claimed here as correct, only as a censoring handler the labels do not use.
 

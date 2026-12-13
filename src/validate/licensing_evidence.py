@@ -34,7 +34,8 @@ RAW = resolve_path("raw")
 EVIDENCE = {
     "dbaasp": {"path": RAW / "dbaasp" / "terms_2026-11-17.txt",
                "retrieved": "2026-11-17",
-               "decision": "raw records redistributed with the required acknowledgement"},
+               "decision": "HOLD (2026-12-13): raw snapshot NOT redistributed until the author has read DBAASP's "
+                          "Terms PDF and signed off in notes/dbaasp_redistribution_hold.md; code plus accession manifest only"},
     "dramp": {"path": RAW / "dramp" / "LICENSE_2026-11-18.txt",
               "retrieved": "2026-11-18",
               "decision": "general and clinical strata redistributed under CC BY 4.0; "
@@ -50,6 +51,23 @@ def tracked(path) -> bool:
     r = subprocess.run(["git", "ls-files", "--error-unmatch", rel],
                        cwd=REPO_ROOT, capture_output=True, text=True)
     return r.returncode == 0
+
+
+HOLD_FILE = REPO_ROOT / "notes" / "dbaasp_redistribution_hold.md"
+SNAPSHOT = re.compile(r"^data/raw/dbaasp/peptides_(detail|list)")
+
+
+def snapshot_hold() -> dict:
+    """While the hold file carries no sign-off, the DBAASP snapshot must be neither tracked nor on origin."""
+    text = HOLD_FILE.read_text(encoding="utf-8") if HOLD_FILE.exists() else ""
+    signed = bool(re.search(r"^SIGN-OFF:\s*\S+", text, re.M))
+    tracked_now = [p for p in subprocess.run(["git", "ls-files", "data/raw/dbaasp"], cwd=REPO_ROOT,
+                                             capture_output=True, text=True).stdout.split() if SNAPSHOT.match(p)]
+    on_origin = [p for p in subprocess.run(["git", "ls-tree", "-r", "--name-only", "origin/main"], cwd=REPO_ROOT,
+                                           capture_output=True, text=True).stdout.split() if SNAPSHOT.match(p)]
+    return {"hold_file_exists": HOLD_FILE.exists(), "signed_off": signed,
+            "snapshot_tracked_by_git": tracked_now, "snapshot_on_origin_main": on_origin,
+            "ok": HOLD_FILE.exists() and (signed or not (tracked_now or on_origin))}
 
 
 def main() -> None:
@@ -75,7 +93,11 @@ def main() -> None:
                 failures.append(f"{name}: {k} is false")
         rows[name] = row
 
+    hold = snapshot_hold()
+    if not hold["ok"]:
+        failures.append("dbaasp: snapshot is tracked or on origin while notes/dbaasp_redistribution_hold.md has no sign-off")
     summary = {
+        "dbaasp_redistribution_hold": hold,
         "checks": "the text exists; its recomputed SHA-256 is the one recorded in "
                   "notes/provenance.md; it is tracked by git; its line endings are pinned",
         "why_tracking": "data/raw/** is ignored wholesale, so this evidence was untracked until "
