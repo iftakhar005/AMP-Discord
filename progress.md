@@ -199,3 +199,14 @@ Resume from here. Reference configuration: `amp-discord-ref-2` (tag `config/ref-
 - Hold signed off; check and pre-push hook removed; snapshot tracked (list + deterministic gzip of detail); terms re-saved
   and hashed from the live page (PDF URL empty body); acknowledgement + citation verbatim in ACKNOWLEDGEMENT.txt;
   licensing_evidence now verifies tracked + hash + acknowledgement. dead_ends.md entry added.
+
+## 2026-12-13 (laundering check) — do bounds stored as values manufacture Type A cells?
+- New producer src/validate/laundering_check.py (stamped clean at bd9b97e): rebuilds the 393 ref-3 Type A (a) cells
+  (asserted equal to type_a_partition C6), token tables for DBAASP/dbAMP/DRAMP with the relation kept, step 1b/2/3.
+- Result, literal definition: 36/393 = 9.2% of cells have a positive-side exact value equal (number, unit) to a >X held
+  for the pair by another database; permutation null mean 6.9, p97.5 12, max 18. Between the 5% and 20% thresholds:
+  reported, not decided. Strain-refined variants 2.8%-6.1% (see JSON). Direction of any substitution unresolved.
+- Anchor note: inter_study_disagreement's 74,162 pairs / 15,845 pure-bound pairs include 102 / 5 keyed on an EMPTY
+  sequence (records with no top-level sequence); 15,840 are joinable. Not corrected in that artefact.
+- DBAASP carries 5,939 ">X"-equivalent bounds ONLY in the note field (concentration "NA", "Not active up to X unit");
+  neither typed_conflicts nor QMAP reads the dose.

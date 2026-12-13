@@ -258,3 +258,11 @@ neural methods" when they are within noise. Identity itself was never wrong: Cai
 - **What I could and could not check.** The rendered page (2026-12-13) matches the policy wording in our 2026-11-17 saved
   text, so that file was not an older version of the policy. The PDF URL returned an empty body, so the PDF itself
   was never read here. The hold cost one round (check, hook, banners) that is now removed.
+
+## 2026-12-13 — first laundering run undercounted bounds: a ceiling written in a free-text note is invisible to a concentration-only parse
+- First run read bounds from the concentration field only: 322 of 393 negative sides were "a bound", 71 "no value". Reading the
+  71 showed concentration "NA" with notes such as "Not active up to 500 µg/ml". With note ceilings parsed: 389 of 393
+  (consistent with the older 886/895). Lesson: before reporting a share of "no value", read the rows behind the residue.
+- First reading of the 36 equal-value cells as "relation dropped" was wrong for 12 of them: DRAMP02348 holds MIC=128 for
+  strain 97-4 and MIC>128 for strain 99-1 of one species; the species-level cell pools strains. Compare strains before
+  calling an equal number a substitution.

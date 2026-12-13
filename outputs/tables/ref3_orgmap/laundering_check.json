@@ -1,0 +1,738 @@
+{
+  "provenance": {
+    "generated_at": "2026-12-13T11:23:54+00:00",
+    "config_id": "amp-discord-ref-3",
+    "config_frozen_on": "2026-12-13",
+    "config_sha256": "a3e1e0f3171568bf4488a5b608d0aae5ecab57e40df5734c6d787e1502b8448b",
+    "config_sha256_expected": "a3e1e0f3171568bf4488a5b608d0aae5ecab57e40df5734c6d787e1502b8448b",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "bd9b97e82696b352e848a8bbc3e5baf5d9285060",
+    "git_describe": "config/ref-3-5-gbd9b97e",
+    "git_branch": "main",
+    "git_dirty": false,
+    "fixed_organism_map": true
+  },
+  "population": "Type A category (a) cells of the ref-3 candidate (C6_species_match), distinct by (sequence, class, matched organism, negative measurement), (b2) removed",
+  "join_key": "(sequence as written, canonical species) at species level",
+  "cells_reproduced": {
+    "count": 393,
+    "type_a_partition_C6": 393
+  },
+  "step1": {
+    "1a_where_the_relation_lives": {
+      "dramp": {
+        "structure": "flat xlsx; no column holds a relation; it is carried inside the free-text Target_Organism string as MEASURE<rel>value unit in a parenthetical",
+        "files": {
+          "general_amps": {
+            "rows": 11687,
+            "columns": 29,
+            "cells_with_a_relation_symbol_by_column": {
+              "Target_Organism": 1339,
+              "Hemolytic_activity": 617,
+              "Comments": 66,
+              "Cytotoxicity": 302,
+              "Name": 1,
+              "Activity": 15
+            }
+          },
+          "clinical_amps": {
+            "rows": 96,
+            "columns": 17,
+            "cells_with_a_relation_symbol_by_column": {
+              "Target_Organism": 6
+            }
+          },
+          "patent_amps": {
+            "rows": 18715,
+            "columns": 13,
+            "cells_with_a_relation_symbol_by_column": {
+              "Abstract": 7
+            }
+          }
+        },
+        "primary_records_parsed": 11763,
+        "target_organism_measurement_tokens_by_relation": {
+          "eq": 18803,
+          "lt": 177,
+          "gt": 2340
+        },
+        "organism_entries_without_a_parsed_measurement": 5510,
+        "of_which_a_dose_with_no_relation_sign_that_the_typer_never_reads": {
+          "parentheticals_with_a_dose_unit": 1639,
+          "of_which_with_a_measure_word_(MIC, IC50, ...)": 254,
+          "of_which_readable_as_measure_value_unit": 145
+        },
+        "of_which_parenthetical_contains_digits": 3606,
+        "parser_identical_to_dramp_evidence_parse": {
+          "records": 11763,
+          "identical_to_dramp_evidence.parse": 11763
+        }
+      },
+      "dbamp": {
+        "structure": "bulk pepinfo xlsx, 8 columns, none holds a relation; it is carried inside the free-text Targets string as (MEASURE=<rel>value unit) per organism",
+        "rows": 35600,
+        "columns_with_relation_symbols": {
+          "Targets": 6075,
+          "Name": 1
+        },
+        "targets_measurement_tokens_by_relation": {
+          "eq": 67841,
+          "gt": 18708,
+          "range": 4556,
+          "lt": 669
+        },
+        "target_pieces_without_a_measurement": 9932,
+        "of_which_a_dose_unit_is_present": 3503,
+        "of_which_with_a_measure_word": 2059,
+        "sample_pieces_with_digits_but_no_parsed_measurement": [
+          "HSV-1 (60% Inhibition=250µM)",
+          "HSV-1 (90% Inhibition=500µM)",
+          "HSV-1 (IC50 I=160µM)",
+          "HSV-1 (50-60% Inhibition=250µM)",
+          "HSV-1 (60-70% Inhibition=500µM)",
+          "HIV-1 (IC50 IN 3'EP=277±47µM)",
+          "HIV-1 (IC50 IN ST=311±19µM)",
+          "HIV-1 (IC50 IN 3'EP=100±10µM)"
+        ]
+      },
+      "dbaasp_for_comparison": {
+        "structure": "JSON; concentration is a free-text string field carrying the relation; the numeric 'activity' field of the API drops it (notes 36b)",
+        "measurement_rows_by_relation": {
+          "eq": 125610,
+          "range": 8426,
+          "gt": 33234,
+          "none": 10237,
+          "gt_in_note_only": 5939,
+          "lt": 1064
+        }
+      }
+    },
+    "pure_bound_pairs": {
+      "pairs_total": 74162,
+      "pure_bound_anchor": 15845,
+      "of_which_keyed_on_an_empty_sequence_(join to nothing)": {
+        "pairs": 102,
+        "pure_bound": 5
+      },
+      "pure_bound_joinable_used_here": 15840,
+      "anchor": "inter_study_disagreement.json: 74,162 / 15,845"
+    },
+    "1b_records_on_pure_bound_pairs": {
+      "dramp": {
+        "pairs_with_any_record": 545,
+        "pairs_with_a_MIC_value_or_bound": 471,
+        "records_with_any_entry_on_these_pairs": 300,
+        "records_with_a_MIC_token_on_these_pairs": 257,
+        "MIC_tokens": 516,
+        "MIC_tokens_by_relation": {
+          "gt": 490,
+          "eq": 25,
+          "lt": 1
+        },
+        "exact_value_tokens": {
+          "n": 25,
+          "of_which_with_no_relation_sign_at_all": 0,
+          "equal_to_the_DBAASP_bound_same_number_same_unit": 9,
+          "equal_to_the_DBAASP_bound_same_number_any_unit": 9,
+          "pairs": 24,
+          "pairs_with_equal": 9,
+          "records_with_equal": 8,
+          "equal_by_strain_relation": {
+            "different": 2,
+            "unknown": 1,
+            "same": 6
+          },
+          "share_of_exact_tokens": 0.36,
+          "share_of_all_MIC_tokens_on_these_pairs": 0.01744186046511628,
+          "share_of_all_tokens_on_these_pairs": 0.014240506329113924,
+          "permutation_null": {
+            "mean": 2.5515,
+            "p97.5": 5.0,
+            "max": 8,
+            "draws": 2000,
+            "seed": 20261213,
+            "within": "unit"
+          },
+          "rows_equal": [
+            {
+              "sequence": "KKKSFIKLLTSAKVSVLTTAKPLISS",
+              "species": "pseudomonas aeruginosa",
+              "record": "DRAMP04276",
+              "measure": "MIC",
+              "value": 64.0,
+              "unit": "µg/ml",
+              "raw": "MIC=64 µg/ml",
+              "organism_strain_bits": [
+                "h744"
+              ],
+              "bound_strain_bits": [
+                "k799"
+              ],
+              "strain_relation": "different"
+            },
+            {
+              "sequence": "WKVFKSFIKKASSFAQSVLD",
+              "species": "pseudomonas aeruginosa",
+              "record": "DRAMP04277",
+              "measure": "MIC",
+              "value": 64.0,
+              "unit": "µg/ml",
+              "raw": "MIC=64 µg/ml",
+              "organism_strain_bits": [
+                "z61"
+              ],
+              "bound_strain_bits": [
+                "k799"
+              ],
+              "strain_relation": "different"
+            },
+            {
+              "sequence": "GLFDVIKKVASVIGLASP",
+              "species": "leuconostoc lactis",
+              "record": "DRAMP01603",
+              "measure": "MIC",
+              "value": 50.0,
+              "unit": "µg/ml",
+              "raw": "MIC=50 µg/ml",
+              "organism_strain_bits": [],
+              "bound_strain_bits": [],
+              "strain_relation": "unknown"
+            },
+            {
+              "sequence": "GFWGSLWEGVKSVV",
+              "species": "escherichia coli",
+              "record": "DRAMP03753",
+              "measure": "MIC",
+              "value": 100.0,
+              "unit": "µg/ml",
+              "raw": "MIC=100 µg/ml",
+              "organism_strain_bits": [
+                "ab94012"
+              ],
+              "bound_strain_bits": [
+                "ab94012"
+              ],
+              "strain_relation": "same"
+            },
+            {
+              "sequence": "GFWGSLWEGVKSVV",
+              "species": "pseudomonas aeruginosa",
+              "record": "DRAMP03753",
+              "measure": "MIC",
+              "value": 100.0,
+              "unit": "µg/ml",
+              "raw": "MIC=100 µg/ml",
+              "organism_strain_bits": [
+                "ab93066"
+              ],
+              "bound_strain_bits": [
+                "ab93066"
+              ],
+              "strain_relation": "same"
+            },
+            {
+              "sequence": "KWCFVCYRGICYRRCG",
+              "species": "acinetobacter baumannii",
+              "record": "DRAMP21077",
+              "measure": "MIC",
+              "value": 16.0,
+              "unit": "µg/ml",
+              "raw": "MIC=16 µg/ml",
+              "organism_strain_bits": [
+                "19606"
+              ],
+              "bound_strain_bits": [
+                "19606"
+              ],
+              "strain_relation": "same"
+            },
+            {
+              "sequence": "FLGALWNPAKSVF",
+              "species": "bacillus subtilis",
+              "record": "DRAMP21342",
+              "measure": "MIC",
+              "value": 50.0,
+              "unit": "µM",
+              "raw": "MIC=50 µmol/L",
+              "organism_strain_bits": [
+                "6633"
+              ],
+              "bound_strain_bits": [
+                "6633"
+              ],
+              "strain_relation": "same"
+            },
+            {
+              "sequence": "FLGALWNVLKSVF",
+              "species": "pseudomonas aeruginosa",
+              "record": "DRAMP21343",
+              "measure": "MIC",
+              "value": 50.0,
+              "unit": "µM",
+              "raw": "MIC=50 µmol/L",
+              "organism_strain_bits": [
+                "27853"
+              ],
+              "bound_strain_bits": [
+                "27853"
+              ],
+              "strain_relation": "same"
+            },
+            {
+              "sequence": "FLGALWNVAKSLF",
+              "species": "pseudomonas aeruginosa",
+              "record": "DRAMP21345",
+              "measure": "MIC",
+              "value": 50.0,
+              "unit": "µM",
+              "raw": "MIC=50 µmol/L",
+              "organism_strain_bits": [
+                "27853"
+              ],
+              "bound_strain_bits": [
+                "27853"
+              ],
+              "strain_relation": "same"
+            }
+          ]
+        },
+        "bound_carrying_tokens": {
+          "n": 490,
+          "equal_to_the_DBAASP_bound_same_number_same_unit": 442,
+          "share_equal": 0.9020408163265307
+        }
+      },
+      "dbamp": {
+        "pairs_with_any_record": 8961,
+        "pairs_with_a_MIC_value_or_bound": 8941,
+        "records_with_any_entry_on_these_pairs": 3500,
+        "records_with_a_MIC_token_on_these_pairs": 3484,
+        "MIC_tokens": 10308,
+        "MIC_tokens_by_relation": {
+          "gt": 10268,
+          "eq": 36,
+          "lt": 2,
+          "range": 2
+        },
+        "exact_value_tokens": {
+          "n": 36,
+          "of_which_with_no_relation_sign_at_all": 0,
+          "equal_to_the_DBAASP_bound_same_number_same_unit": 0,
+          "equal_to_the_DBAASP_bound_same_number_any_unit": 0,
+          "pairs": 7,
+          "pairs_with_equal": 0,
+          "records_with_equal": 0,
+          "equal_by_strain_relation": {},
+          "share_of_exact_tokens": 0.0,
+          "share_of_all_MIC_tokens_on_these_pairs": 0.0,
+          "share_of_all_tokens_on_these_pairs": 0.0,
+          "permutation_null": {
+            "mean": 0.0,
+            "p97.5": 0.0,
+            "max": 0,
+            "draws": 2000,
+            "seed": 20261213,
+            "within": "unit"
+          },
+          "rows_equal": []
+        },
+        "bound_carrying_tokens": {
+          "n": 10268,
+          "equal_to_the_DBAASP_bound_same_number_same_unit": 10243,
+          "share_equal": 0.9975652512660693
+        }
+      }
+    },
+    "pure_bound_pairs_extended_to_note_ceilings": {
+      "pairs": 19530,
+      "added_over_the_anchor_population": 3690,
+      "1b": {
+        "dramp": {
+          "pairs_with_any_record": 628,
+          "pairs_with_a_MIC_value_or_bound": 509,
+          "records_with_any_entry_on_these_pairs": 336,
+          "records_with_a_MIC_token_on_these_pairs": 275,
+          "MIC_tokens": 557,
+          "MIC_tokens_by_relation": {
+            "gt": 490,
+            "eq": 66,
+            "lt": 1
+          },
+          "exact_value_tokens": {
+            "n": 66,
+            "of_which_with_no_relation_sign_at_all": 0,
+            "equal_to_the_DBAASP_bound_same_number_same_unit": 9,
+            "equal_to_the_DBAASP_bound_same_number_any_unit": 9,
+            "pairs": 62,
+            "pairs_with_equal": 9,
+            "records_with_equal": 8,
+            "equal_by_strain_relation": {
+              "different": 2,
+              "unknown": 1,
+              "same": 6
+            },
+            "share_of_exact_tokens": 0.13636363636363635,
+            "share_of_all_MIC_tokens_on_these_pairs": 0.01615798922800718,
+            "share_of_all_tokens_on_these_pairs": 0.012482662968099861,
+            "permutation_null": {
+              "mean": 1.397,
+              "p97.5": 4.0,
+              "max": 6,
+              "draws": 2000,
+              "seed": 20261213,
+              "within": "unit"
+            },
+            "rows_equal": [
+              {
+                "sequence": "KKKSFIKLLTSAKVSVLTTAKPLISS",
+                "species": "pseudomonas aeruginosa",
+                "record": "DRAMP04276",
+                "measure": "MIC",
+                "value": 64.0,
+                "unit": "µg/ml",
+                "raw": "MIC=64 µg/ml",
+                "organism_strain_bits": [
+                  "h744"
+                ],
+                "bound_strain_bits": [
+                  "k799"
+                ],
+                "strain_relation": "different"
+              },
+              {
+                "sequence": "WKVFKSFIKKASSFAQSVLD",
+                "species": "pseudomonas aeruginosa",
+                "record": "DRAMP04277",
+                "measure": "MIC",
+                "value": 64.0,
+                "unit": "µg/ml",
+                "raw": "MIC=64 µg/ml",
+                "organism_strain_bits": [
+                  "z61"
+                ],
+                "bound_strain_bits": [
+                  "k799"
+                ],
+                "strain_relation": "different"
+              },
+              {
+                "sequence": "GLFDVIKKVASVIGLASP",
+                "species": "leuconostoc lactis",
+                "record": "DRAMP01603",
+                "measure": "MIC",
+                "value": 50.0,
+                "unit": "µg/ml",
+                "raw": "MIC=50 µg/ml",
+                "organism_strain_bits": [],
+                "bound_strain_bits": [],
+                "strain_relation": "unknown"
+              },
+              {
+                "sequence": "GFWGSLWEGVKSVV",
+                "species": "escherichia coli",
+                "record": "DRAMP03753",
+                "measure": "MIC",
+                "value": 100.0,
+                "unit": "µg/ml",
+                "raw": "MIC=100 µg/ml",
+                "organism_strain_bits": [
+                  "ab94012"
+                ],
+                "bound_strain_bits": [
+                  "ab94012"
+                ],
+                "strain_relation": "same"
+              },
+              {
+                "sequence": "GFWGSLWEGVKSVV",
+                "species": "pseudomonas aeruginosa",
+                "record": "DRAMP03753",
+                "measure": "MIC",
+                "value": 100.0,
+                "unit": "µg/ml",
+                "raw": "MIC=100 µg/ml",
+                "organism_strain_bits": [
+                  "ab93066"
+                ],
+                "bound_strain_bits": [
+                  "ab93066"
+                ],
+                "strain_relation": "same"
+              },
+              {
+                "sequence": "KWCFVCYRGICYRRCG",
+                "species": "acinetobacter baumannii",
+                "record": "DRAMP21077",
+                "measure": "MIC",
+                "value": 16.0,
+                "unit": "µg/ml",
+                "raw": "MIC=16 µg/ml",
+                "organism_strain_bits": [
+                  "19606"
+                ],
+                "bound_strain_bits": [
+                  "19606"
+                ],
+                "strain_relation": "same"
+              },
+              {
+                "sequence": "FLGALWNPAKSVF",
+                "species": "bacillus subtilis",
+                "record": "DRAMP21342",
+                "measure": "MIC",
+                "value": 50.0,
+                "unit": "µM",
+                "raw": "MIC=50 µmol/L",
+                "organism_strain_bits": [
+                  "6633"
+                ],
+                "bound_strain_bits": [
+                  "6633"
+                ],
+                "strain_relation": "same"
+              },
+              {
+                "sequence": "FLGALWNVLKSVF",
+                "species": "pseudomonas aeruginosa",
+                "record": "DRAMP21343",
+                "measure": "MIC",
+                "value": 50.0,
+                "unit": "µM",
+                "raw": "MIC=50 µmol/L",
+                "organism_strain_bits": [
+                  "27853"
+                ],
+                "bound_strain_bits": [
+                  "27853"
+                ],
+                "strain_relation": "same"
+              },
+              {
+                "sequence": "FLGALWNVAKSLF",
+                "species": "pseudomonas aeruginosa",
+                "record": "DRAMP21345",
+                "measure": "MIC",
+                "value": 50.0,
+                "unit": "µM",
+                "raw": "MIC=50 µmol/L",
+                "organism_strain_bits": [
+                  "27853"
+                ],
+                "bound_strain_bits": [
+                  "27853"
+                ],
+                "strain_relation": "same"
+              }
+            ]
+          },
+          "bound_carrying_tokens": {
+            "n": 490,
+            "equal_to_the_DBAASP_bound_same_number_same_unit": 442,
+            "share_equal": 0.9020408163265307
+          }
+        },
+        "dbamp": {
+          "pairs_with_any_record": 9661,
+          "pairs_with_a_MIC_value_or_bound": 8948,
+          "records_with_any_entry_on_these_pairs": 3678,
+          "records_with_a_MIC_token_on_these_pairs": 3489,
+          "MIC_tokens": 10315,
+          "MIC_tokens_by_relation": {
+            "gt": 10271,
+            "eq": 38,
+            "range": 4,
+            "lt": 2
+          },
+          "exact_value_tokens": {
+            "n": 38,
+            "of_which_with_no_relation_sign_at_all": 0,
+            "equal_to_the_DBAASP_bound_same_number_same_unit": 0,
+            "equal_to_the_DBAASP_bound_same_number_any_unit": 0,
+            "pairs": 9,
+            "pairs_with_equal": 0,
+            "records_with_equal": 0,
+            "equal_by_strain_relation": {},
+            "share_of_exact_tokens": 0.0,
+            "share_of_all_MIC_tokens_on_these_pairs": 0.0,
+            "share_of_all_tokens_on_these_pairs": 0.0,
+            "permutation_null": {
+              "mean": 0.0,
+              "p97.5": 0.0,
+              "max": 0,
+              "draws": 2000,
+              "seed": 20261213,
+              "within": "unit"
+            },
+            "rows_equal": []
+          },
+          "bound_carrying_tokens": {
+            "n": 10271,
+            "equal_to_the_DBAASP_bound_same_number_same_unit": 10243,
+            "share_equal": 0.9972738779086749
+          }
+        }
+      }
+    }
+  },
+  "step2": {
+    "type_a_cells": 393,
+    "positive_db": {
+      "dramp": 324,
+      "dbamp": 47,
+      "dbaasp": 22
+    },
+    "negative_db": {
+      "dbaasp": 350,
+      "dbamp": 43
+    },
+    "negative_side_is_a_censored_bound": {
+      "n": 389,
+      "of": 393,
+      "share": 0.989821882951654
+    },
+    "negative_side_has_no_value_(label_or_bare_note)": {
+      "n": 4,
+      "of": 393,
+      "share": 0.010178117048346057
+    },
+    "negative_bound_carried_in": {
+      "note": 67,
+      "concentration": 279,
+      "targets": 43,
+      "none": 4
+    },
+    "positive_side_has_a_greater_than_bound": {
+      "n": 50,
+      "of": 393,
+      "share": 0.1272264631043257
+    },
+    "positive_side_has_a_less_than_bound": {
+      "n": 7,
+      "of": 393,
+      "share": 0.017811704834605598
+    },
+    "positive_side_has_an_exact_value": {
+      "n": 348,
+      "of": 393,
+      "share": 0.8854961832061069
+    },
+    "positive_side_has_no_number_we_can_read": {
+      "n": 36,
+      "of": 393,
+      "share": 0.0916030534351145
+    },
+    "bound_on_both_sides_(neg_gt_and_pos_lt_or_gt)": {
+      "n": 55,
+      "of": 393,
+      "share": 0.13994910941475827
+    },
+    "bound_on_the_positive_side_only": {
+      "n": 0,
+      "of": 393,
+      "share": 0.0
+    },
+    "no_censored_bound_on_either_side": {
+      "n": 4,
+      "of": 393,
+      "share": 0.010178117048346057
+    }
+  },
+  "step3": {
+    "definition": "a positive-side exact numeric value (same number, same unit) equals a '>X' or 'not active up to X' held for the same (sequence, species) pair by DBAASP, dbAMP or DRAMP",
+    "primary_equal_to_a_bound_any_source": {
+      "n": 36,
+      "of": 393,
+      "share": 0.0916030534351145
+    },
+    "of_which_equal_to_the_cells_own_negative_side_bound": {
+      "n": 36,
+      "of": 393,
+      "share": 0.0916030534351145
+    },
+    "of_which_equal_only_to_another_bound": {
+      "n": 0,
+      "of": 393,
+      "share": 0.0
+    },
+    "primary_hits_whose_bound_is_held_by_another_database": 36,
+    "primary_hits_matched_only_by_a_bound_inside_the_same_database_(same_record_pooling)": 0,
+    "of_the_primary_hits_the_two_records_cite": {
+      "the_same_article": 31,
+      "no_shared_article": 4,
+      "article_unknown_on_a_side_(no_PMID)": 1
+    },
+    "cells_whose_every_positive_value_equals_a_bound_(vanish_if_restored)": {
+      "n": 31,
+      "of": 393,
+      "share": 0.07888040712468193
+    },
+    "REFINEMENT_strain_level": {
+      "note": "species-level cells pool strains; a bound on one strain and a value on another is not a substituted bound. 'strain' = digit-bearing designations in the organism string.",
+      "primary_hits_by_best_strain_relation": {
+        "same_strain": 14,
+        "no_strain_named_on_a_side": 10,
+        "different_strain_only": 12
+      },
+      "strict_hits_(same_or_unnamed_strain)": {
+        "n": 24,
+        "of": 393,
+        "share": 0.061068702290076333
+      },
+      "strict_and_the_records_cite_the_same_article": {
+        "n": 20,
+        "of": 393,
+        "share": 0.05089058524173028
+      },
+      "same_strain_and_same_article": {
+        "n": 11,
+        "of": 393,
+        "share": 0.027989821882951654
+      },
+      "strict_hits_that_vanish_if_restored": {
+        "n": 21,
+        "of": 393,
+        "share": 0.05343511450381679
+      }
+    },
+    "sensitivity_same_measure_only": {
+      "n": 30,
+      "of": 393,
+      "share": 0.07633587786259542
+    },
+    "sensitivity_ignoring_unit": {
+      "n": 37,
+      "of": 393,
+      "share": 0.09414758269720101
+    },
+    "sensitivity_incl_lt_and_range_values": {
+      "n": 37,
+      "of": 393,
+      "share": 0.09414758269720101
+    },
+    "by_positive_db": {
+      "dramp": {
+        "cells": 324,
+        "equal": 35
+      },
+      "dbamp": {
+        "cells": 47,
+        "equal": 1
+      },
+      "dbaasp": {
+        "cells": 22,
+        "equal": 0
+      }
+    },
+    "permutation_null": {
+      "cells_with_an_exact_positive_value": 348,
+      "mean": 6.8845,
+      "p97.5": 12.0,
+      "max": 18,
+      "draws": 2000,
+      "seed": 20261213,
+      "shuffled": "positive-side value sets among cells of the same activity and unit set; bound sets stay with their cells"
+    },
+    "decision_rule": ">= 20% combine the papers; < 5% stay separate; between: decide together"
+  }
+}
