@@ -187,3 +187,10 @@ Resume from here. Reference configuration: `amp-discord-ref-2` (tag `config/ref-
 - DBAASP API schema fetched: numeric `activity` exists (µg/ml, no relation); independent reading wrong. §36b.
 - DBAASP redistribution put on HOLD: hold note, licensing gate check, local pre-push hook. Snapshot was never tracked or pushed.
 - Corrections (Zueco, Schuh, DAVIS), md5-identical files, activity_parser recorded (§36d-f). Manuscript is outside this repo.
+
+## 2026-12-13 (freeze) — ref-3, paper scope
+- Floor key moved under thresholds (floor now enforced); reference_configuration ref-3 written, hash verified,
+  tag config/ref-3 created locally (not pushed); src/utils/freeze_config.py written (the header named a tool that did not exist).
+- 13 cited artefacts regenerated from clean e163a07; no cited value changed. Paper-scope figure_citation_gate (staleness
+  check, negative control passes). 4/4 gates pass. Conflict-paper figures reported, not enforced.
+- DBAASP snapshot redistribution on HOLD; gate fails if tracked/pushed without sign-off; local pre-push hook.

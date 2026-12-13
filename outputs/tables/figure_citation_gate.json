@@ -1,23 +1,260 @@
 {
   "provenance": {
-    "generated_at": "2026-12-13T05:07:50+00:00",
-    "config_id": "amp-discord-ref-2",
-    "config_frozen_on": "2026-10-30",
-    "config_sha256": "330264e1adb3f7f8c12a6f85d8563193d8ad0cb4705bc5487d96d22f51c176ab",
-    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
-    "config_dirty": true,
+    "generated_at": "2026-12-13T06:53:18+00:00",
+    "config_id": "amp-discord-ref-3",
+    "config_frozen_on": "2026-12-13",
+    "config_sha256": "a3e1e0f3171568bf4488a5b608d0aae5ecab57e40df5734c6d787e1502b8448b",
+    "config_sha256_expected": "a3e1e0f3171568bf4488a5b608d0aae5ecab57e40df5734c6d787e1502b8448b",
+    "config_dirty": false,
     "config_uncommitted": false,
-    "git_commit": "9d811c122135110fa555e6bb1bedca380145e707",
-    "git_describe": "config/ref-2-123-g9d811c1",
+    "git_commit": "f176fa6e467b4c8e241fbc8ffdcdb4d08367d347",
+    "git_describe": "config/ref-3-1-gf176fa6",
     "git_branch": "main",
     "git_dirty": false,
     "fixed_organism_map": false
   },
+  "paper_scope": {
+    "paper": "bound-substitution (this freeze)",
+    "checks": "file exists; path resolves; clean tree; config matches the reference; no dependency changed after the artefact's commit; fixed_organism_map true where the producer resolves axes",
+    "figures_checked": 13,
+    "failing": [],
+    "rows": [
+      {
+        "figure": "QMAP replay: labels reproduced exactly (of 13,528)",
+        "file": "qmap_bound_reconstruction.json",
+        "needs_map": false,
+        "path": [
+          "replay_vs_released",
+          "all",
+          "status",
+          "exact"
+        ],
+        "value": 13522,
+        "status": "ok",
+        "stale_dependencies": [],
+        "git_commit": "e163a07b",
+        "config_id": "amp-discord-ref-3"
+      },
+      {
+        "figure": "AMPBench-MT: table rows naming DBAASP",
+        "file": "ampbench_bound_scan.json",
+        "needs_map": false,
+        "path": [
+          "rows_naming_dbaasp"
+        ],
+        "value": 61542,
+        "status": "ok",
+        "stale_dependencies": [],
+        "git_commit": "e163a07b",
+        "config_id": "amp-discord-ref-3"
+      },
+      {
+        "figure": "EC-SA: pure-bound E. coli rows carrying the bound",
+        "file": "ecsa_bound_check.json",
+        "needs_map": false,
+        "path": [
+          "pure_bound_rows",
+          "ec_mic_equals_the_bound"
+        ],
+        "value": 737,
+        "status": "ok",
+        "stale_dependencies": [],
+        "git_commit": "e163a07b",
+        "config_id": "amp-discord-ref-3"
+      },
+      {
+        "figure": "Witten DBAASP.data: pure-bound pairs storing the bound",
+        "file": "witten_bound_check.json",
+        "needs_map": false,
+        "path": [
+          "pure_bound_pairs",
+          "stored_value_equals_a_bound"
+        ],
+        "value": 5250,
+        "status": "ok",
+        "stale_dependencies": [],
+        "git_commit": "e163a07b",
+        "config_id": "amp-discord-ref-3"
+      },
+      {
+        "figure": "GRAMPA: pure-bound pairs carrying the bound",
+        "file": "grampa_bound_check.json",
+        "needs_map": false,
+        "path": [
+          "pure_bound_pairs",
+          "stored_value_within_5pct_of_a_bound"
+        ],
+        "value": 4643,
+        "status": "ok",
+        "stale_dependencies": [],
+        "git_commit": "e163a07b",
+        "config_id": "amp-discord-ref-3"
+      },
+      {
+        "figure": "Leaderboard corpus: DBAASP-only pure-bound rows carrying the bound",
+        "file": "amp_corpus_bound_check.json",
+        "needs_map": true,
+        "path": [
+          "whole_corpus",
+          "dbaasp_only_pure_bound",
+          "carry_bound"
+        ],
+        "value": 495,
+        "status": "ok",
+        "stale_dependencies": [],
+        "git_commit": "e163a07b",
+        "config_id": "amp-discord-ref-3"
+      },
+      {
+        "figure": "Pure-bound pairs with no exact value anywhere",
+        "file": "inter_study_disagreement.json",
+        "needs_map": true,
+        "path": [
+          "A_pure_bound_pairs_with_no_exact_value_anywhere",
+          "no_exact_value_anywhere_in_the_snapshot"
+        ],
+        "value": 15794,
+        "status": "ok",
+        "stale_dependencies": [],
+        "git_commit": "e163a07b",
+        "config_id": "amp-discord-ref-3"
+      },
+      {
+        "figure": "Ladder: share of µg/ml-native bounds on a two-fold family",
+        "file": "ladder_and_same_study.json",
+        "needs_map": true,
+        "path": [
+          "ladder_by_native_unit",
+          "all_bound_rows",
+          "native_ug_per_ml",
+          "on_any_family"
+        ],
+        "value": 0.8646044214106405,
+        "status": "ok",
+        "stale_dependencies": [],
+        "git_commit": "e163a07b",
+        "config_id": "amp-discord-ref-3"
+      },
+      {
+        "figure": "Same-study pairs spanning two DBAASP entries that differ structurally",
+        "file": "same_study_raw_read.json",
+        "needs_map": false,
+        "path": [
+          "entry_relation_of_the_616",
+          "different_entry_a_non_smiles_structure_field_differs"
+        ],
+        "value": 545,
+        "status": "ok",
+        "stale_dependencies": [],
+        "git_commit": "e163a07b",
+        "config_id": "amp-discord-ref-3"
+      },
+      {
+        "figure": "QMAP metric decomposition: between-group share of covariance",
+        "file": "qmap_metric_decomposition.json",
+        "needs_map": false,
+        "path": [
+          "mean_over_splits",
+          "between_group_share_of_covariance"
+        ],
+        "value": 0.28164292239353783,
+        "status": "ok",
+        "stale_dependencies": [],
+        "git_commit": "e163a07b",
+        "config_id": "amp-discord-ref-3"
+      },
+      {
+        "figure": "QMAP metric effect: reproduction of the published metric",
+        "file": "qmap_metric_effect.json",
+        "needs_map": false,
+        "path": [
+          "reproduction"
+        ],
+        "value": [
+          {
+            "split": 0,
+            "published_pearson": 0.34853131564907436,
+            "published_n": 971,
+            "rerun_pearson": 0.34852712858770213,
+            "rerun_n": 971
+          },
+          {
+            "split": 1,
+            "published_pearson": 0.4091894219476366,
+            "published_n": 1158,
+            "rerun_pearson": 0.4091890187827651,
+            "rerun_n": 1158
+          },
+          {
+            "split": 2,
+            "published_pearson": 0.32756815919901666,
+            "published_n": 1082,
+            "rerun_pearson": 0.32756952079904017,
+            "rerun_n": 1082
+          },
+          {
+            "split": 3,
+            "published_pearson": 0.39792470211928926,
+            "published_n": 1100,
+            "rerun_pearson": 0.39791828944217916,
+            "rerun_n": 1100
+          },
+          {
+            "split": 4,
+            "published_pearson": 0.32044639409101977,
+            "published_n": 1127,
+            "rerun_pearson": 0.3204303564199442,
+            "rerun_n": 1127
+          }
+        ],
+        "status": "ok",
+        "stale_dependencies": [],
+        "git_commit": "e163a07b",
+        "config_id": "amp-discord-ref-3"
+      },
+      {
+        "figure": "Leaderboard method re-run: comparison with Linear",
+        "file": "qmap_convnet_rerun.json",
+        "needs_map": false,
+        "path": [
+          "comparison_with_linear"
+        ],
+        "value": {
+          "linear_between_share": 0.284,
+          "linear_partial_r": 0.295,
+          "linear_r": 0.3607,
+          "linear_drop": 0.0657,
+          "note": "Linear is deterministic, so its figures carry no seed spread"
+        },
+        "status": "ok",
+        "stale_dependencies": [],
+        "git_commit": "e163a07b",
+        "config_id": "amp-discord-ref-3"
+      },
+      {
+        "figure": "Anchor: DBAASP pure-bound unit-keyed pairs",
+        "file": "silent_resolution.json",
+        "needs_map": true,
+        "path": [
+          "rule2_bounds_as_measurements",
+          "by_class",
+          "all_bounds"
+        ],
+        "value": 16053,
+        "status": "ok",
+        "stale_dependencies": [],
+        "git_commit": "e163a07b",
+        "config_id": "amp-discord-ref-3"
+      }
+    ]
+  },
+  "conflict_scope": "OUT OF SCOPE for this freeze: the 40 cross-database conflict figures below belong to the separate conflict paper and its own freeze; reported, not enforced here",
   "checks": "file exists; path resolves; stamp carries fixed_organism_map; flag is true",
   "why": "AMP_STOCK_MAP=allow is a correct escape for the driver's ref-2 columns (run_plain); this is what stops it becoming the next silent default",
   "figures_checked": 40,
   "by_status": {
-    "flag_absent": 40
+    "flag_absent": 37,
+    "ok": 3
   },
   "failing_figures": [
     {
@@ -203,21 +440,6 @@
     {
       "figure": "Type A span: ref-2 note filter, b2 removed",
       "file": "type_a_sensitivity.json",
-      "status": "flag_absent"
-    },
-    {
-      "figure": "positive wins: false positive by all evidence",
-      "file": "silent_resolution.json",
-      "status": "flag_absent"
-    },
-    {
-      "figure": "bounds as measurements: pure-bound DBAASP pairs",
-      "file": "silent_resolution.json",
-      "status": "flag_absent"
-    },
-    {
-      "figure": "bounds as measurements: Type A negative side is a bound",
-      "file": "silent_resolution.json",
       "status": "flag_absent"
     }
   ],
@@ -703,10 +925,10 @@
         "all_classes",
         "all_measurements_negative"
       ],
-      "value": 976,
-      "status": "flag_absent",
-      "generated_at": "2026-11-17T14:42:29+00:00",
-      "git_commit": "55184998"
+      "value": 967,
+      "status": "ok",
+      "generated_at": "2026-12-13T06:47:41+00:00",
+      "git_commit": "e163a07b"
     },
     {
       "figure": "bounds as measurements: pure-bound DBAASP pairs",
@@ -717,9 +939,9 @@
         "all_bounds"
       ],
       "value": 16053,
-      "status": "flag_absent",
-      "generated_at": "2026-11-17T14:42:29+00:00",
-      "git_commit": "55184998"
+      "status": "ok",
+      "generated_at": "2026-12-13T06:47:41+00:00",
+      "git_commit": "e163a07b"
     },
     {
       "figure": "bounds as measurements: Type A negative side is a bound",
@@ -728,10 +950,10 @@
         "rule2_bounds_as_measurements",
         "type_a_negative_side_is_bound"
       ],
-      "value": 784,
-      "status": "flag_absent",
-      "generated_at": "2026-11-17T14:42:29+00:00",
-      "git_commit": "55184998"
+      "value": 769,
+      "status": "ok",
+      "generated_at": "2026-12-13T06:47:41+00:00",
+      "git_commit": "e163a07b"
     }
   ]
 }

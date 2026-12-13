@@ -1,17 +1,24 @@
 {
   "provenance": {
-    "generated_at": "2026-12-13T05:07:49+00:00",
-    "config_id": "amp-discord-ref-2",
-    "config_frozen_on": "2026-10-30",
-    "config_sha256": "330264e1adb3f7f8c12a6f85d8563193d8ad0cb4705bc5487d96d22f51c176ab",
-    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
-    "config_dirty": true,
+    "generated_at": "2026-12-13T06:52:59+00:00",
+    "config_id": "amp-discord-ref-3",
+    "config_frozen_on": "2026-12-13",
+    "config_sha256": "a3e1e0f3171568bf4488a5b608d0aae5ecab57e40df5734c6d787e1502b8448b",
+    "config_sha256_expected": "a3e1e0f3171568bf4488a5b608d0aae5ecab57e40df5734c6d787e1502b8448b",
+    "config_dirty": false,
     "config_uncommitted": false,
-    "git_commit": "9d811c122135110fa555e6bb1bedca380145e707",
-    "git_describe": "config/ref-2-123-g9d811c1",
+    "git_commit": "f176fa6e467b4c8e241fbc8ffdcdb4d08367d347",
+    "git_describe": "config/ref-3-1-gf176fa6",
     "git_branch": "main",
     "git_dirty": false,
     "fixed_organism_map": false
+  },
+  "dbaasp_redistribution_hold": {
+    "hold_file_exists": true,
+    "signed_off": false,
+    "snapshot_tracked_by_git": [],
+    "snapshot_on_origin_main": [],
+    "ok": true
   },
   "checks": "the text exists; its recomputed SHA-256 is the one recorded in notes/provenance.md; it is tracked by git; its line endings are pinned",
   "why_tracking": "data/raw/** is ignored wholesale, so this evidence was untracked until 2026-11-23; a hash in a note is not evidence if the text is absent",
@@ -19,7 +26,7 @@
     "dbaasp": {
       "path": "data/raw/dbaasp/terms_2026-11-17.txt",
       "retrieved": "2026-11-17",
-      "decision": "raw records redistributed with the required acknowledgement",
+      "decision": "HOLD (2026-12-13): raw snapshot NOT redistributed until the author has read DBAASP's Terms PDF and signed off in notes/dbaasp_redistribution_hold.md; code plus accession manifest only",
       "exists": true,
       "sha256": "d053bf9142db46b7329668d404fe4f43f3504866557c475da71b9c3e8cf7a7ce",
       "sha256_recorded_in_provenance": true,

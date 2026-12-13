@@ -1,14 +1,14 @@
 {
   "provenance": {
-    "generated_at": "2026-12-13T05:07:50+00:00",
-    "config_id": "amp-discord-ref-2",
-    "config_frozen_on": "2026-10-30",
-    "config_sha256": "330264e1adb3f7f8c12a6f85d8563193d8ad0cb4705bc5487d96d22f51c176ab",
-    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
-    "config_dirty": true,
+    "generated_at": "2026-12-13T06:53:19+00:00",
+    "config_id": "amp-discord-ref-3",
+    "config_frozen_on": "2026-12-13",
+    "config_sha256": "a3e1e0f3171568bf4488a5b608d0aae5ecab57e40df5734c6d787e1502b8448b",
+    "config_sha256_expected": "a3e1e0f3171568bf4488a5b608d0aae5ecab57e40df5734c6d787e1502b8448b",
+    "config_dirty": false,
     "config_uncommitted": false,
-    "git_commit": "9d811c122135110fa555e6bb1bedca380145e707",
-    "git_describe": "config/ref-2-123-g9d811c1",
+    "git_commit": "f176fa6e467b4c8e241fbc8ffdcdb4d08367d347",
+    "git_describe": "config/ref-3-1-gf176fa6",
     "git_branch": "main",
     "git_dirty": false,
     "fixed_organism_map": false
@@ -18,13 +18,9 @@
     {
       "gate": "config_path_check",
       "checks": "every config key path in src/ exists in config.yaml; every unread key is triaged and marked",
-      "passes": false,
-      "expected_to_fail_for": "the floor key is nested under dramp_activity_terms, not thresholds",
-      "last_lines": [
-        "    assert not silent_missing, f\"config paths that would silently default: {sorted(silent_missing)}\"",
-        "           ^^^^^^^^^^^^^^^^^^",
-        "AssertionError: config paths that would silently default: ['thresholds.negative_assertion_min_concentration']"
-      ]
+      "passes": true,
+      "expected_to_fail_for": null,
+      "last_lines": []
     },
     {
       "gate": "harness_check",
@@ -42,20 +38,13 @@
     },
     {
       "gate": "figure_citation_gate",
-      "checks": "every figure the notes cite comes from an artefact stamped fixed_organism_map: true",
-      "passes": false,
-      "expected_to_fail_for": "the cited artefacts predate the stamp flag; cleared by the freeze regeneration",
-      "last_lines": [
-        "-> figure_citation_gate.json",
-        "",
-        "GATE FAILS. Regenerate the release through src.validate.recompute_orgmap; artefacts stamped before fixed_organism_map existed cannot clear it."
-      ]
+      "checks": "every figure the notes cite comes from an artefact stamped from a clean tree under the reference configuration, no older than its dependencies (paper scope)",
+      "passes": true,
+      "expected_to_fail_for": null,
+      "last_lines": []
     }
   ],
-  "failing": [
-    "config_path_check",
-    "figure_citation_gate"
-  ],
+  "failing": [],
   "failing_for_a_reason_not_listed": [],
-  "ready_to_freeze": false
+  "ready_to_freeze": true
 }

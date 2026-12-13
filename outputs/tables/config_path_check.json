@@ -1,25 +1,23 @@
 {
   "provenance": {
-    "generated_at": "2026-12-13T05:07:48+00:00",
-    "config_id": "amp-discord-ref-2",
-    "config_frozen_on": "2026-10-30",
-    "config_sha256": "330264e1adb3f7f8c12a6f85d8563193d8ad0cb4705bc5487d96d22f51c176ab",
-    "config_sha256_expected": "6e3af2ac07eb9bd21e47de4592fb065bb62aa7fa6c9fcc0d8658728e71503ede",
-    "config_dirty": true,
+    "generated_at": "2026-12-13T06:52:56+00:00",
+    "config_id": "amp-discord-ref-3",
+    "config_frozen_on": "2026-12-13",
+    "config_sha256": "a3e1e0f3171568bf4488a5b608d0aae5ecab57e40df5734c6d787e1502b8448b",
+    "config_sha256_expected": "a3e1e0f3171568bf4488a5b608d0aae5ecab57e40df5734c6d787e1502b8448b",
+    "config_dirty": false,
     "config_uncommitted": false,
-    "git_commit": "9d811c122135110fa555e6bb1bedca380145e707",
-    "git_describe": "config/ref-2-123-g9d811c1",
+    "git_commit": "f176fa6e467b4c8e241fbc8ffdcdb4d08367d347",
+    "git_describe": "config/ref-3-1-gf176fa6",
     "git_branch": "main",
     "git_dirty": false,
     "fixed_organism_map": false
   },
   "criterion": "static: every statically resolvable config key path in src/, checked against config.yaml, whether or not the code runs",
   "what_this_adds_over_config_audit": "config_audit.py is a RUNTIME sweep: it wraps load_config() and records lookups that fail while the modules import and nine producers run, so it only sees the paths those runs exercise. This pass needs no run, so it covers every module and every branch, including the ~50 producers the runtime sweep never invokes. It also resolves module-level aliases (_THRESHOLDS = load_config()['thresholds'] then _THRESHOLDS.get('x')), which is the shape the floor bug took.",
-  "config_paths_in_source": 34,
-  "missing_from_config": 1,
-  "missing_silently": [
-    "thresholds.negative_assertion_min_concentration"
-  ],
+  "config_paths_in_source": 33,
+  "missing_from_config": 0,
+  "missing_silently": [],
   "missing_loudly": [],
   "dynamic_lookups_not_resolved_statically": [
     "src\\acquire\\run_all.py:41",
@@ -32,9 +30,6 @@
     "triage": {
       "a": [
         "conflict_typing.organism_match_level",
-        "dramp_activity_terms.negative_assertion_min_concentration._default",
-        "dramp_activity_terms.negative_assertion_min_concentration.µM",
-        "dramp_activity_terms.negative_assertion_min_concentration.µg/ml",
         "sequence.lowercase_means_d_form.dbaasp",
         "sequence.lowercase_means_d_form.dbamp",
         "sequence.lowercase_means_d_form.dramp"
@@ -148,9 +143,6 @@
       "decisions.stereochemistry.ruling": "decision record, not behaviour",
       "decisions.stereochemistry.status": "decision record, not behaviour",
       "decisions.stereochemistry.still_open": "decision record, not behaviour",
-      "dramp_activity_terms.negative_assertion_min_concentration._default": "the 4-unit floor: defined here, read from thresholds. (methods 31, 32b). Settled at the ref-3 freeze by moving the key under thresholds:",
-      "dramp_activity_terms.negative_assertion_min_concentration.µM": "the 4-unit floor: defined here, read from thresholds. (methods 31, 32b). Settled at the ref-3 freeze by moving the key under thresholds:",
-      "dramp_activity_terms.negative_assertion_min_concentration.µg/ml": "the 4-unit floor: defined here, read from thresholds. (methods 31, 32b). Settled at the ref-3 freeze by moving the key under thresholds:",
       "label_states": "descriptive only (methods 32)",
       "paths.figures": "no resolve_path call names it",
       "paths.interim": "no resolve_path call names it",
@@ -213,7 +205,7 @@
     },
     "untriaged": [],
     "note": "keys config.yaml defines that nothing reads. Static resolution is partial, so orphan_static over-reports; orphan_static_and_runtime_unread is the intersection with config_audit.json's runtime sweep and is the list to act on: each is dead config to delete, or a rule we believe we apply and do not.",
-    "config_leaf_keys": 128,
+    "config_leaf_keys": 129,
     "orphan_static": [
       "conflict_typing.organism_match_level",
       "conflict_typing.report_pooled_rate",
@@ -242,9 +234,6 @@
       "dramp_activity_terms.antibacterial_specific",
       "dramp_activity_terms.antimicrobial_broad",
       "dramp_activity_terms.negation_prefixes",
-      "dramp_activity_terms.negative_assertion_min_concentration._default",
-      "dramp_activity_terms.negative_assertion_min_concentration.µM",
-      "dramp_activity_terms.negative_assertion_min_concentration.µg/ml",
       "dramp_activity_terms.other_axes.antifungal",
       "dramp_activity_terms.other_axes.antiparasitic",
       "dramp_activity_terms.other_axes.antiviral",
@@ -259,6 +248,7 @@
       "reference_configuration.frozen_on",
       "reference_configuration.git_tag",
       "reference_configuration.id",
+      "reference_configuration.scope",
       "reference_configuration.sha256",
       "reference_configuration.supersedes",
       "sequence.case_sensitive_key",
@@ -319,6 +309,9 @@
       "thresholds.cytotoxic_positive_pct",
       "thresholds.cytotoxic_rule_precedence",
       "thresholds.geq_bound_is_negative",
+      "thresholds.negative_assertion_min_concentration._default",
+      "thresholds.negative_assertion_min_concentration.µM",
+      "thresholds.negative_assertion_min_concentration.µg/ml",
       "thresholds.potency_requires_value_separator",
       "thresholds.sub_threshold_potency_is_positive",
       "thresholds.viability_is_inverted"
@@ -349,9 +342,6 @@
       "decisions.stereochemistry.ruling",
       "decisions.stereochemistry.status",
       "decisions.stereochemistry.still_open",
-      "dramp_activity_terms.negative_assertion_min_concentration._default",
-      "dramp_activity_terms.negative_assertion_min_concentration.µM",
-      "dramp_activity_terms.negative_assertion_min_concentration.µg/ml",
       "label_states",
       "paths.figures",
       "paths.interim",
@@ -435,11 +425,7 @@
         "src/conflict/dramp_terms.py:28",
         "src/validate/activity_term_misspellings.py:145",
         "src/validate/activity_term_misspellings.py:207",
-        "src/validate/bare_antimicrobial_sensitivity.py:67",
-        "src/validate/floor_inertness.py:37",
-        "src/validate/floor_validation.py:49",
-        "src/validate/intra_record_lead.py:51",
-        "src/validate/type_a_partition.py:55"
+        "src/validate/bare_antimicrobial_sensitivity.py:67"
       ]
     },
     "dramp_activity_terms.bare_antimicrobial_is_antibacterial": {
@@ -449,16 +435,6 @@
         "src/validate/activity_term_misspellings.py:145",
         "src/validate/activity_term_misspellings.py:207",
         "src/validate/bare_antimicrobial_sensitivity.py:67"
-      ]
-    },
-    "dramp_activity_terms.negative_assertion_min_concentration": {
-      "present": true,
-      "silent_on_miss": false,
-      "sites": [
-        "src/validate/floor_inertness.py:37",
-        "src/validate/floor_validation.py:49",
-        "src/validate/intra_record_lead.py:51",
-        "src/validate/type_a_partition.py:55"
       ]
     },
     "http": {
@@ -578,6 +554,7 @@
       "present": true,
       "silent_on_miss": true,
       "sites": [
+        "src/utils/freeze_config.py:20",
         "src/utils/provenance.py:122"
       ]
     },
@@ -727,7 +704,11 @@
       "silent_on_miss": false,
       "sites": [
         "src/conflict/axes.py:110",
-        "src/conflict/dramp_terms.py:29"
+        "src/conflict/dramp_terms.py:29",
+        "src/validate/floor_inertness.py:37",
+        "src/validate/floor_validation.py:49",
+        "src/validate/intra_record_lead.py:51",
+        "src/validate/type_a_partition.py:55"
       ]
     },
     "thresholds.hemolysis_positive_pct": {
@@ -745,10 +726,14 @@
       ]
     },
     "thresholds.negative_assertion_min_concentration": {
-      "present": false,
+      "present": true,
       "silent_on_miss": true,
       "sites": [
-        "src/conflict/axes.py:116"
+        "src/conflict/axes.py:116",
+        "src/validate/floor_inertness.py:37",
+        "src/validate/floor_validation.py:49",
+        "src/validate/intra_record_lead.py:51",
+        "src/validate/type_a_partition.py:55"
       ]
     }
   }
