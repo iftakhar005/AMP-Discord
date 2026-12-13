@@ -75,6 +75,7 @@ def main() -> None:
     from .silent_resolution import parse_conc
 
     pairs = defaultdict(list)
+    n_empty_rows = 0
     with open(RAW / "dbaasp" / "peptides_detail.jsonl", encoding="utf-8") as fh:
         for line in fh:
             line = line.strip()
@@ -98,6 +99,11 @@ def main() -> None:
                     continue
                 kind, vals = parse_conc(a.get("concentration"))
                 if not kind:
+                    continue
+                if not seq:
+                    # multimer record, no top-level sequence: keyed on "" it would pool different
+                    # peptides into one phantom pair (see inter_study_disagreement)
+                    n_empty_rows += 1
                     continue
                 unit = ((a.get("unit") or {}).get("name") or "").replace("μ", "µ") or None
                 pairs[(seq, o.canonical)].append({
@@ -216,6 +222,7 @@ def main() -> None:
                 "same_record_id": sum(s["bound"]["rid"] == s["value"]["rid"] for s in nd)}
     out = {
         "population": "DBAASP MIC rows on antibacterial targets resolved to species; pairs = (sequence, species)",
+        "excluded_rows_on_an_empty_sequence_key": n_empty_rows,
         "ladder_by_native_unit": ladder,
         "same_study_pairs": {
             "n": n, "pairs_with_a_computable_ratio": sum(s["ratio"] is not None for s in same),

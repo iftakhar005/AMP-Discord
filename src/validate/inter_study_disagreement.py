@@ -98,6 +98,7 @@ def main() -> None:
     from .silent_resolution import parse_conc
 
     unit_keyed = defaultdict(set)
+    empty_key, empty_records = defaultdict(list), set()
     pairs = defaultdict(list)         # (seq, species) -> [(kind, native, unit, µM|None, study)]
     study_types = Counter()
     with open(RAW / "dbaasp" / "peptides_detail.jsonl", encoding="utf-8") as fh:
@@ -126,6 +127,14 @@ def main() -> None:
                     continue
                 unit = (a.get("unit") or {}).get("name")
                 unit_keyed[(seq, o.canonical, unit)].add(kind)
+                if not seq:
+                    # A multimer record has no top-level `sequence`. Keyed on "" every multimer's rows
+                    # for a species land in ONE phantom pair that joins to nothing and pools different
+                    # peptides. Set aside here and counted; `unit_keyed` keeps them so that the
+                    # silent_resolution anchor (which still carries them) is reproduced.
+                    empty_key[o.canonical].append(kind)
+                    empty_records.add(acc)
+                    continue
                 s = study_key(arts, a.get("reference"), acc)
                 study_types[s[0]] += 1
                 pairs[(seq, o.canonical)].append((kind, vals[0], unit, to_um(vals[0], unit, seq), s))
@@ -135,6 +144,10 @@ def main() -> None:
     assert len(unit_keyed) == ref["dbaasp_mic_species_pairs"] == 75496, len(unit_keyed)
     assert c_unit["all_bounds"] == ref["by_class"]["all_bounds"] == 16053, c_unit
 
+    joinable = {k: v for k, v in unit_keyed.items() if k[0]}
+    c_unit_joinable = Counter("all_bounds" if k == {"bound_gt"} else "has_value" for k in joinable.values())
+    empty_pure = sum(1 for ks in empty_key.values()
+                     if "bound_gt" in ks and not set(ks) & {"value", "range", "bound_lt"})
     allrows = [r for rows in pairs.values() for r in rows]
     unconv = [r for r in allrows if r[3] is None]
 
@@ -221,7 +234,17 @@ def main() -> None:
     out = {
         "population": "DBAASP MIC rows on antibacterial targets resolved to species (V4 snapshot, fixed organism map)",
         "anchor": {"unit_keyed_pairs": len(unit_keyed), "unit_keyed_all_bound": c_unit["all_bounds"],
-                   "reproduces": "silent_resolution.json: 75,496 pairs, 16,053 all-bound"},
+                   "reproduces": "silent_resolution.json: 75,496 pairs, 16,053 all-bound (that artefact still keys "
+                                 "multimer records on an empty sequence)",
+                   "unit_keyed_pairs_joinable": len(joinable),
+                   "unit_keyed_all_bound_joinable": c_unit_joinable["all_bounds"]},
+        "excluded_empty_sequence_key": {
+            "what": "DBAASP records with no top-level `sequence` (multimers); their MIC rows were keyed on the "
+                    "empty string by the first version of this producer",
+            "records_with_a_qualifying_row": len(empty_records),
+            "species_pairs_keyed_on_empty": len(empty_key), "of_which_pure_bound": empty_pure,
+            "first_version_totals": {"pairs": 74162, "pure_bound": 15845},
+            "corrected_totals": {"pairs": len(pairs), "pure_bound": len(pure)}},
         "classification_basis": "ALL rows, whatever their unit (the first run classified on convertible rows only)",
         "peptide_organism_pairs": {"total": len(pairs), "pure_bound": len(pure), "coexisting_with_a_bound": len(coex),
                                    "rows": len(allrows), "rows_not_convertible_to_uM": len(unconv),
