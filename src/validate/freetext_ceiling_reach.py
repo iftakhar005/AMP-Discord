@@ -392,6 +392,11 @@ def main() -> None:
         "note_only_rows_on_pairs_reaching_no_artefact": sum(v["rows"] for k, v in only.items() if k not in in_any),
         "note_only_rows_on_pairs_present_via_another_database_only": sum(
             v["rows"] for k, v in only.items() if k in in_any and k not in in_dbaasp_origin),
+        "dbaasp_origin_pairs_detail": [
+            {"sequence": k[0], "species": k[1], "artefacts": [n for n, (_, o) in bench.items() if k in o.get("DBAASP", ())],
+             "stored_um": {n: [round(x, 3) for x in bench[n][0][k]] for n, (_, o) in bench.items() if k in o.get("DBAASP", ())},
+             "note_rows": only[k]["rows"], "note_doses_um": [round(x, 3) for x in only[k]["doses"]]}
+            for k in sorted(in_dbaasp_origin)],
         "pairs_with_numeric_rows_too": len(all_notes) - len(only),
         "rows_on_pairs_with_numeric_rows_too": sum(v["rows"] for k, v in all_notes.items() if v["numeric"]),
     }
