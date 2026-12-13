@@ -1,14 +1,14 @@
 {
   "provenance": {
-    "generated_at": "2026-12-13T06:44:13+00:00",
+    "generated_at": "2026-12-13T14:27:41+00:00",
     "config_id": "amp-discord-ref-3",
     "config_frozen_on": "2026-12-13",
     "config_sha256": "a3e1e0f3171568bf4488a5b608d0aae5ecab57e40df5734c6d787e1502b8448b",
     "config_sha256_expected": "a3e1e0f3171568bf4488a5b608d0aae5ecab57e40df5734c6d787e1502b8448b",
     "config_dirty": false,
     "config_uncommitted": false,
-    "git_commit": "e163a07b5cd5863c170b65fbc1d213d36e1140ec",
-    "git_describe": "config/ref-3",
+    "git_commit": "2db9c0df1518ebf9e5b993adc0283eadc5815a35",
+    "git_describe": "config/ref-3-8-g2db9c0d",
     "git_branch": "main",
     "git_dirty": false,
     "fixed_organism_map": true
@@ -17,200 +17,216 @@
   "anchor": {
     "unit_keyed_pairs": 75496,
     "unit_keyed_all_bound": 16053,
-    "reproduces": "silent_resolution.json: 75,496 pairs, 16,053 all-bound"
+    "reproduces": "silent_resolution.json: 75,496 pairs, 16,053 all-bound (that artefact still keys multimer records on an empty sequence)",
+    "unit_keyed_pairs_joinable": 75361,
+    "unit_keyed_all_bound_joinable": 16043
+  },
+  "excluded_empty_sequence_key": {
+    "what": "DBAASP records with no top-level `sequence` (multimers); their MIC rows were keyed on the empty string by the first version of this producer",
+    "records_with_a_qualifying_row": 525,
+    "species_pairs_keyed_on_empty": 102,
+    "of_which_pure_bound": 5,
+    "first_version_totals": {
+      "pairs": 74162,
+      "pure_bound": 15845
+    },
+    "corrected_totals": {
+      "pairs": 74060,
+      "pure_bound": 15840
+    }
   },
   "classification_basis": "ALL rows, whatever their unit (the first run classified on convertible rows only)",
   "peptide_organism_pairs": {
-    "total": 74162,
-    "pure_bound": 15845,
-    "coexisting_with_a_bound": 3547,
-    "rows": 124107,
-    "rows_not_convertible_to_uM": 18134,
+    "total": 74060,
+    "pure_bound": 15840,
+    "coexisting_with_a_bound": 3512,
+    "rows": 121222,
+    "rows_not_convertible_to_uM": 16800,
     "unconvertible_by_unit": {
-      "µg/ml": 18113,
+      "µg/ml": 16779,
       "None": 21
     }
   },
   "A_pure_bound_pairs_with_no_exact_value_anywhere": {
-    "pure_bound_pairs": 15845,
+    "pure_bound_pairs": 15840,
     "exact_value_in_dbamp": 8,
     "exact_value_in_dramp": 43,
     "exact_value_in_either": 51,
-    "no_exact_value_anywhere_in_the_snapshot": 15794,
-    "share": 0.9967813190280845,
+    "no_exact_value_anywhere_in_the_snapshot": 15789,
+    "share": 0.9967803030303031,
     "caveat": "matched on sequence as written and canonical species; a sequence written differently in another database is missed, so the count and share are UPPER bounds",
     "also_exact_within_dbaasp_itself": "none by construction: a pure-bound pair has no exact DBAASP row"
   },
   "B_inter_study_disagreement": {
     "NOT": "bound error. Pairs enter only when a bound and an exact value from different studies exist: selected for disagreement, and pairs where all studies found nothing are structurally excluded.",
     "study_identity_of_all_rows": {
-      "pmid": 117488,
-      "title": 5450,
-      "no_reference": 1096,
-      "bad_reference": 60,
+      "pmid": 114766,
+      "title": 5296,
+      "no_reference": 1092,
+      "bad_reference": 55,
       "index": 13
     },
-    "qualifying_ignoring_conversion": 950,
-    "qualifying_with_a_ratio": 765,
+    "qualifying_ignoring_conversion": 920,
+    "qualifying_with_a_ratio": 745,
     "lost_to_conversion": {
-      "pairs": 185,
+      "pairs": 175,
       "bound/value unit combinations": {
-        "bound µg/ml / value µg/ml": 4061,
-        "bound µg/ml / value µM": 1889,
-        "bound µM / value µg/ml": 424
+        "bound µg/ml / value µg/ml": 4014,
+        "bound µg/ml / value µM": 1865,
+        "bound µM / value µg/ml": 409
       }
     },
     "excluded_by_reason": {
-      "bound_and_values_all_from_the_same_study": 2446,
+      "bound_and_values_all_from_the_same_study": 2441,
       "no_exact_value_with_a_resolvable_study": 135,
       "no_bound_with_a_resolvable_study": 16
     },
     "ratio_exact_over_bound_different_studies": {
       "primary_largest_bound": {
-        "n": 765,
-        "median": 0.18653865600000002,
-        "q1": 0.06103356800000001,
-        "q3": 0.5234375,
-        "p10": 0.015666666666666666,
+        "n": 745,
+        "median": 0.1875,
+        "q1": 0.0625,
+        "q3": 0.532,
+        "p10": 0.016,
         "p90": 1.315294587474478,
         "median_ci95": [
-          0.15625,
-          0.221875
+          0.15999999999999998,
+          0.23079605859375002
         ],
-        "share_gt_2x": 0.06143790849673202,
-        "share_gt_4x": 0.036601307189542485,
-        "share_gt_10x": 0.013071895424836602,
-        "share_below_1x": 0.8392156862745098,
-        "share_within_2fold_either_way": 0.23529411764705882
+        "share_gt_2x": 0.06040268456375839,
+        "share_gt_4x": 0.0348993288590604,
+        "share_gt_10x": 0.012080536912751677,
+        "share_below_1x": 0.8375838926174497,
+        "share_within_2fold_either_way": 0.24026845637583893
       },
       "sensitivity_smallest_bound": {
-        "n": 765,
+        "n": 745,
         "median": 0.25,
-        "q1": 0.07545813985920076,
+        "q1": 0.07690281738281252,
         "q3": 0.768,
-        "p10": 0.022064790107449214,
+        "p10": 0.02251752959522546,
         "p90": 1.5728564275937504,
         "median_ci95": [
           0.221875,
-          0.3
+          0.29882812499999994
         ],
-        "share_gt_2x": 0.07712418300653595,
-        "share_gt_4x": 0.044444444444444446,
-        "share_gt_10x": 0.01699346405228758,
-        "share_below_1x": 0.796078431372549,
-        "share_within_2fold_either_way": 0.28366013071895424
+        "share_gt_2x": 0.07651006711409396,
+        "share_gt_4x": 0.042953020134228186,
+        "share_gt_10x": 0.016107382550335572,
+        "share_below_1x": 0.7973154362416107,
+        "share_within_2fold_either_way": 0.2832214765100671
       },
       "sensitivity_every_combination_row_level": {
-        "n": 24835,
+        "n": 5279,
         "median": 0.13939960573568905,
-        "q1": 0.04,
-        "q3": 0.5333333333333333,
-        "p10": 0.012639365079365089,
-        "p90": 2.0,
+        "q1": 0.041669896799999995,
+        "q3": 0.5,
+        "p10": 0.012600000000000002,
+        "p90": 1.5625,
         "median_ci95": [
-          0.13333333333333333,
-          0.15
+          0.128,
+          0.155157376
         ],
-        "share_gt_2x": 0.0927320314072881,
-        "share_gt_4x": 0.04896315683511174,
-        "share_gt_10x": 0.014374874169518824,
-        "share_below_1x": 0.8229917455204349,
-        "share_within_2fold_either_way": 0.18699416146567344
+        "share_gt_2x": 0.07766622466376208,
+        "share_gt_4x": 0.040159121045652585,
+        "share_gt_10x": 0.015343815116499336,
+        "share_below_1x": 0.8315968933510135,
+        "share_within_2fold_either_way": 0.20420534192081835
       }
     },
     "same_study_pairs_reported_separately": {
-      "n": 2105,
+      "n": 2100,
       "median": 0.25,
       "q1": 0.125,
       "q3": 0.625,
-      "p10": 0.0503125,
+      "p10": 0.05259812500000001,
       "p90": 1.0,
       "median_ci95": [
         0.25,
         0.3
       ],
-      "share_gt_2x": 0.0028503562945368173,
+      "share_gt_2x": 0.002857142857142857,
       "share_gt_4x": 0.0,
       "share_gt_10x": 0.0,
-      "share_below_1x": 0.7966745843230404,
-      "share_within_2fold_either_way": 0.4213776722090261
+      "share_below_1x": 0.7961904761904762,
+      "share_within_2fold_either_way": 0.4219047619047619
     }
   },
   "two_fold_series_test": {
     "rungs": "powers of two 0.0625..8192 in the native unit",
     "all_bound_rows": {
       "all_units": {
-        "on_rung": 12587,
-        "n": 25367,
-        "share": 0.49619584499546654
+        "on_rung": 12453,
+        "n": 25029,
+        "share": 0.49754285029365936
       },
       "by_unit": {
-        "µg/ml": {
-          "on_rung": 6962,
-          "n": 12349,
-          "share": 0.563770345776986
-        },
         "µM": {
-          "on_rung": 5623,
-          "n": 13013,
-          "share": 0.4321063551832783
+          "on_rung": 5579,
+          "n": 12858,
+          "share": 0.4338932960024887
+        },
+        "µg/ml": {
+          "on_rung": 6872,
+          "n": 12166,
+          "share": 0.564852868650337
         }
       }
     },
     "all_exact_value_rows": {
       "all_units": {
-        "on_rung": 46193,
-        "n": 91681,
-        "share": 0.5038448533502035
+        "on_rung": 45105,
+        "n": 89500,
+        "share": 0.5039664804469274
       },
       "by_unit": {
         "µM": {
-          "on_rung": 21576,
-          "n": 46698,
-          "share": 0.4620326352306309
+          "on_rung": 21051,
+          "n": 45435,
+          "share": 0.46332122812809506
         },
         "µg/ml": {
-          "on_rung": 24612,
-          "n": 44970,
-          "share": 0.5472981987991995
+          "on_rung": 24049,
+          "n": 44052,
+          "share": 0.5459230000908017
         }
       }
     },
     "bounds_in_qualifying_pairs": {
       "all_units": {
-        "on_rung": 656,
-        "n": 1527,
-        "share": 0.42960052390307796
+        "on_rung": 613,
+        "n": 1383,
+        "share": 0.4432393347794649
       },
       "by_unit": {
-        "µM": {
-          "on_rung": 339,
-          "n": 872,
-          "share": 0.38876146788990823
-        },
         "µg/ml": {
           "on_rung": 317,
           "n": 655,
           "share": 0.48396946564885496
+        },
+        "µM": {
+          "on_rung": 296,
+          "n": 728,
+          "share": 0.4065934065934066
         }
       }
     },
     "values_in_qualifying_pairs": {
       "all_units": {
-        "on_rung": 1681,
-        "n": 3498,
-        "share": 0.4805603201829617
+        "on_rung": 1215,
+        "n": 2393,
+        "share": 0.5077308817384036
       },
       "by_unit": {
-        "µM": {
-          "on_rung": 963,
-          "n": 2317,
-          "share": 0.4156236512731981
-        },
         "µg/ml": {
           "on_rung": 718,
           "n": 1181,
           "share": 0.6079593564775614
+        },
+        "µM": {
+          "on_rung": 497,
+          "n": 1212,
+          "share": 0.41006600660066006
         }
       }
     }

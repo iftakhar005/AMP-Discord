@@ -1,0 +1,488 @@
+{
+  "provenance": {
+    "generated_at": "2026-12-13T14:25:29+00:00",
+    "config_id": "amp-discord-ref-3",
+    "config_frozen_on": "2026-12-13",
+    "config_sha256": "a3e1e0f3171568bf4488a5b608d0aae5ecab57e40df5734c6d787e1502b8448b",
+    "config_sha256_expected": "a3e1e0f3171568bf4488a5b608d0aae5ecab57e40df5734c6d787e1502b8448b",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "b0073282ebe5d7996e64a08c8469bdb899af6a13",
+    "git_describe": "config/ref-3-7-gb007328",
+    "git_branch": "main",
+    "git_dirty": false,
+    "fixed_organism_map": true
+  },
+  "population": "antibacterial-axis DBAASP rows with concentration NA and a not-active note naming a dose; DRAMP Target_Organism parentheticals with a dose unit and no parsed relation",
+  "join_key": "(UPPER sequence, canonical species)",
+  "tolerance": 0.05,
+  "witten_skipped": {
+    "DBAASP_species_unresolved": 10016,
+    "DRAMP_species_unresolved": 1720
+  },
+  "dbaasp_note_funnel": {
+    "note_ceiling_rows_all": 5939,
+    "on_an_empty_sequence_key": 81,
+    "axis=antibacterial": 4769,
+    "measure=None": 5848,
+    "axis=antifungal": 993,
+    "antibacterial_dose_not_convertible": 304,
+    "axis=antiparasitic": 48,
+    "axis=oomycete": 20,
+    "measure=MIC": 8,
+    "axis=antiviral": 28,
+    "measure=MBC": 2,
+    "gt_in_note_only_counter": 5939,
+    "antibacterial_note_pairs": 3859,
+    "of_which_no_numeric_concentration_row_in_the_pair": 3416
+  },
+  "dramp_relationless_funnel": {
+    "parentheticals_with_a_dose_unit_and_no_parsed_measurement": 1639,
+    "with_a_measure_word": 254,
+    "readable_as_measure_value_unit": 145,
+    "kingdom=antibacterial": 246,
+    "rank=species": 392,
+    "kingdom=antibacterial|rank=species": 106,
+    "on_a_species_rank_organism": 392,
+    "with_a_convertible_dose": 372,
+    "rank=unknown": 1222,
+    "kingdom=antibacterial|rank=unknown": 133,
+    "kingdom=unknown": 264,
+    "kingdom=unknown|rank=species": 44,
+    "rank=group": 7,
+    "kingdom=antibacterial|rank=group": 6,
+    "kingdom=antifungal": 50,
+    "kingdom=antifungal|rank=unknown": 33,
+    "kingdom=other": 1079,
+    "kingdom=other|rank=unknown": 840,
+    "kingdom=unknown|rank=unknown": 216,
+    "rank=genus": 18,
+    "kingdom=antibacterial|rank=genus": 1,
+    "kingdom=antifungal|rank=species": 15,
+    "kingdom=other|rank=species": 227,
+    "kingdom=antifungal|rank=genus": 1,
+    "kingdom=antifungal|rank=group": 1,
+    "kingdom=other|rank=genus": 12,
+    "kingdom=unknown|rank=genus": 4
+  },
+  "qmap_code_reads_of_a_note_field": [
+    "utils.py:149: Note: MHC is not handled in this function."
+  ],
+  "qmap_code_NA_branch": [
+    "target_base.py:61: elif activity_string == 'NA':"
+  ],
+  "benchmarks": {
+    "AMPBench-MT": {
+      "pairs_in_artefact": 67665,
+      "origins": {
+        "DBAASP": 58402,
+        "DRAMP": 9477
+      },
+      "dbaasp_note": {
+        "note_pairs_in_the_artefact_species_scope": 3859,
+        "present_in_artefact": 411,
+        "present_with_a_stored_value": 411,
+        "present_and_origin_names_dbaasp": 329,
+        "note_only_pairs": 3416,
+        "note_only_present_in_artefact": 71,
+        "note_only_present_and_origin_names_dbaasp": 1,
+        "value_equals_note_dose_all_present": {
+          "n": 411,
+          "equal_to_a_dose_in_the_free_text": 51,
+          "null_mean": 8.189,
+          "null_p97_5": 14.0,
+          "null_max": 18
+        },
+        "value_equals_a_note_dose_that_no_numeric_row_states": {
+          "n": 359,
+          "equal_to_a_dose_in_the_free_text": 10,
+          "null_mean": 4.918,
+          "null_p97_5": 10.0,
+          "null_max": 12
+        },
+        "note_only_present_value_equals_note_dose": {
+          "n": 71,
+          "equal_to_a_dose_in_the_free_text": 10,
+          "null_mean": 1.006,
+          "null_p97_5": 3.0,
+          "null_max": 5
+        }
+      },
+      "dramp_relationless": {
+        "entries_on_species_rank_organisms": 392,
+        "distinct_pairs": 317,
+        "entries_whose_pair_is_present": 34,
+        "distinct_pairs_present": 31,
+        "entries_present_and_origin_names_dramp": 12,
+        "readable_entries_present": 2,
+        "value_equals_a_dose_in_the_parenthetical": {
+          "n": 33,
+          "equal_to_a_dose_in_the_free_text": 16,
+          "null_mean": 1.361,
+          "null_p97_5": 4.0,
+          "null_max": 5
+        },
+        "origin_tagged_dramp_only": {
+          "n": 12,
+          "equal_to_a_dose_in_the_free_text": 7,
+          "null_mean": 0.7725,
+          "null_p97_5": 3.0,
+          "null_max": 5
+        }
+      },
+      "note_only_pairs_present_detail": {
+        "rows": 71,
+        "sources_named": {
+          "GRAMPA;YADAMP": 14,
+          "": 13,
+          "GRAMPA;DRAMP 3.0": 1,
+          "DRAMP 3.0": 21,
+          "DRAMP 3.0;GRAMPA;YADAMP": 2,
+          "CAMPR4;DRAMP 3.0;GRAMPA;YADAMP": 1,
+          "CAMPR4;DRAMP 3.0;GRAMPA": 1,
+          "CAMPR4;GRAMPA;DADP;YADAMP": 1,
+          "CAMPR4;DRAMP 3.0": 1,
+          "CAMPR4": 3,
+          "GRAMPA;APD6;DBAASP": 1,
+          "DRAMP 3.0;GRAMPA": 10,
+          "GRAMPA;DADP;YADAMP": 2
+        },
+        "rows_equal_to_the_note_dose": [
+          {
+            "sequence": "ALFSILRGLKKLGNMGQAFVNCKIYKKC",
+            "species": "staphylococcus aureus",
+            "sources": "GRAMPA;YADAMP",
+            "n_sources": 2,
+            "n_exact_records": 2,
+            "um": 150.0,
+            "note_doses_um": [
+              150.0
+            ]
+          },
+          {
+            "sequence": "ALSILKGLEKLAKMGIALTNCKATKKC",
+            "species": "staphylococcus aureus",
+            "sources": "GRAMPA;YADAMP",
+            "n_sources": 2,
+            "n_exact_records": 2,
+            "um": 150.0,
+            "note_doses_um": [
+              150.0
+            ]
+          },
+          {
+            "sequence": "ALSILRGLEKLAKMGIALTNCKATKKC",
+            "species": "staphylococcus aureus",
+            "sources": "GRAMPA;YADAMP",
+            "n_sources": 2,
+            "n_exact_records": 2,
+            "um": 150.0,
+            "note_doses_um": [
+              150.0
+            ]
+          },
+          {
+            "sequence": "FLGAIAAALPHVINAVTNAL",
+            "species": "escherichia coli",
+            "sources": "GRAMPA;DRAMP 3.0",
+            "n_sources": 2,
+            "n_exact_records": 2,
+            "um": 200.0,
+            "note_doses_um": [
+              200.0
+            ]
+          },
+          {
+            "sequence": "GFLSTVKNLATNVAGTVIDTLKCKVTGGCRS",
+            "species": "staphylococcus aureus",
+            "sources": "GRAMPA;YADAMP",
+            "n_sources": 2,
+            "n_exact_records": 2,
+            "um": 150.0,
+            "note_doses_um": [
+              150.0
+            ]
+          },
+          {
+            "sequence": "GGLKKLGKKLEGAGKRVFNAAEKALPVVAGAKAL",
+            "species": "bacillus subtilis",
+            "sources": "GRAMPA;YADAMP",
+            "n_sources": 2,
+            "n_exact_records": 2,
+            "um": 100.0,
+            "note_doses_um": [
+              100.0
+            ]
+          },
+          {
+            "sequence": "GGLKKLGKKLEGAGKRVFNAAEKALPVVAGAKAL",
+            "species": "staphylococcus aureus",
+            "sources": "GRAMPA;YADAMP",
+            "n_sources": 2,
+            "n_exact_records": 2,
+            "um": 100.0,
+            "note_doses_um": [
+              100.0
+            ]
+          },
+          {
+            "sequence": "GLFSVLGAVAKHVLPHVVPVIAEKL",
+            "species": "bacillus cereus",
+            "sources": "",
+            "n_sources": 1,
+            "n_exact_records": 1,
+            "um": 38.548,
+            "note_doses_um": [
+              38.548
+            ]
+          },
+          {
+            "sequence": "GSKKPVPIIYANRRTGKAQRM",
+            "species": "staphylococcus aureus",
+            "sources": "GRAMPA;YADAMP",
+            "n_sources": 2,
+            "n_exact_records": 2,
+            "um": 21.0,
+            "note_doses_um": [
+              20.8
+            ]
+          },
+          {
+            "sequence": "INLKAIAASAKKLL",
+            "species": "pseudomonas aeruginosa",
+            "sources": "CAMPR4",
+            "n_sources": 1,
+            "n_exact_records": 1,
+            "um": 176.086,
+            "note_doses_um": [
+              176.086
+            ]
+          }
+        ],
+        "of_which_sources_named": {
+          "GRAMPA;YADAMP": 7,
+          "GRAMPA;DRAMP 3.0": 1,
+          "": 1,
+          "CAMPR4": 1
+        }
+      }
+    },
+    "EC-SA": {
+      "pairs_in_artefact": 7273,
+      "origins": {
+        "DBAASP": 7273
+      },
+      "dbaasp_note": {
+        "note_pairs_in_the_artefact_species_scope": 1217,
+        "present_in_artefact": 89,
+        "present_with_a_stored_value": 89,
+        "present_and_origin_names_dbaasp": 89,
+        "note_only_pairs": 973,
+        "note_only_present_in_artefact": 0,
+        "note_only_present_and_origin_names_dbaasp": 0,
+        "value_equals_note_dose_all_present": {
+          "n": 89,
+          "equal_to_a_dose_in_the_free_text": 6,
+          "null_mean": 1.393,
+          "null_p97_5": 4.0,
+          "null_max": 7
+        },
+        "value_equals_a_note_dose_that_no_numeric_row_states": {
+          "n": 80,
+          "equal_to_a_dose_in_the_free_text": 0,
+          "null_mean": 1.031,
+          "null_p97_5": 3.0,
+          "null_max": 5
+        },
+        "note_only_present_value_equals_note_dose": {
+          "n": 0
+        }
+      },
+      "dramp_relationless": {
+        "entries_on_species_rank_organisms": 392,
+        "distinct_pairs": 317,
+        "entries_whose_pair_is_present": 13,
+        "distinct_pairs_present": 13,
+        "entries_present_and_origin_names_dramp": 0,
+        "readable_entries_present": 1,
+        "value_equals_a_dose_in_the_parenthetical": {
+          "n": 13,
+          "equal_to_a_dose_in_the_free_text": 4,
+          "null_mean": 0.525,
+          "null_p97_5": 2.0,
+          "null_max": 4
+        },
+        "origin_tagged_dramp_only": null
+      }
+    },
+    "GRAMPA": {
+      "pairs_in_artefact": 26621,
+      "origins": {
+        "APD": 2475,
+        "DADP": 392,
+        "DBAASP": 24449,
+        "DRAMP": 2942,
+        "YADAMP": 2926
+      },
+      "dbaasp_note": {
+        "note_pairs_in_the_artefact_species_scope": 3859,
+        "present_in_artefact": 143,
+        "present_with_a_stored_value": 143,
+        "present_and_origin_names_dbaasp": 115,
+        "note_only_pairs": 3416,
+        "note_only_present_in_artefact": 22,
+        "note_only_present_and_origin_names_dbaasp": 0,
+        "value_equals_note_dose_all_present": {
+          "n": 143,
+          "equal_to_a_dose_in_the_free_text": 19,
+          "null_mean": 3.7,
+          "null_p97_5": 8.0,
+          "null_max": 10
+        },
+        "value_equals_a_note_dose_that_no_numeric_row_states": {
+          "n": 125,
+          "equal_to_a_dose_in_the_free_text": 2,
+          "null_mean": 2.3525,
+          "null_p97_5": 6.0,
+          "null_max": 9
+        },
+        "note_only_present_value_equals_note_dose": {
+          "n": 22,
+          "equal_to_a_dose_in_the_free_text": 2,
+          "null_mean": 0.7625,
+          "null_p97_5": 3.0,
+          "null_max": 4
+        }
+      },
+      "dramp_relationless": {
+        "entries_on_species_rank_organisms": 392,
+        "distinct_pairs": 317,
+        "entries_whose_pair_is_present": 37,
+        "distinct_pairs_present": 32,
+        "entries_present_and_origin_names_dramp": 7,
+        "readable_entries_present": 1,
+        "value_equals_a_dose_in_the_parenthetical": {
+          "n": 36,
+          "equal_to_a_dose_in_the_free_text": 25,
+          "null_mean": 2.02,
+          "null_p97_5": 5.0,
+          "null_max": 8
+        },
+        "origin_tagged_dramp_only": {
+          "n": 7,
+          "equal_to_a_dose_in_the_free_text": 5,
+          "null_mean": 1.1425,
+          "null_p97_5": 3.0,
+          "null_max": 4
+        }
+      }
+    },
+    "Witten-Witten": {
+      "pairs_in_artefact": 28661,
+      "origins": {
+        "DBAASP": 27367,
+        "DRAMP": 3670
+      },
+      "dbaasp_note": {
+        "note_pairs_in_the_artefact_species_scope": 3859,
+        "present_in_artefact": 149,
+        "present_with_a_stored_value": 135,
+        "present_and_origin_names_dbaasp": 122,
+        "note_only_pairs": 3416,
+        "note_only_present_in_artefact": 17,
+        "note_only_present_and_origin_names_dbaasp": 0,
+        "value_equals_note_dose_all_present": {
+          "n": 135,
+          "equal_to_a_dose_in_the_free_text": 19,
+          "null_mean": 3.1815,
+          "null_p97_5": 7.0,
+          "null_max": 10
+        },
+        "value_equals_a_note_dose_that_no_numeric_row_states": {
+          "n": 117,
+          "equal_to_a_dose_in_the_free_text": 1,
+          "null_mean": 1.821,
+          "null_p97_5": 5.0,
+          "null_max": 7
+        },
+        "note_only_present_value_equals_note_dose": {
+          "n": 11,
+          "equal_to_a_dose_in_the_free_text": 1,
+          "null_mean": 0.2695,
+          "null_p97_5": 1.0,
+          "null_max": 2
+        }
+      },
+      "dramp_relationless": {
+        "entries_on_species_rank_organisms": 392,
+        "distinct_pairs": 317,
+        "entries_whose_pair_is_present": 35,
+        "distinct_pairs_present": 30,
+        "entries_present_and_origin_names_dramp": 9,
+        "readable_entries_present": 1,
+        "value_equals_a_dose_in_the_parenthetical": {
+          "n": 34,
+          "equal_to_a_dose_in_the_free_text": 24,
+          "null_mean": 1.906,
+          "null_p97_5": 5.0,
+          "null_max": 8
+        },
+        "origin_tagged_dramp_only": {
+          "n": 9,
+          "equal_to_a_dose_in_the_free_text": 4,
+          "null_mean": 0.872,
+          "null_p97_5": 3.0,
+          "null_max": 4
+        }
+      }
+    },
+    "QMAP": {
+      "pairs_in_artefact": 57546,
+      "origins": {
+        "DBAASP": 57546
+      },
+      "dbaasp_note": {
+        "note_pairs_in_the_artefact_species_scope": 3859,
+        "present_in_artefact": 340,
+        "present_with_a_stored_value": 340,
+        "present_and_origin_names_dbaasp": 340,
+        "note_only_pairs": 3416,
+        "note_only_present_in_artefact": 0,
+        "note_only_present_and_origin_names_dbaasp": 0,
+        "value_equals_note_dose_all_present": {
+          "n": 340,
+          "equal_to_a_dose_in_the_free_text": 60,
+          "null_mean": 12.687,
+          "null_p97_5": 20.0,
+          "null_max": 25
+        },
+        "value_equals_a_note_dose_that_no_numeric_row_states": {
+          "n": 287,
+          "equal_to_a_dose_in_the_free_text": 12,
+          "null_mean": 7.71,
+          "null_p97_5": 13.0,
+          "null_max": 18
+        },
+        "note_only_present_value_equals_note_dose": {
+          "n": 0
+        }
+      },
+      "dramp_relationless": {
+        "entries_on_species_rank_organisms": 392,
+        "distinct_pairs": 317,
+        "entries_whose_pair_is_present": 22,
+        "distinct_pairs_present": 21,
+        "entries_present_and_origin_names_dramp": 0,
+        "readable_entries_present": 1,
+        "value_equals_a_dose_in_the_parenthetical": {
+          "n": 22,
+          "equal_to_a_dose_in_the_free_text": 9,
+          "null_mean": 1.0925,
+          "null_p97_5": 3.0,
+          "null_max": 5
+        },
+        "origin_tagged_dramp_only": null
+      }
+    }
+  }
+}
