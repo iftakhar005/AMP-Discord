@@ -89,6 +89,10 @@ The redistribution question had been open since Phase 1 (config `decisions.licen
 
 **Decision.** The raw DBAASP snapshot is published with the required acknowledgement and citation (methods §35). DRAMP and dbAMP terms are checked separately before release.
 
+## DBAASP terms re-read against the live page (2026-12-13)
+
+The rendered Terms and Conditions page was re-read on 2026-12-13 and saved as `data/raw/dbaasp/terms_2026-12-13.txt` (4,007 bytes, SHA-256 4153aac8283d1bc1c6fd583fcbc641f5ea8de4e92df5776b91f045c2db4b0bc7). The Data Access Policy, the Attribution Requirement, the suggested acknowledgement and the citation are word for word what the 2026-11-17 text (`terms_2026-11-17.txt`, SHA-256 d053bf9142db46b7329668d404fe4f43f3504866557c475da71b9c3e8cf7a7ce) held; the page has no non-distribution clause. `https://dbaasp.org/docs/DBAASP_Terms_And_Conditions.pdf` returned an empty body (HTTP 200, 0 bytes) to three clients and the page links to no PDF, so no PDF was hashed. The required acknowledgement and citation are kept verbatim in `data/raw/dbaasp/ACKNOWLEDGEMENT.txt` (SHA-256 ccbecbb2d7021a0969675f5e5ba0fbbb8a730a8024c6b71a0c5e8065fe724065). The snapshot is published as `peptides_list.jsonl` (as pulled) and `peptides_detail.jsonl.gz` (deterministic gzip, 12,631,326 bytes, SHA-256 18763c5260424ad1531157e85818bc01dce5ebb9d9097fd0fbb3f96a74f6557b; it decompresses to the manifest's 2d18656d… file).
+
 ## DRAMP and dbAMP terms decided (2026-11-18)
 
 Both were captured as dated text with hashes, as for DBAASP.

@@ -194,3 +194,8 @@ Resume from here. Reference configuration: `amp-discord-ref-2` (tag `config/ref-
 - 13 cited artefacts regenerated from clean e163a07; no cited value changed. Paper-scope figure_citation_gate (staleness
   check, negative control passes). 4/4 gates pass. Conflict-paper figures reported, not enforced.
 - DBAASP snapshot redistribution on HOLD; gate fails if tracked/pushed without sign-off; local pre-push hook.
+
+## 2026-12-13 (DBAASP) — hold lifted
+- Hold signed off; check and pre-push hook removed; snapshot tracked (list + deterministic gzip of detail); terms re-saved
+  and hashed from the live page (PDF URL empty body); acknowledgement + citation verbatim in ACKNOWLEDGEMENT.txt;
+  licensing_evidence now verifies tracked + hash + acknowledgement. dead_ends.md entry added.

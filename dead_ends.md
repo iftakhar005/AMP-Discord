@@ -230,3 +230,31 @@ tested"; the papers use it in the usual sense). This also qualifies the inter-st
 0.51), because the README's Witten row does not match its own CSV. Neither gap exceeds the seed sd
 (0.0169). Rule: "top" needs the source and the margin against run-to-run spread; say "the two leading
 neural methods" when they are within noise. Identity itself was never wrong: Cai et al. is BERT-AmPEP60.
+
+## 2026-12-13 — a search index served a superseded licence document; two readings agreed because they shared the cache
+- **What happened (as the author reports it).** A verification pass concluded DBAASP publishes a bespoke, restrictive
+  terms PDF and that our §35 redistribution decision was wrong. A second, independent-looking reading agreed. Both drew
+  on the same stale copy served by a search index. The current Terms and Conditions carry a Data Access Policy
+  permitting redistribution without restriction, conditional on acknowledgement, with no non-distribution clause.
+  The only thing that resolved it was fetching the primary document.
+- **Lesson.** Two readings agree only evidentially if they do not share a source. Agreement between secondary readings of one
+  cached copy is one observation, not two. Fetch the primary document, record its retrieval date and hash, and say
+  which copy each reading used. Same failure mode as the notebook-versus-table case, one level further out: there
+  a derived artefact stood in for the table, here a cached index stood in for the document.
+- **What I could and could not check.** The rendered page (2026-12-13) matches the policy wording in our 2026-11-17 saved
+  text, so that file was not an older version of the policy. The PDF URL returned an empty body, so the PDF itself
+  was never read here. The hold cost one round (check, hook, banners) that is now removed.
+
+## 2026-12-13 — a search index served a superseded licence document; two readings agreed because they shared the cache
+- **What happened (as the author reports it).** A verification pass concluded DBAASP publishes a bespoke, restrictive
+  terms PDF and that our §35 redistribution decision was wrong. A second, independent-looking reading agreed. Both drew
+  on the same stale copy served by a search index. The current Terms and Conditions carry a Data Access Policy
+  permitting redistribution without restriction, conditional on acknowledgement, with no non-distribution clause.
+  The only thing that resolved it was fetching the primary document.
+- **Lesson.** Two readings agree only evidentially if they do not share a source. Agreement between secondary readings of one
+  cached copy is one observation, not two. Fetch the primary document, record its retrieval date and hash, and say
+  which copy each reading used. Same failure mode as the notebook-versus-table case, one level further out: there
+  a derived artefact stood in for the table, here a cached index stood in for the document.
+- **What I could and could not check.** The rendered page (2026-12-13) matches the policy wording in our 2026-11-17 saved
+  text, so that file was not an older version of the policy. The PDF URL returned an empty body, so the PDF itself
+  was never read here. The hold cost one round (check, hook, banners) that is now removed.

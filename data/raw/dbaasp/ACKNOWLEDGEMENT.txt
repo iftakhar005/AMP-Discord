@@ -1,0 +1,17 @@
+REQUIRED ACKNOWLEDGEMENT AND CITATION FOR DBAASP DATA IN THIS REPOSITORY
+
+Both texts below are copied verbatim from https://dbaasp.org/terms-and-conditions (Data Access Policy,
+"Acknowledgement and Citation Guidelines"), retrieved 2026-12-13; the full page text is saved beside this
+file as terms_2026-12-13.txt. Do not paraphrase them: copy them. The policy requires the acknowledgement
+in any public material that uses DBAASP data, in its original form or after modification, combination with
+other data, or redistribution.
+
+Acknowledgement:
+
+"Data were obtained from the DBAASP (https://dbaasp.org) which is an open-access AMP data resource supported by I. Beritashvili Center of Experimental Biomedicine (IBCEB), Tbilisi, Georgia and the National Institute of Allergy and Infectious Diseases (NIAID) Office of Cyber Infrastructure and Computational Biology (OCICB) in Bethesda, MD. These data were collected and submitted by members of the DBAASP team."
+
+Citation (DBAASP asks for it "where appropriate"):
+
+Pirtskhalava M, Amstrong AA, Grigolava M, Chubinidze M, Alimbarashvili E, Vishnepolsky B, Gabrielian A, Rosenthal A, Hurt DE, Tartakovsky M. DBAASP v3: database of antimicrobial/cytotoxic activity and structure of peptides as a resource for development of new therapeutics, Nucleic Acids Research, Volume 49, Issue D1, 8 January 2021, Pages D288-D297, https://doi.org/10.1093/nar/gkaa991
+
+Short form: Pirtskhalava et al., Nucleic Acids Research 2021, 49(D1):D288-D297, DOI 10.1093/nar/gkaa991.

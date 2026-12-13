@@ -3,3 +3,6 @@
 # checked out byte for byte.
 data/raw/**/terms_*.txt -text
 data/raw/**/LICENSE_*.txt -text
+data/raw/dbaasp/ACKNOWLEDGEMENT.txt -text
+data/raw/dbaasp/peptides_list.jsonl -text
+data/raw/dbaasp/peptides_detail.jsonl.gz binary

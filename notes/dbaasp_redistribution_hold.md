@@ -1,19 +1,26 @@
-# HOLD: the raw DBAASP snapshot is not to be published (2026-12-13)
+# LIFTED 2026-12-13: the raw DBAASP snapshot may be published (record of the hold)
 
-State: **HOLD.** Nothing in this repository, its releases, a data archive or a supplement may contain
-`data/raw/dbaasp/peptides_detail.jsonl`, `peptides_list.jsonl` or any record-level extract of DBAASP
-until the line `SIGN-OFF:` below is filled in by the author.
+State: **LIFTED.** This file records why the snapshot was held and why it was released.
 
-Why. Notes §35 decided on 2026-11-17 that the raw snapshot could be redistributed, resting on the text
-of DBAASP's rendered Terms and Conditions page (`data/raw/dbaasp/terms_2026-11-17.txt`). A verification
-pass reports that DBAASP also publishes a bespoke terms-and-conditions PDF, not an open licence, and
-reads "freely accessible at dbaasp.org" as an access statement, not a redistribution grant. That PDF has
-not been read in this repository, and the page text and the PDF may differ. The decision in §35 is
-therefore suspended, not reversed.
+Why it was held. Notes §35 decided on 2026-11-17 that the raw snapshot could be redistributed, resting on the
+rendered Terms and Conditions page (`data/raw/dbaasp/terms_2026-11-17.txt`). A verification pass then reported
+that DBAASP publishes a bespoke terms PDF, not an open licence, and read "freely accessible" as an access
+statement. The decision was suspended on 2026-12-13 until the author had read the primary document. While the
+hold stood, `licensing_evidence.py` failed if the snapshot was tracked or on `origin/main`, and a local
+`pre-push` hook refused such a push. Both are removed; the check is replaced by one that verifies the opposite:
+the snapshot is tracked, hashes to the manifest, and the acknowledgement is present verbatim.
 
-What is allowed meanwhile: regeneration code, the accession manifest and hashes
-(`data/raw/dbaasp/manifest.json`), the saved terms text, and aggregate figures derived from the snapshot.
-`licensing_evidence.py` fails while the snapshot is tracked by git or present on `origin/main` and this
-file carries no sign-off. A local `pre-push` hook refuses a push whose tree tracks the snapshot.
+Why it was released. The current Terms and Conditions page (`https://dbaasp.org/terms-and-conditions`, saved as
+`data/raw/dbaasp/terms_2026-12-13.txt`, SHA-256 4153aac8283d1bc1c6fd583fcbc641f5ea8de4e92df5776b91f045c2db4b0bc7)
+states that DBAASP data "may be accessed, downloaded, copied, used, adapted, and redistributed without
+restriction", conditional on acknowledgement, and extends the acknowledgement to data used "after modification,
+combination with other data, or redistribution". It has no non-distribution clause. The required acknowledgement
+and citation are kept verbatim in `data/raw/dbaasp/ACKNOWLEDGEMENT.txt`.
 
-SIGN-OFF:
+What was not done. `https://dbaasp.org/docs/DBAASP_Terms_And_Conditions.pdf` returned HTTP 200 with an empty
+body (0 bytes) to urllib, curl and the in-app browser on 2026-12-13, so no PDF was read or hashed here; the page
+links to none. The saved 2026-11-17 text already contained the same policy wording as the 2026-12-13 page, so it
+was not an older or partial version of that policy; where the earlier contrary reading came from is the author's
+account (a stale search-index copy) and was not verified here.
+
+SIGN-OFF: 2026-12-13, authorised by Ifty in chat, on the basis above.

@@ -27,7 +27,7 @@
     "api_note": "spec's /api/v1 base is retired (200 with empty body); these are the endpoints the live v4 site calls",
     "detail_url": "https://dbaasp.org/peptides/{id}",
     "homepage": "https://dbaasp.org/",
-    "licence": "unclear \u2014 see DECISION.licensing; assume no redistribution of raw records",
+    "licence": "Data Access Policy permits redistribution without restriction, conditional on acknowledgement (terms_2026-12-13.txt, ACKNOWLEDGEMENT.txt); replaces the Phase 1 working assumption of no redistribution",
     "list_url": "https://dbaasp.org/peptides",
     "source": "DBAASP",
     "version_declared": "4.1.2 (site asset version)",

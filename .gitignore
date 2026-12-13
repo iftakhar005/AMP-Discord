@@ -1,5 +1,6 @@
-# Downloaded data is never committed. It is large, and redistribution rights are
-# unresolved (spec §3 DECISION — licensing). Manifests ARE committed: they are
+# Downloaded data is not committed by default (it is large). Exceptions below: the DBAASP
+# snapshot, whose Data Access Policy permits redistribution (methods 35, 2026-12-13).
+# Manifests ARE committed: they are
 # the reproducibility record, and they carry hashes so anyone can verify a
 # regenerated cache matches ours byte for byte.
 data/raw/**
@@ -13,6 +14,11 @@ data/raw/**
 !data/raw/**/terms_*.txt
 !data/raw/**/LICENSE_*.txt
 !data/raw/.gitkeep
+# DBAASP: list as pulled; detail as a deterministic gzip (the 216 MB original exceeds GitHub's 100 MB limit
+# and stays ignored; `gunzip -k` restores it byte for byte, hash in manifest.json).
+!data/raw/dbaasp/peptides_list.jsonl
+!data/raw/dbaasp/peptides_detail.jsonl.gz
+!data/raw/dbaasp/ACKNOWLEDGEMENT.txt
 
 data/interim/**
 !data/interim/.gitkeep

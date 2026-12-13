@@ -119,5 +119,6 @@ tracked under `decisions:` in `config.yaml`.
 ## Licence
 
 Code: to be decided before release. Data: each source carries its own terms —
-DRAMP is CC BY 4.0; dbAMP and DBAASP are unconfirmed and are treated as
-non-redistributable until checked.
+DRAMP is CC BY 4.0; dbAMP is not redistributed (academic use, no redistribution grant). DBAASP's Data Access Policy permits
+redistribution without restriction on condition of acknowledgement; the snapshot is in `data/raw/dbaasp/`, and the
+required acknowledgement and citation are in `data/raw/dbaasp/ACKNOWLEDGEMENT.txt` (copy them, do not paraphrase).

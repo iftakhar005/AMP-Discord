@@ -2541,7 +2541,7 @@ Because the passages are copyrighted text, the passage-bearing sheet is kept out
 
 **Why this is a submission blocker.** Our snapshots cannot be re-pulled identically: DBAASP is live, and DRAMP updates every two to three months (§18). Reproducibility therefore depends entirely on what can be published.
 
-> **ON HOLD 2026-12-13 (`notes/dbaasp_redistribution_hold.md`).** This decision rests on the rendered Terms page. A verification pass reports a bespoke Terms PDF that reads "freely accessible" as access, not redistribution; the PDF has not been read here. The raw snapshot is not to be published until the author signs off. The paragraph below is kept as the decision under review.
+> **HOLD LIFTED 2026-12-13 (`notes/dbaasp_redistribution_hold.md`).** The decision below stands. The current Terms page (`terms_2026-12-13.txt`) carries the same Data Access Policy as the 2026-11-17 text, with no non-distribution clause; the contrary reading was a stale cached copy (the author's account). The terms PDF URL returned an empty body, so no PDF was read. The acknowledgement is kept verbatim in `data/raw/dbaasp/ACKNOWLEDGEMENT.txt`.
 
 **DBAASP: raw records may be published, with attribution.** DBAASP's Terms and Conditions (Data Access Policy) say its data "may be accessed, downloaded, copied, used, adapted, and redistributed without restriction". The condition is that users acknowledge DBAASP as the source in any public material, including datasets. The page was retrieved on 2026-11-17 (rendered `https://dbaasp.org/terms-and-conditions`; text saved as `data/raw/dbaasp/terms_2026-11-17.txt`, SHA-256 d053bf9142db46b7…). The V4 paper's data-availability statement adds that data is available "without registration", with bulk download in FASTA, CSV and JSON.
 
@@ -2595,3 +2595,8 @@ Because the passages are copyrighted text, the passage-bearing sheet is kept out
 - **Not covered by this freeze.** The 40 cross-database conflict figures are reported by the same gate but not enforced; they belong to the separate conflict paper, with the 120-row human organism audit (`organism_audit_score.py` cannot run without the labels). They have **not** been regenerated under ref-3 and the floor's effect on them is as measured in the floor sweep (§31), not re-derived here.
 - **Not freezable:** DBAASP raw redistribution (hold, §35 banner). The release ships regeneration code, the accession manifest and hashes.
 
+## 38. DBAASP redistribution: hold lifted, snapshot published (2026-12-13)
+
+- The raw snapshot is tracked: `peptides_list.jsonl` (6,706,131 bytes, as pulled) and `peptides_detail.jsonl.gz` (12,631,326 bytes, deterministic gzip, SHA-256 18763c52…; it decompresses to the manifest's 215,770,352-byte file with SHA-256 2d18656d…, checked). The uncompressed detail file exceeds GitHub's 100 MB limit and stays ignored.
+- The acknowledgement and the Pirtskhalava et al. 2021 citation (NAR 49(D1):D288-D297, DOI 10.1093/nar/gkaa991) are in `data/raw/dbaasp/ACKNOWLEDGEMENT.txt`, verbatim, copied from the live page and string-matched against it. `licensing_evidence.py` now fails if the snapshot is untracked, does not hash to the manifest, or the acknowledgement text or DOI is absent. Any release, supplement or archive must carry the acknowledgement.
+- The `pre-push` hook and the hold check are removed. Evidence re-hashed against the live page, not the PDF (empty body): terms_2026-12-13.txt SHA-256 4153aac8…. The 2026-11-17 text is kept.
