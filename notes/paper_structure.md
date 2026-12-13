@@ -29,6 +29,7 @@ Claim: a `>X` record is turned into the number X before it reaches a label.
 | EC-SA (BERT-AmPEP60 training file) | 741 rows on pure-bound E. coli pairs | 737 (99.5%) | 6.0% (max 9.2%) | §1d |
 | AMPBench-MT, inherited rows | 5,529 rows on pure-bound pairs | 5,319 (96.2%) | 8.4% (max 9.5%) | §1d; its own DBAASP path is clean |
 | `Antimicrobial-Peptides` training corpus | 571 of 3,401 rows (16.8%) | DBAASP-only 495/498 (99.4%) | 7.1% (max 11.0%) | §1e |
+| BATTLE-AMP released species tables | 3,340 pure-bound (sequence, species) pairs present | 3,339 (99.97%) | 7.95% (max 9.2%); control on values-only pairs 89.0% | §39g; the release keeps the `>` string beside the number; 43 of 3,415 general-activity actives rest only on `>` rows |
 - Undeterminable and to be stated so: AMPBench-MT's own pipeline (no construction code released),
   PathoMIC (no data or construction code), Yan et al. (not tested). EC_SA seed variance unrun
   (RAM).

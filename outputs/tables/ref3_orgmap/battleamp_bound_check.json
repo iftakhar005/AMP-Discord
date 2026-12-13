@@ -1,0 +1,423 @@
+{
+  "provenance": {
+    "generated_at": "2026-12-13T16:10:13+00:00",
+    "config_id": "amp-discord-ref-3",
+    "config_frozen_on": "2026-12-13",
+    "config_sha256": "a3e1e0f3171568bf4488a5b608d0aae5ecab57e40df5734c6d787e1502b8448b",
+    "config_sha256_expected": "a3e1e0f3171568bf4488a5b608d0aae5ecab57e40df5734c6d787e1502b8448b",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "b936da354ab0345ebc8bfe1e1805e1b68432f231",
+    "git_describe": "config/ref-3-17-gb936da3",
+    "git_branch": "main",
+    "git_dirty": false,
+    "fixed_organism_map": true
+  },
+  "source": {
+    "repository": "szczurek-lab/battleamp-snakemake",
+    "commit": "8c659c0cc3d69a260b1865984dbea9d1199f651d",
+    "files_read": "data/dbaasp/dbaasp_activity.csv; data/activity/**/*.csv"
+  },
+  "thresholds_ug_per_ml": {
+    "active_max": 32.0,
+    "inactive_min": 128.0
+  },
+  "A_filtered_population": {
+    "rows": 33272,
+    "by_relation_of_concentration": {
+      "gt": 8274,
+      "eq": 23688,
+      "range": 1201,
+      "lt": 109
+    },
+    "gt_rows": {
+      "rows": 8274,
+      "activity_below_32": 348,
+      "activity_equal_32": 156,
+      "activity_32_to_128_exclusive": 2314,
+      "activity_at_or_above_128": 5456,
+      "ugml_rows": 4022,
+      "ugml_rows_activity_equals_the_stated_number": 4020,
+      "uM_rows": 4252,
+      "uM_rows_activity_above_the_stated_number": 3872
+    },
+    "gt_rows_by_unit": {
+      "µg/ml": 4022,
+      "µM": 4252
+    }
+  },
+  "B_classification_tables": {
+    "broad": {
+      "peptides": 5207,
+      "labelled_inactive": 940,
+      "inactive_whose_minimum_is_set_by_gt_rows": 596,
+      "labelled_active": 3415,
+      "unlabelled_grey_zone_or_none": 852,
+      "active_only_through_gt_rows": 43,
+      "active_only_through_gt_rows_all_below_32": 31,
+      "active_only_through_gt_rows_some_equal_32": 12,
+      "active_and_every_row_is_gt": 42,
+      "rows": 19830,
+      "rows_gt": 4870
+    },
+    "gramplus": {
+      "peptides": 4108,
+      "labelled_inactive": 1136,
+      "inactive_whose_minimum_is_set_by_gt_rows": 793,
+      "labelled_active": 2064,
+      "unlabelled_grey_zone_or_none": 908,
+      "active_only_through_gt_rows": 62,
+      "active_only_through_gt_rows_all_below_32": 45,
+      "active_only_through_gt_rows_some_equal_32": 17,
+      "active_and_every_row_is_gt": 59,
+      "rows": 6211,
+      "rows_gt": 1713
+    },
+    "gramminus": {
+      "peptides": 4940,
+      "labelled_inactive": 1075,
+      "inactive_whose_minimum_is_set_by_gt_rows": 696,
+      "labelled_active": 2937,
+      "unlabelled_grey_zone_or_none": 928,
+      "active_only_through_gt_rows": 42,
+      "active_only_through_gt_rows_all_below_32": 27,
+      "active_only_through_gt_rows_some_equal_32": 15,
+      "active_and_every_row_is_gt": 42,
+      "rows": 13619,
+      "rows_gt": 3157
+    },
+    "species/acinetobacterbaumannii": {
+      "peptides": 1105,
+      "labelled_active": 653,
+      "labelled_inactive": 221,
+      "inactive_whose_minimum_is_set_by_gt_rows": 154,
+      "active_only_through_gt_rows": 29,
+      "active_only_through_gt_rows_all_below_32": 15,
+      "active_only_through_gt_rows_some_equal_32": 14,
+      "active_and_every_row_is_gt": 29,
+      "unlabelled_grey_zone_or_none": 231,
+      "rows": 1402,
+      "rows_gt": 286
+    },
+    "species/escherichiacoli": {
+      "peptides": 4517,
+      "labelled_inactive": 1025,
+      "inactive_whose_minimum_is_set_by_gt_rows": 642,
+      "labelled_active": 2586,
+      "unlabelled_grey_zone_or_none": 906,
+      "active_only_through_gt_rows": 38,
+      "active_only_through_gt_rows_all_below_32": 22,
+      "active_only_through_gt_rows_some_equal_32": 16,
+      "active_and_every_row_is_gt": 38,
+      "rows": 6514,
+      "rows_gt": 1288
+    },
+    "species/klebsiellapneumoniae": {
+      "peptides": 1281,
+      "labelled_inactive": 383,
+      "labelled_active": 572,
+      "unlabelled_grey_zone_or_none": 326,
+      "inactive_whose_minimum_is_set_by_gt_rows": 271,
+      "active_only_through_gt_rows": 35,
+      "active_only_through_gt_rows_all_below_32": 18,
+      "active_only_through_gt_rows_some_equal_32": 17,
+      "active_and_every_row_is_gt": 35,
+      "rows": 1648,
+      "rows_gt": 508
+    },
+    "species/pseudomonasaeruginosa": {
+      "peptides": 3004,
+      "labelled_inactive": 868,
+      "inactive_whose_minimum_is_set_by_gt_rows": 582,
+      "labelled_active": 1380,
+      "unlabelled_grey_zone_or_none": 756,
+      "active_only_through_gt_rows": 61,
+      "active_only_through_gt_rows_all_below_32": 40,
+      "active_only_through_gt_rows_some_equal_32": 21,
+      "active_and_every_row_is_gt": 61,
+      "rows": 4055,
+      "rows_gt": 1075
+    },
+    "species/staphylococcusaureus": {
+      "peptides": 4108,
+      "labelled_inactive": 1136,
+      "inactive_whose_minimum_is_set_by_gt_rows": 793,
+      "labelled_active": 2064,
+      "unlabelled_grey_zone_or_none": 908,
+      "active_only_through_gt_rows": 62,
+      "active_only_through_gt_rows_all_below_32": 45,
+      "active_only_through_gt_rows_some_equal_32": 17,
+      "active_and_every_row_is_gt": 59,
+      "rows": 6211,
+      "rows_gt": 1713
+    },
+    "strain/acinetobacterbaumanniiatcc19606": {
+      "peptides": 504,
+      "labelled_active": 278,
+      "labelled_inactive": 100,
+      "inactive_whose_minimum_is_set_by_gt_rows": 67,
+      "active_only_through_gt_rows": 18,
+      "active_only_through_gt_rows_all_below_32": 5,
+      "active_only_through_gt_rows_some_equal_32": 13,
+      "active_and_every_row_is_gt": 18,
+      "unlabelled_grey_zone_or_none": 126,
+      "rows": 509,
+      "rows_gt": 117
+    },
+    "strain/escherichiacoliatcc25922": {
+      "peptides": 2535,
+      "labelled_inactive": 517,
+      "inactive_whose_minimum_is_set_by_gt_rows": 328,
+      "labelled_active": 1445,
+      "unlabelled_grey_zone_or_none": 573,
+      "active_only_through_gt_rows": 28,
+      "active_only_through_gt_rows_all_below_32": 11,
+      "active_only_through_gt_rows_some_equal_32": 17,
+      "active_and_every_row_is_gt": 28,
+      "rows": 2590,
+      "rows_gt": 501
+    },
+    "strain/klebsiellapneumoniaeatcc700603": {
+      "peptides": 467,
+      "labelled_inactive": 115,
+      "inactive_whose_minimum_is_set_by_gt_rows": 78,
+      "labelled_active": 214,
+      "active_only_through_gt_rows": 28,
+      "active_only_through_gt_rows_all_below_32": 12,
+      "active_only_through_gt_rows_some_equal_32": 16,
+      "active_and_every_row_is_gt": 28,
+      "unlabelled_grey_zone_or_none": 138,
+      "rows": 469,
+      "rows_gt": 150
+    },
+    "strain/pseudomonasaeruginosaatcc27853": {
+      "peptides": 1497,
+      "labelled_inactive": 392,
+      "inactive_whose_minimum_is_set_by_gt_rows": 263,
+      "labelled_active": 699,
+      "unlabelled_grey_zone_or_none": 406,
+      "active_only_through_gt_rows": 34,
+      "active_only_through_gt_rows_all_below_32": 13,
+      "active_only_through_gt_rows_some_equal_32": 21,
+      "active_and_every_row_is_gt": 34,
+      "rows": 1522,
+      "rows_gt": 428
+    },
+    "strain/staphylococcusaureusatcc25923": {
+      "peptides": 1570,
+      "labelled_inactive": 391,
+      "inactive_whose_minimum_is_set_by_gt_rows": 267,
+      "labelled_active": 858,
+      "unlabelled_grey_zone_or_none": 321,
+      "active_only_through_gt_rows": 12,
+      "active_only_through_gt_rows_all_below_32": 10,
+      "active_only_through_gt_rows_some_equal_32": 2,
+      "active_and_every_row_is_gt": 12,
+      "rows": 1603,
+      "rows_gt": 371
+    },
+    "strain/staphylococcusaureusatcc33591": {
+      "peptides": 131,
+      "labelled_active": 47,
+      "labelled_inactive": 51,
+      "inactive_whose_minimum_is_set_by_gt_rows": 22,
+      "unlabelled_grey_zone_or_none": 33,
+      "rows": 132,
+      "rows_gt": 31
+    },
+    "strain/staphylococcusaureusatcc43300": {
+      "peptides": 466,
+      "labelled_active": 238,
+      "unlabelled_grey_zone_or_none": 134,
+      "labelled_inactive": 94,
+      "inactive_whose_minimum_is_set_by_gt_rows": 72,
+      "active_only_through_gt_rows": 24,
+      "active_only_through_gt_rows_all_below_32": 12,
+      "active_only_through_gt_rows_some_equal_32": 12,
+      "active_and_every_row_is_gt": 23,
+      "rows": 468,
+      "rows_gt": 167
+    }
+  },
+  "B_examples_in_broad": [
+    {
+      "id": "19934",
+      "sequence": "WRT",
+      "rows_at_or_below_32": [
+        {
+          "concentration": ">64",
+          "unit": "µM",
+          "activity_ug_ml": 29.4752,
+          "species": "Staphylococcus aureus ATCC 25923"
+        },
+        {
+          "concentration": ">64",
+          "unit": "µM",
+          "activity_ug_ml": 29.4752,
+          "species": "Escherichia coli ATCC 25922"
+        },
+        {
+          "concentration": ">64",
+          "unit": "µM",
+          "activity_ug_ml": 29.4752,
+          "species": "Pseudomonas aeruginosa ATCC 27853"
+        },
+        {
+          "concentration": ">64",
+          "unit": "µM",
+          "activity_ug_ml": 29.4752,
+          "species": "Staphylococcus aureus ATCC 43300"
+        }
+      ]
+    },
+    {
+      "id": "3129",
+      "sequence": "GLLKRIK",
+      "rows_at_or_below_32": [
+        {
+          "concentration": ">28",
+          "unit": "µg/ml",
+          "activity_ug_ml": 28.0,
+          "species": "Staphylococcus aureus ATCC 25923"
+        },
+        {
+          "concentration": ">28",
+          "unit": "µg/ml",
+          "activity_ug_ml": 28.0,
+          "species": "Escherichia coli ATCC 25922"
+        }
+      ]
+    },
+    {
+      "id": "22018",
+      "sequence": "RFLRKIRRFR",
+      "rows_at_or_below_32": [
+        {
+          "concentration": ">=7.8",
+          "unit": "µg/ml",
+          "activity_ug_ml": 7.8,
+          "species": "Acinetobacter baumannii"
+        }
+      ]
+    },
+    {
+      "id": "20188",
+      "sequence": "SLLWIALRKK",
+      "rows_at_or_below_32": [
+        {
+          "concentration": ">20",
+          "unit": "µM",
+          "activity_ug_ml": 24.572,
+          "species": "Pseudomonas aeruginosa CCARM 2180"
+        },
+        {
+          "concentration": ">20",
+          "unit": "µM",
+          "activity_ug_ml": 24.572,
+          "species": "Acinetobacter baumannii ATCC BAA-1605"
+        },
+        {
+          "concentration": ">20",
+          "unit": "µM",
+          "activity_ug_ml": 24.572,
+          "species": "Staphylococcus aureus KCCM 40510"
+        }
+      ]
+    },
+    {
+      "id": "17454",
+      "sequence": "GRRGGRGGRGRGR",
+      "rows_at_or_below_32": [
+        {
+          "concentration": ">32",
+          "unit": "µg/ml",
+          "activity_ug_ml": 32.0,
+          "species": "Escherichia coli ATCC 25922"
+        },
+        {
+          "concentration": ">32",
+          "unit": "µg/ml",
+          "activity_ug_ml": 32.0,
+          "species": "Pseudomonas aeruginosa ATCC 27853"
+        },
+        {
+          "concentration": ">32",
+          "unit": "µg/ml",
+          "activity_ug_ml": 32.0,
+          "species": "Staphylococcus aureus ATCC 43300"
+        },
+        {
+          "concentration": ">32",
+          "unit": "µg/ml",
+          "activity_ug_ml": 32.0,
+          "species": "Acinetobacter baumannii ATCC 19606"
+        }
+      ]
+    },
+    {
+      "id": "16117",
+      "sequence": "FLRNGGSYYIVPAFRGKG",
+      "rows_at_or_below_32": [
+        {
+          "concentration": ">10",
+          "unit": "µM",
+          "activity_ug_ml": 20.0334,
+          "species": "Staphylococcus aureus"
+        },
+        {
+          "concentration": ">10",
+          "unit": "µM",
+          "activity_ug_ml": 20.0334,
+          "species": "Acinetobacter baumannii"
+        },
+        {
+          "concentration": ">10",
+          "unit": "µM",
+          "activity_ug_ml": 20.0334,
+          "species": "Pseudomonas aeruginosa"
+        },
+        {
+          "concentration": ">10",
+          "unit": "µM",
+          "activity_ug_ml": 20.0334,
+          "species": "Klebsiella pneumoniae"
+        }
+      ]
+    }
+  ],
+  "C_regression_tables": {
+    "escherichiacoliatcc25922": {
+      "peptides": 2535,
+      "target_equals_minimum_activity": 2535,
+      "target_set_by_gt_rows_only": 493,
+      "target_set_by_gt_rows_only_and_at_or_below_32": 28,
+      "every_row_is_gt": 492,
+      "peptides_in_mic_table": 2535
+    },
+    "staphylococcusaureusatcc25923": {
+      "peptides": 1570,
+      "target_equals_minimum_activity": 1570,
+      "target_set_by_gt_rows_only": 366,
+      "target_set_by_gt_rows_only_and_at_or_below_32": 12,
+      "every_row_is_gt": 364,
+      "peptides_in_mic_table": 1570
+    }
+  },
+  "D_prevalence_on_our_pure_bound_pairs": {
+    "join_key": "(UPPER sequence, canonical species); the table's value is the minimum activity over its rows for that species",
+    "our_snapshot_pairs_of_the_five_species_present_in_the_table": {
+      "pure_bound": 3340,
+      "values_only": 9780
+    },
+    "value_within_5pct_of_a_bound": 3339,
+    "share": 0.9997005988023953,
+    "null_mean": 265.6725,
+    "null_p97_5": 294.0,
+    "null_max": 308,
+    "control_values_only_pairs_within_5pct_of_the_minimum_value": {
+      "n": 9780,
+      "hits": 8707,
+      "note": "their pull and ours differ, so this is the ceiling the test can reach"
+    }
+  }
+}
