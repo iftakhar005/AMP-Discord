@@ -881,10 +881,10 @@ So a source preserves the condition, the bound and the conflict, and the benchma
 
 **Condition-dependence, at its measured scope only.**
 
-> *Population:* the 3,398 coexisting pairs. *Denominator:* **1,896** pairs where a value and a bound sit on the same named strain. *Join key:* raw strain string; conditions as recorded by DBAASP.
+> *Population:* the 3,357 coexisting pairs (3,398 before the 2026-12-13 anchor fix, §39f). *Denominator:* **1,867** pairs (1,896 before) where a value and a bound sit on the same named strain. *Join key:* raw strain string; conditions as recorded by DBAASP.
 
-- **941 of the 1,896 (49.6%)** carry a recorded difference in medium, salt, pH or inoculum. For these, peptide × species averaging erases condition-dependent activity.
-- **955 (50.4%) have identical recorded conditions. Their cause is unresolved.** The leading candidate is salt and pH that were never recorded.
+- **922 of the 1,867 (49.4%)** (941 of 1,896, 49.6%, before §39f) carry a recorded difference in medium, salt, pH or inoculum. For these, peptide × species averaging erases condition-dependent activity.
+- **945 (50.6%) have identical recorded conditions** (955 before §39f). Their cause is unresolved.** The leading candidate is salt and pH that were never recorded.
 
 The coverage figures support that candidate. In this snapshot (138,596 MIC rows) the fill rates are:
 - medium 98.5% and inoculum 80.2%;
@@ -1008,7 +1008,7 @@ Supporting findings outside this structure (evidence depth, the ESCAPE consequen
 - The stratified **RR of 1.11** anywhere outside the old-filter configuration. The headline configuration gives 0.84.
 - **"One cell has no ceiling"** anywhere outside the 659 configuration. At 895 there are 9.
 - The earlier 527 / 692 same-article figure (before (b2) removal). Superseded by §27.
-- **Calling DBAASP's 3,398 value–bound pairs contradictions.** DBAASP V4 documents that such values coexist by policy.
+- **Calling DBAASP's 3,357 value–bound pairs contradictions** (3,398 before §39f). DBAASP V4 documents that such values coexist by policy.
 - **"Our 27 Aug pull is the V4 August release snapshot" asserted from two dates.** Replaced by the count check: V4 data, not shown to be the identical snapshot.
 - **The 28 as the lead.** It is the measured floor on curation disagreement; the lead is 497 of 895.
 - **"Only 28 of 895" as a statement about all 895.** The 28 are the opposite readings demonstrated among 351 same-article cells; 544 cells cannot be partitioned this way.
@@ -1988,9 +1988,9 @@ ref-2 filter configuration, for the span: 661 cells, 316 sharing a PMID; 160 mul
 
 **ESCAPE consequence.** Ojeda *et al.* report a 35.7% relative AP gain on antiparasitic. On our snapshots that is the class where 48.7% of positives are unevidenced. That positive-wins applies is our inference from their multilabel merge.
 
-**Gap size between coexisting values and bounds (3,398 pairs): definition-dependent.**
-- Widest pair: median 8-fold, with 42.7% over 8-fold.
-- Closest pair: median 2-fold, with 57.4% within 2-fold.
+**Gap size between coexisting values and bounds (3,357 pairs; 3,398 before §39f): definition-dependent.**
+- Widest pair: median 8-fold, with 42.1% over 8-fold (42.7% before §39f).
+- Closest pair: median 2-fold, with 57.2% within 2-fold (57.4% before §39f).
 
 No magnitude conclusion is drawn from either. The aggregation argument does not depend on gap size: averaging a value with a `>X` bound yields a number that neither source reports.
 
@@ -2029,14 +2029,14 @@ Corrections to the citations as supplied: Cisterna-García went online on 27 Oct
 
 This is the strongest harm evidence in the study. Each row is a published rule applied, as that benchmark states it, to records measured on our snapshot.
 
-> *Population:* DBAASP MIC rows on antibacterial targets resolved to species (V4 snapshot, §0). *Join key:* (sequence, canonical species, unit). *Denominators:* 75,496 pairs; 16,053 pure-bound pairs (only `>X` rows); **3,398 coexisting value–bound pairs** (a value, range or `<X` at or below a `>X`). DBAASP keeps both kinds of record by policy (§0).
+> *Population:* DBAASP MIC rows on antibacterial targets resolved to species (V4 snapshot, §0). *Join key:* (sequence, canonical species, unit). *Denominators:* 75,361 pairs; 16,043 pure-bound pairs (only `>X` rows); **3,357 coexisting value–bound pairs** (75,496 / 16,053 / 3,398 before §39f) (a value, range or `<X` at or below a `>X`). DBAASP keeps both kinds of record by policy (§0).
 
 | Benchmark | Rule as the benchmark states it | Measured consequence on our snapshot |
 |---|---|---|
 | **GRAMPA** (Witten & Witten 2019) | geometric mean (mean of log10 MIC) per sequence and species. **Corrected 2026-12-12:** the scraper keeps the first number of the Activity cell (`re.search('[0-9]+\.?[0-9]*', …)`), so `>X` is stored as X and `float()` never sees a `>` (`data/DBAASP.ipynb`; `grampa.csv` read directly). *Previously stated, and withdrawn:* "a `>X` value fails `float()` and is dropped", from the public notebook | **the bounds enter as values: 4,643 of 4,653 pure-bound pairs in `grampa.csv` carry the bound (99.8%; null 5.4%); 4,958 rows, 9.7% of the table.** *Previously stated, and withdrawn:* "all 16,053 pure-bound pairs leave the benchmark" |
 | **AMPBench-MT** (2026) | median pMIC of exact sequence–species evidence; strict pairs need pMIC SD ≤ 1.0 (full text) | **Corrected 2026-12-12:** its own DBAASP ingestion does drop bounds (pairs sole-sourced to DBAASP: 5 rows with `n_sources` = 1 (6 by tag alone, one having a hidden second source), 0 holding the bound), but 5,319 rows (7.2% of the table) carry the DBAASP bound as their target via GRAMPA and EC-SA (§1d); *previously stated, and withdrawn:* "exact-only drops the bounds as GRAMPA does". **On DBAASP-sourced evidence, where the rule holds, the SD filter catches only 16 of 3,398** (45 if the SD is a sample SD; the paper does not say). An explicit quality filter fails against this problem because the discordant evidence was removed before the filter saw it |
 | **BATTLE-AMP** (2026) | MIC ≤ 32 µg/ml active, ≥ 128 µg/ml inactive, grey zone excluded (public `config/config.yaml`; bioRxiv full text unreadable here) | **of 1,643 coexisting pairs reported in µg/ml, 500 (30.4%) have rows on both sides of the cut**, so which row is kept decides the label. 688 have rows on the active side only, 341 on the inactive side only, 114 in the grey zone only |
-| **QMAP** (2026) | definite bounds treated as measurements; mean per peptide–species (full text) | all 16,053 pure-bound pairs enter as finite MICs; all 3,398 coexisting pairs are averaged into one value that neither source reports |
+| **QMAP** (2026) | definite bounds treated as measurements; mean per peptide–species (full text) | all 16,043 pure-bound pairs enter as finite MICs; all 3,357 coexisting pairs are averaged into one value that neither source reports (16,053 and 3,398 before §39f) |
 | **PathoMIC** (2026) | median MIC per peptide–pathogen pair across "repeated assays conducted under different experimental conditions" (full text); bound handling not stated | **Corrected 2026-12-12:** bound handling is undeterminable from the release (no construction code, table not released; §1d). *Previously stated, and withdrawn:* "bounds dropped: as GRAMPA". Where bounds are kept as values, the median is itself a bound in 432 coexisting pairs |
 | **Yan *et al.*** (2023) | average MIC where several entries exist (full text); bound handling not stated | **Corrected 2026-12-12:** GRAMPA's and QMAP's outcomes now coincide (both carry `>X` as a value), so "either" is one outcome |
 
@@ -2620,7 +2620,7 @@ Because the passages are copyrighted text, the passage-bearing sheet is kept out
 | of those, in two DBAASP entries that differ in a non-SMILES structure field | 545 | **540** (same-entry 71 unchanged) |
 | row-level sensitivity (every bound/value combination) n | 24,835 | **5,279** (phantom pairs carried 19,556 combinations; p90 2.0 -> 1.56) |
 
-The unit-keyed anchor in `silent_resolution.json` (75,496 pairs, 16,053 all-bound, cited as the §30 anchor and by the gate) has the SAME defect: joinable it is **75,361 / 16,043** (135 and 10 empty-key). It is NOT corrected here: `silent_resolution.py` is a dependency of nine gated artefacts, so editing it means regenerating all of them. Open decision. `laundering_check` already works on the 15,840 joinable pairs.
+The unit-keyed anchor in `silent_resolution.json` (75,496 pairs, 16,053 all-bound, cited as the §30 anchor and by the gate) has the SAME defect: joinable it is **75,361 / 16,043** (135 and 10 empty-key). **Corrected later the same day (§39f).** Originally left open: `silent_resolution.py` is a dependency of nine gated artefacts, so editing it means regenerating all of them. Open decision. `laundering_check` already works on the 15,840 joinable pairs.
 
 **39b. Papers read for the same-strain, same-article cells (in memory, Europe PMC / PMC; none saved).** Of the seven PMIDs behind the 11 same-strain same-article cells, four are subscription-only with no open copy and were NOT read (31212183, the named first target; 31181304; 31199117; 31194548). Three read:
 - 25494332 (PLoS One 2014, T9W, *S. aureus* ATCC 29213): the paper reports **MIC = 128 µM and MBC > 128 µM**. DBAASPS_7768 holds both rows correctly (MIC `128`, MBC `>128`) and DRAMP holds `MIC=128`. The cell compares DRAMP's MIC with DBAASP's MBC bound: a measure mix made by the cell, not an error in either database (the "same measure only" sensitivity drops it).
@@ -2653,3 +2653,22 @@ The unit-keyed anchor in `silent_resolution.json` (75,496 pairs, 16,053 all-boun
 **Answers.** (1) Does the supplement analyse the conversion of censored values? **No.** (2) Does it discuss molecular weight entering a target? **Yes**, explicitly, as unit-dependent thresholds (S8) and as a conversion applied to the ground truth (S5). (3) Does it describe a converted label becoming a function of mass? **Yes, for exact MIC values**: the label of a peptide at a fixed numeric threshold depends on its molecular weight through the choice of unit, quantified by length bin. It does not say anything about a bound.
 
 **Consequence for section 4.4 (the claim as recorded in `paper_structure.md`: "the mass-unit mechanism, µg/ml bounds converted by molecular weight, is separate").** A general statement that a unit conversion makes a threshold label depend on molecular weight is **not novel**: BATTLE-AMP states it and measures it for exact values, and must be cited where that general point is made. What the supplement does not contain is the censored case: a `>X µg/ml` ceiling that is a property of the assay is converted into a molar number whose value depends on the peptide and is then read as a measurement. The narrowing is from "labels depend on mass" to "a bound, whose meaning does not depend on mass, acquires a mass-dependent value". Whether BATTLE-AMP's own pipeline passes bounds through is the item-4 test (not yet run; it needs their repository).
+
+## 39f. silent_resolution anchor corrected; nine dependent artefacts regenerated (2026-12-13)
+
+`silent_resolution.py` set aside 2,885 multimer rows that were keyed on an empty sequence (producer commit `feae864`; artefacts committed `96a00ef`, each stamped clean at `feae864`, all from the fixed organism map). Eight of the nine dependent artefacts are value-identical (QMAP replay, AMPBench-MT, EC-SA, Witten, GRAMPA, leaderboard corpus, ladder and same-study, and `inter_study_disagreement` apart from the anchor text). `silent_resolution.json` moved 54 values, all explained by the 135 empty-key pairs it no longer holds:
+
+| quantity | before | after |
+|---|---|---|
+| unit-keyed pairs | 75,496 | **75,361** |
+| all-bound (pure-bound) pairs | 16,053 | **16,043** |
+| mixed, contradictory (the "coexisting" pairs) | 3,398 | **3,357** |
+| mixed, consistent / no bound | 81 / 55,964 | **80 / 55,881** |
+| coexisting pairs with a value and a bound on one named strain | 1,896 | **1,867** |
+| of which a recorded condition differs / identical conditions | 941 / 955 | **922 / 945** |
+| widest-pair fold: over 8-fold / over 4-fold | 1,451 (42.7%) / 1,929 | **1,412 (42.1%) / 1,889** |
+| closest-pair fold: within 2-fold | 1,949 (57.4%) | **1,921 (57.2%)** |
+| bound/value row pairs whose medium differs (a per-row-pair counter) | 3,056 | **725** |
+| Type A cells / with a bound negative | 1,086 / 769 | unchanged |
+
+The medium counter is the large move: it counts bound/value ROW pairs, and the phantom pooled pairs carried most of them. A wrong number became right; it is not a regression. Lines left as they were because they record what an earlier run produced, not a current figure: the ref-2 versus fixed-map comparison tables (16,291 versus 16,053), the held GRAMPA "drops them" paragraph, the 3,401 stock-map count, and the §37 regeneration record. Neither 3,398 nor 1,896 is in the manuscript (user).
