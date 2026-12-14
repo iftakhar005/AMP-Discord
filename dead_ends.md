@@ -282,3 +282,14 @@ neural methods" when they are within noise. Identity itself was never wrong: Cai
   possible and the paper could not choose between them. The released CSV keeps `concentration` and `activity` side by side, so the
   answer was a count of rows, not an argument. Rule: when a release carries both the raw string and the derived number, test on
   the pair; do not reason from the prose.
+
+## 2026-12-14 - modal-ceiling contrast (0.473 vs 0.305) is not reportable as a difference
+- Source: qmap_metric_decomposition.json, pooled molecular_weight_test, r(prediction, -log10 MW), Fisher-z 95% intervals.
+  >128 ug/ml ceiling: n = 183, r = 0.473, CI [0.352, 0.578]. >100 uM ceiling: n = 90, r = 0.305, CI [0.105, 0.482].
+  The intervals overlap over [0.352, 0.482]. A Fisher-z test of the difference gives z = 1.52, two-sided p = 0.13.
+- Consequence: the pair is not a "bound labels track mass more than uM-native labels do" result, in any form. The pooled groups
+  do not separate either: bound-derived ug/ml 0.453 [0.387, 0.514] against value-derived ug/ml 0.387 [0.349, 0.425] and
+  uM-native bound-derived 0.433 [0.358, 0.503]; the model correlates with mass at about 0.38-0.45 in every group.
+- What stays: the identity (label = 3 + log10 X - log10 MW at a fixed ug/ml ceiling) and the within-ceiling figures as descriptions
+  (notes section on the mass mechanism already makes no claim of separation). What goes: any sentence comparing the two modal
+  ceilings or reading 0.45 as evidence of the mechanism.
