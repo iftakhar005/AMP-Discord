@@ -1,0 +1,998 @@
+{
+  "provenance": {
+    "generated_at": "2026-12-14T17:42:17+00:00",
+    "config_id": "amp-discord-ref-3",
+    "config_frozen_on": "2026-12-13",
+    "config_sha256": "a3e1e0f3171568bf4488a5b608d0aae5ecab57e40df5734c6d787e1502b8448b",
+    "config_sha256_expected": "a3e1e0f3171568bf4488a5b608d0aae5ecab57e40df5734c6d787e1502b8448b",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "17b510a976c98dac7cb328271595481b4a9287ef",
+    "git_describe": "config/ref-3-21-g17b510a",
+    "git_branch": "main",
+    "git_dirty": false,
+    "fixed_organism_map": true
+  },
+  "rule": "unit         one (UPPER sequence, canonical species) pair. The species string of every source goes through one\n               canonicaliser (the initial+epithet map used by witten_bound_check.v4_context, then organism.normalise,\n               species rank only); the DBAASP side is dbaasp_pairs() from ampbench_bound_scan (our V4 snapshot).\n  population   pairs whose DBAASP MIC rows are bounds only (`>X`, pair_class == \"pure_bound\"), that the source also\n               holds, with at least one positive bound and one positive stored value after conversion to µM.\n  stored side  EVERY stored value the source holds for that pair, in µM (duplicates collapsed).\n  bound side   EVERY `>X` bound of the pair, in µM (µg/ml via our average-mass molecular weight, `qmap_label_audit.mw`).\n  match        a pair matches when any stored value is within ±tol of any bound: |stored / bound - 1| <= tol.\n               No geometric-mean candidate, no median, no minimum.\n  windows      tol in {0.1%, 1%, 5%, 11%}, all reported; none is chosen.\n  null         the stored-value LISTS are permuted among the same pairs (a pair's list moves as one unit, so a\n               pair with three stored values keeps three), each pair's bounds are tested against the list it\n               receives; 2,000 permutations, one set per source, the four windows read off the same permutations.\n  scope        each source keeps its own species scope, stated per row (not forced to E. coli):\n               AMPBench-MT every species the table holds; EC-SA E. coli only; Witten every species in DBAASP.data;\n               GRAMPA the rows whose `database` is DBAASP; AMP corpus E. coli only; BATTLE-AMP the five species tables.\n  mass         both sides are converted with the same function, so a µg/ml-native bound compared with a table that\n               stores the same µg/ml number matches exactly, and a µM-native bound compared with a table that\n               converted it with another mass model can differ by that model's mass difference (visible in the\n               by_bound_native_unit block, which splits the observed matches by the unit DBAASP recorded).",
+  "tolerances": [
+    0.001,
+    0.01,
+    0.05,
+    0.11
+  ],
+  "sources": [
+    {
+      "source": "AMPBench-MT",
+      "scope": "every species the table holds (species rank), all contributing sources",
+      "pairs_held_by_source_by_dbaasp_class": {
+        "pure_bound": 5846,
+        "values_only": 48303,
+        "no_dbaasp_mic_pair": 11381,
+        "coexisting": 2858
+      },
+      "n_pure_bound_pairs_in_test": 5846,
+      "species_in_test": {
+        "staphylococcus aureus": 1180,
+        "escherichia coli": 1101,
+        "pseudomonas aeruginosa": 487,
+        "candida albicans": 274,
+        "klebsiella pneumoniae": 196,
+        "bacillus subtilis": 189,
+        "enterococcus faecalis": 150,
+        "bacillus cereus": 140
+      },
+      "n_species_in_test": 205,
+      "pairs_with_more_than_one_stored_value": 2,
+      "current_figure_beside": {
+        "n": 5529,
+        "matches": 5319,
+        "unit_of_n": "table rows",
+        "window": "|dpMIC| <= 0.05 log10 (-10.9% / +12.2%)",
+        "stored_statistic": "pmic_median vs the median of the bound pMICs",
+        "null_mean_rate": 0.08423087357569181
+      },
+      "species_string_collapse": {
+        "rows_in_table": 73656,
+        "distinct_species_strings": 2488,
+        "strings_resolving_to_a_canonical_species": 1317,
+        "strings_not_resolving_at_species_rank": 1171,
+        "rows_on_unresolved_strings": 3616,
+        "distinct_canonical_species": 991,
+        "canonical_species_reached_by_more_than_one_string": 314,
+        "strings_merged_into_another_string's_species": 326,
+        "strings_resolved_only_through_the_initial_epithet_map": 342,
+        "rows_on_merged_strings": 51033,
+        "keys_sequence_species": 68388,
+        "keys_holding_more_than_one_table_row": 1634,
+        "largest_merges": {
+          "trichoderma viride": [
+            "T. viride",
+            "T.viride",
+            "Trichoderma viride"
+          ],
+          "candida krusei": [
+            "C.krusei",
+            "Candida krusei",
+            "Candida kruseiATCC14243"
+          ],
+          "listeria ivanovii": [
+            "L. ivanovii",
+            "L.ivanovii",
+            "Listeria ivanovii"
+          ],
+          "pseudomonas putida": [
+            "P.putida",
+            "Pseudomonas putida",
+            "Pseudomonas putidaATCC 17426"
+          ],
+          "alcaligenes faecalis": [
+            "A. faecalis",
+            "A.faecalis",
+            "Alcaligenes faecalis"
+          ],
+          "moraxella catarrhalis": [
+            "M. catarrhalis",
+            "M.catarrhalis",
+            "Moraxella catarrhalis"
+          ],
+          "xanthomonas oryzae": [
+            "X. oryzae",
+            "X.oryzae",
+            "Xanthomonas oryzae"
+          ],
+          "ascochyta pisi": [
+            "A. pisi",
+            "A.pisi",
+            "Ascochyta pisi"
+          ]
+        }
+      },
+      "windows": {
+        "0.001": {
+          "tolerance_relative": 0.001,
+          "n": 5846,
+          "matches": 5649,
+          "rate": 0.9663017447827574,
+          "null_rate_mean": 0.025149589462880602,
+          "null_rate_p97.5": 0.02891293191926101,
+          "null_rate_max": 0.031303455354088267,
+          "draws": 2000,
+          "seed": 20261218,
+          "by_bound_native_unit": {
+            "mass": {
+              "n": 2951,
+              "matches": 2848
+            },
+            "mass+molar": {
+              "n": 25,
+              "matches": 16
+            },
+            "molar": {
+              "n": 2870,
+              "matches": 2785
+            }
+          }
+        },
+        "0.01": {
+          "tolerance_relative": 0.01,
+          "n": 5846,
+          "matches": 5653,
+          "rate": 0.9669859733150873,
+          "null_rate_mean": 0.029760263427984945,
+          "null_rate_p97.5": 0.03404036948340746,
+          "null_rate_max": 0.036435169346561755,
+          "draws": 2000,
+          "seed": 20261218,
+          "by_bound_native_unit": {
+            "mass": {
+              "n": 2951,
+              "matches": 2851
+            },
+            "mass+molar": {
+              "n": 25,
+              "matches": 16
+            },
+            "molar": {
+              "n": 2870,
+              "matches": 2786
+            }
+          }
+        },
+        "0.05": {
+          "tolerance_relative": 0.05,
+          "n": 5846,
+          "matches": 5655,
+          "rate": 0.9673280875812521,
+          "null_rate_mean": 0.05124546698597332,
+          "null_rate_p97.5": 0.056619911050290794,
+          "null_rate_max": 0.06038316797810469,
+          "draws": 2000,
+          "seed": 20261218,
+          "by_bound_native_unit": {
+            "mass": {
+              "n": 2951,
+              "matches": 2852
+            },
+            "mass+molar": {
+              "n": 25,
+              "matches": 16
+            },
+            "molar": {
+              "n": 2870,
+              "matches": 2787
+            }
+          }
+        },
+        "0.11": {
+          "tolerance_relative": 0.11,
+          "n": 5846,
+          "matches": 5659,
+          "rate": 0.968012316113582,
+          "null_rate_mean": 0.0811944064317482,
+          "null_rate_p97.5": 0.08809442353746151,
+          "null_rate_max": 0.09271296613068765,
+          "draws": 2000,
+          "seed": 20261218,
+          "by_bound_native_unit": {
+            "mass": {
+              "n": 2951,
+              "matches": 2855
+            },
+            "mass+molar": {
+              "n": 25,
+              "matches": 16
+            },
+            "molar": {
+              "n": 2870,
+              "matches": 2788
+            }
+          }
+        }
+      }
+    },
+    {
+      "source": "EC-SA (BERT-AmPEP60 file)",
+      "scope": "E. coli only",
+      "pairs_held_by_source_by_dbaasp_class": {
+        "values_only": 3086,
+        "pure_bound": 725,
+        "coexisting": 229,
+        "no_dbaasp_mic_pair": 2
+      },
+      "n_pure_bound_pairs_in_test": 725,
+      "species_in_test": {
+        "escherichia coli": 725
+      },
+      "n_species_in_test": 1,
+      "pairs_with_more_than_one_stored_value": 0,
+      "current_figure_beside": {
+        "n": 741,
+        "matches": 737,
+        "unit_of_n": "peptide rows (joined on DBAASP id)",
+        "window": "+-5% relative, µM",
+        "stored_statistic": "EC_MIC vs the median of the bounds",
+        "null_mean_rate": 0.06020917678812415
+      },
+      "rows_in_file": 4042,
+      "windows": {
+        "0.001": {
+          "tolerance_relative": 0.001,
+          "n": 725,
+          "matches": 714,
+          "rate": 0.9848275862068966,
+          "null_rate_mean": 0.024328275862068968,
+          "null_rate_p97.5": 0.03586206896551724,
+          "null_rate_max": 0.044137931034482755,
+          "draws": 2000,
+          "seed": 20261218,
+          "by_bound_native_unit": {
+            "mass": {
+              "n": 378,
+              "matches": 376
+            },
+            "mass+molar": {
+              "n": 4,
+              "matches": 2
+            },
+            "molar": {
+              "n": 343,
+              "matches": 336
+            }
+          }
+        },
+        "0.01": {
+          "tolerance_relative": 0.01,
+          "n": 725,
+          "matches": 714,
+          "rate": 0.9848275862068966,
+          "null_rate_mean": 0.031188275862068966,
+          "null_rate_p97.5": 0.04275862068965517,
+          "null_rate_max": 0.05931034482758621,
+          "draws": 2000,
+          "seed": 20261218,
+          "by_bound_native_unit": {
+            "mass": {
+              "n": 378,
+              "matches": 376
+            },
+            "mass+molar": {
+              "n": 4,
+              "matches": 2
+            },
+            "molar": {
+              "n": 343,
+              "matches": 336
+            }
+          }
+        },
+        "0.05": {
+          "tolerance_relative": 0.05,
+          "n": 725,
+          "matches": 714,
+          "rate": 0.9848275862068966,
+          "null_rate_mean": 0.06256482758620689,
+          "null_rate_p97.5": 0.08137931034482758,
+          "null_rate_max": 0.09655172413793103,
+          "draws": 2000,
+          "seed": 20261218,
+          "by_bound_native_unit": {
+            "mass": {
+              "n": 378,
+              "matches": 376
+            },
+            "mass+molar": {
+              "n": 4,
+              "matches": 2
+            },
+            "molar": {
+              "n": 343,
+              "matches": 336
+            }
+          }
+        },
+        "0.11": {
+          "tolerance_relative": 0.11,
+          "n": 725,
+          "matches": 714,
+          "rate": 0.9848275862068966,
+          "null_rate_mean": 0.09930689655172414,
+          "null_rate_p97.5": 0.12137931034482759,
+          "null_rate_max": 0.1393103448275862,
+          "draws": 2000,
+          "seed": 20261218,
+          "by_bound_native_unit": {
+            "mass": {
+              "n": 378,
+              "matches": 376
+            },
+            "mass+molar": {
+              "n": 4,
+              "matches": 2
+            },
+            "molar": {
+              "n": 343,
+              "matches": 336
+            }
+          }
+        }
+      }
+    },
+    {
+      "source": "Witten DBAASP.data",
+      "scope": "every species in the file (species rank)",
+      "pairs_held_by_source_by_dbaasp_class": {
+        "values_only": 18513,
+        "coexisting": 1075,
+        "pure_bound": 4543,
+        "no_dbaasp_mic_pair": 1841
+      },
+      "n_pure_bound_pairs_in_test": 4543,
+      "species_in_test": {
+        "escherichia coli": 835,
+        "pseudomonas aeruginosa": 501,
+        "candida albicans": 316,
+        "klebsiella pneumoniae": 218,
+        "bacillus subtilis": 197,
+        "staphylococcus epidermidis": 147,
+        "enterococcus faecalis": 144,
+        "bacillus cereus": 143
+      },
+      "n_species_in_test": 203,
+      "pairs_with_more_than_one_stored_value": 21,
+      "current_figure_beside": {
+        "n": 5263,
+        "matches": 5250,
+        "unit_of_n": "(DBAASP id, species) pairs",
+        "window": "exact equality in the row's own unit",
+        "stored_statistic": "any stored value vs any bound",
+        "null_mean_rate": 0.058152289568687066
+      },
+      "values_used": 31259,
+      "values_without_species": 10016,
+      "values_without_convertible_unit": 1761,
+      "values_non_numeric": 0,
+      "windows": {
+        "0.001": {
+          "tolerance_relative": 0.001,
+          "n": 4543,
+          "matches": 4528,
+          "rate": 0.9966982170372001,
+          "null_rate_mean": 0.029597292537970502,
+          "null_rate_p97.5": 0.03411842394893242,
+          "null_rate_max": 0.037640325775919,
+          "draws": 2000,
+          "seed": 20261218,
+          "by_bound_native_unit": {
+            "mass": {
+              "n": 2193,
+              "matches": 2193
+            },
+            "mass+molar": {
+              "n": 18,
+              "matches": 18
+            },
+            "molar": {
+              "n": 2332,
+              "matches": 2317
+            }
+          }
+        },
+        "0.01": {
+          "tolerance_relative": 0.01,
+          "n": 4543,
+          "matches": 4528,
+          "rate": 0.9966982170372001,
+          "null_rate_mean": 0.034084745762711866,
+          "null_rate_p97.5": 0.03896103896103896,
+          "null_rate_max": 0.0438036539731455,
+          "draws": 2000,
+          "seed": 20261218,
+          "by_bound_native_unit": {
+            "mass": {
+              "n": 2193,
+              "matches": 2193
+            },
+            "mass+molar": {
+              "n": 18,
+              "matches": 18
+            },
+            "molar": {
+              "n": 2332,
+              "matches": 2317
+            }
+          }
+        },
+        "0.05": {
+          "tolerance_relative": 0.05,
+          "n": 4543,
+          "matches": 4529,
+          "rate": 0.9969183359013868,
+          "null_rate_mean": 0.05429661016949153,
+          "null_rate_p97.5": 0.06097292537970504,
+          "null_rate_max": 0.06449482720669161,
+          "draws": 2000,
+          "seed": 20261218,
+          "by_bound_native_unit": {
+            "mass": {
+              "n": 2193,
+              "matches": 2193
+            },
+            "mass+molar": {
+              "n": 18,
+              "matches": 18
+            },
+            "molar": {
+              "n": 2332,
+              "matches": 2318
+            }
+          }
+        },
+        "0.11": {
+          "tolerance_relative": 0.11,
+          "n": 4543,
+          "matches": 4530,
+          "rate": 0.9971384547655734,
+          "null_rate_mean": 0.08236517719568567,
+          "null_rate_p97.5": 0.09024873431653092,
+          "null_rate_max": 0.09619194364957077,
+          "draws": 2000,
+          "seed": 20261218,
+          "by_bound_native_unit": {
+            "mass": {
+              "n": 2193,
+              "matches": 2193
+            },
+            "mass+molar": {
+              "n": 18,
+              "matches": 18
+            },
+            "molar": {
+              "n": 2332,
+              "matches": 2319
+            }
+          }
+        }
+      }
+    },
+    {
+      "source": "GRAMPA grampa.csv",
+      "scope": "rows whose database is DBAASP (species rank)",
+      "pairs_held_by_source_by_dbaasp_class": {
+        "values_only": 17598,
+        "pure_bound": 4324,
+        "coexisting": 994,
+        "no_dbaasp_mic_pair": 1533
+      },
+      "n_pure_bound_pairs_in_test": 4324,
+      "species_in_test": {
+        "escherichia coli": 804,
+        "pseudomonas aeruginosa": 472,
+        "candida albicans": 294,
+        "klebsiella pneumoniae": 200,
+        "bacillus subtilis": 192,
+        "bacillus cereus": 142,
+        "staphylococcus epidermidis": 142,
+        "enterococcus faecalis": 141
+      },
+      "n_species_in_test": 201,
+      "pairs_with_more_than_one_stored_value": 21,
+      "current_figure_beside": {
+        "n": 4653,
+        "matches": 4643,
+        "unit_of_n": "(DBAASP id, species) pairs",
+        "window": "+-5% relative, µM",
+        "stored_statistic": "any stored value vs any bound",
+        "null_mean_rate": 0.05366451751558134
+      },
+      "dbaasp_origin_rows": 38310,
+      "rows_without_value": 0,
+      "rows_without_species": 8910,
+      "windows": {
+        "0.001": {
+          "tolerance_relative": 0.001,
+          "n": 4324,
+          "matches": 4312,
+          "rate": 0.9972247918593895,
+          "null_rate_mean": 0.027208718778908417,
+          "null_rate_p97.5": 0.0316836262719704,
+          "null_rate_max": 0.0349213691026827,
+          "draws": 2000,
+          "seed": 20261218,
+          "by_bound_native_unit": {
+            "mass": {
+              "n": 2194,
+              "matches": 2194
+            },
+            "mass+molar": {
+              "n": 18,
+              "matches": 18
+            },
+            "molar": {
+              "n": 2112,
+              "matches": 2100
+            }
+          }
+        },
+        "0.01": {
+          "tolerance_relative": 0.01,
+          "n": 4324,
+          "matches": 4312,
+          "rate": 0.9972247918593895,
+          "null_rate_mean": 0.03185915818686401,
+          "null_rate_p97.5": 0.03654024051803885,
+          "null_rate_max": 0.039777983348751156,
+          "draws": 2000,
+          "seed": 20261218,
+          "by_bound_native_unit": {
+            "mass": {
+              "n": 2194,
+              "matches": 2194
+            },
+            "mass+molar": {
+              "n": 18,
+              "matches": 18
+            },
+            "molar": {
+              "n": 2112,
+              "matches": 2100
+            }
+          }
+        },
+        "0.05": {
+          "tolerance_relative": 0.05,
+          "n": 4324,
+          "matches": 4313,
+          "rate": 0.9974560592044404,
+          "null_rate_mean": 0.0525472941720629,
+          "null_rate_p97.5": 0.058973172987974096,
+          "null_rate_max": 0.0633672525439408,
+          "draws": 2000,
+          "seed": 20261218,
+          "by_bound_native_unit": {
+            "mass": {
+              "n": 2194,
+              "matches": 2194
+            },
+            "mass+molar": {
+              "n": 18,
+              "matches": 18
+            },
+            "molar": {
+              "n": 2112,
+              "matches": 2101
+            }
+          }
+        },
+        "0.11": {
+          "tolerance_relative": 0.11,
+          "n": 4324,
+          "matches": 4314,
+          "rate": 0.9976873265494912,
+          "null_rate_mean": 0.08132712765957446,
+          "null_rate_p97.5": 0.08926919518963922,
+          "null_rate_max": 0.09366327474560592,
+          "draws": 2000,
+          "seed": 20261218,
+          "by_bound_native_unit": {
+            "mass": {
+              "n": 2194,
+              "matches": 2194
+            },
+            "mass+molar": {
+              "n": 18,
+              "matches": 18
+            },
+            "molar": {
+              "n": 2112,
+              "matches": 2102
+            }
+          }
+        }
+      }
+    },
+    {
+      "source": "AMP corpus, all rows",
+      "scope": "E. coli only",
+      "pairs_held_by_source_by_dbaasp_class": {
+        "pure_bound": 571,
+        "values_only": 2458,
+        "no_dbaasp_mic_pair": 180,
+        "coexisting": 192
+      },
+      "n_pure_bound_pairs_in_test": 571,
+      "species_in_test": {
+        "escherichia coli": 571
+      },
+      "n_species_in_test": 1,
+      "pairs_with_more_than_one_stored_value": 0,
+      "current_figure_beside": {
+        "n": 571,
+        "matches": 535,
+        "unit_of_n": "corpus rows",
+        "window": "+-5% relative, µM",
+        "stored_statistic": "the label vs each bound and their geometric mean",
+        "null_mean_rate": 0.06895008756567424
+      },
+      "windows": {
+        "0.001": {
+          "tolerance_relative": 0.001,
+          "n": 571,
+          "matches": 529,
+          "rate": 0.9264448336252189,
+          "null_rate_mean": 0.02978633975481611,
+          "null_rate_p97.5": 0.04203152364273205,
+          "null_rate_max": 0.050788091068301226,
+          "draws": 2000,
+          "seed": 20261218,
+          "by_bound_native_unit": {
+            "mass": {
+              "n": 295,
+              "matches": 272
+            },
+            "mass+molar": {
+              "n": 5,
+              "matches": 3
+            },
+            "molar": {
+              "n": 271,
+              "matches": 254
+            }
+          }
+        },
+        "0.01": {
+          "tolerance_relative": 0.01,
+          "n": 571,
+          "matches": 530,
+          "rate": 0.9281961471103327,
+          "null_rate_mean": 0.03762697022767075,
+          "null_rate_p97.5": 0.05253940455341506,
+          "null_rate_max": 0.06830122591943957,
+          "draws": 2000,
+          "seed": 20261218,
+          "by_bound_native_unit": {
+            "mass": {
+              "n": 295,
+              "matches": 273
+            },
+            "mass+molar": {
+              "n": 5,
+              "matches": 3
+            },
+            "molar": {
+              "n": 271,
+              "matches": 254
+            }
+          }
+        },
+        "0.05": {
+          "tolerance_relative": 0.05,
+          "n": 571,
+          "matches": 532,
+          "rate": 0.9316987740805605,
+          "null_rate_mean": 0.06751488616462348,
+          "null_rate_p97.5": 0.08756567425569177,
+          "null_rate_max": 0.10683012259194395,
+          "draws": 2000,
+          "seed": 20261218,
+          "by_bound_native_unit": {
+            "mass": {
+              "n": 295,
+              "matches": 275
+            },
+            "mass+molar": {
+              "n": 5,
+              "matches": 3
+            },
+            "molar": {
+              "n": 271,
+              "matches": 254
+            }
+          }
+        },
+        "0.11": {
+          "tolerance_relative": 0.11,
+          "n": 571,
+          "matches": 532,
+          "rate": 0.9316987740805605,
+          "null_rate_mean": 0.10466987740805604,
+          "null_rate_p97.5": 0.1295971978984238,
+          "null_rate_max": 0.15236427320490367,
+          "draws": 2000,
+          "seed": 20261218,
+          "by_bound_native_unit": {
+            "mass": {
+              "n": 295,
+              "matches": 275
+            },
+            "mass+molar": {
+              "n": 5,
+              "matches": 3
+            },
+            "molar": {
+              "n": 271,
+              "matches": 254
+            }
+          }
+        }
+      }
+    },
+    {
+      "source": "AMP corpus, DBAASP-only rows",
+      "scope": "E. coli only; rows whose every source host is DBAASP",
+      "pairs_held_by_source_by_dbaasp_class": {
+        "pure_bound": 498,
+        "values_only": 1697,
+        "no_dbaasp_mic_pair": 74,
+        "coexisting": 125
+      },
+      "n_pure_bound_pairs_in_test": 498,
+      "species_in_test": {
+        "escherichia coli": 498
+      },
+      "n_species_in_test": 1,
+      "pairs_with_more_than_one_stored_value": 0,
+      "current_figure_beside": {
+        "n": 498,
+        "matches": 495,
+        "unit_of_n": "corpus rows",
+        "window": "+-5% relative, µM",
+        "stored_statistic": "the label vs each bound and their geometric mean",
+        "null_mean_rate": 0.0712710843373494
+      },
+      "windows": {
+        "0.001": {
+          "tolerance_relative": 0.001,
+          "n": 498,
+          "matches": 492,
+          "rate": 0.9879518072289156,
+          "null_rate_mean": 0.028769076305220884,
+          "null_rate_p97.5": 0.04216867469879518,
+          "null_rate_max": 0.05421686746987952,
+          "draws": 2000,
+          "seed": 20261218,
+          "by_bound_native_unit": {
+            "mass": {
+              "n": 252,
+              "matches": 251
+            },
+            "mass+molar": {
+              "n": 5,
+              "matches": 3
+            },
+            "molar": {
+              "n": 241,
+              "matches": 238
+            }
+          }
+        },
+        "0.01": {
+          "tolerance_relative": 0.01,
+          "n": 498,
+          "matches": 492,
+          "rate": 0.9879518072289156,
+          "null_rate_mean": 0.03710441767068273,
+          "null_rate_p97.5": 0.05421686746987952,
+          "null_rate_max": 0.0642570281124498,
+          "draws": 2000,
+          "seed": 20261218,
+          "by_bound_native_unit": {
+            "mass": {
+              "n": 252,
+              "matches": 251
+            },
+            "mass+molar": {
+              "n": 5,
+              "matches": 3
+            },
+            "molar": {
+              "n": 241,
+              "matches": 238
+            }
+          }
+        },
+        "0.05": {
+          "tolerance_relative": 0.05,
+          "n": 498,
+          "matches": 492,
+          "rate": 0.9879518072289156,
+          "null_rate_mean": 0.06980722891566266,
+          "null_rate_p97.5": 0.09236947791164658,
+          "null_rate_max": 0.11044176706827309,
+          "draws": 2000,
+          "seed": 20261218,
+          "by_bound_native_unit": {
+            "mass": {
+              "n": 252,
+              "matches": 251
+            },
+            "mass+molar": {
+              "n": 5,
+              "matches": 3
+            },
+            "molar": {
+              "n": 241,
+              "matches": 238
+            }
+          }
+        },
+        "0.11": {
+          "tolerance_relative": 0.11,
+          "n": 498,
+          "matches": 492,
+          "rate": 0.9879518072289156,
+          "null_rate_mean": 0.10464156626506024,
+          "null_rate_p97.5": 0.13057228915662622,
+          "null_rate_max": 0.1566265060240964,
+          "draws": 2000,
+          "seed": 20261218,
+          "by_bound_native_unit": {
+            "mass": {
+              "n": 252,
+              "matches": 251
+            },
+            "mass+molar": {
+              "n": 5,
+              "matches": 3
+            },
+            "molar": {
+              "n": 241,
+              "matches": 238
+            }
+          }
+        }
+      }
+    },
+    {
+      "source": "BATTLE-AMP species tables",
+      "scope": "the five species tables (species rank)",
+      "pairs_held_by_source_by_dbaasp_class": {
+        "values_only": 9780,
+        "pure_bound": 3340,
+        "coexisting": 892,
+        "no_dbaasp_mic_pair": 3
+      },
+      "n_pure_bound_pairs_in_test": 3340,
+      "species_in_test": {
+        "staphylococcus aureus": 1095,
+        "escherichia coli": 823,
+        "pseudomonas aeruginosa": 809,
+        "klebsiella pneumoniae": 380,
+        "acinetobacter baumannii": 233
+      },
+      "n_species_in_test": 5,
+      "pairs_with_more_than_one_stored_value": 16,
+      "current_figure_beside": {
+        "n": 3340,
+        "matches": 3339,
+        "unit_of_n": "(sequence, species) pairs",
+        "window": "+-5% relative, µg/ml",
+        "stored_statistic": "minimum activity over the table's rows vs any bound",
+        "null_mean_rate": 0.07954266467065868
+      },
+      "table_rows_read": 19830,
+      "rows_without_species": 0,
+      "windows": {
+        "0.001": {
+          "tolerance_relative": 0.001,
+          "n": 3340,
+          "matches": 2590,
+          "rate": 0.7754491017964071,
+          "null_rate_mean": 0.02220044910179641,
+          "null_rate_p97.5": 0.027245508982035926,
+          "null_rate_max": 0.03173652694610778,
+          "draws": 2000,
+          "seed": 20261218,
+          "by_bound_native_unit": {
+            "mass": {
+              "n": 1595,
+              "matches": 1594
+            },
+            "mass+molar": {
+              "n": 8,
+              "matches": 8
+            },
+            "molar": {
+              "n": 1737,
+              "matches": 988
+            }
+          }
+        },
+        "0.01": {
+          "tolerance_relative": 0.01,
+          "n": 3340,
+          "matches": 3339,
+          "rate": 0.9997005988023953,
+          "null_rate_mean": 0.04003967065868263,
+          "null_rate_p97.5": 0.046706586826347304,
+          "null_rate_max": 0.05389221556886228,
+          "draws": 2000,
+          "seed": 20261218,
+          "by_bound_native_unit": {
+            "mass": {
+              "n": 1595,
+              "matches": 1594
+            },
+            "mass+molar": {
+              "n": 8,
+              "matches": 8
+            },
+            "molar": {
+              "n": 1737,
+              "matches": 1737
+            }
+          }
+        },
+        "0.05": {
+          "tolerance_relative": 0.05,
+          "n": 3340,
+          "matches": 3339,
+          "rate": 0.9997005988023953,
+          "null_rate_mean": 0.06603502994011975,
+          "null_rate_p97.5": 0.07395209580838323,
+          "null_rate_max": 0.07874251497005988,
+          "draws": 2000,
+          "seed": 20261218,
+          "by_bound_native_unit": {
+            "mass": {
+              "n": 1595,
+              "matches": 1594
+            },
+            "mass+molar": {
+              "n": 8,
+              "matches": 8
+            },
+            "molar": {
+              "n": 1737,
+              "matches": 1737
+            }
+          }
+        },
+        "0.11": {
+          "tolerance_relative": 0.11,
+          "n": 3340,
+          "matches": 3339,
+          "rate": 0.9997005988023953,
+          "null_rate_mean": 0.09945928143712575,
+          "null_rate_p97.5": 0.10958083832335329,
+          "null_rate_max": 0.11437125748502994,
+          "draws": 2000,
+          "seed": 20261218,
+          "by_bound_native_unit": {
+            "mass": {
+              "n": 1595,
+              "matches": 1594
+            },
+            "mass+molar": {
+              "n": 8,
+              "matches": 8
+            },
+            "molar": {
+              "n": 1737,
+              "matches": 1737
+            }
+          }
+        }
+      }
+    }
+  ]
+}

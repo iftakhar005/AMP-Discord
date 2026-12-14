@@ -251,3 +251,12 @@ Resume from here. Reference configuration: `amp-discord-ref-2` (tag `config/ref-
   43 of 3,415 general-activity actives rest only on `>` rows; regression targets set by `>` rows only: 493/2,535 (E. coli),
   366/1,570 (S. aureus); 3,339 of 3,340 pure-bound pairs store the bound (null 7.95%). Gate: 14 of 14 paper figures, 4/4 gates.
   No inference about intent or about any model result is written (user instruction).
+
+## 2026-12-14 - uniform re-run of the six prevalence checks (notes 39h)
+- uniform_bound_match.py (producer committed first, 17b510a; artefact stamped clean): one rule - (sequence, canonical species) pair,
+  any stored value vs any bound in uM, no geometric-mean candidate, windows 0.1/1/5/11%, null recomputed per source.
+  Result at +-5%: rates 93.2% (AMP corpus, all rows) to 100.0% (BATTLE-AMP 3,339/3,340); null means 5.1% to 7.0%.
+  AMPBench-MT does not depend on the window (96.6% at 0.1%, 96.8% at 11%). BATTLE-AMP is 77.5% at 0.1% and 100.0% from 1%: the
+  stored ug/ml on molar-native rows is DBAASP's own activity field and our mass differs from the implied mass by a median 0.097%.
+  AMPBench-MT: 2,488 species strings, 1,317 resolve, 991 canonical species, 314 reached by more than one string (326 strings merged).
+  The six earlier artefacts and the paper_structure table are unchanged. Not pushed.

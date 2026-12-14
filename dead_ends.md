@@ -293,3 +293,9 @@ neural methods" when they are within noise. Identity itself was never wrong: Cai
 - What stays: the identity (label = 3 + log10 X - log10 MW at a fixed ug/ml ceiling) and the within-ceiling figures as descriptions
   (notes section on the mass mechanism already makes no claim of separation). What goes: any sentence comparing the two modal
   ceilings or reading 0.45 as evidence of the mechanism.
+
+## 2026-12-14 - the BATTLE-AMP +-0.1% shortfall is not monoisotopic-vs-average mass
+- First reading: their units.py uses monoisotopic residue masses, so a molar bound converted with our average mass would miss at 0.1%.
+  Measured on their 5,207 sequences: |avg/mono - 1| <= 0.09% for every sequence, so that cannot make a 0.1% miss. The released
+  ug/ml on molar-native rows is DBAASP's own `activity` field (WRT: 29.4752 = 64 uM x 460.55 Da); our mass against the implied mass
+  differs by median 0.097%, max 0.52% over 1,251 peptides. Record the mass gap against DBAASP's implied mass, not against their code.

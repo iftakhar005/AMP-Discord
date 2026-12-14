@@ -2686,3 +2686,70 @@ The medium counter is the large move: it counts bound/value ROW pairs, and the p
 - Prevalence check, same form as the other five artefacts: on 3,340 (sequence, species) pairs where our snapshot holds only `>X` rows and the five species tables hold a value, **3,339 (99.97%) store the bound** within 5%; permutation null mean 265.7 (7.95%), 97.5th percentile 294, max 308; the control (pairs with values only, against their minimum) reaches 8,707 of 9,780 (89.0%). Unlike the other tables, the release keeps the `>` string beside the number, so this is also visible row by row.
 
 **What this does not establish.** Nothing about intent, about whether the authors handle bounds elsewhere in material not read here (the model submodules, the web service, the Zenodo predictions), or about any benchmark conclusion: no model result was re-run. The 43 peptides are 1.3% of the general-activity actives. Their pull of DBAASP differs from ours (V4, 2026), which the control shows.
+
+## 39h. Uniform re-run of the six prevalence checks (2026-12-14)
+
+*Producer:* `uniform_bound_match.py` (committed before the run; artefact stamped clean at `17b510a`, fixed organism map). The six existing artefacts and producers are untouched; the figures in §1d, §1e, §39g and `paper_structure.md` stand under their own rules. This section re-measures the same six tables under one rule and prints each current figure beside the new ones.
+
+**The rule.** Unit: one (UPPER sequence, canonical species) pair; every source's species string goes through one canonicaliser (initial+epithet map, then `organism.normalise`, species rank). Population: DBAASP pairs whose MIC rows are `>X` only (V4 snapshot), held by the source, with a positive bound and a positive stored value in µM. Stored side: every stored value the source holds for the pair, duplicates collapsed. Bound side: every `>X` bound of the pair; µg/ml → µM with our average-mass `mw`. A pair matches when any stored value is within ±tol of any bound, |stored/bound − 1| ≤ tol. No geometric-mean candidate, no median, no minimum. Windows ±0.1%, ±1%, ±5%, ±11%, all reported. Null: each source's stored-value lists permuted among its own pairs (a list moves as a unit), 2,000 permutations, seed 20261218, the four windows read off the same permutations. Species scope is each source's own and is stated per row.
+
+| Source | Scope (native) | Window | n | Matches | Rate | Null mean | Null p97.5 | Current figure (own rule) |
+|---|---|---|---|---|---|---|---|---|
+| AMPBench-MT | every species the table holds (species rank), all contributing sources | ±0.1% | 5,846 | 5,649 | 96.6% | 2.5% | 2.9% | 5,319/5,529 (96.2%), null 8.4%; abs(dpMIC) <= 0.05 log10 (-10.9% / +12.2%); n = table rows |
+|  |  | ±1.0% | 5,846 | 5,653 | 96.7% | 3.0% | 3.4% |  |
+|  |  | ±5.0% | 5,846 | 5,655 | 96.7% | 5.1% | 5.7% |  |
+|  |  | ±11.0% | 5,846 | 5,659 | 96.8% | 8.1% | 8.8% |  |
+| EC-SA (BERT-AmPEP60 file) | E. coli only | ±0.1% | 725 | 714 | 98.5% | 2.4% | 3.6% | 737/741 (99.5%), null 6.0%; +-5% relative, µM; n = peptide rows (joined on DBAASP id) |
+|  |  | ±1.0% | 725 | 714 | 98.5% | 3.1% | 4.3% |  |
+|  |  | ±5.0% | 725 | 714 | 98.5% | 6.3% | 8.1% |  |
+|  |  | ±11.0% | 725 | 714 | 98.5% | 9.9% | 12.1% |  |
+| Witten DBAASP.data | every species in the file (species rank) | ±0.1% | 4,543 | 4,528 | 99.7% | 3.0% | 3.4% | 5,250/5,263 (99.8%), null 5.8%; exact equality in the row's own unit; n = (DBAASP id, species) pairs |
+|  |  | ±1.0% | 4,543 | 4,528 | 99.7% | 3.4% | 3.9% |  |
+|  |  | ±5.0% | 4,543 | 4,529 | 99.7% | 5.4% | 6.1% |  |
+|  |  | ±11.0% | 4,543 | 4,530 | 99.7% | 8.2% | 9.0% |  |
+| GRAMPA grampa.csv | rows whose database is DBAASP (species rank) | ±0.1% | 4,324 | 4,312 | 99.7% | 2.7% | 3.2% | 4,643/4,653 (99.8%), null 5.4%; +-5% relative, µM; n = (DBAASP id, species) pairs |
+|  |  | ±1.0% | 4,324 | 4,312 | 99.7% | 3.2% | 3.7% |  |
+|  |  | ±5.0% | 4,324 | 4,313 | 99.7% | 5.3% | 5.9% |  |
+|  |  | ±11.0% | 4,324 | 4,314 | 99.8% | 8.1% | 8.9% |  |
+| AMP corpus, all rows | E. coli only | ±0.1% | 571 | 529 | 92.6% | 3.0% | 4.2% | 535/571 (93.7%), null 6.9%; +-5% relative, µM; n = corpus rows |
+|  |  | ±1.0% | 571 | 530 | 92.8% | 3.8% | 5.3% |  |
+|  |  | ±5.0% | 571 | 532 | 93.2% | 6.8% | 8.8% |  |
+|  |  | ±11.0% | 571 | 532 | 93.2% | 10.5% | 13.0% |  |
+| AMP corpus, DBAASP-only rows | E. coli only; rows whose every source host is DBAASP | ±0.1% | 498 | 492 | 98.8% | 2.9% | 4.2% | 495/498 (99.4%), null 7.1%; +-5% relative, µM; n = corpus rows |
+|  |  | ±1.0% | 498 | 492 | 98.8% | 3.7% | 5.4% |  |
+|  |  | ±5.0% | 498 | 492 | 98.8% | 7.0% | 9.2% |  |
+|  |  | ±11.0% | 498 | 492 | 98.8% | 10.5% | 13.1% |  |
+| BATTLE-AMP species tables | the five species tables (species rank) | ±0.1% | 3,340 | 2,590 | 77.5% | 2.2% | 2.7% | 3,339/3,340 (100.0%), null 8.0%; +-5% relative, µg/ml; n = (sequence, species) pairs |
+|  |  | ±1.0% | 3,340 | 3,339 | 100.0% | 4.0% | 4.7% |  |
+|  |  | ±5.0% | 3,340 | 3,339 | 100.0% | 6.6% | 7.4% |  |
+|  |  | ±11.0% | 3,340 | 3,339 | 100.0% | 9.9% | 11.0% |  |
+
+**Reading the table (measured, no more).**
+- At ±5%, rates run from 93.2% (AMP corpus, all rows) to 100.0% (BATTLE-AMP, 3,339 of 3,340); null means at ±5% run from 5.1% (AMPBench-MT) to 7.0% (AMP corpus, DBAASP-only); p97.5 up to 9.2%.
+- AMPBench-MT is 96.6% at ±0.1% and 96.8% at ±11%: its rate does not depend on the window, so the ±0.05-log10 window (−10.9% / +12.2%) of the earlier 96.2% did not inflate it. Its null does depend on the window (2.5% at ±0.1%, 8.1% at ±11%).
+- BATTLE-AMP is 77.5% at ±0.1% and 100.0% at ±1% and above. Cause, measured: for rows whose DBAASP bound is molar, the stored µg/ml number is DBAASP's own `activity` field (the example peptide 19934, `WRT`, `>64 µM`, is 29.4752 in our DBAASP snapshot and in the BATTLE-AMP table, i.e. 460.55 Da implied against our 461.52 Da). Over the 1,251 peptides with a `>X µM` row in their table, |our mass / implied mass − 1| has median 0.097%, 90th percentile 0.24%, maximum 0.52%, and 52% are within 0.1%. The ±0.1% column therefore measures the mass-model gap for molar-native bounds, not a difference in what the table holds. Mass-native bounds match 1,594 of 1,595 at ±0.1%.
+- Denominators moved from the earlier figures because the key moved to (sequence, species) with a common canonicaliser: AMPBench-MT 5,529 → 5,846, EC-SA 741 → 725, Witten 5,263 → 4,543, GRAMPA 4,653 → 4,324; the AMP corpus and BATTLE-AMP are unchanged (571, 498, 3,340). In Witten and GRAMPA the coexisting-class count rose (585 → 1,075; 560 → 994) while pure-bound fell, which is what pooling DBAASP records that share a sequence would do; that reading was not tested separately.
+- Rates under the uniform rule are within 1.1 points of the earlier ones for every source except BATTLE-AMP at ±0.1% (above) and the AMP corpus (all rows), which moves from 93.7% to 93.2% at ±5% (the geometric-mean candidate of its own rule is no longer offered; the effect of that single change was not isolated).
+
+**AMPBench-MT species strings.** 73,656 rows hold 2,488 distinct species strings; 1,317 resolve to a canonical species (rank species) and 1,171 do not (3,616 rows, outside every species-keyed test). The resolved strings land on 991 canonical species; 314 of those are reached by more than one string (326 strings collapse into another string's species, touching 51,033 rows). 342 strings resolve only through the initial+epithet map (`T. viride`, `C.krusei`). 1,634 of 68,388 (sequence, species) keys hold more than one table row after canonicalising. Largest merges, e.g. `trichoderma viride` ← `T. viride`, `T.viride`, `Trichoderma viride`; `pseudomonas putida` ← `P.putida`, `Pseudomonas putida`, `Pseudomonas putidaATCC 17426`.
+
+**Observed matches split by the unit DBAASP recorded for the bounds.**
+
+| Source | Window | Matches / pairs by the unit DBAASP recorded for the bounds (molar = µM/nM/mM, mass = µg/ml) |
+|---|---|---|
+| AMPBench-MT | ±0.1% | mass 2,848/2,951; mass+molar 16/25; molar 2,785/2,870 |
+| AMPBench-MT | ±5.0% | mass 2,852/2,951; mass+molar 16/25; molar 2,787/2,870 |
+| EC-SA (BERT-AmPEP60 file) | ±0.1% | mass 376/378; mass+molar 2/4; molar 336/343 |
+| EC-SA (BERT-AmPEP60 file) | ±5.0% | mass 376/378; mass+molar 2/4; molar 336/343 |
+| Witten DBAASP.data | ±0.1% | mass 2,193/2,193; mass+molar 18/18; molar 2,317/2,332 |
+| Witten DBAASP.data | ±5.0% | mass 2,193/2,193; mass+molar 18/18; molar 2,318/2,332 |
+| GRAMPA grampa.csv | ±0.1% | mass 2,194/2,194; mass+molar 18/18; molar 2,100/2,112 |
+| GRAMPA grampa.csv | ±5.0% | mass 2,194/2,194; mass+molar 18/18; molar 2,101/2,112 |
+| AMP corpus, all rows | ±0.1% | mass 272/295; mass+molar 3/5; molar 254/271 |
+| AMP corpus, all rows | ±5.0% | mass 275/295; mass+molar 3/5; molar 254/271 |
+| AMP corpus, DBAASP-only rows | ±0.1% | mass 251/252; mass+molar 3/5; molar 238/241 |
+| AMP corpus, DBAASP-only rows | ±5.0% | mass 251/252; mass+molar 3/5; molar 238/241 |
+| BATTLE-AMP species tables | ±0.1% | mass 1,594/1,595; mass+molar 8/8; molar 988/1,737 |
+| BATTLE-AMP species tables | ±5.0% | mass 1,594/1,595; mass+molar 8/8; molar 1,737/1,737 |
+
+**Not established here.** Nothing about which source copied from which, nor about how a table was built; the match is a property of the released numbers. The windows are relative to the bound in µM with our mass model on both sides. The AMP corpus and EC-SA are E. coli only by construction; the other four hold many species (AMPBench-MT 205, Witten 203, GRAMPA 201, BATTLE-AMP 5 in the test).
