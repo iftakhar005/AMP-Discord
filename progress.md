@@ -260,3 +260,12 @@ Resume from here. Reference configuration: `amp-discord-ref-2` (tag `config/ref-
   stored ug/ml on molar-native rows is DBAASP's own activity field and our mass differs from the implied mass by a median 0.097%.
   AMPBench-MT: 2,488 species strings, 1,317 resolve, 991 canonical species, 314 reached by more than one string (326 strings merged).
   The six earlier artefacts and the paper_structure table are unchanged. Not pushed.
+
+## 2026-12-21 - uniform run: section-1 labels, sibling-id query, gate
+- uniform_bound_match.py revised (17eea98, then artefact 13cc9dc): rows labelled as section 1d/1e name them; GRAMPA contributes two
+  rows (raw DBAASP.data and grampa.csv), the Antimicrobial-Peptides corpus two (all rows, DBAASP-only); rates never rounded to 100.0%
+  when not total (BATTLE-AMP 3,339/3,340 is 99.97%).
+- Sibling-id query: of the (id, species) pairs pure-bound under id keying, left the class under sequence keying: EC-SA 18 of 741
+  (18 with a sibling id carrying an exact value), raw DBAASP.data 351 of 4,939 (320 exact, 351 any value kind), grampa.csv 305 of 4,662
+  (279 exact, 305 any); none left without a sibling carrying a value kind.
+- figure_citation_gate: 11 uniform-run figures added to PAPER_FIGURES (25 cited figures, 25 ok); prefreeze gate 4/4.

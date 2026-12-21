@@ -1,22 +1,22 @@
 {
   "provenance": {
-    "generated_at": "2026-12-13T16:11:28+00:00",
+    "generated_at": "2026-12-21T14:43:51+00:00",
     "config_id": "amp-discord-ref-3",
     "config_frozen_on": "2026-12-13",
     "config_sha256": "a3e1e0f3171568bf4488a5b608d0aae5ecab57e40df5734c6d787e1502b8448b",
     "config_sha256_expected": "a3e1e0f3171568bf4488a5b608d0aae5ecab57e40df5734c6d787e1502b8448b",
     "config_dirty": false,
     "config_uncommitted": false,
-    "git_commit": "cb66ab1b375b54b1071c426128b53df17571e39d",
-    "git_describe": "config/ref-3-18-gcb66ab1",
+    "git_commit": "13cc9dc7f66ab726b9c2facb65db52cc03dfae2c",
+    "git_describe": "config/ref-3-24-g13cc9dc-dirty",
     "git_branch": "main",
-    "git_dirty": false,
+    "git_dirty": true,
     "fixed_organism_map": false
   },
   "paper_scope": {
     "paper": "bound-substitution (this freeze)",
     "checks": "file exists; path resolves; clean tree; config matches the reference; no dependency changed after the artefact's commit; fixed_organism_map true where the producer resolves axes",
-    "figures_checked": 14,
+    "figures_checked": 25,
     "failing": [],
     "rows": [
       {
@@ -258,6 +258,179 @@
         "status": "ok",
         "stale_dependencies": [],
         "git_commit": "feae864c",
+        "config_id": "amp-discord-ref-3"
+      },
+      {
+        "figure": "Uniform rule, +-5%: matches, AMPBench-MT",
+        "file": "uniform_bound_match.json",
+        "needs_map": true,
+        "path": [
+          "headline",
+          "matches_and_n_at_5pct",
+          "AMPBench-MT",
+          "matches"
+        ],
+        "value": 5655,
+        "status": "ok",
+        "stale_dependencies": [],
+        "git_commit": "17eea984",
+        "config_id": "amp-discord-ref-3"
+      },
+      {
+        "figure": "Uniform rule, +-5%: matches, EC-SA collection, EC.csv",
+        "file": "uniform_bound_match.json",
+        "needs_map": true,
+        "path": [
+          "headline",
+          "matches_and_n_at_5pct",
+          "EC-SA collection, EC.csv",
+          "matches"
+        ],
+        "value": 714,
+        "status": "ok",
+        "stale_dependencies": [],
+        "git_commit": "17eea984",
+        "config_id": "amp-discord-ref-3"
+      },
+      {
+        "figure": "Uniform rule, +-5%: matches, GRAMPA raw DBAASP.data (Witten, QMAP's vendored copy)",
+        "file": "uniform_bound_match.json",
+        "needs_map": true,
+        "path": [
+          "headline",
+          "matches_and_n_at_5pct",
+          "GRAMPA raw DBAASP.data (Witten, QMAP's vendored copy)",
+          "matches"
+        ],
+        "value": 4529,
+        "status": "ok",
+        "stale_dependencies": [],
+        "git_commit": "17eea984",
+        "config_id": "amp-discord-ref-3"
+      },
+      {
+        "figure": "Uniform rule, +-5%: matches, GRAMPA grampa.csv, the released table",
+        "file": "uniform_bound_match.json",
+        "needs_map": true,
+        "path": [
+          "headline",
+          "matches_and_n_at_5pct",
+          "GRAMPA grampa.csv, the released table",
+          "matches"
+        ],
+        "value": 4313,
+        "status": "ok",
+        "stale_dependencies": [],
+        "git_commit": "17eea984",
+        "config_id": "amp-discord-ref-3"
+      },
+      {
+        "figure": "Uniform rule, +-5%: matches, Antimicrobial-Peptides training corpus, all rows",
+        "file": "uniform_bound_match.json",
+        "needs_map": true,
+        "path": [
+          "headline",
+          "matches_and_n_at_5pct",
+          "Antimicrobial-Peptides training corpus, all rows",
+          "matches"
+        ],
+        "value": 532,
+        "status": "ok",
+        "stale_dependencies": [],
+        "git_commit": "17eea984",
+        "config_id": "amp-discord-ref-3"
+      },
+      {
+        "figure": "Uniform rule, +-5%: matches, Antimicrobial-Peptides training corpus, DBAASP-only rows",
+        "file": "uniform_bound_match.json",
+        "needs_map": true,
+        "path": [
+          "headline",
+          "matches_and_n_at_5pct",
+          "Antimicrobial-Peptides training corpus, DBAASP-only rows",
+          "matches"
+        ],
+        "value": 492,
+        "status": "ok",
+        "stale_dependencies": [],
+        "git_commit": "17eea984",
+        "config_id": "amp-discord-ref-3"
+      },
+      {
+        "figure": "Uniform rule, +-5%: matches, BATTLE-AMP species tables",
+        "file": "uniform_bound_match.json",
+        "needs_map": true,
+        "path": [
+          "headline",
+          "matches_and_n_at_5pct",
+          "BATTLE-AMP species tables",
+          "matches"
+        ],
+        "value": 3339,
+        "status": "ok",
+        "stale_dependencies": [],
+        "git_commit": "17eea984",
+        "config_id": "amp-discord-ref-3"
+      },
+      {
+        "figure": "Uniform rule: AMPBench-MT canonical species reached by more than one species string",
+        "file": "uniform_bound_match.json",
+        "needs_map": true,
+        "path": [
+          "sources",
+          0,
+          "species_string_collapse",
+          "canonical_species_reached_by_more_than_one_string"
+        ],
+        "value": 314,
+        "status": "ok",
+        "stale_dependencies": [],
+        "git_commit": "17eea984",
+        "config_id": "amp-discord-ref-3"
+      },
+      {
+        "figure": "Uniform rule: pairs that left the pure-bound class with a sibling id carrying an exact value, EC-SA collection, EC.csv",
+        "file": "uniform_bound_match.json",
+        "needs_map": true,
+        "path": [
+          "sibling_id_query",
+          "EC-SA collection, EC.csv",
+          "left_with_a_sibling_id_carrying_an_exact_value"
+        ],
+        "value": 18,
+        "status": "ok",
+        "stale_dependencies": [],
+        "git_commit": "17eea984",
+        "config_id": "amp-discord-ref-3"
+      },
+      {
+        "figure": "Uniform rule: pairs that left the pure-bound class with a sibling id carrying an exact value, GRAMPA raw DBAASP.data (Witten, QMAP's vendored copy)",
+        "file": "uniform_bound_match.json",
+        "needs_map": true,
+        "path": [
+          "sibling_id_query",
+          "GRAMPA raw DBAASP.data (Witten, QMAP's vendored copy)",
+          "left_with_a_sibling_id_carrying_an_exact_value"
+        ],
+        "value": 320,
+        "status": "ok",
+        "stale_dependencies": [],
+        "git_commit": "17eea984",
+        "config_id": "amp-discord-ref-3"
+      },
+      {
+        "figure": "Uniform rule: pairs that left the pure-bound class with a sibling id carrying an exact value, GRAMPA grampa.csv, the released table",
+        "file": "uniform_bound_match.json",
+        "needs_map": true,
+        "path": [
+          "sibling_id_query",
+          "GRAMPA grampa.csv, the released table",
+          "left_with_a_sibling_id_carrying_an_exact_value"
+        ],
+        "value": 279,
+        "status": "ok",
+        "stale_dependencies": [],
+        "git_commit": "17eea984",
         "config_id": "amp-discord-ref-3"
       }
     ]
