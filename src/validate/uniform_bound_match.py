@@ -38,6 +38,7 @@ import ast
 import csv
 import json
 import math
+import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -90,6 +91,46 @@ def min_rel_error(stored_lists, bound_lists):
                     rel = np.where(np.isnan(rel), np.inf, rel)
                     np.minimum(E[lo:lo + 1024], rel.astype(np.float32), out=E[lo:lo + 1024])
     return E
+
+
+def pct(x, nd=1):
+    """A rate as a percentage that never rounds a non-total to 100.0% (or a non-zero to 0.0%)."""
+    t = f"{x:.{nd}%}"
+    if (x < 1 and t == f"{1:.{nd}%}") or (x > 0 and t == f"{0:.{nd}%}"):
+        t = f"{x:.{nd + 1}%}"
+    return t
+
+
+def sibling_query(idrecs, v4, seq_ids, pairs, pair_class, value_kinds):
+    """Of the (DBAASP id, species) pairs that were pure-bound under id keying, how many are no longer
+    pure-bound under (sequence, species) keying, and for those, does ANOTHER DBAASP id with the same
+    sequence carry an exact value (kind 'value') for that species?  idrecs: {(id, species, sequence)}."""
+    c = Counter()
+    keys_left = set()
+    for pid, sp, seq in sorted(idrecs):
+        old = v4.get((pid, sp))
+        if not old or pair_class(old) != "pure_bound":
+            continue
+        c["id_species_pairs_pure_bound_under_id_keying"] += 1
+        new = pairs.get((seq, sp))
+        if not new:
+            c["no_dbaasp_pair_under_the_sequence_key"] += 1
+            continue
+        cls = pair_class(new)
+        if cls == "pure_bound":
+            c["still_pure_bound_under_sequence_keying"] += 1
+            continue
+        c["left_the_pure_bound_class"] += 1
+        c["left_into_" + cls] += 1
+        keys_left.add((seq, sp))
+        sib = [i for i in seq_ids.get(seq, ()) if i != pid]
+        kinds = [{k for k, _, _ in v4.get((i, sp), [])} for i in sib]
+        c["left_with_another_dbaasp_id_of_the_same_sequence"] += bool(sib)
+        c["left_with_a_sibling_id_carrying_an_exact_value"] += any("value" in k for k in kinds)
+        c["left_with_a_sibling_id_carrying_any_value_kind_(value,_range,_lt)"] += any(k & set(value_kinds) for k in kinds)
+        c["left_with_no_sibling_carrying_a_value_kind"] += not any(k & set(value_kinds) for k in kinds)
+    c["distinct_sequence_species_keys_that_left"] = len(keys_left)
+    return dict(c)
 
 
 def native_class(rows):
@@ -162,10 +203,24 @@ def main() -> None:
     from .amp_corpus_bound_check import host
     from .ampbench_bound_scan import dbaasp_pairs, pair_class, to_um
     from .witten_bound_check import v4_context
+    from .ampbench_bound_scan import VALUE_KINDS
 
     ab_path, ec_path, wi_path, gr_path, co_path, ba_root = (Path(a) for a in sys.argv[1:7])
     pairs = dbaasp_pairs()
-    _, species_of = v4_context()
+    v4, species_of = v4_context()
+    seq_of_id, seq_ids = {}, defaultdict(set)
+    with open(resolve_path("raw") / "dbaasp" / "peptides_detail.jsonl", encoding="utf-8") as fh:
+        for line in fh:
+            line = line.strip()
+            if line:
+                try:
+                    rec = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                sq = str(rec.get("sequence") or "").strip().upper()
+                seq_of_id[rec.get("id")] = sq
+                seq_ids[sq].add(rec.get("id"))
+    id_recs = {"ec": set(), "witten": set(), "grampa": set()}
 
     def current(fname, fn):
         d = json.loads((OUT / fname).read_text(encoding="utf-8"))
@@ -220,8 +275,9 @@ def main() -> None:
     for r in csv.DictReader(open(ec_path, encoding="utf-8")):
         n_rows += 1
         stored[(r["SEQUENCE"].strip().upper(), ECOLI)].append(float(r["EC_MIC"]))
+        id_recs["ec"].add((int(r["ID"]), ECOLI, r["SEQUENCE"].strip().upper()))
     results.append(analyse(
-        "EC-SA (BERT-AmPEP60 file)", "E. coli only", stored, pairs, pair_class, to_um,
+        "EC-SA collection, EC.csv", "E. coli only", stored, pairs, pair_class, to_um,
         current("ecsa_bound_check.json", lambda d: {
             "n": d["pure_bound_rows"]["n"], "matches": d["pure_bound_rows"]["ec_mic_equals_the_bound"],
             "unit_of_n": "peptide rows (joined on DBAASP id)", "window": "+-5% relative, µM",
@@ -233,6 +289,8 @@ def main() -> None:
     stored = defaultdict(list)
     n_vals = n_nosp = n_badunit = n_nonnum = 0
     for seq, e in data.items():
+        urls = e.get("url_sources") or []
+        mid = re.search(r"id=(\d+)", urls[0]) if urls else None
         for (bact, strain), v in (e.get("bacteria") or {}).items():
             try:
                 val = float(str(v["value"]).strip().rstrip("."))
@@ -250,8 +308,10 @@ def main() -> None:
                 continue
             n_vals += 1
             stored[(seq.upper(), sp)].append(um)
+            if mid:
+                id_recs["witten"].add((int(mid.group(1)), sp, seq.upper()))
     results.append(analyse(
-        "Witten DBAASP.data", "every species in the file (species rank)", stored, pairs, pair_class, to_um,
+        "GRAMPA raw DBAASP.data (Witten, QMAP's vendored copy)", "every species in the file (species rank)", stored, pairs, pair_class, to_um,
         current("witten_bound_check.json", lambda d: {
             "n": d["pure_bound_pairs"]["n"], "matches": d["pure_bound_pairs"]["stored_value_equals_a_bound"],
             "unit_of_n": "(DBAASP id, species) pairs", "window": "exact equality in the row's own unit",
@@ -279,8 +339,11 @@ def main() -> None:
             n_nosp += 1
             continue
         stored[(r["sequence"].strip().upper(), sp)].append(um)
+        mid = re.search(r"id=(\d+)", r["url_source"] or "")
+        if mid:
+            id_recs["grampa"].add((int(mid.group(1)), sp, r["sequence"].strip().upper()))
     results.append(analyse(
-        "GRAMPA grampa.csv", "rows whose database is DBAASP (species rank)", stored, pairs, pair_class, to_um,
+        "GRAMPA grampa.csv, the released table", "rows whose database is DBAASP (species rank)", stored, pairs, pair_class, to_um,
         current("grampa_bound_check.json", lambda d: {
             "n": d["pure_bound_pairs"]["n"], "matches": d["pure_bound_pairs"]["stored_value_within_5pct_of_a_bound"],
             "unit_of_n": "(DBAASP id, species) pairs", "window": "+-5% relative, µM",
@@ -299,14 +362,14 @@ def main() -> None:
             only[(seq, ECOLI)].append(10 ** val)
     cur_c = json.loads((OUT / "amp_corpus_bound_check.json").read_text(encoding="utf-8"))
     results.append(analyse(
-        "AMP corpus, all rows", "E. coli only", allrows, pairs, pair_class, to_um, {
+        "Antimicrobial-Peptides training corpus, all rows", "E. coli only", allrows, pairs, pair_class, to_um, {
             "n": cur_c["whole_corpus"]["all_pure_bound_with_candidates"]["n"],
             "matches": cur_c["whole_corpus"]["all_pure_bound_with_candidates"]["carry_bound"],
             "unit_of_n": "corpus rows", "window": "+-5% relative, µM",
             "stored_statistic": "the label vs each bound and their geometric mean",
             "null_mean_rate": cur_c["nulls"]["all_pure_bound"]["null_mean"]}))
     results.append(analyse(
-        "AMP corpus, DBAASP-only rows", "E. coli only; rows whose every source host is DBAASP", only, pairs,
+        "Antimicrobial-Peptides training corpus, DBAASP-only rows", "E. coli only; rows whose every source host is DBAASP", only, pairs,
         pair_class, to_um, {
             "n": cur_c["whole_corpus"]["dbaasp_only_pure_bound"]["n"],
             "matches": cur_c["whole_corpus"]["dbaasp_only_pure_bound"]["carry_bound"],
@@ -342,21 +405,42 @@ def main() -> None:
             / d["D_prevalence_on_our_pure_bound_pairs"]["our_snapshot_pairs_of_the_five_species_present_in_the_table"]["pure_bound"]}),
         {"table_rows_read": n_rows, "rows_without_species": n_nosp}))
 
+    meta = {"AMPBench-MT": ("AMPBench-MT", "1d"),
+            "EC-SA collection, EC.csv": ("EC-SA", "1d"),
+            "GRAMPA raw DBAASP.data (Witten, QMAP's vendored copy)": ("GRAMPA", "1d"),
+            "GRAMPA grampa.csv, the released table": ("GRAMPA", "1d"),
+            "Antimicrobial-Peptides training corpus, all rows": ("Antimicrobial-Peptides corpus", "1e"),
+            "Antimicrobial-Peptides training corpus, DBAASP-only rows": ("Antimicrobial-Peptides corpus", "1e"),
+            "BATTLE-AMP species tables": ("BATTLE-AMP", "39g")}
+    for r in results:
+        r["family"], r["named_in_section"] = meta[r["source"]]
+    fam = Counter(r["family"] for r in results)
+    sibling = {"definition": "(DBAASP id, species) pairs pure-bound under id keying that are not pure-bound under (sequence, "
+                             "species) keying; 'exact value' = a DBAASP MIC row of kind value on another id of the same sequence",
+               "EC-SA collection, EC.csv": sibling_query(id_recs["ec"], v4, seq_ids, pairs, pair_class, VALUE_KINDS),
+               "GRAMPA raw DBAASP.data (Witten, QMAP's vendored copy)":
+                   sibling_query(id_recs["witten"], v4, seq_ids, pairs, pair_class, VALUE_KINDS),
+               "GRAMPA grampa.csv, the released table":
+                   sibling_query(id_recs["grampa"], v4, seq_ids, pairs, pair_class, VALUE_KINDS)}
+    headline = {"matches_and_n_at_5pct": {r["source"]: {"matches": r["windows"]["0.05"]["matches"],
+                                                         "n": r["windows"]["0.05"]["n"]} for r in results},
+                "rows_per_family": dict(fam)}
     out = {"rule": __doc__.split("THE RULE")[1].split("    .venv")[0].strip(), "tolerances": list(TOLS),
-           "sources": results}
+           "sources": results, "sibling_id_query": sibling, "headline": headline}
     with atomic_open(OUT / "uniform_bound_match.json") as fh:
         json.dump(stamped(out), fh, indent=2, ensure_ascii=False, default=str)
 
     print(f"{'source':34s}{'tol':>7s}{'n':>7s}{'match':>7s}{'rate':>8s}{'null':>8s}{'p97.5':>8s}   current figure")
     for r in results:
         cur = r["current_figure_beside"]
-        c = f"{cur['matches']}/{cur['n']} ({cur['matches'] / cur['n']:.1%}), null {cur['null_mean_rate']:.1%}, {cur['window']}"
+        c = f"{cur['matches']}/{cur['n']} ({pct(cur['matches'] / cur['n'])}), null {pct(cur['null_mean_rate'])}, {cur['window']}"
         if not r["windows"]:
             print(f"{r['source']:34s} n={r['n_pure_bound_pairs_in_test']} (too few)   {c}")
             continue
         for t, w in r["windows"].items():
-            print(f"{r['source']:34s}{float(t):7.3f}{w['n']:7d}{w['matches']:7d}{w['rate']:8.1%}"
-                  f"{w['null_rate_mean']:8.1%}{w['null_rate_p97.5']:8.1%}   {c if t == '0.001' else ''}")
+            print(f"{r['source'][:34]:34s}{float(t):7.3f}{w['n']:7d}{w['matches']:7d}{pct(w['rate']):>8s}"
+                  f"{pct(w['null_rate_mean']):>8s}{pct(w['null_rate_p97.5']):>8s}   {c if t == '0.001' else ''}")
+    print("sibling_id_query:", json.dumps(sibling, ensure_ascii=False)[:2500])
     print("collapse:", json.dumps(collapse, ensure_ascii=False)[:1200])
     print("-> uniform_bound_match.json")
 
