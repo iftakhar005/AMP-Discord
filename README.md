@@ -21,6 +21,20 @@ The deliverable is **the resource and the rule**, not a model leaderboard.
 | 4 | Impact experiment | Not started |
 | 5 | Release + write-up | Not started |
 
+## Licensing
+
+The code in this repository is released under the MIT licence (`LICENSE`). `boundcheck/` carries its own copy of the
+same licence.
+
+The DBAASP snapshot under `data/raw/dbaasp/` is not covered by that licence. It is redistributed under DBAASP's own
+terms, whose Data Access Policy reads:
+
+> DBAASP data is openly available and may be accessed, downloaded, copied, used, adapted, and redistributed without restriction. In return, users must acknowledge DBAASP as the source in publications, presentations, datasets, software, and other public materials that use DBAASP data or tools.
+
+The terms text as retrieved is kept as `data/raw/dbaasp/terms_2026-12-13.txt` (4,007 bytes, SHA-256
+`4153aac8283d1bc1c6fd583fcbc641f5ea8de4e92df5776b91f045c2db4b0bc7`); the acknowledgement to use is in
+`data/raw/dbaasp/ACKNOWLEDGEMENT.txt`. Other sources' data are not redistributed here (see `notes/labelling_methods.md`, section 35).
+
 ## Setup
 
 ```bash
