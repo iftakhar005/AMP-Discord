@@ -83,6 +83,25 @@ PAPER_FIGURES = [
      ["rule2_bounds_as_measurements", "by_class", "all_bounds"], [_V + "silent_resolution.py"] + _ORG, True),
 ]
 
+# The uniform re-run of the six prevalence checks (notes 39h): one matching rule, so these figures stand beside
+# the per-check ones above, not in place of them.
+_U = "uniform_bound_match.json"
+_UDEPS = ([_V + "uniform_bound_match.py", _V + "witten_bound_check.py", _V + "grampa_bound_check.py",
+           _V + "amp_corpus_bound_check.py"] + _SCAN + _ORG)
+_USRC = ["AMPBench-MT", "EC-SA collection, EC.csv", "GRAMPA raw DBAASP.data (Witten, QMAP's vendored copy)",
+         "GRAMPA grampa.csv, the released table", "Antimicrobial-Peptides training corpus, all rows",
+         "Antimicrobial-Peptides training corpus, DBAASP-only rows", "BATTLE-AMP species tables"]
+PAPER_FIGURES += [
+    (f"Uniform rule, +-5%: matches, {src}", _U, ["headline", "matches_and_n_at_5pct", src, "matches"], _UDEPS, True)
+    for src in _USRC]
+PAPER_FIGURES += [
+    ("Uniform rule: AMPBench-MT canonical species reached by more than one species string", _U,
+     ["sources", 0, "species_string_collapse", "canonical_species_reached_by_more_than_one_string"], _UDEPS, True)]
+PAPER_FIGURES += [
+    (f"Uniform rule: pairs that left the pure-bound class with a sibling id carrying an exact value, {src}", _U,
+     ["sibling_id_query", src, "left_with_a_sibling_id_carrying_an_exact_value"], _UDEPS, True)
+    for src in _USRC[1:4] if src in ("EC-SA collection, EC.csv", _USRC[2], _USRC[3])]
+
 
 def _git(*a):
     import subprocess

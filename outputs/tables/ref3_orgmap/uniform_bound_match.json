@@ -1,14 +1,14 @@
 {
   "provenance": {
-    "generated_at": "2026-12-14T17:42:17+00:00",
+    "generated_at": "2026-12-21T14:34:57+00:00",
     "config_id": "amp-discord-ref-3",
     "config_frozen_on": "2026-12-13",
     "config_sha256": "a3e1e0f3171568bf4488a5b608d0aae5ecab57e40df5734c6d787e1502b8448b",
     "config_sha256_expected": "a3e1e0f3171568bf4488a5b608d0aae5ecab57e40df5734c6d787e1502b8448b",
     "config_dirty": false,
     "config_uncommitted": false,
-    "git_commit": "17b510a976c98dac7cb328271595481b4a9287ef",
-    "git_describe": "config/ref-3-21-g17b510a",
+    "git_commit": "17eea9848445b80493548edc1ddfbd0425031ddd",
+    "git_describe": "config/ref-3-23-g17eea98",
     "git_branch": "main",
     "git_dirty": false,
     "fixed_organism_map": true
@@ -208,10 +208,12 @@
             }
           }
         }
-      }
+      },
+      "family": "AMPBench-MT",
+      "named_in_section": "1d"
     },
     {
-      "source": "EC-SA (BERT-AmPEP60 file)",
+      "source": "EC-SA collection, EC.csv",
       "scope": "E. coli only",
       "pairs_held_by_source_by_dbaasp_class": {
         "values_only": 3086,
@@ -335,10 +337,12 @@
             }
           }
         }
-      }
+      },
+      "family": "EC-SA",
+      "named_in_section": "1d"
     },
     {
-      "source": "Witten DBAASP.data",
+      "source": "GRAMPA raw DBAASP.data (Witten, QMAP's vendored copy)",
       "scope": "every species in the file (species rank)",
       "pairs_held_by_source_by_dbaasp_class": {
         "values_only": 18513,
@@ -472,10 +476,12 @@
             }
           }
         }
-      }
+      },
+      "family": "GRAMPA",
+      "named_in_section": "1d"
     },
     {
-      "source": "GRAMPA grampa.csv",
+      "source": "GRAMPA grampa.csv, the released table",
       "scope": "rows whose database is DBAASP (species rank)",
       "pairs_held_by_source_by_dbaasp_class": {
         "values_only": 17598,
@@ -608,10 +614,12 @@
             }
           }
         }
-      }
+      },
+      "family": "GRAMPA",
+      "named_in_section": "1d"
     },
     {
-      "source": "AMP corpus, all rows",
+      "source": "Antimicrobial-Peptides training corpus, all rows",
       "scope": "E. coli only",
       "pairs_held_by_source_by_dbaasp_class": {
         "pure_bound": 571,
@@ -734,10 +742,12 @@
             }
           }
         }
-      }
+      },
+      "family": "Antimicrobial-Peptides corpus",
+      "named_in_section": "1e"
     },
     {
-      "source": "AMP corpus, DBAASP-only rows",
+      "source": "Antimicrobial-Peptides training corpus, DBAASP-only rows",
       "scope": "E. coli only; rows whose every source host is DBAASP",
       "pairs_held_by_source_by_dbaasp_class": {
         "pure_bound": 498,
@@ -860,7 +870,9 @@
             }
           }
         }
-      }
+      },
+      "family": "Antimicrobial-Peptides corpus",
+      "named_in_section": "1e"
     },
     {
       "source": "BATTLE-AMP species tables",
@@ -992,7 +1004,87 @@
             }
           }
         }
-      }
+      },
+      "family": "BATTLE-AMP",
+      "named_in_section": "39g"
     }
-  ]
+  ],
+  "sibling_id_query": {
+    "definition": "(DBAASP id, species) pairs pure-bound under id keying that are not pure-bound under (sequence, species) keying; 'exact value' = a DBAASP MIC row of kind value on another id of the same sequence",
+    "EC-SA collection, EC.csv": {
+      "id_species_pairs_pure_bound_under_id_keying": 741,
+      "still_pure_bound_under_sequence_keying": 723,
+      "left_the_pure_bound_class": 18,
+      "left_into_coexisting": 18,
+      "left_with_another_dbaasp_id_of_the_same_sequence": 18,
+      "left_with_a_sibling_id_carrying_an_exact_value": 18,
+      "left_with_a_sibling_id_carrying_any_value_kind_(value,_range,_lt)": 18,
+      "left_with_no_sibling_carrying_a_value_kind": 0,
+      "distinct_sequence_species_keys_that_left": 18
+    },
+    "GRAMPA raw DBAASP.data (Witten, QMAP's vendored copy)": {
+      "id_species_pairs_pure_bound_under_id_keying": 4939,
+      "still_pure_bound_under_sequence_keying": 4560,
+      "left_the_pure_bound_class": 351,
+      "left_into_coexisting": 348,
+      "left_with_another_dbaasp_id_of_the_same_sequence": 351,
+      "left_with_a_sibling_id_carrying_an_exact_value": 320,
+      "left_with_a_sibling_id_carrying_any_value_kind_(value,_range,_lt)": 351,
+      "left_with_no_sibling_carrying_a_value_kind": 0,
+      "no_dbaasp_pair_under_the_sequence_key": 28,
+      "left_into_values_only": 3,
+      "distinct_sequence_species_keys_that_left": 309
+    },
+    "GRAMPA grampa.csv, the released table": {
+      "id_species_pairs_pure_bound_under_id_keying": 4662,
+      "still_pure_bound_under_sequence_keying": 4341,
+      "left_the_pure_bound_class": 305,
+      "left_into_coexisting": 305,
+      "left_with_another_dbaasp_id_of_the_same_sequence": 305,
+      "left_with_a_sibling_id_carrying_an_exact_value": 279,
+      "left_with_a_sibling_id_carrying_any_value_kind_(value,_range,_lt)": 305,
+      "left_with_no_sibling_carrying_a_value_kind": 0,
+      "no_dbaasp_pair_under_the_sequence_key": 16,
+      "distinct_sequence_species_keys_that_left": 266
+    }
+  },
+  "headline": {
+    "matches_and_n_at_5pct": {
+      "AMPBench-MT": {
+        "matches": 5655,
+        "n": 5846
+      },
+      "EC-SA collection, EC.csv": {
+        "matches": 714,
+        "n": 725
+      },
+      "GRAMPA raw DBAASP.data (Witten, QMAP's vendored copy)": {
+        "matches": 4529,
+        "n": 4543
+      },
+      "GRAMPA grampa.csv, the released table": {
+        "matches": 4313,
+        "n": 4324
+      },
+      "Antimicrobial-Peptides training corpus, all rows": {
+        "matches": 532,
+        "n": 571
+      },
+      "Antimicrobial-Peptides training corpus, DBAASP-only rows": {
+        "matches": 492,
+        "n": 498
+      },
+      "BATTLE-AMP species tables": {
+        "matches": 3339,
+        "n": 3340
+      }
+    },
+    "rows_per_family": {
+      "AMPBench-MT": 1,
+      "EC-SA": 1,
+      "GRAMPA": 2,
+      "Antimicrobial-Peptides corpus": 2,
+      "BATTLE-AMP": 1
+    }
+  }
 }
