@@ -102,6 +102,41 @@ PAPER_FIGURES += [
      ["sibling_id_query", src, "left_with_a_sibling_id_carrying_an_exact_value"], _UDEPS, True)
     for src in _USRC[1:4] if src in ("EC-SA collection, EC.csv", _USRC[2], _USRC[3])]
 
+# The two vector figures (outputs/figures/paper/*.svg) and the numbers drawn in them. The artefact records each
+# SVG's SHA-256; paper_scope() fails an entry whose SVG on disk no longer hashes to it.
+_P = "paper_plots.json"
+_PDEPS = ([_V + "paper_plots.py", _V + "qmap_label_values.py", _V + "uniform_bound_match.py",
+           _V + "witten_bound_check.py", _V + "grampa_bound_check.py", _V + "amp_corpus_bound_check.py"]
+          + _SCAN + _ORG)
+PAPER_FIGURES += [
+    (f"Figure, QMAP test labels histogram: {label}", _P, path, _PDEPS, True) for label, path in (
+        ("labels drawn (n)", ["histogram", "n_labels_plotted"]),
+        ("bound-derived labels (n)", ["histogram", "n_bound_derived"]),
+        ("value-derived labels (n)", ["histogram", "n_value_derived"]),
+        ("bound-derived labels on the fixed ceiling set", ["histogram", "bound_derived_on_ceiling_set"]),
+        ("value-derived labels on the fixed ceiling set", ["histogram", "value_derived_on_ceiling_set"]),
+        ("bound-derived labels below the drawn range", ["histogram", "labels_below_drawn_range", "bound_derived"]),
+        ("value-derived labels below the drawn range", ["histogram", "labels_below_drawn_range", "value_derived"]),
+        ("SVG sha256", ["files", "qmap_test_targets.svg", "sha256"]))]
+PAPER_FIGURES += [
+    (f"Figure, uniform window sweep: {label}", _P, path, _PDEPS, True) for label, path in (
+        ("panels", ["sweep", "n_panels"]),
+        ("points drawn", ["sweep", "n_points"]),
+        ("lowest observed rate over all points", ["sweep", "min_observed_rate_over_all_points"]),
+        ("highest null 97.5th percentile over all points", ["sweep", "max_null_p97_5_over_all_points"]),
+        ("BATTLE-AMP rate at +-0.1%", ["sweep", "series", 6, "rate", "0.001"]),
+        ("SVG sha256", ["files", "uniform_window_sweep.svg", "sha256"]))]
+
+
+def _figure_files_changed(doc) -> list[str]:
+    import hashlib
+    bad = []
+    for name, rec in (doc.get("files") or {}).items():
+        f = resolve_path("figures") / "paper" / name
+        if not f.exists() or hashlib.sha256(f.read_bytes()).hexdigest() != rec.get("sha256"):
+            bad.append(name)
+    return bad
+
 
 def _git(*a):
     import subprocess
@@ -131,6 +166,7 @@ def paper_scope() -> list[dict]:
             ("path_missing", value is None), ("git_dirty", prov.get("git_dirty") is not False),
             ("config_dirty", prov.get("config_dirty") is not False),
             ("map_not_fixed", needs_map and prov.get("fixed_organism_map") is not True),
+            ("figure_file_changed", fname == _P and bool(_figure_files_changed(doc))),
             ("older_than_dependency", bool(stale))) if bad]
         rows.append({**row, "path": path, "value": value, "status": "ok" if not problems else ",".join(problems),
                      "stale_dependencies": stale, "git_commit": commit[:8], "config_id": prov.get("config_id")})
