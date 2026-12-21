@@ -1,0 +1,18 @@
+name = "GRAMPA grampa.csv, the released table"
+scope = "rows whose database is DBAASP (species rank)"
+
+[input]
+format = "table"
+
+[fields]
+sequence = "sequence"
+species = "bacterium"
+
+[value]
+field = "value"
+scale = "log10"      # the file stores log10 of the MIC in µM
+unit = "uM"
+
+[[filters]]
+field = "database"
+equals = "DBAASP"

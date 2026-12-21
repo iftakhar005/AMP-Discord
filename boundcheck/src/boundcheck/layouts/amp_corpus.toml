@@ -1,0 +1,16 @@
+name = "Antimicrobial-Peptides training corpus, all rows"
+scope = "E. coli only"
+
+[input]
+format = "records"
+parse = "json"
+records_path = "corpus"       # [[sequence, log10 µM], ...]
+
+[fields]
+sequence = "0"
+fixed_species = "escherichia coli"
+
+[value]
+field = "1"
+scale = "log10"
+unit = "uM"

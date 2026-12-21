@@ -1,0 +1,14 @@
+name = "AMPBench-MT"
+scope = "every species the table holds (species rank), all contributing sources"
+
+[input]
+format = "table"
+
+[fields]
+sequence = "sequence"
+species = "species"
+
+[value]
+field = "pmic_median"
+scale = "pmic"       # pMIC = 6 - log10(µM)
+unit = "uM"

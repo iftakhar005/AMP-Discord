@@ -1,0 +1,15 @@
+name = "BATTLE-AMP species tables"
+scope = "the five species tables (species rank)"
+
+[input]
+format = "table"
+glob = "data/activity/species/*.csv"
+exclude = ["*_mic.csv"]
+
+[fields]
+sequence = "sequence"
+species = "species"
+
+[value]
+field = "activity"
+unit = "ug/ml"

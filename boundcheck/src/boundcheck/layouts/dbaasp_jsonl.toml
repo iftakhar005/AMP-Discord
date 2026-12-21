@@ -1,0 +1,11 @@
+name = "DBAASP peptides_detail.jsonl"
+
+[snapshot]
+id = "id"
+sequence = "sequence"
+activities = "targetActivities"
+measure = "activityMeasureGroup.name"
+measure_equals = "MIC"
+species = "targetSpecies.name"
+concentration = "concentration"
+unit = "unit.name"

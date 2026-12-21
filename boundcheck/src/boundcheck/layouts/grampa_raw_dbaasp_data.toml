@@ -1,0 +1,22 @@
+name = "GRAMPA raw DBAASP.data (Witten, QMAP's vendored copy)"
+scope = "every species in the file (species rank)"
+
+[input]
+format = "mapping"
+parse = "pyliteral"           # a Python-literal dict; evaluated with ast.literal_eval, never executed
+
+[fields]
+sequence = "@key"
+species = "@item_key"
+items = "bacteria"
+item_species_key_index = 0
+
+[value]
+field = "value"
+unit_field = "unit"
+
+[value.unit_map]
+"µM" = "uM"
+"μM" = "uM"
+"µg/ml" = "ug/ml"
+"μg/ml" = "ug/ml"

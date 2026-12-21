@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "boundcheck"
+version = "0.1.0"
+description = "Does a released AMP dataset store a censored (>X) MIC from a source database as a point value, at which tolerance, against which null?"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+dependencies = ["numpy>=1.26"]
+
+[project.scripts]
+boundcheck = "boundcheck.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+boundcheck = ["layouts/*.toml"]

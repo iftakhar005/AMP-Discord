@@ -1,0 +1,13 @@
+name = "EC-SA collection, EC.csv"
+scope = "E. coli only"
+
+[input]
+format = "table"
+
+[fields]
+sequence = "SEQUENCE"
+fixed_species = "escherichia coli"
+
+[value]
+field = "EC_MIC"
+unit = "uM"
