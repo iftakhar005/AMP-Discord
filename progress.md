@@ -269,3 +269,11 @@ Resume from here. Reference configuration: `amp-discord-ref-2` (tag `config/ref-
   (18 with a sibling id carrying an exact value), raw DBAASP.data 351 of 4,939 (320 exact, 351 any value kind), grampa.csv 305 of 4,662
   (279 exact, 305 any); none left without a sibling carrying a value kind.
 - figure_citation_gate: 11 uniform-run figures added to PAPER_FIGURES (25 cited figures, 25 ok); prefreeze gate 4/4.
+
+## 2026-12-23
+- Root `LICENSE` (MIT) and README Licensing section pushed (00262fc).
+- `src/validate/paper_plots.py` (9833196): two dependency-free SVG figures in `outputs/figures/paper/` with data and SHA-256 in `paper_plots.json`.
+  qmap_test_targets.svg: 35,075 test labels (8,405 bound-derived, 26,670 value-derived; 56 below 0.01 uM counted, not drawn); group sizes and on-ceiling counts (3,435 and 3,326) asserted equal to `qmap_label_values.json`.
+  uniform_window_sweep.svg: 7 panels x 4 windows read from `uniform_bound_match.json`; lowest observed rate 77.5% (BATTLE-AMP at +-0.1%), highest null 97.5th percentile 13.1%.
+- figure_citation_gate: 14 plot figures added, plus a check that each SVG still hashes to the recorded value (39 cited figures, 39 ok); prefreeze 4/4.
+- dbAMP licence re-fetched (identical bytes to 2026-11-18); DRAMP page blocked by Cloudflare (403) for curl and the in-app browser, not saved (notes/provenance.md).

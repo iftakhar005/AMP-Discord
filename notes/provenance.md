@@ -165,3 +165,9 @@ the working directory, and `src.validate.qmap_convnet_rerun` stamps and
 decomposes its output. The method's code and data are copied there (13 MB) so
 the run does not depend on a scratch clone.
 
+
+## DRAMP and dbAMP terms re-fetched (2026-12-23)
+
+Saved as retrieved, not interpreted.
+- **dbAMP:** `https://ycclab.cuhk.edu.cn/dbAMP/download/LICENSE` fetched with curl, HTTP 200, saved as `data/raw/dbamp/LICENSE_2026-12-23.txt` (692 bytes, SHA-256 b2f9535a7d53a2ed20223fc7d91f253010c01e11bb1885e413617b3290a35cea). The bytes are identical to `LICENSE_2026-11-18.txt`. The dbAMP download page (`download.php`, 53,938 bytes) was also fetched; its only licence reference is the link to this file, and the page itself was not saved.
+- **DRAMP: not saved.** `https://dramp.cpu-bioinfor.org/` returned HTTP 403, a Cloudflare "Sorry, you have been blocked" page, to curl and again to the in-app browser. No terms text was obtained and nothing was retried or worked around. The only DRAMP terms text in the repository remains `data/raw/dramp/LICENSE_2026-11-18.txt` (SHA-256 455e536dc348a57c735985e14346745b4294c4be9d6f44907c94705be64b98eb).
