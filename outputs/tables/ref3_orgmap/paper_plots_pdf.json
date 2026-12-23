@@ -1,0 +1,47 @@
+{
+  "provenance": {
+    "generated_at": "2026-12-23T16:49:44+00:00",
+    "config_id": "amp-discord-ref-3",
+    "config_frozen_on": "2026-12-13",
+    "config_sha256": "a3e1e0f3171568bf4488a5b608d0aae5ecab57e40df5734c6d787e1502b8448b",
+    "config_sha256_expected": "a3e1e0f3171568bf4488a5b608d0aae5ecab57e40df5734c6d787e1502b8448b",
+    "config_dirty": false,
+    "config_uncommitted": false,
+    "git_commit": "b34853aac1ff7613ac6d40e37c764142dda4f085",
+    "git_describe": "config/ref-3-37-gb34853a",
+    "git_branch": "main",
+    "git_dirty": false,
+    "fixed_organism_map": false
+  },
+  "printed_by": "Microsoft Edge 159.0.4402.72",
+  "method": "SVG inlined in a one-page HTML wrapper, headless --print-to-pdf",
+  "timestamped_pdf_so_not_reproducible_byte_for_byte": true,
+  "files": {
+    "qmap_test_targets.pdf": {
+      "sha256": "e38aeb8588f1d907f8ef35ae6781467c57cd8234df9ff219c1663410514abbdd",
+      "bytes": 79291,
+      "printed_from": "qmap_test_targets.svg",
+      "svg_sha256": "72d479eba19a084a08c5854103e9386cd8af03616712915c1080bdf3d5695955",
+      "page_size_px": [
+        900,
+        470
+      ],
+      "pages": 1,
+      "raster_image_objects": 0,
+      "fonts_embedded": true
+    },
+    "uniform_window_sweep.pdf": {
+      "sha256": "b77a976b91460b08ad4d73dd9497dd65445abe0ca0ec5fdf7b812ad796adacf3",
+      "bytes": 98070,
+      "printed_from": "uniform_window_sweep.svg",
+      "svg_sha256": "1db833470a8ff94d9892b595b5fc0378e5de2e6426e3c7ec147e316910d4ca0e",
+      "page_size_px": [
+        1090,
+        522
+      ],
+      "pages": 1,
+      "raster_image_objects": 0,
+      "fonts_embedded": true
+    }
+  }
+}
