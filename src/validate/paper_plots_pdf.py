@@ -49,11 +49,12 @@ def main() -> None:
         svg = svg_path.read_text(encoding="utf-8")
         m = re.search(r'<svg[^>]*\swidth="(\d+)"\s+height="(\d+)"', svg)
         w, h = int(m.group(1)), int(m.group(2))
+        title = re.search(r"<title>(.*?)</title>", svg, re.S).group(1)
         pdf_path = FIGS / (Path(name).stem + ".pdf")
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
             (tmp / "wrap.html").write_text(
-                f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>'
+                f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>{title}</title><style>'
                 f'@page{{size:{w}px {h}px;margin:0}}html,body{{margin:0;padding:0;background:#fff}}'
                 f'svg{{display:block}}</style></head><body>{svg}</body></html>', encoding="utf-8")
             tmp_pdf = tmp / "out.pdf"
