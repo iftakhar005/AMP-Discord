@@ -128,13 +128,29 @@ PAPER_FIGURES += [
         ("SVG sha256", ["files", "uniform_window_sweep.svg", "sha256"]))]
 
 
+# PDF copies of the same two figures, printed from the SVGs (paper_plots_pdf.py). paper_scope() also fails an entry
+# whose PDF no longer hashes to the recorded value, or whose SVG is no longer the one it was printed from.
+_PP = "paper_plots_pdf.json"
+_PPDEPS = [_V + "paper_plots_pdf.py", _V + "paper_plots.py"]
+PAPER_FIGURES += [
+    (f"Figure PDF, {pdf}: {label}", _PP, ["files", pdf, key], _PPDEPS, False)
+    for pdf in ("qmap_test_targets.pdf", "uniform_window_sweep.pdf")
+    for label, key in (("sha256", "sha256"), ("printed from SVG sha256", "svg_sha256"), ("pages", "pages"),
+                       ("raster image objects", "raster_image_objects"))]
+
+
 def _figure_files_changed(doc) -> list[str]:
     import hashlib
+    h = lambda f: hashlib.sha256(f.read_bytes()).hexdigest()
+    d = resolve_path("figures") / "paper"
     bad = []
     for name, rec in (doc.get("files") or {}).items():
-        f = resolve_path("figures") / "paper" / name
-        if not f.exists() or hashlib.sha256(f.read_bytes()).hexdigest() != rec.get("sha256"):
+        f = d / name
+        if not f.exists() or h(f) != rec.get("sha256"):
             bad.append(name)
+        elif rec.get("printed_from") and (not (d / rec["printed_from"]).exists()
+                                          or h(d / rec["printed_from"]) != rec.get("svg_sha256")):
+            bad.append(rec["printed_from"])
     return bad
 
 
@@ -166,7 +182,7 @@ def paper_scope() -> list[dict]:
             ("path_missing", value is None), ("git_dirty", prov.get("git_dirty") is not False),
             ("config_dirty", prov.get("config_dirty") is not False),
             ("map_not_fixed", needs_map and prov.get("fixed_organism_map") is not True),
-            ("figure_file_changed", fname == _P and bool(_figure_files_changed(doc))),
+            ("figure_file_changed", fname in (_P, _PP) and bool(_figure_files_changed(doc))),
             ("older_than_dependency", bool(stale))) if bad]
         rows.append({**row, "path": path, "value": value, "status": "ok" if not problems else ",".join(problems),
                      "stale_dependencies": stale, "git_commit": commit[:8], "config_id": prov.get("config_id")})
