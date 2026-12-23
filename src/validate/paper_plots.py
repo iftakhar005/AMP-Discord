@@ -114,7 +114,7 @@ def collect_test_labels():
     return vals, n_cls
 
 
-def histogram_figure(vals, n_cls, ceilings):
+def histogram_figure(vals, n_cls, ceilings, joined):
     allv = vals["bound_derived"] + vals["value_derived"]
     assert all(v > 0 for v in allv)
     lo = max(X_MIN_LOG10, math.floor(math.log10(min(allv)) / BIN + 1e-9) * BIN)
@@ -182,7 +182,8 @@ def histogram_figure(vals, n_cls, ceilings):
         k += 1
     s.text(L + pw / 2, H - 22, "released label, \u00b5M (log scale; bins 0.02 wide in log\u2081\u2080)", 11.5, "middle")
     s.text(18, T + ph / 2, "labels per bin", 11.5, "middle", rot=-90)
-    s.text(L, 16, f"QMAP test-split labels, n = {len(allv):,}", 13, weight="bold")
+    s.text(L, 16, f"QMAP test-split labels: {len(allv):,} of the {joined:,} joined test labels "
+                  f"({n_cls['no_mic_row']} with no MIC row for the species excluded)", 13, weight="bold")
     note = "Dotted lines: the sixteen fixed round ceilings (10 to 1024 \u00b5M)."
     if n_below:
         note += f" {n_below} labels below {10 ** lo:g} \u00b5M are counted in n but not drawn."
@@ -289,7 +290,14 @@ def main() -> None:
     on_v = sum(1 for v in vals["value_derived"] if v in CEILINGS)
     assert on_b == tab["test|bound_derived|any"]["on_fixed_ceiling_set"]
     assert on_v == tab["test|value_derived|any"]["on_fixed_ceiling_set"]
-    svg1, hist = histogram_figure(vals, n_cls, CEILINGS)
+    aud = json.loads((TABLES / "qmap_label_audit.json").read_text(encoding="utf-8"))
+    joined = aud["test_split_joined"]
+    n_plot = len(vals["bound_derived"]) + len(vals["value_derived"])
+    # Reconciliation, asserted: test labels -> joined (sequence matches) -> plotted (has a MIC row for the species).
+    assert aud["test_split_labels"] == sum(n_cls.values())
+    assert joined == aud["test_split_labels"] - n_cls["sequence_differs"]
+    assert n_plot == joined - n_cls["no_mic_row"]
+    svg1, hist = histogram_figure(vals, n_cls, CEILINGS, joined)
 
     ua = TABLES / "uniform_bound_match.json"
     art = json.loads(ua.read_text(encoding="utf-8"))
@@ -311,7 +319,12 @@ def main() -> None:
                           "bound_and_higher_values (value-derived); no_mic_row and sequence_differs excluded",
             "join_key": "(DBAASP numeric id, sequence check, canonical species)",
             "value": "released consensus label in uM, 4 significant figures",
-            "n_labels_plotted": len(vals["bound_derived"]) + len(vals["value_derived"]),
+            "reconciliation": {
+                "test_split_labels": aud["test_split_labels"], "less_sequence_differs": n_cls["sequence_differs"],
+                "test_split_joined": joined, "less_no_mic_row": n_cls["no_mic_row"], "plotted": n_plot,
+                "below_drawn_range_is_inside_plotted_and_joined": sum(hist["labels_below_drawn_range"].values()),
+                "drawn_in_bars": n_plot - sum(hist["labels_below_drawn_range"].values())},
+            "n_labels_plotted": n_plot,
             "n_bound_derived": len(vals["bound_derived"]),
             "n_value_derived": len(vals["value_derived"]),
             "test_class_counts": dict(n_cls),
