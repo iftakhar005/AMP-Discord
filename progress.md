@@ -277,3 +277,7 @@ Resume from here. Reference configuration: `amp-discord-ref-2` (tag `config/ref-
   uniform_window_sweep.svg: 7 panels x 4 windows read from `uniform_bound_match.json`; lowest observed rate 77.5% (BATTLE-AMP at +-0.1%), highest null 97.5th percentile 13.1%.
 - figure_citation_gate: 14 plot figures added, plus a check that each SVG still hashes to the recorded value (39 cited figures, 39 ok); prefreeze 4/4.
 - dbAMP licence re-fetched (identical bytes to 2026-11-18); DRAMP page blocked by Cloudflare (403) for curl and the in-app browser, not saved (notes/provenance.md).
+
+## 2026-12-23 (later)
+- Reconciliation of the histogram population against the audit denominators, asserted in `paper_plots.py` and recorded in `paper_plots.json`: 36,443 test labels, less 1,082 sequence_differs = 35,361 joined, less 286 no_mic_row = 35,075 plotted; the 56 labels below 0.01 uM are inside all three, so 35,019 are drawn in bars. Histogram title now says so. No cited number changed.
+- `paper_plots_pdf.py`: PDF copies of both figures printed from the SVGs by headless Edge (one page, no raster objects, fonts embedded); hashes and the hash of the SVG each was printed from are in `paper_plots_pdf.json`; PDFs are timestamped so their hashes are those of the committed files. Gate: 47 cited figures, 47 ok; a changed PDF or SVG fails its entries (tested by corrupting one byte); prefreeze 4/4. harness_check caught the first version staging outside the repo; fixed (staging in `outputs/figures/paper/_stage_*`, removed after the run).

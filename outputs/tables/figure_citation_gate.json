@@ -1,14 +1,14 @@
 {
   "provenance": {
-    "generated_at": "2026-12-23T16:15:10+00:00",
+    "generated_at": "2026-12-23T16:58:32+00:00",
     "config_id": "amp-discord-ref-3",
     "config_frozen_on": "2026-12-13",
     "config_sha256": "a3e1e0f3171568bf4488a5b608d0aae5ecab57e40df5734c6d787e1502b8448b",
     "config_sha256_expected": "a3e1e0f3171568bf4488a5b608d0aae5ecab57e40df5734c6d787e1502b8448b",
     "config_dirty": false,
     "config_uncommitted": false,
-    "git_commit": "6e4280b4eb1b4875f48c371b2a71363716b16ec9",
-    "git_describe": "config/ref-3-31-g6e4280b",
+    "git_commit": "33a8e6c407548d606427af13e3cc17fb39b5228e",
+    "git_describe": "config/ref-3-41-g33a8e6c",
     "git_branch": "main",
     "git_dirty": false,
     "fixed_organism_map": false
@@ -16,7 +16,7 @@
   "paper_scope": {
     "paper": "bound-substitution (this freeze)",
     "checks": "file exists; path resolves; clean tree; config matches the reference; no dependency changed after the artefact's commit; fixed_organism_map true where the producer resolves axes",
-    "figures_checked": 39,
+    "figures_checked": 47,
     "failing": [],
     "rows": [
       {
@@ -444,7 +444,7 @@
         "value": 35075,
         "status": "ok",
         "stale_dependencies": [],
-        "git_commit": "de5b790f",
+        "git_commit": "a083a33d",
         "config_id": "amp-discord-ref-3"
       },
       {
@@ -458,7 +458,7 @@
         "value": 8405,
         "status": "ok",
         "stale_dependencies": [],
-        "git_commit": "de5b790f",
+        "git_commit": "a083a33d",
         "config_id": "amp-discord-ref-3"
       },
       {
@@ -472,7 +472,7 @@
         "value": 26670,
         "status": "ok",
         "stale_dependencies": [],
-        "git_commit": "de5b790f",
+        "git_commit": "a083a33d",
         "config_id": "amp-discord-ref-3"
       },
       {
@@ -486,7 +486,7 @@
         "value": 3435,
         "status": "ok",
         "stale_dependencies": [],
-        "git_commit": "de5b790f",
+        "git_commit": "a083a33d",
         "config_id": "amp-discord-ref-3"
       },
       {
@@ -500,7 +500,7 @@
         "value": 3326,
         "status": "ok",
         "stale_dependencies": [],
-        "git_commit": "de5b790f",
+        "git_commit": "a083a33d",
         "config_id": "amp-discord-ref-3"
       },
       {
@@ -515,7 +515,7 @@
         "value": 0,
         "status": "ok",
         "stale_dependencies": [],
-        "git_commit": "de5b790f",
+        "git_commit": "a083a33d",
         "config_id": "amp-discord-ref-3"
       },
       {
@@ -530,7 +530,7 @@
         "value": 56,
         "status": "ok",
         "stale_dependencies": [],
-        "git_commit": "de5b790f",
+        "git_commit": "a083a33d",
         "config_id": "amp-discord-ref-3"
       },
       {
@@ -542,10 +542,10 @@
           "qmap_test_targets.svg",
           "sha256"
         ],
-        "value": "281e89f9362ec5a254c5d44f781e2bc1a9aa753cdef8e1c88f29bf5d6f4b5db6",
+        "value": "72d479eba19a084a08c5854103e9386cd8af03616712915c1080bdf3d5695955",
         "status": "ok",
         "stale_dependencies": [],
-        "git_commit": "de5b790f",
+        "git_commit": "a083a33d",
         "config_id": "amp-discord-ref-3"
       },
       {
@@ -559,7 +559,7 @@
         "value": 7,
         "status": "ok",
         "stale_dependencies": [],
-        "git_commit": "de5b790f",
+        "git_commit": "a083a33d",
         "config_id": "amp-discord-ref-3"
       },
       {
@@ -573,7 +573,7 @@
         "value": 28,
         "status": "ok",
         "stale_dependencies": [],
-        "git_commit": "de5b790f",
+        "git_commit": "a083a33d",
         "config_id": "amp-discord-ref-3"
       },
       {
@@ -587,7 +587,7 @@
         "value": 0.7754491017964071,
         "status": "ok",
         "stale_dependencies": [],
-        "git_commit": "de5b790f",
+        "git_commit": "a083a33d",
         "config_id": "amp-discord-ref-3"
       },
       {
@@ -601,7 +601,7 @@
         "value": 0.13057228915662622,
         "status": "ok",
         "stale_dependencies": [],
-        "git_commit": "de5b790f",
+        "git_commit": "a083a33d",
         "config_id": "amp-discord-ref-3"
       },
       {
@@ -618,7 +618,7 @@
         "value": 0.7754491017964071,
         "status": "ok",
         "stale_dependencies": [],
-        "git_commit": "de5b790f",
+        "git_commit": "a083a33d",
         "config_id": "amp-discord-ref-3"
       },
       {
@@ -633,7 +633,127 @@
         "value": "1db833470a8ff94d9892b595b5fc0378e5de2e6426e3c7ec147e316910d4ca0e",
         "status": "ok",
         "stale_dependencies": [],
-        "git_commit": "de5b790f",
+        "git_commit": "a083a33d",
+        "config_id": "amp-discord-ref-3"
+      },
+      {
+        "figure": "Figure PDF, qmap_test_targets.pdf: sha256",
+        "file": "paper_plots_pdf.json",
+        "needs_map": false,
+        "path": [
+          "files",
+          "qmap_test_targets.pdf",
+          "sha256"
+        ],
+        "value": "734038f1d3b952e6fbf6a6828507d5ecdefbc23cc2c53e82b32a60506ec40bd6",
+        "status": "ok",
+        "stale_dependencies": [],
+        "git_commit": "2e5765d2",
+        "config_id": "amp-discord-ref-3"
+      },
+      {
+        "figure": "Figure PDF, qmap_test_targets.pdf: printed from SVG sha256",
+        "file": "paper_plots_pdf.json",
+        "needs_map": false,
+        "path": [
+          "files",
+          "qmap_test_targets.pdf",
+          "svg_sha256"
+        ],
+        "value": "72d479eba19a084a08c5854103e9386cd8af03616712915c1080bdf3d5695955",
+        "status": "ok",
+        "stale_dependencies": [],
+        "git_commit": "2e5765d2",
+        "config_id": "amp-discord-ref-3"
+      },
+      {
+        "figure": "Figure PDF, qmap_test_targets.pdf: pages",
+        "file": "paper_plots_pdf.json",
+        "needs_map": false,
+        "path": [
+          "files",
+          "qmap_test_targets.pdf",
+          "pages"
+        ],
+        "value": 1,
+        "status": "ok",
+        "stale_dependencies": [],
+        "git_commit": "2e5765d2",
+        "config_id": "amp-discord-ref-3"
+      },
+      {
+        "figure": "Figure PDF, qmap_test_targets.pdf: raster image objects",
+        "file": "paper_plots_pdf.json",
+        "needs_map": false,
+        "path": [
+          "files",
+          "qmap_test_targets.pdf",
+          "raster_image_objects"
+        ],
+        "value": 0,
+        "status": "ok",
+        "stale_dependencies": [],
+        "git_commit": "2e5765d2",
+        "config_id": "amp-discord-ref-3"
+      },
+      {
+        "figure": "Figure PDF, uniform_window_sweep.pdf: sha256",
+        "file": "paper_plots_pdf.json",
+        "needs_map": false,
+        "path": [
+          "files",
+          "uniform_window_sweep.pdf",
+          "sha256"
+        ],
+        "value": "f918c2e39e5db0497bd9043bd2fcbfa339d620bbaaa96c66960b9c955d575901",
+        "status": "ok",
+        "stale_dependencies": [],
+        "git_commit": "2e5765d2",
+        "config_id": "amp-discord-ref-3"
+      },
+      {
+        "figure": "Figure PDF, uniform_window_sweep.pdf: printed from SVG sha256",
+        "file": "paper_plots_pdf.json",
+        "needs_map": false,
+        "path": [
+          "files",
+          "uniform_window_sweep.pdf",
+          "svg_sha256"
+        ],
+        "value": "1db833470a8ff94d9892b595b5fc0378e5de2e6426e3c7ec147e316910d4ca0e",
+        "status": "ok",
+        "stale_dependencies": [],
+        "git_commit": "2e5765d2",
+        "config_id": "amp-discord-ref-3"
+      },
+      {
+        "figure": "Figure PDF, uniform_window_sweep.pdf: pages",
+        "file": "paper_plots_pdf.json",
+        "needs_map": false,
+        "path": [
+          "files",
+          "uniform_window_sweep.pdf",
+          "pages"
+        ],
+        "value": 1,
+        "status": "ok",
+        "stale_dependencies": [],
+        "git_commit": "2e5765d2",
+        "config_id": "amp-discord-ref-3"
+      },
+      {
+        "figure": "Figure PDF, uniform_window_sweep.pdf: raster image objects",
+        "file": "paper_plots_pdf.json",
+        "needs_map": false,
+        "path": [
+          "files",
+          "uniform_window_sweep.pdf",
+          "raster_image_objects"
+        ],
+        "value": 0,
+        "status": "ok",
+        "stale_dependencies": [],
+        "git_commit": "2e5765d2",
         "config_id": "amp-discord-ref-3"
       }
     ]
