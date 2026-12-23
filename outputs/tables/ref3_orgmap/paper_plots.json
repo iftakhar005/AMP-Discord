@@ -1,14 +1,14 @@
 {
   "provenance": {
-    "generated_at": "2026-12-21T18:41:28+00:00",
+    "generated_at": "2026-12-23T16:48:57+00:00",
     "config_id": "amp-discord-ref-3",
     "config_frozen_on": "2026-12-13",
     "config_sha256": "a3e1e0f3171568bf4488a5b608d0aae5ecab57e40df5734c6d787e1502b8448b",
     "config_sha256_expected": "a3e1e0f3171568bf4488a5b608d0aae5ecab57e40df5734c6d787e1502b8448b",
     "config_dirty": false,
     "config_uncommitted": false,
-    "git_commit": "de5b790f09b0a81521a61448c4680e1c8b7bbf2d",
-    "git_describe": "config/ref-3-30-gde5b790",
+    "git_commit": "a083a33dc41e61c7198abefbb8705cafaedca760",
+    "git_describe": "config/ref-3-35-ga083a33",
     "git_branch": "main",
     "git_dirty": false,
     "fixed_organism_map": true
@@ -17,6 +17,15 @@
     "population": "QMAP released labels in any of the five test splits, joined to our DBAASP snapshot (qmap_label_audit join); classes pure_bound (bound-derived) and values_only, coexisting, bound_and_higher_values (value-derived); no_mic_row and sequence_differs excluded",
     "join_key": "(DBAASP numeric id, sequence check, canonical species)",
     "value": "released consensus label in uM, 4 significant figures",
+    "reconciliation": {
+      "test_split_labels": 36443,
+      "less_sequence_differs": 1082,
+      "test_split_joined": 35361,
+      "less_no_mic_row": 286,
+      "plotted": 35075,
+      "below_drawn_range_is_inside_plotted_and_joined": 56,
+      "drawn_in_bars": 35019
+    },
     "n_labels_plotted": 35075,
     "n_bound_derived": 8405,
     "n_value_derived": 26670,
@@ -955,8 +964,8 @@
   },
   "files": {
     "qmap_test_targets.svg": {
-      "sha256": "281e89f9362ec5a254c5d44f781e2bc1a9aa753cdef8e1c88f29bf5d6f4b5db6",
-      "bytes": 50974
+      "sha256": "72d479eba19a084a08c5854103e9386cd8af03616712915c1080bdf3d5695955",
+      "bytes": 51050
     },
     "uniform_window_sweep.svg": {
       "sha256": "1db833470a8ff94d9892b595b5fc0378e5de2e6426e3c7ec147e316910d4ca0e",
