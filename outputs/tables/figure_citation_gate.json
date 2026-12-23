@@ -1,14 +1,14 @@
 {
   "provenance": {
-    "generated_at": "2026-12-21T14:45:18+00:00",
+    "generated_at": "2026-12-23T16:15:10+00:00",
     "config_id": "amp-discord-ref-3",
     "config_frozen_on": "2026-12-13",
     "config_sha256": "a3e1e0f3171568bf4488a5b608d0aae5ecab57e40df5734c6d787e1502b8448b",
     "config_sha256_expected": "a3e1e0f3171568bf4488a5b608d0aae5ecab57e40df5734c6d787e1502b8448b",
     "config_dirty": false,
     "config_uncommitted": false,
-    "git_commit": "e8a3ec0b67c95dc9016fd0baad0dd01a5c9371de",
-    "git_describe": "config/ref-3-26-ge8a3ec0",
+    "git_commit": "6e4280b4eb1b4875f48c371b2a71363716b16ec9",
+    "git_describe": "config/ref-3-31-g6e4280b",
     "git_branch": "main",
     "git_dirty": false,
     "fixed_organism_map": false
@@ -16,7 +16,7 @@
   "paper_scope": {
     "paper": "bound-substitution (this freeze)",
     "checks": "file exists; path resolves; clean tree; config matches the reference; no dependency changed after the artefact's commit; fixed_organism_map true where the producer resolves axes",
-    "figures_checked": 25,
+    "figures_checked": 39,
     "failing": [],
     "rows": [
       {
@@ -431,6 +431,209 @@
         "status": "ok",
         "stale_dependencies": [],
         "git_commit": "17eea984",
+        "config_id": "amp-discord-ref-3"
+      },
+      {
+        "figure": "Figure, QMAP test labels histogram: labels drawn (n)",
+        "file": "paper_plots.json",
+        "needs_map": true,
+        "path": [
+          "histogram",
+          "n_labels_plotted"
+        ],
+        "value": 35075,
+        "status": "ok",
+        "stale_dependencies": [],
+        "git_commit": "de5b790f",
+        "config_id": "amp-discord-ref-3"
+      },
+      {
+        "figure": "Figure, QMAP test labels histogram: bound-derived labels (n)",
+        "file": "paper_plots.json",
+        "needs_map": true,
+        "path": [
+          "histogram",
+          "n_bound_derived"
+        ],
+        "value": 8405,
+        "status": "ok",
+        "stale_dependencies": [],
+        "git_commit": "de5b790f",
+        "config_id": "amp-discord-ref-3"
+      },
+      {
+        "figure": "Figure, QMAP test labels histogram: value-derived labels (n)",
+        "file": "paper_plots.json",
+        "needs_map": true,
+        "path": [
+          "histogram",
+          "n_value_derived"
+        ],
+        "value": 26670,
+        "status": "ok",
+        "stale_dependencies": [],
+        "git_commit": "de5b790f",
+        "config_id": "amp-discord-ref-3"
+      },
+      {
+        "figure": "Figure, QMAP test labels histogram: bound-derived labels on the fixed ceiling set",
+        "file": "paper_plots.json",
+        "needs_map": true,
+        "path": [
+          "histogram",
+          "bound_derived_on_ceiling_set"
+        ],
+        "value": 3435,
+        "status": "ok",
+        "stale_dependencies": [],
+        "git_commit": "de5b790f",
+        "config_id": "amp-discord-ref-3"
+      },
+      {
+        "figure": "Figure, QMAP test labels histogram: value-derived labels on the fixed ceiling set",
+        "file": "paper_plots.json",
+        "needs_map": true,
+        "path": [
+          "histogram",
+          "value_derived_on_ceiling_set"
+        ],
+        "value": 3326,
+        "status": "ok",
+        "stale_dependencies": [],
+        "git_commit": "de5b790f",
+        "config_id": "amp-discord-ref-3"
+      },
+      {
+        "figure": "Figure, QMAP test labels histogram: bound-derived labels below the drawn range",
+        "file": "paper_plots.json",
+        "needs_map": true,
+        "path": [
+          "histogram",
+          "labels_below_drawn_range",
+          "bound_derived"
+        ],
+        "value": 0,
+        "status": "ok",
+        "stale_dependencies": [],
+        "git_commit": "de5b790f",
+        "config_id": "amp-discord-ref-3"
+      },
+      {
+        "figure": "Figure, QMAP test labels histogram: value-derived labels below the drawn range",
+        "file": "paper_plots.json",
+        "needs_map": true,
+        "path": [
+          "histogram",
+          "labels_below_drawn_range",
+          "value_derived"
+        ],
+        "value": 56,
+        "status": "ok",
+        "stale_dependencies": [],
+        "git_commit": "de5b790f",
+        "config_id": "amp-discord-ref-3"
+      },
+      {
+        "figure": "Figure, QMAP test labels histogram: SVG sha256",
+        "file": "paper_plots.json",
+        "needs_map": true,
+        "path": [
+          "files",
+          "qmap_test_targets.svg",
+          "sha256"
+        ],
+        "value": "281e89f9362ec5a254c5d44f781e2bc1a9aa753cdef8e1c88f29bf5d6f4b5db6",
+        "status": "ok",
+        "stale_dependencies": [],
+        "git_commit": "de5b790f",
+        "config_id": "amp-discord-ref-3"
+      },
+      {
+        "figure": "Figure, uniform window sweep: panels",
+        "file": "paper_plots.json",
+        "needs_map": true,
+        "path": [
+          "sweep",
+          "n_panels"
+        ],
+        "value": 7,
+        "status": "ok",
+        "stale_dependencies": [],
+        "git_commit": "de5b790f",
+        "config_id": "amp-discord-ref-3"
+      },
+      {
+        "figure": "Figure, uniform window sweep: points drawn",
+        "file": "paper_plots.json",
+        "needs_map": true,
+        "path": [
+          "sweep",
+          "n_points"
+        ],
+        "value": 28,
+        "status": "ok",
+        "stale_dependencies": [],
+        "git_commit": "de5b790f",
+        "config_id": "amp-discord-ref-3"
+      },
+      {
+        "figure": "Figure, uniform window sweep: lowest observed rate over all points",
+        "file": "paper_plots.json",
+        "needs_map": true,
+        "path": [
+          "sweep",
+          "min_observed_rate_over_all_points"
+        ],
+        "value": 0.7754491017964071,
+        "status": "ok",
+        "stale_dependencies": [],
+        "git_commit": "de5b790f",
+        "config_id": "amp-discord-ref-3"
+      },
+      {
+        "figure": "Figure, uniform window sweep: highest null 97.5th percentile over all points",
+        "file": "paper_plots.json",
+        "needs_map": true,
+        "path": [
+          "sweep",
+          "max_null_p97_5_over_all_points"
+        ],
+        "value": 0.13057228915662622,
+        "status": "ok",
+        "stale_dependencies": [],
+        "git_commit": "de5b790f",
+        "config_id": "amp-discord-ref-3"
+      },
+      {
+        "figure": "Figure, uniform window sweep: BATTLE-AMP rate at +-0.1%",
+        "file": "paper_plots.json",
+        "needs_map": true,
+        "path": [
+          "sweep",
+          "series",
+          6,
+          "rate",
+          "0.001"
+        ],
+        "value": 0.7754491017964071,
+        "status": "ok",
+        "stale_dependencies": [],
+        "git_commit": "de5b790f",
+        "config_id": "amp-discord-ref-3"
+      },
+      {
+        "figure": "Figure, uniform window sweep: SVG sha256",
+        "file": "paper_plots.json",
+        "needs_map": true,
+        "path": [
+          "files",
+          "uniform_window_sweep.svg",
+          "sha256"
+        ],
+        "value": "1db833470a8ff94d9892b595b5fc0378e5de2e6426e3c7ec147e316910d4ca0e",
+        "status": "ok",
+        "stale_dependencies": [],
+        "git_commit": "de5b790f",
         "config_id": "amp-discord-ref-3"
       }
     ]
