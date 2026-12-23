@@ -51,7 +51,7 @@ def main() -> None:
         w, h = int(m.group(1)), int(m.group(2))
         title = re.search(r"<title>(.*?)</title>", svg, re.S).group(1)
         pdf_path = FIGS / (Path(name).stem + ".pdf")
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory(dir=FIGS, prefix="_stage_", ignore_cleanup_errors=True) as tmp:
             tmp = Path(tmp)
             (tmp / "wrap.html").write_text(
                 f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>{title}</title><style>'
