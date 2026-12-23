@@ -85,6 +85,27 @@ def snapshot_and_acknowledgement() -> dict:
     return row
 
 
+DRAMP_REDISTRIBUTED = ("general_amps.xlsx", "clinical_amps.xlsx")
+DRAMP_WITHHELD = ("patent_amps.xlsx",)
+
+
+def dramp_redistribution() -> dict:
+    """The repository does what the DRAMP decision says: the general and clinical workbooks are tracked and hash
+    to the manifest; the patent workbook is not tracked."""
+    manifest = json.loads((RAW / "dramp" / "manifest.json").read_text(encoding="utf-8"))["files"]
+    row = {}
+    for name in DRAMP_REDISTRIBUTED:
+        p = RAW / "dramp" / name
+        row[f"{name}_tracked"] = tracked(p) if p.exists() else False
+        row[f"{name}_sha256_equals_manifest"] = (
+            p.exists() and hashlib.sha256(p.read_bytes()).hexdigest() == manifest[name]["sha256"])
+    for name in DRAMP_WITHHELD:
+        p = RAW / "dramp" / name
+        row[f"{name}_not_tracked"] = not (tracked(p) if p.exists() else False)
+    row["ok"] = all(row.values())
+    return row
+
+
 def main() -> None:
     recorded = set(re.findall(r"SHA-256 ([0-9a-f]{64})",
                               (REPO_ROOT / "notes" / "provenance.md").read_text(encoding="utf-8")))
@@ -112,8 +133,13 @@ def main() -> None:
     for k, v in snap.items():
         if k != "ok" and not v:
             failures.append(f"dbaasp snapshot/acknowledgement: {k} is false")
+    dramp = dramp_redistribution()
+    for k, v in dramp.items():
+        if k != "ok" and not v:
+            failures.append(f"dramp redistribution: {k} is false")
     summary = {
         "dbaasp_snapshot_and_acknowledgement": snap,
+        "dramp_redistribution": dramp,
         "checks": "the text exists; its recomputed SHA-256 is the one recorded in "
                   "notes/provenance.md; it is tracked by git; its line endings are pinned",
         "why_tracking": "data/raw/** is ignored wholesale, so this evidence was untracked until "

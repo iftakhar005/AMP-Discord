@@ -14,6 +14,12 @@ data/raw/**
 !data/raw/**/terms_*.txt
 !data/raw/**/LICENSE_*.txt
 !data/raw/.gitkeep
+# DRAMP: the general and clinical workbooks ARE committed and redistributed under DRAMP's CC BY 4.0 statement
+# (methods 35; text in LICENSE_2026-11-18.txt). The patent workbook is NOT: DRAMP asks for authorisation for patent
+# AMPs. general_amps.fasta is a second download of the general stratum, used only as a sequence check, and stays
+# local; its hash is in manifest.json.
+!data/raw/dramp/general_amps.xlsx
+!data/raw/dramp/clinical_amps.xlsx
 # DBAASP: list as pulled; detail as a deterministic gzip (the 216 MB original exceeds GitHub's 100 MB limit
 # and stays ignored; `gunzip -k` restores it byte for byte, hash in manifest.json).
 !data/raw/dbaasp/peptides_list.jsonl

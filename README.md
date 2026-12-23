@@ -33,7 +33,21 @@ terms, whose Data Access Policy reads:
 
 The terms text as retrieved is kept as `data/raw/dbaasp/terms_2026-12-13.txt` (4,007 bytes, SHA-256
 `4153aac8283d1bc1c6fd583fcbc641f5ea8de4e92df5776b91f045c2db4b0bc7`); the acknowledgement to use is in
-`data/raw/dbaasp/ACKNOWLEDGEMENT.txt`. Other sources' data are not redistributed here (see `notes/labelling_methods.md`, section 35).
+`data/raw/dbaasp/ACKNOWLEDGEMENT.txt`. The DRAMP general and clinical workbooks (`data/raw/dramp/general_amps.xlsx`, 11,687 rows, and
+`data/raw/dramp/clinical_amps.xlsx`, 96 rows) are committed and redistributed, as pulled, under the licence DRAMP
+states on its home page, Creative Commons Attribution 4.0 (text kept as `data/raw/dramp/LICENSE_2026-11-18.txt`,
+SHA-256 `455e536dc348a57c735985e14346745b4294c4be9d6f44907c94705be64b98eb`). DRAMP asks users to cite DRAMP 5.0 and the
+original articles for general and clinical AMPs; each row carries its `Pubmed_ID` and `Reference` columns for that. The
+DRAMP patent workbook (`patent_amps.xlsx`, 18,715 rows) is **not** redistributed, because DRAMP asks for authorisation
+for patent AMPs; it is git-ignored, and `src/validate/licensing_evidence.py` fails if it is ever tracked, or if either
+redistributed workbook stops matching the SHA-256 in `data/raw/dramp/manifest.json`. The sequence-check FASTA
+(`general_amps.fasta`) is a second download of the general stratum and also stays local.
+
+dbAMP's licence file (`data/raw/dbamp/LICENSE_2026-12-23.txt`, SHA-256
+`b2f9535a7d53a2ed20223fc7d91f253010c01e11bb1885e413617b3290a35cea`) grants academic use free of charge and no
+redistribution right, so the dbAMP download, cards and activity files are not committed (accession manifest and
+acquisition code only). Audit outputs under `outputs/tables/` do quote individual dbAMP accessions with the
+measurement strings an audit used; the extent of that is stated in `notes/provenance.md`.
 
 ## Setup
 

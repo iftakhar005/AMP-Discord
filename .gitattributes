@@ -6,3 +6,5 @@ data/raw/**/LICENSE_*.txt -text
 data/raw/dbaasp/ACKNOWLEDGEMENT.txt -text
 data/raw/dbaasp/peptides_list.jsonl -text
 data/raw/dbaasp/peptides_detail.jsonl.gz binary
+data/raw/dramp/general_amps.xlsx binary
+data/raw/dramp/clinical_amps.xlsx binary
